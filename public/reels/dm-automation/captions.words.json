@@ -1,1 +1,547 @@
-[]
+[
+  {
+    "word": "Ek",
+    "start": 0.095,
+    "end": 0.289
+  },
+  {
+    "word": "comment,",
+    "start": 0.289,
+    "end": 0.755
+  },
+  {
+    "word": "aur",
+    "start": 0.845,
+    "end": 1.05
+  },
+  {
+    "word": "DM",
+    "start": 1.05,
+    "end": 1.505
+  },
+  {
+    "word": "apne",
+    "start": 1.505,
+    "end": 1.868
+  },
+  {
+    "word": "aap",
+    "start": 1.936,
+    "end": 2.141
+  },
+  {
+    "word": "chala",
+    "start": 2.141,
+    "end": 2.425
+  },
+  {
+    "word": "gaya.",
+    "start": 2.425,
+    "end": 2.709
+  },
+  {
+    "word": "Isse",
+    "start": 3.636,
+    "end": 3.886
+  },
+  {
+    "word": "kehte",
+    "start": 3.886,
+    "end": 4.307
+  },
+  {
+    "word": "hain",
+    "start": 4.307,
+    "end": 4.466
+  },
+  {
+    "word": "comment",
+    "start": 4.466,
+    "end": 4.886
+  },
+  {
+    "word": "to",
+    "start": 4.943,
+    "end": 5.08
+  },
+  {
+    "word": "DM",
+    "start": 5.08,
+    "end": 5.466
+  },
+  {
+    "word": "automation.",
+    "start": 5.489,
+    "end": 6.216
+  },
+  {
+    "word": "Koi",
+    "start": 7.125,
+    "end": 7.352
+  },
+  {
+    "word": "aapki",
+    "start": 7.443,
+    "end": 7.83
+  },
+  {
+    "word": "reel",
+    "start": 7.83,
+    "end": 8.068
+  },
+  {
+    "word": "par",
+    "start": 8.114,
+    "end": 8.375
+  },
+  {
+    "word": "keyword",
+    "start": 8.386,
+    "end": 8.852
+  },
+  {
+    "word": "comment",
+    "start": 8.864,
+    "end": 9.25
+  },
+  {
+    "word": "karta",
+    "start": 9.25,
+    "end": 9.648
+  },
+  {
+    "word": "hai,",
+    "start": 9.648,
+    "end": 9.864
+  },
+  {
+    "word": "jaise",
+    "start": 10.023,
+    "end": 10.375
+  },
+  {
+    "word": "LINK.",
+    "start": 10.375,
+    "end": 10.682
+  },
+  {
+    "word": "Aur",
+    "start": 11.58,
+    "end": 11.727
+  },
+  {
+    "word": "tool",
+    "start": 11.761,
+    "end": 12.068
+  },
+  {
+    "word": "turant",
+    "start": 12.068,
+    "end": 12.432
+  },
+  {
+    "word": "uske",
+    "start": 12.477,
+    "end": 12.784
+  },
+  {
+    "word": "DM",
+    "start": 12.795,
+    "end": 13.182
+  },
+  {
+    "word": "mein",
+    "start": 13.182,
+    "end": 13.352
+  },
+  {
+    "word": "link",
+    "start": 13.352,
+    "end": 13.58
+  },
+  {
+    "word": "bhej",
+    "start": 13.602,
+    "end": 13.909
+  },
+  {
+    "word": "deta",
+    "start": 13.92,
+    "end": 14.261
+  },
+  {
+    "word": "hai.",
+    "start": 14.261,
+    "end": 14.557
+  },
+  {
+    "word": "Par",
+    "start": 15.773,
+    "end": 16.034
+  },
+  {
+    "word": "teen",
+    "start": 16.034,
+    "end": 16.409
+  },
+  {
+    "word": "rules",
+    "start": 16.409,
+    "end": 16.795
+  },
+  {
+    "word": "yaad",
+    "start": 16.795,
+    "end": 17.114
+  },
+  {
+    "word": "rakho.",
+    "start": 17.114,
+    "end": 17.523
+  },
+  {
+    "word": "Rule",
+    "start": 18.466,
+    "end": 18.739
+  },
+  {
+    "word": "one:",
+    "start": 18.75,
+    "end": 19.045
+  },
+  {
+    "word": "reply",
+    "start": 19.114,
+    "end": 19.568
+  },
+  {
+    "word": "comment",
+    "start": 19.568,
+    "end": 20.0
+  },
+  {
+    "word": "ke",
+    "start": 20.0,
+    "end": 20.148
+  },
+  {
+    "word": "saat",
+    "start": 20.148,
+    "end": 20.477
+  },
+  {
+    "word": "din",
+    "start": 20.511,
+    "end": 20.705
+  },
+  {
+    "word": "ke",
+    "start": 20.773,
+    "end": 20.92
+  },
+  {
+    "word": "andar",
+    "start": 20.955,
+    "end": 21.307
+  },
+  {
+    "word": "jaana",
+    "start": 21.307,
+    "end": 21.602
+  },
+  {
+    "word": "chahiye.",
+    "start": 21.625,
+    "end": 22.045
+  },
+  {
+    "word": "Rule",
+    "start": 22.966,
+    "end": 23.25
+  },
+  {
+    "word": "two:",
+    "start": 23.273,
+    "end": 23.443
+  },
+  {
+    "word": "har",
+    "start": 23.5,
+    "end": 23.727
+  },
+  {
+    "word": "comment",
+    "start": 23.739,
+    "end": 24.148
+  },
+  {
+    "word": "par",
+    "start": 24.148,
+    "end": 24.477
+  },
+  {
+    "word": "sirf",
+    "start": 24.477,
+    "end": 24.841
+  },
+  {
+    "word": "ek",
+    "start": 24.886,
+    "end": 25.08
+  },
+  {
+    "word": "private",
+    "start": 25.08,
+    "end": 25.557
+  },
+  {
+    "word": "reply.",
+    "start": 25.557,
+    "end": 26.091
+  },
+  {
+    "word": "Rule",
+    "start": 26.989,
+    "end": 27.295
+  },
+  {
+    "word": "three:",
+    "start": 27.33,
+    "end": 27.648
+  },
+  {
+    "word": "user",
+    "start": 27.705,
+    "end": 28.125
+  },
+  {
+    "word": "wapas",
+    "start": 28.125,
+    "end": 28.545
+  },
+  {
+    "word": "reply",
+    "start": 28.545,
+    "end": 28.932
+  },
+  {
+    "word": "kare,",
+    "start": 28.932,
+    "end": 29.239
+  },
+  {
+    "word": "toh",
+    "start": 29.398,
+    "end": 29.614
+  },
+  {
+    "word": "agle",
+    "start": 29.648,
+    "end": 29.955
+  },
+  {
+    "word": "chaubees",
+    "start": 29.989,
+    "end": 30.466
+  },
+  {
+    "word": "ghante",
+    "start": 30.477,
+    "end": 30.841
+  },
+  {
+    "word": "tak",
+    "start": 30.841,
+    "end": 31.057
+  },
+  {
+    "word": "baat",
+    "start": 31.057,
+    "end": 31.341
+  },
+  {
+    "word": "kar",
+    "start": 31.352,
+    "end": 31.523
+  },
+  {
+    "word": "sakte",
+    "start": 31.523,
+    "end": 31.886
+  },
+  {
+    "word": "ho.",
+    "start": 31.898,
+    "end": 32.148
+  },
+  {
+    "word": "Aur",
+    "start": 33.011,
+    "end": 33.193
+  },
+  {
+    "word": "woh",
+    "start": 33.216,
+    "end": 33.42
+  },
+  {
+    "word": "do",
+    "start": 33.42,
+    "end": 33.602
+  },
+  {
+    "word": "sau",
+    "start": 33.602,
+    "end": 33.909
+  },
+  {
+    "word": "DMs",
+    "start": 33.909,
+    "end": 34.307
+  },
+  {
+    "word": "per",
+    "start": 34.307,
+    "end": 34.545
+  },
+  {
+    "word": "hour",
+    "start": 34.614,
+    "end": 34.818
+  },
+  {
+    "word": "wali",
+    "start": 34.818,
+    "end": 35.136
+  },
+  {
+    "word": "limit?",
+    "start": 35.159,
+    "end": 35.466
+  },
+  {
+    "word": "Meta",
+    "start": 36.352,
+    "end": 36.67
+  },
+  {
+    "word": "ke",
+    "start": 36.682,
+    "end": 36.852
+  },
+  {
+    "word": "docs",
+    "start": 36.864,
+    "end": 37.216
+  },
+  {
+    "word": "mein",
+    "start": 37.216,
+    "end": 37.386
+  },
+  {
+    "word": "private",
+    "start": 37.386,
+    "end": 37.898
+  },
+  {
+    "word": "replies",
+    "start": 37.909,
+    "end": 38.432
+  },
+  {
+    "word": "ke",
+    "start": 38.432,
+    "end": 38.591
+  },
+  {
+    "word": "liye",
+    "start": 38.614,
+    "end": 38.841
+  },
+  {
+    "word": "saade",
+    "start": 38.841,
+    "end": 39.227
+  },
+  {
+    "word": "saat",
+    "start": 39.227,
+    "end": 39.568
+  },
+  {
+    "word": "sau",
+    "start": 39.568,
+    "end": 39.841
+  },
+  {
+    "word": "per",
+    "start": 39.852,
+    "end": 40.045
+  },
+  {
+    "word": "hour",
+    "start": 40.148,
+    "end": 40.352
+  },
+  {
+    "word": "likha",
+    "start": 40.352,
+    "end": 40.716
+  },
+  {
+    "word": "hai.",
+    "start": 40.716,
+    "end": 41.034
+  },
+  {
+    "word": "Setup",
+    "start": 42.216,
+    "end": 42.636
+  },
+  {
+    "word": "guide",
+    "start": 42.636,
+    "end": 42.932
+  },
+  {
+    "word": "chahiye?",
+    "start": 42.955,
+    "end": 43.42
+  },
+  {
+    "word": "Comment",
+    "start": 44.295,
+    "end": 44.682
+  },
+  {
+    "word": "AUTO",
+    "start": 44.75,
+    "end": 45.034
+  },
+  {
+    "word": "karo,",
+    "start": 45.045,
+    "end": 45.409
+  },
+  {
+    "word": "main",
+    "start": 45.523,
+    "end": 45.864
+  },
+  {
+    "word": "DM",
+    "start": 45.875,
+    "end": 46.25
+  },
+  {
+    "word": "kar",
+    "start": 46.25,
+    "end": 46.432
+  },
+  {
+    "word": "dunga.",
+    "start": 46.432,
+    "end": 46.841
+  }
+]
