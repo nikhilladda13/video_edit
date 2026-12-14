@@ -8,7 +8,7 @@ Tagline: **money, but make it a story.**
 - **Username:** `the.paisa.plot` (created)
 - **Name field** (searchable): `Paisa Plot | Money Stories in Hinglish`
 - **Account type:** Creator, category **Education**
-- **Profile picture:** `out/paisa-plot/logo-mark.png` ("pp.")
+- **Profile picture:** `out/paisa-plot/profile.png` ("the paisa plot." + tagline). Tagline used in every reel: **money, but make it a story.**
 - **Bio** (under 150 chars):
   ```
   money, but make it a story.

@@ -38,6 +38,22 @@ export const LogoMark: React.FC = () => (
   </Page>
 );
 
+/** Profile picture with name + tagline, laid out to sit inside the circle crop. */
+export const TAGLINE = "money, but make it a story.";
+export const LogoBadge: React.FC = () => (
+  <Page w={1080} h={1080}>
+    <div style={{ textAlign: "center", marginTop: -10 }}>
+      <div style={{ fontWeight: 700, fontSize: 84, letterSpacing: -2, lineHeight: 1 }}>the</div>
+      <div style={{ fontWeight: 800, fontSize: 232, letterSpacing: -13, lineHeight: 0.86, marginTop: 6 }}>
+        paisa
+        <br />
+        plot<Dot size={56} ml={8} />
+      </div>
+      <div style={{ display: "inline-block", marginTop: 40, background: INK, color: LIME, fontWeight: 700, fontSize: 46, padding: "16px 34px", borderRadius: 999 }}>{TAGLINE}</div>
+    </div>
+  </Page>
+);
+
 /** Full logo: "paisa plot." */
 export const Logo: React.FC = () => (
   <Page w={1080} h={1080}>
