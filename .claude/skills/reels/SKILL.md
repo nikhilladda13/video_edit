@@ -38,10 +38,10 @@ Print the hook, the beats, the twist, the CTA, the sources, the word count and e
 
 ## Step 2: Voice  (public/reels/<id>/vo.wav)
 
-Voices are **free only**. Never suggest or add a paid TTS service. Ask which voice, unless the user already said (or `.env` sets `VOICE_PROVIDER`):
+Voices are **free only**. Never suggest or add a paid TTS service. **House voice for every reel: Edge `hi-IN-SwaraNeural` at `+10%`** (the default; do not ask). Use another only if the user asks:
 
 - (a) **Edge** (default, free, needs internet): `npm run voice -- <id>` or `--provider edge`. Options: `--voice <name>` (list: `npm run voice -- --list edge --filter hi-IN`), `--rate +10%`, `--pitch +0Hz`.
-  - Hinglish / Hindi: `hi-IN-MadhurNeural` (male, default), `hi-IN-SwaraNeural` (female). Hinglish in Roman script works with these voices.
+  - Hinglish / Hindi: `hi-IN-SwaraNeural` (female, house voice), `hi-IN-MadhurNeural` (male). Hinglish in Roman script works with these voices.
   - Indian English: `en-IN-PrabhatNeural`, `en-IN-NeerjaNeural`. US English: `en-US-AndrewNeural`, `en-US-AvaNeural`.
   - It also writes `voice.words.json` with the exact time of every word, so Step 3 needs no Whisper.
 - (b) **Kokoro** (free, fully offline, open model): `npm run voice -- <id> --provider kokoro [--voice am_michael] [--speed 1.05]`. Best for English (`am_michael`, `af_heart`, `bm_george`). Its Hindi voices (`hm_omega`, `hf_alpha`) need Devanagari in `voice.txt` (captions.txt can stay Roman). First run downloads the model (~120 MB) once.

@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, Folder } from "remotion";
 import { FPS, HEIGHT, WIDTH } from "./layout";
 import { PlaceholderSheet } from "./dev/PlaceholderSheet";
+import { StylePreview, STYLE_PREVIEW_FRAMES } from "./dev/StylePreview";
 import { REELS } from "./reels/registry";
 
 export const Root: React.FC = () => (
@@ -28,6 +29,7 @@ export const Root: React.FC = () => (
       </React.Fragment>
     ))}
     <Folder name="Dev">
+      <Composition id="StylePreview" component={StylePreview} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={STYLE_PREVIEW_FRAMES} defaultProps={{}} />
       <Composition id="PlaceholderSheet-Illustrated" component={PlaceholderSheet} width={2000} height={1600} fps={1} durationInFrames={1} defaultProps={{ look: "illustrated" as const }} />
       <Composition id="PlaceholderSheet-Pixel" component={PlaceholderSheet} width={2000} height={1600} fps={1} durationInFrames={1} defaultProps={{ look: "pixel" as const }} />
     </Folder>

@@ -5,6 +5,7 @@ import type { Word } from "../timing";
 import { PRESETS } from "../presets";
 import * as demo from "./demo/Reel";
 import * as r_dm_automation from "./dm-automation/Reel";
+import * as r_dm_buttons from "./dm-buttons/Reel";
 // <new-reel-imports>
 
 export type ReelEntry = {
@@ -28,6 +29,7 @@ export const REELS: ReelEntry[] = [
     ],
   },
   { id: "dm-automation", Component: r_dm_automation.Reel, durationInFrames: r_dm_automation.durationInFrames },
+  { id: "dm-buttons", Component: r_dm_buttons.Reel, durationInFrames: r_dm_buttons.durationInFrames },
   // <new-reel-entries>
 ];
 

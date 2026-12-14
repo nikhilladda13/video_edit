@@ -23,7 +23,7 @@ projects/<id>/        (stop here!)       vo.wav     captions.words.json  src/ree
 | Preview in browser | `npm run studio` |
 | New reel scaffold | `npm run new -- <id>` |
 | One-time Python tools (voice + captions) | `npm run setup` |
-| Voice (Edge, free, default) | `npm run voice -- <id>` (`--voice hi-IN-MadhurNeural`, `--rate +10%`) |
+| Voice (Edge, free, default) | `npm run voice -- <id>` (house voice `hi-IN-SwaraNeural` at +10%) |
 | Voice (Kokoro, free, offline) | `npm run voice -- <id> --provider kokoro` |
 | Voice (own recording) | `npm run voice -- <id> --provider own --file <path>` |
 | List voices | `npm run voice -- --list edge --filter hi-IN` / `--list kokoro` |

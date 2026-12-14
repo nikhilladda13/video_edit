@@ -85,8 +85,8 @@ Put the words to be spoken in `projects/<id>/voice.txt`. Then pick one:
 **a) Edge TTS** (default: free, no key, needs internet)
 
 ```bash
-npm run voice -- my-reel                                   # hi-IN-MadhurNeural (Hinglish/Hindi, male)
-npm run voice -- my-reel --voice hi-IN-SwaraNeural --rate +10%
+npm run voice -- my-reel                                   # house voice: hi-IN-SwaraNeural (Hinglish/Hindi, female), +10%
+npm run voice -- my-reel --voice hi-IN-MadhurNeural --rate +15%
 npm run voice -- my-reel --voice en-IN-PrabhatNeural       # Indian English
 npm run voice -- --list edge --filter hi-IN                # see all voices
 ```

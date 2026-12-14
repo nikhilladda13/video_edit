@@ -26,4 +26,12 @@ export const softPastel: Brand = {
   handle: "@yourhandle",
 };
 
-export const PRESETS = { cleanLight, boldDark, softPastel };
+export const neonPulse: Brand = {
+  colors: { bg: "#07070F", surface: "#151528", text: "#F6F5FF", accent: "#9B7BFF", accent2: "#2EE6A8", warn: "#FF4D6D" },
+  font: "Poppins",
+  radius: 28,
+  shadow: true,
+  handle: "@yourhandle",
+};
+
+export const PRESETS = { neonPulse, cleanLight, boldDark, softPastel };

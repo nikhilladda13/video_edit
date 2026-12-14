@@ -9,6 +9,7 @@ export type Brand = {
     text: string; // main text
     accent: string; // highlights, big numbers, active caption word, mascot body
     accent2: string; // stickers and small details
+    warn?: string; // bad numbers, "don't do this" (optional)
   };
   font: FontName; // see src/fonts.ts
   radius: number; // corner roundness in px (0 = sharp)
@@ -16,16 +17,18 @@ export type Brand = {
   handle: string; // shown above the title and on the end card
 };
 
+// House look: "neonPulse" (dark, violet + mint, Poppins). Older light look: PRESETS.cleanLight.
 export const brand: Brand = {
   colors: {
-    bg: "#F5F5F2",
-    surface: "#FFFFFF",
-    text: "#14161A",
-    accent: "#2B6CF6",
-    accent2: "#12B886",
+    bg: "#07070F",
+    surface: "#151528",
+    text: "#F6F5FF",
+    accent: "#9B7BFF",
+    accent2: "#2EE6A8",
+    warn: "#FF4D6D",
   },
-  font: "Inter",
-  radius: 32,
+  font: "Poppins",
+  radius: 28,
   shadow: true,
   handle: "@yourhandle",
 };

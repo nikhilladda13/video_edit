@@ -1,6 +1,6 @@
 // Voice step. 100% free providers, no API keys. Usage:
 //   npm run voice -- <reel-id>                          (same as --provider edge)
-//   npm run voice -- <reel-id> --provider edge          [--voice hi-IN-MadhurNeural] [--rate +8%] [--pitch +0Hz]
+//   npm run voice -- <reel-id> --provider edge          [--voice hi-IN-SwaraNeural] [--rate +10%] [--pitch +0Hz]
 //   npm run voice -- <reel-id> --provider kokoro        [--voice am_michael] [--speed 1.05] [--lang en-us|en-gb|hi]
 //   npm run voice -- <reel-id> --provider own           [--file ~/Downloads/my-recording.m4a]
 //   npm run voice -- --list edge [--filter hi-IN]       (or: --list kokoro)
@@ -72,7 +72,7 @@ const pass = (names) => names.flatMap((n) => (opt(n) ? [`--${n}`, opt(n)] : []))
 const raw = path.join(outDir, provider === "edge" ? "_raw.mp3" : "_raw.wav");
 const a = [tts, provider, "--text-file", textFile, "--out", raw];
 if (provider === "edge") {
-  a.push("--words-out", wordsOut, ...pass(["rate", "pitch"]));
+  a.push("--words-out", wordsOut, "--rate", opt("rate", process.env.EDGE_RATE || "+10%"), ...pass(["pitch"]));
   const v = opt("voice", process.env.EDGE_VOICE);
   if (v) a.push("--voice", v);
 } else {

@@ -13,7 +13,7 @@ Two engines:
           Devanagari text. No word times: caption sync uses local Whisper.
 
 Usage
-  python free_tts.py edge   --text-file voice.txt --out raw.mp3 --words-out voice.words.json [--voice hi-IN-MadhurNeural] [--rate +8%] [--pitch +0Hz]
+  python free_tts.py edge   --text-file voice.txt --out raw.mp3 --words-out voice.words.json [--voice hi-IN-SwaraNeural] [--rate +10%] [--pitch +0Hz]
   python free_tts.py kokoro --text-file voice.txt --out raw.wav [--voice am_michael] [--speed 1.05] [--lang en-us]
   python free_tts.py edge --list [--filter hi-IN]     # list Edge voices
   python free_tts.py kokoro --list                    # list Kokoro voices
@@ -129,7 +129,7 @@ def main() -> int:
         # The free service sometimes drops a connection; retry a few times with a pause.
         for attempt in range(1, 5):
             try:
-                asyncio.run(edge_speak(text, a.voice or "hi-IN-MadhurNeural", a.rate, a.pitch, a.out, a.words_out))
+                asyncio.run(edge_speak(text, a.voice or "hi-IN-SwaraNeural", a.rate, a.pitch, a.out, a.words_out))
                 break
             except Exception as e:  # noqa: BLE001
                 if attempt == 4:
