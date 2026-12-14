@@ -32,3 +32,18 @@ Re-render after edits: `npm run page -- pp`.
 ## Rules
 - Every number has a source; tips are labelled as tips.
 - No stock tips or "guaranteed returns".
+
+## Posting plan (agreed)
+Daily at 8 PM IST, one episode a day. Episodes are numbered (EP 01, EP 02, ...).
+
+| Day | Theme |
+|---|---|
+| Mon | Salary stories |
+| Tue | Hidden charges |
+| Wed | Scam alert |
+| Thu | EMI & credit |
+| Fri | Price decoded |
+| Sat | Money myths |
+| Sun | Do Raste (two choices, 10 years later) |
+
+Posts and reel covers: 3:4 (1080x1440) so they fill the profile grid.
