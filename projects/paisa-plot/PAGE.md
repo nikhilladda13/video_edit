@@ -1,11 +1,11 @@
-# Paisa Plot (@paisa.plot): page setup
+# Paisa Plot (@the.paisa.plot): page setup
 
 Faceless Hinglish money stories (salary, kharcha, EMI, scams). Style: electric lime #D8FF3E + ink #111111,
 bold lowercase Bricolage Grotesque, a full stop as the signature ("paisa plot."). Brand preset: `paisaPlot`.
 Tagline: **money, but make it a story.**
 
 ## Profile
-- **Username:** `paisa.plot` (backups: `the.paisa.plot`, `paisaplot.in`)
+- **Username:** `the.paisa.plot` (created)
 - **Name field** (searchable): `Paisa Plot | Money Stories in Hinglish`
 - **Account type:** Creator, category **Education**
 - **Profile picture:** `out/paisa-plot/logo-mark.png` ("pp.")

@@ -49,10 +49,10 @@ export const oddsDecoded: Brand = {
   font: "Montserrat", radius: 20, shadow: true, handle: "@odds._.decoded",
 };
 
-/** Paisa Plot (@paisa.plot): electric lime + ink, bold lowercase Bricolage Grotesque. */
+/** Paisa Plot (@the.paisa.plot): electric lime + ink, bold lowercase Bricolage Grotesque. */
 export const paisaPlot: Brand = {
   colors: { bg: "#111111", surface: "#1D1D1D", text: "#F5F5EF", accent: "#D8FF3E", accent2: "#FFFFFF", warn: "#FF5A4E" },
-  font: "Bricolage", radius: 26, shadow: false, handle: "@paisa.plot",
+  font: "Bricolage", radius: 26, shadow: false, handle: "@the.paisa.plot",
 };
 
 export const PRESETS = { neonPulse, cricketBlue, oddsDecoded, paisaPlot, cleanLight, boldDark, softPastel };
