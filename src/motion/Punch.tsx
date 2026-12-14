@@ -12,7 +12,7 @@ export const Punch: React.FC<{ at: number; from?: "zoom" | "left" | "right" | "u
   const move = from === "left" ? `translateX(${-dist}px)` : from === "right" ? `translateX(${dist}px)` : from === "up" ? `translateY(${dist}px)` : "";
   const scale = from === "zoom" ? 1.18 - 0.18 * p : 1;
   return (
-    <div style={{ position: "absolute", inset: 0, transform: `${move} scale(${scale})`, filter: blur > 0.2 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, p * 1.6) }}>
+    <div data-fx="punch" style={{ position: "absolute", inset: 0, transform: `${move} scale(${scale})`, filter: blur > 0.2 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, p * 1.6) }}>
       {children}
     </div>
   );
@@ -24,7 +24,7 @@ export const Shake: React.FC<{ at: number; strength?: number; frames?: number; c
   const k = f >= 0 && f < frames ? (1 - f / frames) * strength : 0;
   const x = k * Math.sin(f * 2.9);
   const y = k * Math.cos(f * 3.7);
-  return <div style={{ transform: `translate(${x}px, ${y}px)` }}>{children}</div>;
+  return <div data-fx="shake" style={{ transform: `translate(${x}px, ${y}px)` }}>{children}</div>;
 };
 
 /** Spring value 0 -> 1 starting at `at` (for custom animations). */

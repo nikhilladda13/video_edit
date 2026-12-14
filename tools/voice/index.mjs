@@ -1,6 +1,6 @@
 // Voice step. 100% free providers, no API keys. Usage:
 //   npm run voice -- <reel-id>                          (same as --provider edge)
-//   npm run voice -- <reel-id> --provider edge          [--voice hi-IN-SwaraNeural] [--rate +10%] [--pitch +0Hz]
+//   npm run voice -- <reel-id> --provider edge          [--voice hi-IN-SwaraNeural] [--rate +10%] [--pitch +0Hz] [--max-pause 0.35] (0 = keep pauses)
 //   npm run voice -- <reel-id> --provider kokoro        [--voice am_michael] [--speed 1.05] [--lang en-us|en-gb|hi]
 //   npm run voice -- <reel-id> --provider own           [--file ~/Downloads/my-recording.m4a]
 //   npm run voice -- --list edge [--filter hi-IN]       (or: --list kokoro)
@@ -13,7 +13,7 @@ import { root } from "../env.mjs";
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
-const valueFlags = new Set(["--provider", "--voice", "--rate", "--pitch", "--speed", "--lang", "--file", "--list", "--filter"]);
+const valueFlags = new Set(["--max-pause", "--provider", "--voice", "--rate", "--pitch", "--speed", "--lang", "--file", "--list", "--filter"]);
 const id = args.find((a, i) => !a.startsWith("--") && !valueFlags.has(args[i - 1]));
 const provider = opt("provider", process.env.VOICE_PROVIDER || "edge");
 
@@ -72,7 +72,7 @@ const pass = (names) => names.flatMap((n) => (opt(n) ? [`--${n}`, opt(n)] : []))
 const raw = path.join(outDir, provider === "edge" ? "_raw.mp3" : "_raw.wav");
 const a = [tts, provider, "--text-file", textFile, "--out", raw];
 if (provider === "edge") {
-  a.push("--words-out", wordsOut, "--rate", opt("rate", process.env.EDGE_RATE || "+10%"), ...pass(["pitch"]));
+  a.push("--words-out", wordsOut, "--rate", opt("rate", process.env.EDGE_RATE || "+10%"), "--max-pause", opt("max-pause", process.env.EDGE_MAX_PAUSE || "0.35"), ...pass(["pitch"]));
   const v = opt("voice", process.env.EDGE_VOICE);
   if (v) a.push("--voice", v);
 } else {

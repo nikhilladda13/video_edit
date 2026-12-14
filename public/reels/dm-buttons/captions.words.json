@@ -1,1 +1,557 @@
-[]
+[
+  {
+    "word": "Aapka",
+    "start": 0.1,
+    "end": 0.537
+  },
+  {
+    "word": "DM",
+    "start": 0.548,
+    "end": 0.86
+  },
+  {
+    "word": "automation",
+    "start": 0.871,
+    "end": 1.444
+  },
+  {
+    "word": "shayad",
+    "start": 1.454,
+    "end": 1.85
+  },
+  {
+    "word": "sirf",
+    "start": 1.86,
+    "end": 2.194
+  },
+  {
+    "word": "do",
+    "start": 2.204,
+    "end": 2.402
+  },
+  {
+    "word": "percent",
+    "start": 2.413,
+    "end": 2.819
+  },
+  {
+    "word": "pe",
+    "start": 2.829,
+    "end": 2.954
+  },
+  {
+    "word": "chal",
+    "start": 2.965,
+    "end": 3.142
+  },
+  {
+    "word": "raha",
+    "start": 3.152,
+    "end": 3.381
+  },
+  {
+    "word": "hai.",
+    "start": 3.392,
+    "end": 3.61
+  },
+  {
+    "word": "Wajah?",
+    "start": 3.96,
+    "end": 4.46
+  },
+  {
+    "word": "Teen",
+    "start": 4.81,
+    "end": 5.144
+  },
+  {
+    "word": "buttons.",
+    "start": 5.154,
+    "end": 5.821
+  },
+  {
+    "word": "Ek",
+    "start": 6.171,
+    "end": 6.41
+  },
+  {
+    "word": "button",
+    "start": 6.421,
+    "end": 6.712
+  },
+  {
+    "word": "rakho,",
+    "start": 6.723,
+    "end": 7.171
+  },
+  {
+    "word": "aur",
+    "start": 7.264,
+    "end": 7.473
+  },
+  {
+    "word": "yahi",
+    "start": 7.483,
+    "end": 7.764
+  },
+  {
+    "word": "number",
+    "start": 7.775,
+    "end": 8.066
+  },
+  {
+    "word": "thirty",
+    "start": 8.077,
+    "end": 8.41
+  },
+  {
+    "word": "two",
+    "start": 8.421,
+    "end": 8.556
+  },
+  {
+    "word": "percent",
+    "start": 8.566,
+    "end": 8.9
+  },
+  {
+    "word": "ho",
+    "start": 8.91,
+    "end": 9.035
+  },
+  {
+    "word": "jaata",
+    "start": 9.046,
+    "end": 9.327
+  },
+  {
+    "word": "hai.",
+    "start": 9.337,
+    "end": 9.566
+  },
+  {
+    "word": "Solah",
+    "start": 9.916,
+    "end": 10.52
+  },
+  {
+    "word": "guna",
+    "start": 10.53,
+    "end": 10.791
+  },
+  {
+    "word": "zyada.",
+    "start": 10.801,
+    "end": 11.27
+  },
+  {
+    "word": "Ye",
+    "start": 11.62,
+    "end": 11.87
+  },
+  {
+    "word": "mera",
+    "start": 11.88,
+    "end": 12.14
+  },
+  {
+    "word": "opinion",
+    "start": 12.151,
+    "end": 12.557
+  },
+  {
+    "word": "nahi",
+    "start": 12.567,
+    "end": 12.849
+  },
+  {
+    "word": "hai.",
+    "start": 12.859,
+    "end": 13.047
+  },
+  {
+    "word": "Inro",
+    "start": 13.397,
+    "end": 13.751
+  },
+  {
+    "word": "ne",
+    "start": 13.761,
+    "end": 13.897
+  },
+  {
+    "word": "lagbhag",
+    "start": 13.907,
+    "end": 14.293
+  },
+  {
+    "word": "aath",
+    "start": 14.303,
+    "end": 14.595
+  },
+  {
+    "word": "lakh",
+    "start": 14.605,
+    "end": 14.865
+  },
+  {
+    "word": "DM",
+    "start": 14.876,
+    "end": 15.188
+  },
+  {
+    "word": "conversations",
+    "start": 15.199,
+    "end": 15.949
+  },
+  {
+    "word": "analyse",
+    "start": 15.959,
+    "end": 16.418
+  },
+  {
+    "word": "kiye,",
+    "start": 16.428,
+    "end": 16.803
+  },
+  {
+    "word": "aur",
+    "start": 16.928,
+    "end": 17.147
+  },
+  {
+    "word": "teen",
+    "start": 17.157,
+    "end": 17.449
+  },
+  {
+    "word": "pattern",
+    "start": 17.459,
+    "end": 17.793
+  },
+  {
+    "word": "mile.",
+    "start": 17.803,
+    "end": 18.188
+  },
+  {
+    "word": "Pehla:",
+    "start": 18.538,
+    "end": 19.111
+  },
+  {
+    "word": "sirf",
+    "start": 19.299,
+    "end": 19.674
+  },
+  {
+    "word": "ek",
+    "start": 19.684,
+    "end": 19.851
+  },
+  {
+    "word": "button.",
+    "start": 19.861,
+    "end": 20.351
+  },
+  {
+    "word": "Doosra:",
+    "start": 20.701,
+    "end": 21.357
+  },
+  {
+    "word": "link",
+    "start": 21.482,
+    "end": 21.795
+  },
+  {
+    "word": "pehle",
+    "start": 21.805,
+    "end": 22.118
+  },
+  {
+    "word": "message",
+    "start": 22.128,
+    "end": 22.493
+  },
+  {
+    "word": "mein",
+    "start": 22.503,
+    "end": 22.628
+  },
+  {
+    "word": "mat",
+    "start": 22.639,
+    "end": 22.836
+  },
+  {
+    "word": "bhejo.",
+    "start": 22.847,
+    "end": 23.357
+  },
+  {
+    "word": "Doosre",
+    "start": 23.707,
+    "end": 24.197
+  },
+  {
+    "word": "message",
+    "start": 24.207,
+    "end": 24.561
+  },
+  {
+    "word": "mein",
+    "start": 24.572,
+    "end": 24.676
+  },
+  {
+    "word": "link,",
+    "start": 24.686,
+    "end": 25.082
+  },
+  {
+    "word": "forty",
+    "start": 25.165,
+    "end": 25.561
+  },
+  {
+    "word": "two",
+    "start": 25.572,
+    "end": 25.697
+  },
+  {
+    "word": "percent.",
+    "start": 25.707,
+    "end": 26.322
+  },
+  {
+    "word": "Pehle",
+    "start": 26.672,
+    "end": 27.047
+  },
+  {
+    "word": "mein,",
+    "start": 27.058,
+    "end": 27.308
+  },
+  {
+    "word": "sirf",
+    "start": 27.443,
+    "end": 27.797
+  },
+  {
+    "word": "twenty",
+    "start": 27.808,
+    "end": 28.131
+  },
+  {
+    "word": "nine.",
+    "start": 28.141,
+    "end": 28.506
+  },
+  {
+    "word": "Teesra:",
+    "start": 28.856,
+    "end": 29.471
+  },
+  {
+    "word": "pehla",
+    "start": 29.669,
+    "end": 30.065
+  },
+  {
+    "word": "message",
+    "start": 30.075,
+    "end": 30.461
+  },
+  {
+    "word": "chhota",
+    "start": 30.471,
+    "end": 30.815
+  },
+  {
+    "word": "rakho.",
+    "start": 30.825,
+    "end": 31.252
+  },
+  {
+    "word": "Ek",
+    "start": 31.602,
+    "end": 31.873
+  },
+  {
+    "word": "sau",
+    "start": 31.883,
+    "end": 32.133
+  },
+  {
+    "word": "bees",
+    "start": 32.144,
+    "end": 32.414
+  },
+  {
+    "word": "characters",
+    "start": 32.425,
+    "end": 32.956
+  },
+  {
+    "word": "se",
+    "start": 32.967,
+    "end": 33.102
+  },
+  {
+    "word": "kam,",
+    "start": 33.112,
+    "end": 33.55
+  },
+  {
+    "word": "toh",
+    "start": 33.675,
+    "end": 33.779
+  },
+  {
+    "word": "thirty",
+    "start": 33.789,
+    "end": 34.102
+  },
+  {
+    "word": "nine",
+    "start": 34.112,
+    "end": 34.352
+  },
+  {
+    "word": "percent.",
+    "start": 34.362,
+    "end": 34.977
+  },
+  {
+    "word": "Lamba",
+    "start": 35.327,
+    "end": 35.837
+  },
+  {
+    "word": "message,",
+    "start": 35.848,
+    "end": 36.452
+  },
+  {
+    "word": "sirf",
+    "start": 36.556,
+    "end": 36.952
+  },
+  {
+    "word": "twenty",
+    "start": 36.962,
+    "end": 37.337
+  },
+  {
+    "word": "two.",
+    "start": 37.348,
+    "end": 37.66
+  },
+  {
+    "word": "Aur",
+    "start": 38.01,
+    "end": 38.385
+  },
+  {
+    "word": "aadhe",
+    "start": 38.395,
+    "end": 38.656
+  },
+  {
+    "word": "conversions,",
+    "start": 38.666,
+    "end": 39.499
+  },
+  {
+    "word": "trigger",
+    "start": 39.583,
+    "end": 39.947
+  },
+  {
+    "word": "ke",
+    "start": 39.958,
+    "end": 40.083
+  },
+  {
+    "word": "sirf",
+    "start": 40.093,
+    "end": 40.437
+  },
+  {
+    "word": "painsath",
+    "start": 40.447,
+    "end": 40.822
+  },
+  {
+    "word": "second",
+    "start": 40.833,
+    "end": 41.187
+  },
+  {
+    "word": "ke",
+    "start": 41.197,
+    "end": 41.364
+  },
+  {
+    "word": "andar",
+    "start": 41.374,
+    "end": 41.645
+  },
+  {
+    "word": "ho",
+    "start": 41.656,
+    "end": 41.812
+  },
+  {
+    "word": "jaate",
+    "start": 41.822,
+    "end": 42.104
+  },
+  {
+    "word": "hain.",
+    "start": 42.114,
+    "end": 42.343
+  },
+  {
+    "word": "DM",
+    "start": 42.693,
+    "end": 43.183
+  },
+  {
+    "word": "template",
+    "start": 43.193,
+    "end": 43.579
+  },
+  {
+    "word": "chahiye?",
+    "start": 43.589,
+    "end": 44.047
+  },
+  {
+    "word": "Comment",
+    "start": 44.397,
+    "end": 44.876
+  },
+  {
+    "word": "AUTO,",
+    "start": 44.887,
+    "end": 45.324
+  },
+  {
+    "word": "main",
+    "start": 45.47,
+    "end": 45.731
+  },
+  {
+    "word": "bhej",
+    "start": 45.741,
+    "end": 46.022
+  },
+  {
+    "word": "dungi.",
+    "start": 46.033,
+    "end": 46.564
+  }
+]

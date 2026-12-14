@@ -72,6 +72,55 @@ async def edge_speak(text, voice, rate, pitch, out, words_out):
     print(f"edge: {len(words)} word timings, voice {voice}")
 
 
+def tighten_pauses(audio_path, words_path, max_pause):
+    """Jump-cut long silences: every gap between two words longer than `max_pause`
+    seconds is shortened to `max_pause`. Word times are shifted to match."""
+    import subprocess
+    import tempfile
+    import numpy as np
+    import soundfile as sf
+    words = json.loads(Path(words_path).read_text(encoding="utf-8"))
+    if len(words) < 2:
+        return
+    with tempfile.TemporaryDirectory() as td:
+        wav = Path(td) / "in.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", audio_path, "-ac", "1", "-ar", "44100", str(wav)], check=True)
+        x, sr = sf.read(str(wav))
+        cuts = []  # (start_s, end_s) to remove
+        for a, b in zip(words, words[1:]):
+            gap = b["start"] - a["end"]
+            if gap > max_pause:
+                mid = (a["end"] + b["start"]) / 2
+                remove = gap - max_pause
+                cuts.append((mid - remove / 2, mid + remove / 2))
+        if not cuts:
+            return
+        keep, pos, fade = [], 0, int(0.006 * sr)
+        for s0, s1 in cuts:
+            seg = x[pos:int(s0 * sr)].copy()
+            if len(seg) > 2 * fade:
+                seg[-fade:] *= np.linspace(1, 0, fade)
+                if pos:
+                    seg[:fade] *= np.linspace(0, 1, fade)
+            keep.append(seg)
+            pos = int(s1 * sr)
+        tail = x[pos:].copy()
+        if len(tail) > fade:
+            tail[:fade] *= np.linspace(0, 1, fade)
+        keep.append(tail)
+        out_wav = Path(td) / "out.wav"
+        sf.write(str(out_wav), np.concatenate(keep), sr)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out_wav), audio_path], check=True)
+
+    def shift(t):
+        return t - sum(min(max(t - s0, 0), s1 - s0) for s0, s1 in cuts)
+    for w in words:
+        w["start"], w["end"] = round(shift(w["start"]), 3), round(shift(w["end"]), 3)
+    Path(words_path).write_text(json.dumps(words, ensure_ascii=False, indent=2), encoding="utf-8")
+    removed = sum(s1 - s0 for s0, s1 in cuts)
+    print(f"edge: tightened {len(cuts)} pauses, removed {removed:.1f} s of silence")
+
+
 # ------------------------------------------------------------------ kokoro
 def kokoro_model():
     MODELS.mkdir(parents=True, exist_ok=True)
@@ -105,6 +154,7 @@ def main() -> int:
     ap.add_argument("--voice")
     ap.add_argument("--rate", default="+0%", help="edge: speaking rate, e.g. +10%%")
     ap.add_argument("--pitch", default="+0Hz", help="edge: pitch, e.g. -2Hz")
+    ap.add_argument("--max-pause", type=float, default=0.0, help="edge: shorten silences between words to this many seconds (0 = off)")
     ap.add_argument("--speed", type=float, default=1.0, help="kokoro: 0.5-2.0")
     ap.add_argument("--lang", default=None, help="kokoro: en-us, en-gb or hi (default: from voice)")
     ap.add_argument("--list", action="store_true", help="list voices and exit")
@@ -130,6 +180,8 @@ def main() -> int:
         for attempt in range(1, 5):
             try:
                 asyncio.run(edge_speak(text, a.voice or "hi-IN-SwaraNeural", a.rate, a.pitch, a.out, a.words_out))
+                if a.max_pause > 0 and a.words_out:
+                    tighten_pauses(a.out, a.words_out, a.max_pause)
                 break
             except Exception as e:  # noqa: BLE001
                 if attempt == 4:

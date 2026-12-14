@@ -3,7 +3,7 @@
 Language: Hinglish (Roman). Voice: Edge `hi-IN-SwaraNeural` +10% (house voice). Look: neonPulse motion v2.
 
 ## Hook
-"DM mein teen buttons? Toh sirf do percent convert honge." (about 3 s)
+"Aapka DM automation shayad sirf do percent pe chal raha hai. Wajah? Teen buttons." (about 3 s)
 Shown: phone with an auto-DM and 3 buttons, two fade out; giant red "2%" slams in.
 
 ## Beats
@@ -26,4 +26,4 @@ Shown: phone with an auto-DM and 3 buttons, two fade out; giant red "2%" slams i
 
 ## Spoken script
 (in voice.txt; captions.txt is identical)
-DM mein teen buttons? Toh sirf do percent convert honge. Ek button rakho, aur yahi number thirty two percent ho jaata hai. Solah guna zyada. Ye mera opinion nahi hai. Inro ne lagbhag aath lakh DM conversations analyse kiye, aur teen pattern mile. Pehla: sirf ek button. Doosra: link pehle message mein mat bhejo. Doosre message mein link, forty two percent. Pehle mein, sirf twenty nine. Teesra: pehla message chhota rakho. Ek sau bees characters se kam, toh thirty nine percent. Lamba message, sirf twenty two. Aur aadhe conversions, trigger ke sirf painsath second ke andar ho jaate hain. DM template chahiye? Comment AUTO, main bhej dungi.
+Aapka DM automation shayad sirf do percent pe chal raha hai. Wajah? Teen buttons. Ek button rakho, aur yahi number thirty two percent ho jaata hai. Solah guna zyada. Ye mera opinion nahi hai. Inro ne lagbhag aath lakh DM conversations analyse kiye, aur teen pattern mile. Pehla: sirf ek button. Doosra: link pehle message mein mat bhejo. Doosre message mein link, forty two percent. Pehle mein, sirf twenty nine. Teesra: pehla message chhota rakho. Ek sau bees characters se kam, toh thirty nine percent. Lamba message, sirf twenty two. Aur aadhe conversions, trigger ke sirf painsath second ke andar ho jaate hain. DM template chahiye? Comment AUTO, main bhej dungi.

@@ -11,6 +11,8 @@ export type ChatItem = {
   text?: string;
   /** Buttons under a "me" bubble. */
   buttons?: string[];
+  /** Optional frame for each button to pop in (default: with the bubble). */
+  buttonsAt?: number[];
   /** Index of a button to highlight (tap), and when. */
   tap?: { index: number; at: number };
   /** Grey out these buttons from this frame (e.g. "too many buttons"). */
@@ -64,6 +66,9 @@ const Bubble: React.FC<{ item: ChatItem }> = ({ item }) => {
         {item.text}
       </div>
       {item.buttons?.map((t, i) => {
+        const bAt = item.buttonsAt?.[i] ?? item.at;
+        if (f < bAt) return null;
+        const bp = Math.min(1, (f - bAt) / 6);
         const dim = item.dimButtons && f >= item.dimButtons.from && i !== item.dimButtons.keep;
         const tapped = item.tap && item.tap.index === i && f >= item.tap.at;
         const pulse = tapped ? interpolate(f - (item.tap?.at ?? 0), [0, 5, 12], [1, 0.9, 1], { extrapolateRight: "clamp" }) : 1;
@@ -80,7 +85,7 @@ const Bubble: React.FC<{ item: ChatItem }> = ({ item }) => {
               background: tapped ? b.colors.accent2 : `${b.colors.text}14`,
               color: tapped ? "#04140E" : b.colors.text,
               opacity: dim ? 0.18 : 1,
-              transform: `scale(${pulse})`,
+              transform: `scale(${pulse * (0.7 + 0.3 * bp)})`,
             }}
           >
             {t}

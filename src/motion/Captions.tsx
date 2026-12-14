@@ -45,7 +45,7 @@ export const BigCaptions: React.FC<{ words: Word[]; perChunk?: number; keywords?
 
   const keys = new Set(keywords.map(clean));
   return (
-    <div data-el="captions" data-kind="caption" style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "6px 22px", fontFamily: b.fontFamily }}>
+    <div data-el="captions" data-kind="caption" style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "6px 34px", fontFamily: b.fontFamily }}>
       {chunk.map((idx) => {
         const w = words[idx];
         const spoken = idx <= current;
@@ -67,8 +67,8 @@ export const BigCaptions: React.FC<{ words: Word[]; perChunk?: number; keywords?
               background: isKey ? b.colors.accent2 : "transparent",
               borderRadius: 16,
               padding: isKey ? "0 16px" : 0,
-              opacity: spoken ? 1 : 0,
-              transform: `scale(${spoken ? (active ? 1 + 0.12 * p : 1) : 0.6}) translateY(${spoken ? (1 - p) * 18 : 18}px)`,
+              opacity: spoken ? 1 : 0.32,
+              transform: `scale(${spoken ? (active ? 1 + 0.08 * p : 1) : 0.6}) translateY(${spoken ? (1 - p) * 18 : 18}px)`,
               textShadow: isKey ? "none" : "0 4px 0 rgba(0,0,0,0.55), 0 0 24px rgba(0,0,0,0.6)",
               WebkitTextStroke: isKey ? undefined : "2px rgba(0,0,0,0.35)",
             }}

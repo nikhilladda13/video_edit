@@ -32,10 +32,19 @@ const measure = (frame: number) => {
   const els = Array.from(document.querySelectorAll<HTMLElement>("[data-el]")).filter((e) => effectiveOpacity(e) > 0.5);
   const tol = 3;
   // Measure the settled layout: switch off the pop-in transform (it overshoots) while measuring.
-  const saved = els.map((e) => e.style.transform);
-  els.forEach((e) => (e.style.transform = "none"));
+  // Motion wrappers (data-fx: punch-in zoom, shake) are neutralised too.
+  const fx = Array.from(document.querySelectorAll<HTMLElement>("[data-fx]"));
+  const moved = [...els, ...fx];
+  const saved = moved.map((e) => [e.style.transform, e.style.filter] as const);
+  moved.forEach((e) => {
+    e.style.transform = "none";
+    e.style.filter = "none";
+  });
   const boxes = els.map((e) => ({ e, name: e.dataset.el || "el", r: e.getBoundingClientRect() }));
-  els.forEach((e, i) => (e.style.transform = saved[i]));
+  moved.forEach((e, i) => {
+    e.style.transform = saved[i][0];
+    e.style.filter = saved[i][1];
+  });
 
   for (const { e, name, r } of boxes) {
     if (r.left < SAFE.left - tol || r.right > WIDTH - SAFE.right + tol || r.top < SAFE.top - tol || r.bottom > HEIGHT - SAFE.bottom + tol) {
