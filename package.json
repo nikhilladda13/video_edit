@@ -17,7 +17,8 @@
     "render": "node tools/render.mjs",
     "sfx": "node tools/make-sfx.mjs",
     "demo": "node tools/render.mjs Demo",
-    "sprites:placeholders": "node tools/make-placeholder-sprites.mjs"
+    "sprites:placeholders": "node tools/make-placeholder-sprites.mjs",
+    "page": "node tools/page-stills.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.538",

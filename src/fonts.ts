@@ -7,6 +7,8 @@ import { loadFont as loadNunito } from "@remotion/google-fonts/Nunito";
 import { loadFont as loadSpaceGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
 import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
 import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
+import { loadFont as loadDMSans } from "@remotion/google-fonts/DMSans";
+import { loadFont as loadPlayfair } from "@remotion/google-fonts/PlayfairDisplay";
 
 export const FONTS = {
   Inter: loadInter("normal", { weights: ["400", "600", "800"], subsets: ["latin"] }).fontFamily,
@@ -14,6 +16,11 @@ export const FONTS = {
   Poppins: loadPoppins("normal", { weights: ["500", "700", "800", "900"], subsets: ["latin"] }).fontFamily,
   Montserrat: loadMontserrat("normal", { weights: ["600", "700", "800", "900"], subsets: ["latin"] }).fontFamily,
   Nunito: loadNunito("normal", { weights: ["400", "600", "800"], subsets: ["latin"] }).fontFamily,
+  DMSans: loadDMSans("normal", { weights: ["400", "500", "700", "900"], subsets: ["latin"] }).fontFamily,
 };
+
+/** Serif for story titles and subtitles (Paisa Plot). Not a brand body font. */
+export const SERIF = loadPlayfair("italic", { weights: ["600", "700", "800"], subsets: ["latin"] }).fontFamily;
+loadPlayfair("normal", { weights: ["700", "800"], subsets: ["latin"] });
 
 export type FontName = keyof typeof FONTS;

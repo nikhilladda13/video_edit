@@ -4,6 +4,7 @@ import { FPS, HEIGHT, WIDTH } from "./layout";
 import { PlaceholderSheet } from "./dev/PlaceholderSheet";
 import { StylePreview, STYLE_PREVIEW_FRAMES } from "./dev/StylePreview";
 import { REELS } from "./reels/registry";
+import { HIGHLIGHT_KINDS, Highlight, IntroPost, Logo, LogoMark } from "./paisaplot/PageKit";
 
 export const Root: React.FC = () => (
   <>
@@ -28,6 +29,14 @@ export const Root: React.FC = () => (
         ) : null}
       </React.Fragment>
     ))}
+    <Folder name="PaisaPlot-Page">
+      <Composition id="pp-logo" component={Logo} width={1080} height={1080} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="pp-logo-mark" component={LogoMark} width={1080} height={1080} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="pp-intro-post" component={IntroPost} width={1080} height={1350} fps={1} durationInFrames={1} defaultProps={{}} />
+      {HIGHLIGHT_KINDS.map((k) => (
+        <Composition key={k} id={`pp-highlight-${k}`} component={Highlight} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{ kind: k }} />
+      ))}
+    </Folder>
     <Folder name="Dev">
       <Composition id="StylePreview" component={StylePreview} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={STYLE_PREVIEW_FRAMES} defaultProps={{}} />
       <Composition id="PlaceholderSheet-Illustrated" component={PlaceholderSheet} width={2000} height={1600} fps={1} durationInFrames={1} defaultProps={{ look: "illustrated" as const }} />
