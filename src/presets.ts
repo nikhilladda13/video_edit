@@ -34,4 +34,13 @@ export const neonPulse: Brand = {
   handle: "@yourhandle",
 };
 
-export const PRESETS = { neonPulse, cleanLight, boldDark, softPastel };
+/** Cricket broadcast look (deep blue, cyan, gold), for match previews. */
+export const cricketBlue: Brand = {
+  colors: { bg: "#051A2C", surface: "#0C3555", text: "#FFFFFF", accent: "#4FC3F7", accent2: "#FFC94A", warn: "#FF5A5F" },
+  font: "Montserrat",
+  radius: 22,
+  shadow: true,
+  handle: "@yourhandle",
+};
+
+export const PRESETS = { neonPulse, cricketBlue, cleanLight, boldDark, softPastel };

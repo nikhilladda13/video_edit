@@ -6,11 +6,13 @@ import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadNunito } from "@remotion/google-fonts/Nunito";
 import { loadFont as loadSpaceGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
 import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
+import { loadFont as loadMontserrat } from "@remotion/google-fonts/Montserrat";
 
 export const FONTS = {
   Inter: loadInter("normal", { weights: ["400", "600", "800"], subsets: ["latin"] }).fontFamily,
   SpaceGrotesk: loadSpaceGrotesk("normal", { weights: ["400", "600", "700"], subsets: ["latin"] }).fontFamily,
   Poppins: loadPoppins("normal", { weights: ["500", "700", "800", "900"], subsets: ["latin"] }).fontFamily,
+  Montserrat: loadMontserrat("normal", { weights: ["600", "700", "800", "900"], subsets: ["latin"] }).fontFamily,
   Nunito: loadNunito("normal", { weights: ["400", "600", "800"], subsets: ["latin"] }).fontFamily,
 };
 
