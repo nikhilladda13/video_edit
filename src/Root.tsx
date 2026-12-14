@@ -7,7 +7,7 @@ import { REELS } from "./reels/registry";
 import { LOGO_CONCEPTS } from "./paisaplot/Logos";
 import { LOGO_PRO } from "./paisaplot/LogoPro";
 import { LOGO_TYPE } from "./paisaplot/LogoType";
-import { HIGHLIGHT_KINDS, Highlight, IntroPost, Logo, LogoMark } from "./paisaplot/PageKit";
+import { HIGHLIGHT_KINDS, Highlight, IntroPost, Logo, LogoDark, LogoMark } from "./paisaplot/PageKit";
 
 export const Root: React.FC = () => (
   <>
@@ -35,6 +35,7 @@ export const Root: React.FC = () => (
     <Folder name="PaisaPlot-Page">
       <Composition id="pp-logo" component={Logo} width={1080} height={1080} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="pp-logo-mark" component={LogoMark} width={1080} height={1080} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="pp-logo-dark" component={LogoDark} width={1080} height={1080} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="pp-intro-post" component={IntroPost} width={1080} height={1350} fps={1} durationInFrames={1} defaultProps={{}} />
       {HIGHLIGHT_KINDS.map((k) => (
         <Composition key={k} id={`pp-highlight-${k}`} component={Highlight} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{ kind: k }} />
