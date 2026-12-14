@@ -5,6 +5,7 @@ import { PlaceholderSheet } from "./dev/PlaceholderSheet";
 import { StylePreview, STYLE_PREVIEW_FRAMES } from "./dev/StylePreview";
 import { REELS } from "./reels/registry";
 import { LOGO_CONCEPTS } from "./paisaplot/Logos";
+import { LOGO_PRO } from "./paisaplot/LogoPro";
 import { HIGHLIGHT_KINDS, Highlight, IntroPost, Logo, LogoMark } from "./paisaplot/PageKit";
 
 export const Root: React.FC = () => (
@@ -41,6 +42,11 @@ export const Root: React.FC = () => (
     <Folder name="PaisaPlot-Logos">
       {LOGO_CONCEPTS.map(([id, C]) => (
         <Composition key={id} id={`ppl-${id}`} component={C} width={1080} height={1080} fps={1} durationInFrames={1} defaultProps={{}} />
+      ))}
+    </Folder>
+    <Folder name="PaisaPlot-LogoV2">
+      {LOGO_PRO.map(([id, C]) => (
+        <Composition key={id} id={`ppv2-${id}`} component={C} width={1080} height={1080} fps={1} durationInFrames={1} defaultProps={{}} />
       ))}
     </Folder>
     <Folder name="Dev">
