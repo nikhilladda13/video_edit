@@ -7,12 +7,14 @@ import type { Word } from "../timing";
 
 const clean = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
-export const BigCaptions: React.FC<{ words: Word[]; perChunk?: number; keywords?: string[]; size?: number; holdSec?: number }> = ({
+export const BigCaptions: React.FC<{ words: Word[]; perChunk?: number; keywords?: string[]; size?: number; holdSec?: number; lowercase?: boolean; pill?: "accent" | "accent2" }> = ({
   words,
   perChunk = 3,
   keywords = [],
   size = 76,
   holdSec = 0.3,
+  lowercase = false,
+  pill = "accent2",
 }) => {
   const b = useBrand();
   const frame = useCurrentFrame();
@@ -61,10 +63,10 @@ export const BigCaptions: React.FC<{ words: Word[]; perChunk?: number; keywords?
               fontSize: size,
               fontWeight: 900,
               lineHeight: 1.15,
-              textTransform: "uppercase",
-              letterSpacing: -1,
+              textTransform: lowercase ? "lowercase" : "uppercase",
+              letterSpacing: lowercase ? -2 : -1,
               color: isKey ? "#0A0A12" : b.colors.text,
-              background: isKey ? b.colors.accent2 : "transparent",
+              background: isKey ? b.colors[pill] : "transparent",
               borderRadius: 16,
               padding: isKey ? "0 16px" : 0,
               opacity: spoken ? 1 : 0.32,

@@ -1,0 +1,141 @@
+"""Directed voice: speak a script line by line, each line with its own delivery.
+
+The free Edge voice reads flat when it gets one long text. Here every line gets its own
+speed, pitch, volume and the pause after it, so hooks lift, punchlines land after a
+silent beat, and soft lines slow down. Output matches the normal voice step:
+vo.wav + voice.words.json (exact word times), and voice.txt / captions.txt.
+
+Script format (projects/<id>/direction.txt), one spoken line per row:
+    hook   | Pehli salary. Battees hazaar rupaye.
+    beat 0.6
+    punch  | Khatam.
+    soft rate=-10% | Sach batao...
+A row is "<style> [rate=..] [pitch=..] [vol=..] [after=..] | text".  "beat <sec>" adds silence.
+Styles: hook, normal, fast, punch, soft, cliff (see STYLES). Lines starting with # are notes.
+"""
+import argparse, asyncio, json, os, subprocess, sys, tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from free_tts import use_env_ca_bundle  # noqa: E402
+
+SR = 24000
+STYLES = {
+    #          rate     pitch    vol     pause after (s)
+    "hook":   ("+28%", "+6Hz",  "+10%", 0.30),
+    "normal": ("+24%", "+0Hz",  "+0%",  0.20),
+    "fast":   ("+34%", "+2Hz",  "+0%",  0.12),
+    "punch":  ("+8%",  "-4Hz",  "+12%", 0.45),
+    "soft":   ("+6%",  "-3Hz",  "-12%", 0.35),
+    "cliff":  ("+2%",  "-5Hz",  "-8%",  0.20),
+}
+
+
+def parse(path):
+    rows = []
+    for raw in Path(path).read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("beat"):
+            rows.append(("beat", float(line.split()[1])))
+            continue
+        head, text = [p.strip() for p in line.split("|", 1)]
+        parts = head.split()
+        style = parts[0]
+        rate, pitch, vol, after = STYLES[style]
+        for kv in parts[1:]:
+            k, v = kv.split("=")
+            if k == "rate": rate = v
+            elif k == "pitch": pitch = v
+            elif k == "vol": vol = v
+            elif k == "after": after = float(v)
+        rows.append(("say", dict(text=text, rate=rate, pitch=pitch, vol=vol, after=after, style=style)))
+    return rows
+
+
+async def speak(text, voice, rate, pitch, vol, mp3):
+    import edge_tts
+    for attempt in range(4):
+        try:
+            com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=vol, boundary="WordBoundary",
+                                       proxy=os.environ.get("HTTPS_PROXY") or None)
+            words = []
+            with open(mp3, "wb") as f:
+                async for ch in com.stream():
+                    if ch["type"] == "audio":
+                        f.write(ch["data"])
+                    elif ch["type"] == "WordBoundary":
+                        s = ch["offset"] / 1e7
+                        words.append({"word": ch["text"], "start": s, "end": s + ch["duration"] / 1e7})
+            if words:
+                return words
+        except Exception as e:  # transient service drops
+            print(f"  retry {attempt + 1}: {e}")
+        await asyncio.sleep(3 * (attempt + 1))
+    raise SystemExit(f"Edge TTS failed for: {text}")
+
+
+def to_pcm(mp3):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True)
+    return r.stdout
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--script", required=True)
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--project-dir", required=True, help="writes voice.txt and captions.txt here")
+    ap.add_argument("--voice", default="hi-IN-SwaraNeural")
+    ap.add_argument("--max-gap", type=float, default=0.32, help="longest pause the voice may keep inside one line")
+    a = ap.parse_args()
+    use_env_ca_bundle()
+    rows = parse(a.script)
+    out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
+    pcm = bytearray(int(0.15 * SR) * 2)  # small lead-in
+    words, texts = [], []
+    tmp = tempfile.mkdtemp()
+    for i, (kind, val) in enumerate(rows):
+        if kind == "beat":
+            pcm += bytes(int(val * SR) * 2)
+            continue
+        mp3 = f"{tmp}/l{i}.mp3"
+        ws = asyncio.run(speak(val["text"], a.voice, val["rate"], val["pitch"], val["vol"], mp3))
+        audio = to_pcm(mp3)
+        # trim the clip to its spoken part (small margins) so pauses are only the ones we direct
+        a0 = max(0.0, ws[0]["start"] - 0.06); a1 = min(len(audio) / 2 / SR, ws[-1]["end"] + 0.12)
+        # cap the voice's own sentence breaks inside a line (Edge adds ~0.8 s after each "."),
+        # so the only long silences are the ones written in the script
+        segs, shift, cur = [], 0.0, a0
+        local = []
+        for j, w in enumerate(ws):
+            if j > 0:
+                gap = w["start"] - ws[j - 1]["end"]
+                if gap > a.max_gap:
+                    cut_from = ws[j - 1]["end"] + a.max_gap / 2
+                    cut_to = w["start"] - a.max_gap / 2
+                    segs.append((cur, cut_from)); cur = cut_to; shift += cut_to - cut_from
+            local.append({"word": w["word"], "start": w["start"] - a0 - shift, "end": w["end"] - a0 - shift})
+        segs.append((cur, a1))
+        clip = b"".join(audio[int(x * SR) * 2: int(y * SR) * 2] for x, y in segs)
+        base = len(pcm) / 2 / SR
+        for w in local:
+            words.append({"word": w["word"], "start": round(base + w["start"], 3), "end": round(base + w["end"], 3)})
+        pcm += clip
+        pcm += bytes(int(val["after"] * SR) * 2)
+        texts.append(val["text"])
+        print(f"  {val['style']:6} {val['rate']:>5} {val['pitch']:>5} | {val['text']}")
+    pcm += bytes(int(0.5 * SR) * 2)
+    raw = f"{tmp}/all.pcm"; Path(raw).write_bytes(bytes(pcm))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", raw,
+                    "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", "48000", str(out / "vo.wav")], check=True)
+    (out / "voice.words.json").write_text(json.dumps(words, ensure_ascii=False, indent=2), encoding="utf-8")
+    pd = Path(a.project_dir); pd.mkdir(parents=True, exist_ok=True)
+    text = " ".join(texts)
+    (pd / "voice.txt").write_text(text + "\n", encoding="utf-8")
+    (pd / "captions.txt").write_text(text + "\n", encoding="utf-8")
+    print(f"Wrote {out/'vo.wav'} ({len(pcm)/2/SR:.1f} s), {len(words)} words")
+
+
+if __name__ == "__main__":
+    main()

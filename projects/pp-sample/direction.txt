@@ -1,0 +1,16 @@
+# Paisa Plot style sample: EP 01 cold open (Rohan, salary)
+hook               | Pehli salary. Battees hazaar rupaye.
+normal after=0.15  | Aur paanch din mein...
+beat 0.35
+punch after=0.6    | Khatam.
+normal             | Ye Rohan hai. Chaubees saal, Pune mein pehli naukri.
+fast after=0.12    | Rent, gyaarah hazaar.
+fast after=0.12    | Ghar bheje, aath hazaar.
+fast after=0.12    | Phone ki EMI, saadhe chaar hazaar.
+normal after=0.3   | Party aur Swiggy... saat hazaar saat sau.
+normal after=0.1   | Aur bache?
+beat 0.3
+punch after=0.6    | Sirf aath sau.
+soft after=0.5     | Sach batao... aap bhi Rohan ho na?
+cliff after=0.25   | Aur tabhi... uske phone pe ek SMS aaya.
+cliff rate=-4% pitch=-6Hz | Jisne sab badal diya.
