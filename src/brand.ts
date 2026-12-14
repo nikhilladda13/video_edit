@@ -30,5 +30,5 @@ export const brand: Brand = {
   font: "Poppins",
   radius: 28,
   shadow: true,
-  handle: "@yourhandle",
+  handle: "@odds._.decoded",
 };

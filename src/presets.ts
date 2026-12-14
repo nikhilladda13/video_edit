@@ -43,4 +43,10 @@ export const cricketBlue: Brand = {
   handle: "@yourhandle",
 };
 
-export const PRESETS = { neonPulse, cricketBlue, cleanLight, boldDark, softPastel };
+/** Odds Decoded (@odds._.decoded): black + gold + silver, green "up" line, red ball. */
+export const oddsDecoded: Brand = {
+  colors: { bg: "#070605", surface: "#2A2112", text: "#F4EFE3", accent: "#E9B949", accent2: "#45D46F", warn: "#E5383B" },
+  font: "Montserrat", radius: 20, shadow: true, handle: "@odds._.decoded",
+};
+
+export const PRESETS = { neonPulse, cricketBlue, oddsDecoded, cleanLight, boldDark, softPastel };
