@@ -22,8 +22,9 @@ const FONT = "Montserrat";
 const WHITE = "#FFFFFF";
 const SKY = "#5BC0F2";
 const DIM = "rgba(255,255,255,0.22)";
-const THUNDER = "#B7E04A"; // Thunder lime
-const STRIKERS = "#36B3F0"; // Strikers blue
+const THUNDER = "#D5ED28"; // Thunder lime (logo)
+const STRIKERS = "#2FA8F0"; // Strikers blue, readable on dark
+const STRIKERS_BG = "#0085CA"; // Strikers logo blue
 
 const S = {
   hook: [0, w(14, 6.04)],
@@ -38,8 +39,6 @@ const S = {
   cta: [w(116, 49.38), durationInFrames],
 } as const;
 
-/** Per-photo size fix: some Cricbuzz headshots are cropped tighter than others. */
-const SCALE: Record<string, number> = { DW: 0.8, TB: 0.8 };
 
 const useK = (at: number, len = 8) => {
   const f = useCurrentFrame();
@@ -48,13 +47,37 @@ const useK = (at: number, len = 8) => {
 
 /* ---------------------------------------------------------------- building blocks */
 
-const Background: React.FC = () => {
+/** Scene background in team colours. split: Thunder black/lime left, Strikers blue right. */
+const TeamBg: React.FC<{ mode: "split" | "thunder" | "strikers" }> = ({ mode }) => {
   const f = useCurrentFrame();
+  const base =
+    mode === "thunder"
+      ? "linear-gradient(180deg, #0A0D06 0%, #141A0A 45%, #26300E 75%, #3D4A12 100%)"
+      : mode === "strikers"
+        ? "linear-gradient(180deg, #021A33 0%, #03305C 45%, #0067A3 80%, #0085CA 100%)"
+        : "linear-gradient(180deg, #06182A 0%, #0B2A45 40%, #15507A 100%)";
   return (
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, #06182A 0%, #0B2A45 35%, #15507A 70%, #1F6C9C 100%)", overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: base, overflow: "hidden" }}>
+      {mode === "split" ? (
+        <>
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, #0A0D06, #26300E)", clipPath: "polygon(0 0, 54% 0, 46% 100%, 0 100%)", opacity: 0.9 }} />
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, #021A33, #0067A3)", clipPath: "polygon(54% 0, 100% 0, 100% 100%, 46% 100%)", opacity: 0.9 }} />
+          <AbsoluteFill style={{ background: `linear-gradient(97deg, transparent 49.4%, ${THUNDER} 49.6%, ${THUNDER} 49.9%, ${STRIKERS_BG} 50.1%, ${STRIKERS_BG} 50.4%, transparent 50.6%)`, opacity: 0.18 }} />
+        </>
+      ) : null}
       <AbsoluteFill style={{ background: "linear-gradient(120deg, transparent 42%, rgba(255,255,255,0.05) 50%, transparent 58%)", transform: `translateX(${((f * 4) % 2400) - 1200}px)` }} />
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 100%, rgba(91,192,242,0.18), transparent 60%)" }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 100%, ${mode === "thunder" ? "rgba(213,237,40,0.22)" : mode === "strikers" ? "rgba(47,168,240,0.28)" : "rgba(91,192,242,0.16)"}, transparent 60%)` }} />
     </AbsoluteFill>
+  );
+};
+
+/** Team logo tile (official logo on its own colour), dim until `at`. */
+const Logo: React.FC<{ team: "thunder" | "strikers"; at: number; size: number; style?: React.CSSProperties }> = ({ team, at, size, style }) => {
+  const k = useK(at, 8);
+  return (
+    <div data-el="logo" style={{ width: size, height: size, borderRadius: size * 0.22, overflow: "hidden", boxShadow: "0 14px 34px rgba(0,0,0,0.45)", border: "4px solid rgba(255,255,255,0.9)", boxSizing: "border-box", opacity: 0.35 + 0.65 * k, transform: `scale(${0.92 + 0.08 * k})`, flexShrink: 0, ...style }}>
+      <Img src={staticFile(`teams/${team}.png`)} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
+    </div>
   );
 };
 
@@ -89,9 +112,9 @@ const Name: React.FC<{ first: string; last: string; at: number; size?: number; a
 /** Bust cutout (official headshot): dark until `at`, then lights up. `cx` = centre x, `bottom` = y of the bottom edge. */
 const Cut: React.FC<{ id: string; at: number; cx: number; bottom: number; h: number; z?: number }> = ({ id, at, cx, bottom, h, z }) => {
   const k = useK(at, 10);
-  const hh = h * (SCALE[id] ?? 1);
+  const hh = h;
   return (
-    <div data-el="avatar" style={{ position: "absolute", left: cx - hh * 0.56, width: hh * 1.12, top: bottom - hh, height: hh, zIndex: z, display: "flex", justifyContent: "center", alignItems: "flex-end" }}>
+    <div data-el="avatar" style={{ position: "absolute", left: cx - hh * 0.68, width: hh * 1.36, top: bottom - hh, height: hh, zIndex: z, display: "flex", justifyContent: "center", alignItems: "flex-end" }}>
       <Img
         src={staticFile(`players/bbl/cut/${id}.png`)}
         style={{ height: hh, filter: `brightness(${0.16 + 0.84 * k}) saturate(${k})`, transform: `scale(${0.985 + 0.015 * k})`, transformOrigin: "50% 100%", WebkitMaskImage: "linear-gradient(180deg, #000 80%, transparent 100%)", maskImage: "linear-gradient(180deg, #000 80%, transparent 100%)" }}
@@ -154,26 +177,22 @@ const Fade: React.FC<{ top: number; height?: number; z?: number }> = ({ top, hei
 
 export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
-    <Background />
-    <div style={{ position: "absolute", right: 48, top: 40 }}>
-      <LogoMark at={-30} size={110} />
-    </div>
-    <Footer />
     <MusicBed src="music/pulse.wav" volume={0.07} total={durationInFrames} />
 
     {/* 1. HOOK: Warner vs Stokes */}
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
+      <TeamBg mode="split" />
       <T at={-10} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 90, top: 250 }}>BBL|16 · MATCH 3</T>
       <T at={-10} size={78} style={{ position: "absolute", left: 90, top: 296, width: 860 }}>WARNER vs STOKES</T>
       <T at={w(7, 2.88)} size={60} color={SKY} style={{ position: "absolute", left: 90, top: 400, width: 860 }}>PEHLA BLOCKBUSTER!</T>
-      <Cut id="DW" at={-6} cx={300} bottom={1190} h={560} />
-      <Cut id="BS" at={w(4, 1.51)} cx={760} bottom={1190} h={520} />
+      <Cut id="DW" at={-6} cx={290} bottom={1180} h={540} />
+      <Cut id="BS" at={w(4, 1.51)} cx={770} bottom={1180} h={540} />
       <T at={w(4, 1.51)} size={110} color={SKY} style={{ position: "absolute", left: 470, top: 770, zIndex: 4 }}>VS</T>
-      <div style={{ position: "absolute", left: 60, right: 120, top: 1200, display: "flex", justifyContent: "space-between", zIndex: 4 }}>
-        <Chip at={0} color={THUNDER} text="THUNDER" />
-        <Chip at={w(4, 1.51)} color={STRIKERS} text="STRIKERS" />
+      <div style={{ position: "absolute", left: 160, right: 220, top: 1130, display: "flex", justifyContent: "space-between", zIndex: 4 }}>
+        <Logo team="thunder" at={0} size={150} />
+        <Logo team="strikers" at={w(4, 1.51)} size={150} />
       </div>
-      <T at={w(11, 4.88)} size={64} style={{ position: "absolute", left: 60, right: 120, top: 1310, textAlign: "center" }}>AAJ, CANBERRA</T>
+      <T at={w(11, 4.88)} size={64} style={{ position: "absolute", left: 60, right: 120, top: 1320, textAlign: "center" }}>AAJ, CANBERRA</T>
       <Sfx at={0} name="whoosh" />
       <Sfx at={w(4, 1.51)} name="impact" />
       <Sfx at={w(11, 4.88)} name="click" />
@@ -181,6 +200,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
 
     {/* 2. FIXTURE */}
     <SceneBlock name="fixture" from={S.fixture[0]} to={S.fixture[1]}>
+      <TeamBg mode="split" />
       <Fixture at={S.fixture[0]} />
       <Sfx at={S.fixture[0]} name="whoosh" />
       <Sfx at={w(17, 7.24)} name="click" />
@@ -189,8 +209,9 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
 
     {/* 3. THUNDER */}
     <SceneBlock name="thunder" from={S.thunder[0]} to={S.thunder[1]}>
+      <TeamBg mode="thunder" />
       <TeamScene
-        title="SYDNEY THUNDER" tint={THUNDER} at={S.thunder[0]}
+        title="SYDNEY THUNDER" tint={THUNDER} at={S.thunder[0]} team="thunder"
         star={{ id: "DW", first: "David", last: "Warner", at: w(28, 11.88), cap: true, tag: "CAPTAIN" }}
         rows={[
           { id: "SB", first: "Sam", last: "Billings", at: w(30, 13.19), tag: "WK-BAT" },
@@ -207,8 +228,9 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
 
     {/* 4. STRIKERS */}
     <SceneBlock name="strikers" from={S.strikers[0]} to={S.strikers[1]}>
+      <TeamBg mode="strikers" />
       <TeamScene
-        title="ADELAIDE STRIKERS" tint={STRIKERS} at={S.strikers[0]} sub="3 NEW INTERNATIONALS"
+        title="ADELAIDE STRIKERS" tint={STRIKERS} at={S.strikers[0]} team="strikers" sub="3 NEW INTERNATIONALS"
         star={{ id: "BS", first: "Ben", last: "Stokes", at: w(46, 19.9), tag: "NEW SIGNING" }}
         rows={[
           { id: "MC", first: "Mark", last: "Chapman", at: w(48, 20.78), tag: "NEW · NZ" },
@@ -225,6 +247,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
 
     {/* 5. HEAD TO HEAD */}
     <SceneBlock name="h2h" from={S.h2h[0]} to={S.h2h[1]}>
+      <TeamBg mode="split" />
       <H2H />
       <Sfx at={S.h2h[0]} name="whoosh" />
       <Sfx at={w(62, 26.89)} name="impact" />
@@ -233,6 +256,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
 
     {/* 6. THE 15 ALL OUT */}
     <SceneBlock name="fifteen" from={S.fifteen[0]} to={S.fifteen[1]}>
+      <TeamBg mode="thunder" />
       <Fifteen />
       <Sfx at={S.fifteen[0]} name="rise" />
       <Sfx at={w(76, 32.29)} name="impact" />
@@ -240,6 +264,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
 
     {/* 7. MANUKA */}
     <SceneBlock name="manuka" from={S.manuka[0]} to={S.manuka[1]}>
+      <TeamBg mode="split" />
       <Manuka />
       <Sfx at={S.manuka[0]} name="whoosh" />
       <Sfx at={w(89, 36.01)} name="click" />
@@ -248,6 +273,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
 
     {/* 8. BATTLES */}
     <SceneBlock name="battles" from={S.battles[0]} to={S.battles[1]}>
+      <TeamBg mode="split" />
       <T at={S.battles[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>WHERE THE MATCH IS DECIDED</T>
       <T at={S.battles[0]} size={84} style={{ position: "absolute", left: 60, right: 120, top: 292, textAlign: "center" }}>BIG BATTLES</T>
       <Battle top={450} at={w(97, 39.32)} at2={w(99, 40.2)} a={{ id: "DW", first: "David", last: "Warner", tag: "BAT" }} b={{ id: "HR", first: "Haris", last: "Rauf", tag: "PACE" }} />
@@ -260,6 +286,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
 
     {/* 9. PREDICTION */}
     <SceneBlock name="predict" from={S.predict[0]} to={S.predict[1]}>
+      <TeamBg mode="strikers" />
       <Predict />
       <Sfx at={S.predict[0]} name="rise" />
       <Sfx at={w(107, 44.34)} name="whoosh" />
@@ -268,26 +295,31 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
 
     {/* 10. CTA */}
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
+      <TeamBg mode="split" />
       <T at={S.cta[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>AAPKE HISAAB SE</T>
       <T at={S.cta[0]} size={90} style={{ position: "absolute", left: 60, right: 120, top: 292, textAlign: "center" }}>KAUN JEETEGA?</T>
       <div style={{ position: "absolute", left: 60, right: 120, top: 470, display: "flex", justifyContent: "space-around", alignItems: "center" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
           <Head id="DW" at={S.cta[0]} size={280} ring={THUNDER} />
-          <Chip at={S.cta[0]} color={THUNDER} text="THUNDER" />
+          <Logo team="thunder" at={S.cta[0]} size={120} />
         </div>
         <T at={S.cta[0]} size={80} color={SKY}>VS</T>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
           <Head id="BS" at={S.cta[0]} size={280} ring={STRIKERS} />
-          <Chip at={S.cta[0]} color={STRIKERS} text="STRIKERS" />
+          <Logo team="strikers" at={S.cta[0]} size={120} />
         </div>
       </div>
-      <Pill at={w(121, 50.91)} text="💬 COMMENT BELOW" top={1000} />
-      <T at={w(124, 51.81)} size={34} weight={800} color={SKY} style={{ position: "absolute", left: 60, right: 120, top: 1110, textAlign: "center" }}>FOLLOW @odds._.decoded</T>
-      <T at={w(124, 51.81)} size={26} weight={700} color="rgba(255,255,255,0.75)" style={{ position: "absolute", left: 60, right: 120, top: 1170, textAlign: "center" }}>har match ka breakdown</T>
+      <Pill at={w(121, 50.91)} text="💬 COMMENT BELOW" top={1060} />
+      <T at={w(124, 51.81)} size={34} weight={800} color={SKY} style={{ position: "absolute", left: 60, right: 120, top: 1170, textAlign: "center" }}>FOLLOW @odds._.decoded</T>
+      <T at={w(124, 51.81)} size={26} weight={700} color="rgba(255,255,255,0.75)" style={{ position: "absolute", left: 60, right: 120, top: 1225, textAlign: "center" }}>har match ka breakdown</T>
       <Sfx at={S.cta[0]} name="whoosh" />
       <Sfx at={w(121, 50.91)} name="pop" />
       <Sfx at={w(124, 51.81)} name="ding" />
     </SceneBlock>
+    <div style={{ position: "absolute", right: 48, top: 40 }}>
+      <LogoMark at={-30} size={110} />
+    </div>
+    <Footer />
   </ReelFrame>
 );
 
@@ -306,9 +338,12 @@ const Fixture: React.FC<{ at: number }> = ({ at }) => {
         <div style={{ color: "#06182A", textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 1, padding: "14px 0 22px" }}>16</div>
       </div>
       <T at={at} size={32} weight={800} color={SKY} style={{ position: "absolute", left: 410, top: 300 }}>MATCH 3</T>
-      <T at={at} size={62} style={{ position: "absolute", left: 410, top: 340, color: THUNDER }}>THUNDER</T>
-      <T at={at} size={62} style={{ position: "absolute", left: 410, top: 405 }}>vs STRIKERS</T>
-      <div style={{ position: "absolute", left: 410, top: 490, fontFamily: FONT, fontWeight: 900, fontSize: 30, padding: "8px 24px", borderRadius: 999, background: "#1F7FC4", color: WHITE, opacity: cal }}>1:45 PM IST</div>
+      <div style={{ position: "absolute", left: 410, top: 345, display: "flex", alignItems: "center", gap: 22 }}>
+        <Logo team="thunder" at={at} size={130} />
+        <T at={at} size={48} color={SKY}>VS</T>
+        <Logo team="strikers" at={at} size={130} />
+      </div>
+      <div style={{ position: "absolute", left: 410, top: 500, fontFamily: FONT, fontWeight: 900, fontSize: 30, padding: "8px 24px", borderRadius: 999, background: "#1F7FC4", color: WHITE, opacity: cal }}>1:45 PM IST</div>
       <svg width={120} height={160} viewBox="0 0 24 32" style={{ position: "absolute", left: 100, top: 700, transform: `translateY(${(1 - pin) * -90}px)`, opacity: Math.min(1, 0.25 + pin) }}>
         <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z" fill={WHITE} />
         <circle cx="12" cy="12" r="5" fill="#1F7FC4" />
@@ -329,8 +364,9 @@ const Fixture: React.FC<{ at: number }> = ({ at }) => {
 type P = { id: string; first: string; last: string; at: number; tag: string; cap?: boolean };
 
 /** Team page: big star cutout at the top, three player rows below. */
-const TeamScene: React.FC<{ title: string; tint: string; at: number; sub?: string; star: P; rows: P[] }> = ({ title, tint, at, sub, star, rows }) => (
+const TeamScene: React.FC<{ title: string; tint: string; at: number; sub?: string; star: P; rows: P[]; team: "thunder" | "strikers" }> = ({ title, tint, at, sub, star, rows, team }) => (
   <>
+    <Logo team={team} at={at} size={150} style={{ position: "absolute", left: 80, top: 430 }} />
     <T at={at} size={34} color={tint} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>{sub ?? "PLAYERS TO WATCH"}</T>
     <T at={at} size={76} style={{ position: "absolute", left: 60, right: 120, top: 292, textAlign: "center" }}>{title}</T>
     <Cut id={star.id} at={star.at} cx={540} bottom={790} h={400} />
@@ -363,7 +399,11 @@ const H2H: React.FC = () => {
     <>
       <T at={S.h2h[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 90, top: 250 }}>HEAD TO HEAD · BBL</T>
       <T at={S.h2h[0]} size={76} style={{ position: "absolute", left: 90, top: 292 }}>STRIKERS AAGE</T>
-      <div style={{ position: "absolute", left: 90, right: 120, top: 430, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+      <div style={{ position: "absolute", left: 90, right: 120, top: 400, display: "flex", justifyContent: "space-between" }}>
+        <Logo team="strikers" at={a} size={110} />
+        <Logo team="thunder" at={b} size={110} />
+      </div>
+      <div style={{ position: "absolute", left: 90, right: 120, top: 520, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
         <div>
           <T at={a} size={230} color={STRIKERS} style={{ letterSpacing: -8 }}>{n1}</T>
           <T at={a} size={38} weight={800}>STRIKERS WINS</T>
@@ -373,13 +413,13 @@ const H2H: React.FC = () => {
           <T at={b} size={38} weight={800}>THUNDER WINS</T>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 90, top: 790, width: 840, display: "flex", flexWrap: "wrap", gap: 12 }}>
+      <div style={{ position: "absolute", left: 90, top: 870, width: 840, display: "flex", flexWrap: "wrap", gap: 12 }}>
         {Array.from({ length: 25 }).map((_, i) => {
           const c = i < 13 ? (i < n1 ? STRIKERS : "rgba(255,255,255,0.15)") : i < 23 ? (i - 13 < n2 ? THUNDER : "rgba(255,255,255,0.15)") : "rgba(255,255,255,0.35)";
           return <div key={i} style={{ width: 52, height: 52, borderRadius: "50%", background: c }} />;
         })}
       </div>
-      <T at={b + 10} size={26} weight={700} color="rgba(255,255,255,0.75)" style={{ position: "absolute", left: 90, top: 940 }}>25 matches · 2 no result</T>
+      <T at={b + 10} size={26} weight={700} color="rgba(255,255,255,0.75)" style={{ position: "absolute", left: 90, top: 1015 }}>25 matches · 2 no result</T>
       <Cut id="MSh" at={a} cx={320} bottom={1420} h={340} />
       <Cut id="DW" at={b} cx={730} bottom={1420} h={340} />
     </>
@@ -400,6 +440,10 @@ const Fifteen: React.FC = () => {
         <div data-el="pill" data-kind="content" style={{ fontFamily: FONT, fontWeight: 900, fontSize: 32, color: WHITE, background: "#E5383B", padding: "12px 30px", borderRadius: 12, transform: "rotate(-3deg)", opacity: useK(w(79, 33.08)) }}>BBL KA SABSE CHHOTA SCORE</div>
       </div>
       <T at={w(79, 33.08)} size={24} weight={700} color="rgba(255,255,255,0.75)" style={{ position: "absolute", left: 60, right: 120, top: 1120, textAlign: "center" }}>Thunder 15 all out vs Strikers, Sydney, 16 Dec 2022</T>
+      <div style={{ position: "absolute", left: 60, right: 120, top: 1190, display: "flex", justifyContent: "center", gap: 30 }}>
+        <Logo team="thunder" at={w(79, 33.08)} size={120} style={{ filter: "grayscale(0.6)" }} />
+        <Logo team="strikers" at={w(79, 33.08)} size={120} />
+      </div>
     </>
   );
 };
@@ -471,7 +515,7 @@ const Predict: React.FC = () => {
       </div>
       <T at={pick} size={34} weight={800} color={SKY} style={{ position: "absolute", left: 60, right: 120, top: 920, textAlign: "center" }}>OUR PICK</T>
       <div style={{ position: "absolute", left: 60, right: 120, top: 970, display: "flex", justifyContent: "center", alignItems: "center", gap: 30 }}>
-        <Head id="BS" at={pick} size={170} ring={STRIKERS} />
+        <Logo team="strikers" at={pick} size={170} />
         <T at={pick} size={92} color={WHITE}>STRIKERS</T>
       </div>
       <T at={pick} size={24} weight={700} color="rgba(255,255,255,0.7)" style={{ position: "absolute", left: 60, right: 120, top: 1180, textAlign: "center" }}>Our opinion, not a model or a guarantee</T>

@@ -10,3 +10,8 @@ Approved by the user 15 Dec 2026, with "Our pick: Strikers" added. Spoken text: 
 - Thunder 15 all out vs Strikers (BBL record low; world-record T20 low at the time, Dec 2022): cricket.com.au preview, mykhel.
 - Manuka: Strikers won 14 Jan 2024 (9 wkts); Thunder won 17 Dec 2024 (2 wkts): Wisden / ESPNcricinfo.
 - Prediction 55-45 Strikers, "our pick": opinion, labelled on screen.
+
+## Voice (v2)
+One continuous eleven_v3 take of projects/bbl16-m3/onetake.txt (English names in Latin script, Hindi in
+Devanagari, stability 0.5, speed 1.05), long pauses capped at 0.35 s, then the whole track sped up 1.10x.
+Replaces the line-by-line take, whose speed and stability changed every line.
