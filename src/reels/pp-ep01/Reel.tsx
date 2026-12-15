@@ -43,7 +43,7 @@ const END = Math.round((words[words.length - 1].end + 1.3) * 30);
 export const durationInFrames = END;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-const R0 = Math.round(7.75 * 30); // rewind starts (after "...barbaad kar diye.")
+const R0 = Math.round(7.4 * 30); // rewind starts (after "...barbaad kar diye.")
 const S = {
   open: [0, w(14, 4.45)],
   msg: [w(14, 4.45), R0],
@@ -104,6 +104,7 @@ const Row: React.FC<{ at: number; label: string; amount: string }> = ({
         {label}
       </span>
       <span
+        data-fx="pop"
         style={{
           fontFamily: DISPLAY,
           fontSize: 52,
