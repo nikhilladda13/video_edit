@@ -1,0 +1,11 @@
+# BBL|16 Match 3: Sydney Thunder vs Adelaide Strikers preview (Odds Decoded, reference-reel style). eleven_v3 + emotion tags.
+hook after=0.06    | [excited] वॉर्नर की थंडर, या स्टोक्स की स्ट्राइकर्स? बीबीएल का पहला ब्लॉकबस्टर, आज कैनबरा में! || Warner ki Thunder, ya Stokes ki Strikers? BBL ka pehla blockbuster, aaj Canberra mein!
+normal after=0.08  | [energetic] मैच नंबर तीन, मनुका ओवल। दोनों टीमों का सीज़न ओपनर। || Match number teen, Manuka Oval. Dono teams ka season opener.
+normal after=0.08  | थंडर के पास कैप्टन डेविड वॉर्नर, सैम बिलिंग्स, और पेस में ट्रेंट बोल्ट और लॉकी फ़र्ग्यूसन। || Thunder ke paas captain David Warner, Sam Billings, aur pace mein Trent Boult aur Lockie Ferguson.
+normal after=0.08  | [confident] स्ट्राइकर्स ने लाए तीन नए इंटरनेशनल: बेन स्टोक्स, मार्क चैपमैन और हारिस रऊफ़। कैप्टन मैट शॉर्ट। || Strikers ne laaye teen naye international: Ben Stokes, Mark Chapman aur Haris Rauf. Captain Matt Short.
+punch after=0.1    | हेड-टू-हेड में स्ट्राइकर्स आगे: तेरह जीत, थंडर की दस। || Head to head mein Strikers aage: terah jeet, Thunder ki das.
+punch after=0.12   | [dramatic] और याद है? इसी स्ट्राइकर्स के अगेंस्ट, थंडर सिर्फ़ पंद्रह रन पे ऑल आउट हुई थी! || Aur yaad hai? Isi Strikers ke against, Thunder sirf pandrah run pe all out hui thi!
+normal after=0.08  | [analytical] मनुका पे पिछली दो भिड़ंत: एक थंडर ने जीती, एक स्ट्राइकर्स ने। || Manuka pe pichhli do bhidant: ek Thunder ne jeeti, ek Strikers ne.
+normal after=0.08  | [excited] बड़े बैटल्स: वॉर्नर वर्सेस हारिस रऊफ़, और स्टोक्स वर्सेस बोल्ट! || Bade battles: Warner versus Haris Rauf, aur Stokes versus Boult!
+punch after=0.1    | [confident] हमारी प्रेडिक्शन: स्ट्राइकर्स को स्लाइट एज, फ़िफ़्टी-फ़ाइव फ़ोर्टी-फ़ाइव। अवर पिक: स्ट्राइकर्स! || Humari prediction: Strikers ko slight edge, fifty-five forty-five. Our pick: Strikers!
+cliff after=0.05   | [curious] आपके हिसाब से कौन जीतेगा? कमेंट करो, और फ़ॉलो करो ऑड्स डिकोडेड! || Aapke hisaab se kaun jeetega? Comment karo, aur follow karo Odds Decoded!
