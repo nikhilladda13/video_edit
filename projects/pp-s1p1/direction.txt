@@ -16,4 +16,5 @@ soft after=0.06    | राहुल ने एक ऐसा काम किय
 cliff after=0.15   | और तीन साल में... राहुल आगे निकल गया। || Aur teen saal mein... Rahul aage nikal gaya.
 normal after=0.06  | एक सवाल, सच सच बताना: पहली सैलरी पे फ़ोन लेना ग़लत है? या लाइफ़ एन्जॉय करना भी ज़रूरी है? || Ek sawaal, sach sach batana: pehli salary pe phone lena galat hai? Ya life enjoy karna bhi zaroori hai?
 normal after=0.06  | कमेंट में अपना साइड लिखो। || Comment mein apna side likho.
-cliff after=0.1    | और राहुल का सीक्रेट... पार्ट टू में। || Aur Rahul ka secret... Part 2 mein.
+normal after=0.06 | अगर आप भी कभी राहुल थे, तो लाइक ठोक दो। || Agar aap bhi kabhi Rahul the, toh like thok do.
+cliff after=0.1 | और फ़ॉलो कर लो... वरना राहुल का सीक्रेट मिस हो जाएगा। || Aur follow kar lo... warna Rahul ka secret miss ho jaayega.

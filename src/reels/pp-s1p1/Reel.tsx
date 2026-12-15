@@ -14,7 +14,7 @@ import words from "../../../public/reels/pp-s1p1/captions.words.json";
 export const t = timing(words);
 export const AUDIO = "reels/pp-s1p1/vo.wav";
 const w = (i: number, fb: number) => t.at(i, fb);
-const END = Math.round((words[words.length - 1].end + 1.4) * 30);
+const END = Math.round((words[words.length - 1].end + 2.4) * 30);
 export const durationInFrames = END;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.out(Easing.cubic);
@@ -26,10 +26,11 @@ const S = {
   d2: [w(61, 18.69), w(98, 29.88)],
   twist: [w(98, 29.88), w(134, 38.58)],
   ask: [w(134, 38.58), w(158, 45.38)],
-  end: [w(158, 45.38), END],
+  cta: [w(158, 45.41), Math.round((words[words.length - 1].end + 0.25) * 30)],
+  end: [Math.round((words[words.length - 1].end + 0.25) * 30), END],
 } as const;
 const CH = 6;
-const KEYS = /^(Aman|Rahul|salary|battees|hazaar|decision|emergency|fund|phone|EMI|paanch|investment|zero|teen|secret|galat|zaroori|comment|side|palat|Part)/i;
+const KEYS = /^(Aman|Rahul|salary|battees|hazaar|decision|emergency|fund|phone|EMI|paanch|investment|zero|teen|secret|galat|zaroori|comment|side|palat|Part|like|follow|miss)/i;
 
 const Frame: React.FC<{ s: keyof typeof S; surface: Surface; ch: number; label: string; wipeFrom?: Surface }> = ({ s, surface, ch, label, wipeFrom }) => (
   <PlotFrame surface={surface} chapter={ch} chapters={CH} label={label} from={S[s][0]} total={S[s][1] - S[s][0]} wipeFrom={wipeFrom} />
@@ -57,7 +58,7 @@ const Score: React.FC<{ top: number; surface: Surface; a: { v: number; at: numbe
       <div data-el="card" data-kind="content" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: dark ? "#1B1B1B" : "#FFFDF8", border: `4px solid ${dark ? PAPER : INK}`, boxShadow: `10px 10px 0 ${dark ? LIME : INK}`, borderRadius: 20, padding: "16px 34px", color: dark ? PAPER : INK }}>
         <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 3 }}>AMAN</div>
         <div style={{ fontFamily: DISPLAY, fontSize: 110, lineHeight: 1, display: "flex", alignItems: "center", gap: 26 }}>
-          <span data-fx="bump" style={{ display: "inline-block", color: dark ? LIME : INK, background: dark ? "transparent" : LIME, padding: "0 16px", borderRadius: 10, transform: `scale(${1 + bump * 0.35})` }}>{av}</span>
+          <span data-fx="bump" style={{ display: "inline-block", color: dark ? LIME : INK, background: dark ? "transparent" : LIME, padding: "0 16px", borderRadius: 10, transform: `scale(${1 + bump * 0.1})` }}>{av}</span>
           <span style={{ opacity: 0.4 }}>—</span>
           <span>{r}</span>
         </div>
@@ -100,11 +101,11 @@ const Race: React.FC<{ top: number; at: number; flip: number; surface: Surface; 
 const Step: React.FC<{ at: number; text: string; tone: "ink" | "lime" | "alert" | "plain" }> = ({ at, text, tone }) => {
   const f = useCurrentFrame();
   if (f < at) return <span style={{ visibility: "hidden", fontFamily: DISPLAY, fontSize: 46, padding: "6px 16px" }}>{text}</span>;
-  const k = interpolate(f, [at, at + 6], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
+  const k = interpolate(f, [at, at + 10], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const bg = tone === "ink" ? INK : tone === "lime" ? LIME : tone === "alert" ? ALERT : "transparent";
   const col = tone === "ink" ? PAPER : INK;
   return (
-    <span data-fx="step" style={{ display: "inline-block", fontFamily: DISPLAY, fontSize: 46, padding: "6px 16px", background: bg, color: col, border: `3px solid ${INK}`, borderRadius: 10, transform: `scale(${k})`, whiteSpace: "nowrap" }}>
+    <span data-fx="step" style={{ display: "inline-block", fontFamily: DISPLAY, fontSize: 46, padding: "6px 16px", background: bg, color: col, border: `3px solid ${INK}`, borderRadius: 10, opacity: k, transform: `scale(${0.92 + 0.08 * k})`, whiteSpace: "nowrap" }}>
       {text}
     </span>
   );
@@ -127,7 +128,7 @@ const Visuals: React.FC = () => {
         <Headline surface="ink" size={170} top={350} lines={[[{ t: "Do dost.", at: -8 }], [{ t: "Same salary.", at: w(2, 0.8), accent: true }]]} />
         <Sticker at={w(4, 1.54)} text="same office" top={880} left={600} rotate={4} tone="lime" size={50} />
         <Race top={1000} at={w(9, 3.36)} flip={w(23, 6.6)} surface="ink" label="2 SAAL · HAR DECISION" />
-        <Shake at={w(23, 6.6)} strength={16} frames={10}>
+        <Shake at={w(23, 6.6)} strength={6} frames={8}>
           <Sticker at={w(23, 6.6)} text="sab palat gaya" top={1300} left={480} rotate={-5} tone="alert" size={56} />
         </Shake>
       </SceneBlock>
@@ -232,7 +233,7 @@ const Visuals: React.FC = () => {
           <Headline surface="ink" size={150} top={350} lines={[[{ t: "Decision", at: w(107, 31.58) }, { t: "no. 3", at: w(109, 32.27), accent: true }]]} />
           <Score top={350} surface="ink" at={S.twist[0]} a={[{ v: 2, at: S.twist[0] - 30 }]} out={w(107, 31.58)} />
           {f >= w(111, 32.64) ? (
-            <Shake at={w(112, 32.84)} strength={18} frames={12}>
+            <Shake at={w(112, 32.84)} strength={6} frames={8}>
               <Card at={w(111, 32.64)} surface="ink" top={560}>
                 <div style={{ height: 300, display: "flex", alignItems: "center", justifyContent: "center", gap: 40 }}>
                   <span style={{ fontFamily: DISPLAY, fontSize: 250, lineHeight: 1 }}>?</span>
@@ -286,7 +287,44 @@ const Visuals: React.FC = () => {
         </Reveal>
       </SceneBlock>
 
-      {/* 7. part 2 */}
+      {/* 7. like + follow */}
+      <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
+        <Frame s="cta" surface="ink" ch={6} label="AAP BHI RAHUL THE?" wipeFrom="paper" />
+        <Reveal from={S.cta[0]}>
+          <Headline surface="ink" size={130} top={350} lines={[[{ t: "Aap bhi", at: S.cta[0] }], [{ t: "Rahul the?", at: w(162, 46.14), accent: true }]]} />
+          <Card at={w(164, 46.62)} surface="ink" top={690}>
+            <div style={{ padding: "30px 34px", display: "flex", alignItems: "center", gap: 30 }}>
+              <svg width="130" height="120" viewBox="0 0 24 22">
+                <path d="M12 21s-8.5-5.3-10.6-10.2C-0.1 6.2 3 1.6 7.1 1.6c2.1 0 3.8 1.1 4.9 2.8 1.1-1.7 2.8-2.8 4.9-2.8 4.1 0 7.2 4.6 5.7 9.2C20.5 15.7 12 21 12 21z" fill={f >= w(165, 46.74) ? ALERT : "none"} stroke={f >= w(165, 46.74) ? ALERT : PAPER} strokeWidth="1.6" style={{ transformOrigin: "12px 11px", transform: `scale(${1 + 0.12 * interpolate(f, [w(165, 46.74), w(165, 46.74) + 5, w(165, 46.74) + 12], [0, 1, 0], clamp)})` }} />
+              </svg>
+              <div>
+                <div style={{ fontFamily: DISPLAY, fontSize: 84, lineHeight: 1, textTransform: "uppercase" }}>Like karo</div>
+                <div style={{ fontFamily: UI, fontWeight: 600, fontSize: 32, opacity: 0.7, marginTop: 10 }}>agar aap bhi kabhi Rahul the</div>
+              </div>
+            </div>
+          </Card>
+          <Card at={w(168, 47.39)} surface="ink" top={980}>
+            <div style={{ padding: "26px 34px", display: "flex", alignItems: "center", gap: 24 }}>
+              <div style={{ width: 96, height: 96, borderRadius: "50%", background: LIME, border: `4px solid ${PAPER}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 38, color: INK }}>pp.</div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 800, fontSize: 36 }}>the.paisa.plot</div>
+                <div style={{ fontSize: 26, opacity: 0.65, marginTop: 4 }}>Money, but make it a story.</div>
+              </div>
+              {(() => {
+                const on = f >= w(169, 47.58) + 4;
+                return (
+                  <div style={{ fontWeight: 800, fontSize: 32, padding: "14px 30px", borderRadius: 14, background: on ? "#2A2A2A" : "#2F6BFF", color: PAPER, border: on ? `2px solid ${PAPER}` : "2px solid transparent", whiteSpace: "nowrap" }}>
+                    {on ? "Following ✓" : "Follow"}
+                  </div>
+                );
+              })()}
+            </div>
+          </Card>
+          <Sticker at={w(176, 49.47)} text="warna secret miss" top={1250} left={430} rotate={-4} tone="lime" size={50} />
+        </Reveal>
+      </SceneBlock>
+
+      {/* 8. part 2 */}
       <SceneBlock name="end" from={S.end[0]} to={S.end[1]}>
         <AbsoluteFill style={{ background: INK }} />
         <NextUp at={S.end[0]} ep="PART 2" line="Rahul ka secret." />
@@ -327,6 +365,10 @@ const Sounds: React.FC = () => (
     <Sfx at={w(139, 40.38)} name="pop" volume={0.35} />
     <Sfx at={w(146, 42.31)} name="pop" volume={0.35} />
     {[0, 4, 8, 12, 16, 20].map((d) => <Sfx key={d} at={w(153, 44.15) + d} name="tick" volume={0.15} />)}
+    <Sfx at={S.cta[0]} name="whoosh" />
+    <Sfx at={w(165, 46.74)} name="pop" volume={0.35} />
+    <Sfx at={w(169, 47.58) + 4} name="click" volume={0.45} />
+    <Sfx at={w(176, 49.47)} name="pop" volume={0.3} />
     <Sfx at={S.end[0]} name="impact" volume={0.45} />
   </>
 );

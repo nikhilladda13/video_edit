@@ -10,6 +10,7 @@ Story fiction; amounts are story details. "3 months emergency fund" and "pay you
 - Decision 2 (salary aate hi): Aman ₹5,000 invest first, Rahul spends first, ends with zero. 2-0.
 - Turn: Decision 3 flips the game; 3 saal mein Rahul aage.
 - Question: pehli salary pe phone lena galat hai? Ya life enjoy karna bhi zaroori hai? Comment mein apna side likho.
-- End: Rahul ka secret, Part 2 kal 8 PM.
+- Like + follow: Agar aap bhi kabhi Rahul the, toh like thok do. Aur follow kar lo... warna Rahul ka secret miss ho jaayega.
+- End: Part 2 kal 8 PM.
 
 Part 2 plan: decision 3 = Rahul invested in himself (skill -> job switch -> salary jump); show best comment views; set up Aman's mistake.

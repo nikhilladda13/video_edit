@@ -790,38 +790,108 @@
     "end": 45.319
   },
   {
-    "word": "Aur",
-    "start": 45.379,
-    "end": 45.593
+    "word": "Agar",
+    "start": 45.41,
+    "end": 45.614
+  },
+  {
+    "word": "aap",
+    "start": 45.683,
+    "end": 45.776
+  },
+  {
+    "word": "bhi",
+    "start": 45.834,
+    "end": 45.914
+  },
+  {
+    "word": "kabhi",
+    "start": 45.939,
+    "end": 46.101
   },
   {
     "word": "Rahul",
-    "start": 45.651,
-    "end": 45.918
+    "start": 46.136,
+    "end": 46.345
+  },
+  {
+    "word": "the,",
+    "start": 46.438,
+    "end": 46.601
+  },
+  {
+    "word": "toh",
+    "start": 46.624,
+    "end": 46.704
+  },
+  {
+    "word": "like",
+    "start": 46.74,
+    "end": 46.903
+  },
+  {
+    "word": "thok",
+    "start": 46.949,
+    "end": 47.135
+  },
+  {
+    "word": "do.",
+    "start": 47.17,
+    "end": 47.326
+  },
+  {
+    "word": "Aur",
+    "start": 47.386,
+    "end": 47.519
+  },
+  {
+    "word": "follow",
+    "start": 47.577,
+    "end": 47.832
+  },
+  {
+    "word": "kar",
+    "start": 47.878,
+    "end": 47.971
+  },
+  {
+    "word": "lo...",
+    "start": 48.018,
+    "end": 48.246
+  },
+  {
+    "word": "warna",
+    "start": 48.261,
+    "end": 48.563
+  },
+  {
+    "word": "Rahul",
+    "start": 48.632,
+    "end": 48.876
   },
   {
     "word": "ka",
-    "start": 45.964,
-    "end": 46.044
+    "start": 48.934,
+    "end": 49.014
   },
   {
-    "word": "secret...",
-    "start": 46.104,
-    "end": 46.619
+    "word": "secret",
+    "start": 49.074,
+    "end": 49.41
   },
   {
-    "word": "Part",
-    "start": 46.629,
-    "end": 47.093
+    "word": "miss",
+    "start": 49.468,
+    "end": 49.608
   },
   {
-    "word": "2",
-    "start": 47.151,
-    "end": 47.177
+    "word": "ho",
+    "start": 49.654,
+    "end": 49.734
   },
   {
-    "word": "mein.",
-    "start": 47.177,
-    "end": 47.304
+    "word": "jaayega.",
+    "start": 49.77,
+    "end": 50.1
   }
 ]

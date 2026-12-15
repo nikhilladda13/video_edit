@@ -123,8 +123,7 @@ export const Headline: React.FC<{ lines: HWord[][]; surface: Surface; size?: num
 export const Card: React.FC<{ at: number; surface: Surface; top: number; width?: number; left?: number; dark?: boolean; children: React.ReactNode; out?: number }> = ({ at, surface, top, width = 900, left = 60, dark, children, out }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
-  const k = interpolate(f, [at, at + 9], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.3)) });
-  const kk = Math.min(1, k);
+  const k = interpolate(f, [at, at + 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const fade = out !== undefined ? interpolate(f, [out, out + 5], [1, 0], clamp) : 1;
   const border = surface === "ink" ? PAPER : INK;
   const shadow = surface === "ink" ? LIME : INK;
@@ -139,9 +138,8 @@ export const Card: React.FC<{ at: number; surface: Surface; top: number; width?:
           border: `4px solid ${border}`,
           borderRadius: 22,
           boxShadow: `12px 12px 0 ${shadow}`,
-          transform: `rotateX(${(1 - kk) * -70}deg) translateY(${(1 - k) * 80}px)`,
-          transformOrigin: "50% 100%",
-          opacity: Math.min(1, k * 2),
+          transform: `translateY(${(1 - k) * 28}px)`,
+          opacity: k,
           fontFamily: UI,
         }}
       >
@@ -157,7 +155,7 @@ export const Odometer: React.FC<{ value: number; size: number; color: string; pr
   const v = Math.max(0, Math.round(value / step) * step);
   const moving = Math.abs(value - v) > 0.5 || Math.abs(value - Math.round(value)) > 0.01;
   return (
-    <div style={{ fontFamily: font, fontSize: size, lineHeight: 1.08, color, transform: moving ? `translateY(${Math.sin(f * 2.4) * 3}px)` : undefined }}>
+    <div style={{ fontFamily: font, fontSize: size, lineHeight: 1.08, color, transform: undefined }}>
       {prefix}
       {v.toLocaleString("en-IN")}
     </div>
@@ -168,7 +166,7 @@ export const Odometer: React.FC<{ value: number; size: number; color: string; pr
 export const Sticker: React.FC<{ at: number; text: string; top: number; left: number; rotate?: number; tone?: "lime" | "ink" | "alert"; size?: number }> = ({ at, text, top, left, rotate = -4, tone = "lime", size = 40 }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
-  const k = interpolate(f, [at, at + 7], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) });
+  const k = interpolate(f, [at, at + 10], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const bg = tone === "lime" ? LIME : tone === "alert" ? ALERT : INK;
   const col = tone === "ink" ? PAPER : INK;
   return (
@@ -176,7 +174,7 @@ export const Sticker: React.FC<{ at: number; text: string; top: number; left: nu
       data-el="sticker"
       data-kind="content"
       data-overlap-ok="card"
-      style={{ position: "absolute", top, left, transform: `rotate(${rotate}deg) scale(${k})`, background: bg, color: col, fontFamily: DISPLAY, fontSize: size, letterSpacing: 1, padding: `${size * 0.12}px ${size * 0.4}px`, border: `4px solid ${INK}`, boxShadow: `6px 6px 0 ${INK}`, whiteSpace: "nowrap", textTransform: "uppercase" }}
+      style={{ position: "absolute", top, left, transform: `rotate(${rotate}deg) scale(${0.9 + 0.1 * k})`, opacity: k, background: bg, color: col, fontFamily: DISPLAY, fontSize: size, letterSpacing: 1, padding: `${size * 0.12}px ${size * 0.4}px`, border: `4px solid ${INK}`, boxShadow: `6px 6px 0 ${INK}`, whiteSpace: "nowrap", textTransform: "uppercase" }}
     >
       {text}
     </div>
