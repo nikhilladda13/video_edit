@@ -1,0 +1,19 @@
+# Series "Do Dost, Same Salary", Part 1 of 3. Decisions 1-2, suspense on decision 3, debate question.
+hook after=0.06    | दो दोस्त। सेम सैलरी। सेम ऑफ़िस। || Do dost. Same salary. Same office.
+hook after=0.06    | दो साल तक एक हर डिसीज़न जीत रहा था। || Do saal tak ek har decision jeet raha tha.
+punch after=0.12   | फिर दूसरे ने एक काम किया... और सब पलट गया। || Phir doosre ne ek kaam kiya... aur sab palat gaya.
+normal after=0.08  | मिलो अमन और राहुल। दोनों की पहली सैलरी, बत्तीस हज़ार। || Milo Aman aur Rahul. Dono ki pehli salary, battees hazaar.
+fast after=0.06    | डिसीज़न नंबर एक: पहली सैलरी। || Decision number ek: pehli salary.
+normal after=0.06  | अमन ने पहले तीन महीने का खर्चा अलग रखा। इमरजेंसी फ़ंड। || Aman ne pehle teen mahine ka kharcha alag rakha. Emergency fund.
+normal after=0.1   | राहुल ने पहली सैलरी पे नया फ़ोन लिया। ईएमआई पे। || Rahul ne pehli salary pe naya phone liya. EMI pe.
+fast after=0.06    | डिसीज़न नंबर दो: सैलरी आते ही। || Decision number do: salary aate hi.
+normal after=0.06  | अमन ने पहले ख़ुद को पे किया। पाँच हज़ार सीधा इन्वेस्टमेंट में, खर्चा बाद में। || Aman ne pehle khud ko pay kiya. Paanch hazaar seedha investment mein, kharcha baad mein.
+normal after=0.05  | राहुल का रूल: पहले खर्चा, जो बचेगा वो सेव करेंगे। || Rahul ka rule: pehle kharcha, jo bachega woh save karenge.
+punch after=0.12   | महीने के एंड में बचा... ज़ीरो। || Mahine ke end mein bacha... zero.
+normal after=0.05  | यहाँ तक सब अमन के फ़ेवर में था। || Yahan tak sab Aman ke favour mein tha.
+punch after=0.08   | पर डिसीज़न नंबर तीन ने गेम पलट दिया। || Par decision number teen ne game palat diya.
+soft after=0.06    | राहुल ने एक ऐसा काम किया, जो अमन ने कभी नहीं किया। || Rahul ne ek aisa kaam kiya, jo Aman ne kabhi nahi kiya.
+cliff after=0.15   | और तीन साल में... राहुल आगे निकल गया। || Aur teen saal mein... Rahul aage nikal gaya.
+normal after=0.06  | एक सवाल, सच सच बताना: पहली सैलरी पे फ़ोन लेना ग़लत है? या लाइफ़ एन्जॉय करना भी ज़रूरी है? || Ek sawaal, sach sach batana: pehli salary pe phone lena galat hai? Ya life enjoy karna bhi zaroori hai?
+normal after=0.06  | कमेंट में अपना साइड लिखो। || Comment mein apna side likho.
+cliff after=0.1    | और राहुल का सीक्रेट... पार्ट टू में। || Aur Rahul ka secret... Part 2 mein.

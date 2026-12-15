@@ -11,6 +11,7 @@ import * as r_ind_sl_odi2_analysis from "./ind-sl-odi2-analysis/Reel";
 import * as r_pp_sample from "./pp-sample/Reel";
 import * as r_pp_sample2 from "./pp-sample2/Reel";
 import * as r_pp_ep01 from "./pp-ep01/Reel";
+import * as r_pp_s1p1 from "./pp-s1p1/Reel";
 // <new-reel-imports>
 
 export type ReelEntry = {
@@ -40,6 +41,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-sample", Component: r_pp_sample.Reel, durationInFrames: r_pp_sample.durationInFrames },
   { id: "pp-sample2", Component: r_pp_sample2.Reel, durationInFrames: r_pp_sample2.durationInFrames },
   { id: "pp-ep01", Component: r_pp_ep01.Reel, durationInFrames: r_pp_ep01.durationInFrames },
+  { id: "pp-s1p1", Component: r_pp_s1p1.Reel, durationInFrames: r_pp_s1p1.durationInFrames },
   // <new-reel-entries>
 ];
 
