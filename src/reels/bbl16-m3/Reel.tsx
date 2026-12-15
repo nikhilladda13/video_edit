@@ -123,11 +123,15 @@ const Cut: React.FC<{ id: string; at: number; cx: number; bottom: number; h: num
   );
 };
 
-const Head: React.FC<{ id: string; at: number; size: number; ring?: string; style?: React.CSSProperties }> = ({ id, at, size, ring = WHITE, style }) => {
+const TEAM_OF: Record<string, "thunder" | "strikers"> = { DW: "thunder", SB: "thunder", TB: "thunder", LF: "thunder", BS: "strikers", MC: "strikers", HR: "strikers", MSh: "strikers" };
+
+/** Player photo in a circle with his team's colours (ring + background). Dark until `at`. */
+const Head: React.FC<{ id: string; at: number; size: number; ring?: string; style?: React.CSSProperties }> = ({ id, at, size, style }) => {
   const k = useK(at, 8);
+  const th = TEAM_OF[id] === "thunder";
   return (
-    <div style={{ width: size, height: size, borderRadius: "50%", overflow: "hidden", border: `${Math.max(4, size / 28)}px solid ${ring}`, boxShadow: "0 12px 30px rgba(0,0,0,0.4)", boxSizing: "border-box", flexShrink: 0, ...style }}>
-      <Img src={staticFile(`players/bbl/${id}.png`)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: `brightness(${0.16 + 0.84 * k}) saturate(${k})` }} />
+    <div data-el="avatar" style={{ width: size, height: size, borderRadius: "50%", overflow: "hidden", border: `${Math.max(5, size / 24)}px solid ${th ? THUNDER : STRIKERS_BG}`, background: th ? "radial-gradient(circle at 50% 35%, #2E3A12, #0A0D06 75%)" : "radial-gradient(circle at 50% 35%, #0A5C99, #021A33 75%)", boxShadow: `0 14px 34px rgba(0,0,0,0.45), 0 0 ${size / 6}px ${th ? "rgba(213,237,40,0.25)" : "rgba(0,133,202,0.35)"}`, boxSizing: "border-box", flexShrink: 0, ...style }}>
+      <Img src={staticFile(`players/bbl/${id}.png`)} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", filter: `brightness(${0.16 + 0.84 * k}) saturate(${k})` }} />
     </div>
   );
 };
@@ -185,10 +189,10 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
       <T at={-10} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 90, top: 250 }}>BBL|16 · MATCH 3</T>
       <T at={-10} size={78} style={{ position: "absolute", left: 90, top: 296, width: 860 }}>WARNER vs STOKES</T>
       <T at={w(7, 2.88)} size={60} color={SKY} style={{ position: "absolute", left: 90, top: 400, width: 860 }}>PEHLA BLOCKBUSTER!</T>
-      <Cut id="DW" at={-6} cx={290} bottom={1180} h={540} />
-      <Cut id="BS" at={w(4, 1.51)} cx={770} bottom={1180} h={540} />
-      <T at={w(4, 1.51)} size={110} color={SKY} style={{ position: "absolute", left: 470, top: 770, zIndex: 4 }}>VS</T>
-      <div style={{ position: "absolute", left: 160, right: 220, top: 1130, display: "flex", justifyContent: "space-between", zIndex: 4 }}>
+      <Head id="DW" at={-6} size={380} style={{ position: "absolute", left: 70, top: 640 }} />
+      <Head id="BS" at={w(4, 1.51)} size={380} style={{ position: "absolute", left: 580, top: 640 }} />
+      <T at={w(4, 1.51)} size={84} color={WHITE} style={{ position: "absolute", left: 465, top: 780, zIndex: 4 }}>VS</T>
+      <div style={{ position: "absolute", left: 185, right: 245, top: 1050, display: "flex", justifyContent: "space-between", zIndex: 4 }}>
         <Logo team="thunder" at={0} size={150} />
         <Logo team="strikers" at={w(4, 1.51)} size={150} />
       </div>
@@ -277,7 +281,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
       <T at={S.battles[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>WHERE THE MATCH IS DECIDED</T>
       <T at={S.battles[0]} size={84} style={{ position: "absolute", left: 60, right: 120, top: 292, textAlign: "center" }}>BIG BATTLES</T>
       <Battle top={450} at={w(97, 39.32)} at2={w(99, 40.2)} a={{ id: "DW", first: "David", last: "Warner", tag: "BAT" }} b={{ id: "HR", first: "Haris", last: "Rauf", tag: "PACE" }} />
-      <Battle top={850} at={w(102, 41.52)} at2={w(104, 42.7)} a={{ id: "BS", first: "Ben", last: "Stokes", tag: "BAT" }} b={{ id: "TB", first: "Trent", last: "Boult", tag: "SWING" }} />
+      <Battle top={850} at={w(102, 41.52)} at2={w(104, 42.7)} swap a={{ id: "TB", first: "Trent", last: "Boult", tag: "SWING" }} b={{ id: "BS", first: "Ben", last: "Stokes", tag: "BAT" }} />
       <Sfx at={w(97, 39.32)} name="impact" />
       <Sfx at={w(99, 40.2)} name="click" />
       <Sfx at={w(102, 41.52)} name="impact" />
@@ -366,10 +370,10 @@ type P = { id: string; first: string; last: string; at: number; tag: string; cap
 /** Team page: big star cutout at the top, three player rows below. */
 const TeamScene: React.FC<{ title: string; tint: string; at: number; sub?: string; star: P; rows: P[]; team: "thunder" | "strikers" }> = ({ title, tint, at, sub, star, rows, team }) => (
   <>
-    <Logo team={team} at={at} size={150} style={{ position: "absolute", left: 80, top: 430 }} />
+    <Logo team={team} at={at} size={150} style={{ position: "absolute", left: 80, top: 495 }} />
     <T at={at} size={34} color={tint} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>{sub ?? "PLAYERS TO WATCH"}</T>
     <T at={at} size={76} style={{ position: "absolute", left: 60, right: 120, top: 292, textAlign: "center" }}>{title}</T>
-    <Cut id={star.id} at={star.at} cx={540} bottom={790} h={400} />
+    <Head id={star.id} at={star.at} size={300} style={{ position: "absolute", left: 390, top: 420 }} />
     <Name first={star.first} last={star.last} at={star.at} size={68} cap={star.cap} tint={tint} style={{ position: "absolute", left: 60, right: 120, top: 780, zIndex: 4 }} />
     <T at={star.at} size={24} weight={800} color={tint} style={{ position: "absolute", left: 60, right: 120, top: 882, textAlign: "center", zIndex: 4 }}>{star.tag}</T>
     {rows.map((r, i) => (
@@ -391,37 +395,36 @@ const Row: React.FC<{ top: number; p: P; tint: string }> = ({ top, p, tint }) =>
 
 const H2H: React.FC = () => {
   const f = useCurrentFrame();
-  const a = w(62, 26.89);
-  const b = w(64, 27.84);
-  const n1 = Math.round(interpolate(f, [a, a + 18], [0, 13], { ...clamp, easing: ease }));
-  const n2 = Math.round(interpolate(f, [b, b + 18], [0, 10], { ...clamp, easing: ease }));
+  const a = w(62, 26.89); // "terah" (Strikers 13)
+  const b = w(64, 27.84); // "Thunder ki das"
+  const nS = Math.round(interpolate(f, [a, a + 18], [0, 13], { ...clamp, easing: ease }));
+  const nT = Math.round(interpolate(f, [b, b + 18], [0, 10], { ...clamp, easing: ease }));
   return (
     <>
-      <T at={S.h2h[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 90, top: 250 }}>HEAD TO HEAD · BBL</T>
-      <T at={S.h2h[0]} size={76} style={{ position: "absolute", left: 90, top: 292 }}>STRIKERS AAGE</T>
-      <div style={{ position: "absolute", left: 90, right: 120, top: 400, display: "flex", justifyContent: "space-between" }}>
-        <Logo team="strikers" at={a} size={110} />
-        <Logo team="thunder" at={b} size={110} />
+      <T at={S.h2h[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>HEAD TO HEAD · BBL</T>
+      <T at={S.h2h[0]} size={76} style={{ position: "absolute", left: 60, right: 120, top: 292, textAlign: "center" }}>STRIKERS AAGE</T>
+      <div style={{ position: "absolute", left: 80, right: 140, top: 420, display: "flex", justifyContent: "space-between" }}>
+        {[
+          { id: "DW", team: "thunder" as const, n: nT, at: b, c: THUNDER, label: "THUNDER WINS", big: false },
+          { id: "MSh", team: "strikers" as const, n: nS, at: a, c: STRIKERS, label: "STRIKERS WINS", big: true },
+        ].map((x) => (
+          <div key={x.id} style={{ width: 400, display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <div style={{ position: "relative" }}>
+              <Head id={x.id} at={x.at} size={260} />
+              <Logo team={x.team} at={x.at} size={96} style={{ position: "absolute", right: -30, bottom: -10 }} />
+            </div>
+            <T at={x.at} size={190} color={x.c} style={{ letterSpacing: -6, marginTop: 20, textAlign: "center" }}>{x.n}</T>
+            <T at={x.at} size={34} weight={800} style={{ textAlign: "center" }}>{x.label}</T>
+          </div>
+        ))}
       </div>
-      <div style={{ position: "absolute", left: 90, right: 120, top: 520, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-        <div>
-          <T at={a} size={230} color={STRIKERS} style={{ letterSpacing: -8 }}>{n1}</T>
-          <T at={a} size={38} weight={800}>STRIKERS WINS</T>
-        </div>
-        <div style={{ textAlign: "right" }}>
-          <T at={b} size={170} color={THUNDER} style={{ letterSpacing: -6 }}>{n2}</T>
-          <T at={b} size={38} weight={800}>THUNDER WINS</T>
-        </div>
-      </div>
-      <div style={{ position: "absolute", left: 90, top: 870, width: 840, display: "flex", flexWrap: "wrap", gap: 12 }}>
+      <div style={{ position: "absolute", left: 120, top: 1090, width: 780, display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
         {Array.from({ length: 25 }).map((_, i) => {
-          const c = i < 13 ? (i < n1 ? STRIKERS : "rgba(255,255,255,0.15)") : i < 23 ? (i - 13 < n2 ? THUNDER : "rgba(255,255,255,0.15)") : "rgba(255,255,255,0.35)";
-          return <div key={i} style={{ width: 52, height: 52, borderRadius: "50%", background: c }} />;
+          const c = i < 10 ? (i < nT ? THUNDER : "rgba(255,255,255,0.15)") : i < 23 ? (i - 10 < nS ? STRIKERS : "rgba(255,255,255,0.15)") : "rgba(255,255,255,0.35)";
+          return <div key={i} style={{ width: 48, height: 48, borderRadius: "50%", background: c }} />;
         })}
       </div>
-      <T at={b + 10} size={26} weight={700} color="rgba(255,255,255,0.75)" style={{ position: "absolute", left: 90, top: 1015 }}>25 matches · 2 no result</T>
-      <Cut id="MSh" at={a} cx={320} bottom={1420} h={340} />
-      <Cut id="DW" at={b} cx={730} bottom={1420} h={340} />
+      <T at={b + 10} size={26} weight={700} color="rgba(255,255,255,0.75)" style={{ position: "absolute", left: 60, right: 120, top: 1250, textAlign: "center" }}>25 matches · 2 no result</T>
     </>
   );
 };
@@ -473,9 +476,9 @@ const Manuka: React.FC = () => {
   );
 };
 
-const Battle: React.FC<{ top: number; at: number; at2: number; a: { id: string; first: string; last: string; tag: string }; b: { id: string; first: string; last: string; tag: string } }> = ({ top, at, at2, a, b }) => (
+const Battle: React.FC<{ top: number; at: number; at2: number; swap?: boolean; a: { id: string; first: string; last: string; tag: string }; b: { id: string; first: string; last: string; tag: string } }> = ({ top, at, at2, swap, a, b }) => (
   <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, width: 900, top, height: 372, borderRadius: 22, background: "rgba(11,42,69,0.55)", border: "2px solid rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 34px", boxSizing: "border-box", opacity: 0.35 + 0.65 * useK(at) }}>
-    {[{ p: a, t: at, c: a.id === "DW" ? THUNDER : STRIKERS }, null, { p: b, t: at2, c: b.id === "TB" ? THUNDER : STRIKERS }].map((x, i) =>
+    {[{ p: a, t: swap ? at2 : at, c: a.id === "DW" || a.id === "TB" ? THUNDER : STRIKERS }, null, { p: b, t: swap ? at : at2, c: b.id === "DW" || b.id === "TB" ? THUNDER : STRIKERS }].map((x, i) =>
       x ? (
         <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 330 }}>
           <Head id={x.p.id} at={x.t} size={190} ring={x.c} />
