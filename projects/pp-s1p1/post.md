@@ -1,6 +1,6 @@
 # Post: pp-s1p1
 
-Post: tonight 8:00 PM IST. Cover: frame at ~3 s ("DO DOST. SAME SALARY.").
+Post: 15 Dec, 8:00 PM IST. Cover: out/pp-s1p1/cover.png (upload under "Edit cover" → "Add from camera roll").
 
 ## Caption
 Do dost. Same salary. Same office. 👀
@@ -20,3 +20,6 @@ Money, but make it a story. 📖
 
 ## Hashtags
 #paisaplot #moneystories #personalfinanceindia #firstsalary #salary #emergencyfund #investing #moneytips #financeinhindi #hinglish #reelsindia #genz #moneymindset #savingmoney #series
+
+## Keywords
+first salary, pehli salary, emergency fund, pay yourself first, salary management, saving money, investing for beginners, EMI trap, phone on EMI, personal finance India, money mistakes, money story, finance in Hindi, Hinglish finance
