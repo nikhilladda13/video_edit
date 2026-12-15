@@ -1,3 +1,4 @@
+import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
 import React from "react";
 import { Composition, Folder } from "remotion";
 import { FPS, HEIGHT, WIDTH } from "./layout";
@@ -56,6 +57,11 @@ export const Root: React.FC = () => (
       {LOGO_TYPE.map(([id, C]) => (
         <Composition key={id} id={`ppv3-${id}`} component={C} width={1080} height={1080} fps={1} durationInFrames={1} defaultProps={{}} />
       ))}
+    </Folder>
+    <Folder name="PaisaPlot-StyleFrames">
+      <Composition id="ppsf-a-midnight" component={SFMidnight} width={1080} height={1920} fps={30} durationInFrames={1} />
+      <Composition id="ppsf-b-paper" component={SFPaper} width={1080} height={1920} fps={30} durationInFrames={1} />
+      <Composition id="ppsf-c-forest" component={SFForest} width={1080} height={1920} fps={30} durationInFrames={1} />
     </Folder>
     <Folder name="Dev">
       <Composition id="StylePreview" component={StylePreview} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={STYLE_PREVIEW_FRAMES} defaultProps={{}} />
