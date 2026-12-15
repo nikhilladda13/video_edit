@@ -1,6 +1,6 @@
 # Post: pp-s1p1
 
-Post: 15 Dec, 8:00 PM IST. Cover: out/pp-s1p1/cover.png (upload under "Edit cover" → "Add from camera roll").
+Post: 15 Dec, 8:00 PM IST. Cover: out/pp-s1p1/cover-lime.png (lime, matches the pinned post; dark backup: cover.png) (upload under "Edit cover" → "Add from camera roll").
 
 ## Caption
 Do dost. Same salary. Same office. 👀
