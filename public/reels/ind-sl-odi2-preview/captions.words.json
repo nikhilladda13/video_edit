@@ -1,0 +1,842 @@
+[
+  {
+    "word": "Ek",
+    "start": 0.21,
+    "end": 0.29
+  },
+  {
+    "word": "taraf",
+    "start": 0.31,
+    "end": 0.53
+  },
+  {
+    "word": "series",
+    "start": 0.55,
+    "end": 0.85
+  },
+  {
+    "word": "jeetne",
+    "start": 0.87,
+    "end": 1.21
+  },
+  {
+    "word": "ka",
+    "start": 1.25,
+    "end": 1.37
+  },
+  {
+    "word": "mauka,",
+    "start": 1.41,
+    "end": 1.96
+  },
+  {
+    "word": "doosri",
+    "start": 2.0,
+    "end": 2.28
+  },
+  {
+    "word": "taraf",
+    "start": 2.36,
+    "end": 2.76
+  },
+  {
+    "word": "comeback",
+    "start": 2.813,
+    "end": 3.16
+  },
+  {
+    "word": "ki",
+    "start": 3.2,
+    "end": 3.32
+  },
+  {
+    "word": "jung!",
+    "start": 3.36,
+    "end": 3.75
+  },
+  {
+    "word": "India",
+    "start": 3.85,
+    "end": 4.018
+  },
+  {
+    "word": "aur",
+    "start": 4.045,
+    "end": 4.125
+  },
+  {
+    "word": "Sri",
+    "start": 4.138,
+    "end": 4.303
+  },
+  {
+    "word": "Lanka",
+    "start": 4.303,
+    "end": 4.578
+  },
+  {
+    "word": "ke",
+    "start": 4.618,
+    "end": 4.698
+  },
+  {
+    "word": "beech",
+    "start": 4.718,
+    "end": 4.898
+  },
+  {
+    "word": "doosra",
+    "start": 4.978,
+    "end": 5.17
+  },
+  {
+    "word": "ODI,",
+    "start": 5.17,
+    "end": 5.298
+  },
+  {
+    "word": "Bengaluru",
+    "start": 5.351,
+    "end": 6.258
+  },
+  {
+    "word": "mein!",
+    "start": 6.298,
+    "end": 6.62
+  },
+  {
+    "word": "Sri",
+    "start": 6.658,
+    "end": 6.853
+  },
+  {
+    "word": "Lanka",
+    "start": 6.853,
+    "end": 7.178
+  },
+  {
+    "word": "ek",
+    "start": 7.285,
+    "end": 7.463
+  },
+  {
+    "word": "zero",
+    "start": 7.463,
+    "end": 7.818
+  },
+  {
+    "word": "se",
+    "start": 7.858,
+    "end": 8.018
+  },
+  {
+    "word": "aage.",
+    "start": 8.058,
+    "end": 8.298
+  },
+  {
+    "word": "India",
+    "start": 8.378,
+    "end": 8.618
+  },
+  {
+    "word": "ki",
+    "start": 8.638,
+    "end": 8.738
+  },
+  {
+    "word": "taraf",
+    "start": 8.798,
+    "end": 9.058
+  },
+  {
+    "word": "se",
+    "start": 9.098,
+    "end": 9.218
+  },
+  {
+    "word": "Rohit,",
+    "start": 9.298,
+    "end": 9.698
+  },
+  {
+    "word": "Virat",
+    "start": 9.738,
+    "end": 10.098
+  },
+  {
+    "word": "aur",
+    "start": 10.125,
+    "end": 10.205
+  },
+  {
+    "word": "Bumrah",
+    "start": 10.258,
+    "end": 10.578
+  },
+  {
+    "word": "par",
+    "start": 10.631,
+    "end": 10.738
+  },
+  {
+    "word": "nazar",
+    "start": 10.778,
+    "end": 10.978
+  },
+  {
+    "word": "hogi,",
+    "start": 11.018,
+    "end": 11.598
+  },
+  {
+    "word": "jabki",
+    "start": 11.658,
+    "end": 11.918
+  },
+  {
+    "word": "Sri",
+    "start": 11.958,
+    "end": 12.093
+  },
+  {
+    "word": "Lanka",
+    "start": 12.093,
+    "end": 12.318
+  },
+  {
+    "word": "ke",
+    "start": 12.398,
+    "end": 12.518
+  },
+  {
+    "word": "liye",
+    "start": 12.518,
+    "end": 12.538
+  },
+  {
+    "word": "Kusal",
+    "start": 12.538,
+    "end": 13.168
+  },
+  {
+    "word": "Mendis,",
+    "start": 13.208,
+    "end": 13.728
+  },
+  {
+    "word": "Nissanka",
+    "start": 13.768,
+    "end": 14.288
+  },
+  {
+    "word": "aur",
+    "start": 14.448,
+    "end": 14.728
+  },
+  {
+    "word": "Hasaranga",
+    "start": 14.808,
+    "end": 15.368
+  },
+  {
+    "word": "game",
+    "start": 15.488,
+    "end": 15.768
+  },
+  {
+    "word": "changers",
+    "start": 15.848,
+    "end": 16.168
+  },
+  {
+    "word": "ho",
+    "start": 16.208,
+    "end": 16.408
+  },
+  {
+    "word": "sakte",
+    "start": 16.448,
+    "end": 16.608
+  },
+  {
+    "word": "hain!",
+    "start": 16.628,
+    "end": 16.808
+  },
+  {
+    "word": "Head",
+    "start": 16.808,
+    "end": 17.046
+  },
+  {
+    "word": "to",
+    "start": 17.046,
+    "end": 17.188
+  },
+  {
+    "word": "head",
+    "start": 17.188,
+    "end": 17.426
+  },
+  {
+    "word": "mein",
+    "start": 17.426,
+    "end": 17.626
+  },
+  {
+    "word": "India",
+    "start": 17.706,
+    "end": 17.946
+  },
+  {
+    "word": "ka",
+    "start": 17.986,
+    "end": 18.105
+  },
+  {
+    "word": "dominance",
+    "start": 18.106,
+    "end": 18.506
+  },
+  {
+    "word": "raha",
+    "start": 18.559,
+    "end": 18.746
+  },
+  {
+    "word": "hai,",
+    "start": 18.786,
+    "end": 19.306
+  },
+  {
+    "word": "lekin",
+    "start": 19.379,
+    "end": 19.546
+  },
+  {
+    "word": "current",
+    "start": 19.626,
+    "end": 19.866
+  },
+  {
+    "word": "series",
+    "start": 19.906,
+    "end": 20.226
+  },
+  {
+    "word": "mein",
+    "start": 20.246,
+    "end": 20.346
+  },
+  {
+    "word": "Sri",
+    "start": 20.386,
+    "end": 20.581
+  },
+  {
+    "word": "Lanka",
+    "start": 20.581,
+    "end": 20.906
+  },
+  {
+    "word": "ne",
+    "start": 20.946,
+    "end": 21.146
+  },
+  {
+    "word": "pehla",
+    "start": 21.206,
+    "end": 21.466
+  },
+  {
+    "word": "punch",
+    "start": 21.506,
+    "end": 21.706
+  },
+  {
+    "word": "maara",
+    "start": 21.746,
+    "end": 21.946
+  },
+  {
+    "word": "hai!",
+    "start": 21.986,
+    "end": 22.556
+  },
+  {
+    "word": "Chinnaswamy",
+    "start": 22.696,
+    "end": 23.184
+  },
+  {
+    "word": "mein",
+    "start": 23.224,
+    "end": 23.344
+  },
+  {
+    "word": "chhoti",
+    "start": 23.424,
+    "end": 23.664
+  },
+  {
+    "word": "boundaries,",
+    "start": 23.704,
+    "end": 24.416
+  },
+  {
+    "word": "true",
+    "start": 24.444,
+    "end": 24.644
+  },
+  {
+    "word": "bounce,",
+    "start": 24.684,
+    "end": 25.204
+  },
+  {
+    "word": "aur",
+    "start": 25.236,
+    "end": 25.316
+  },
+  {
+    "word": "shaam",
+    "start": 25.394,
+    "end": 25.714
+  },
+  {
+    "word": "ki",
+    "start": 25.754,
+    "end": 25.874
+  },
+  {
+    "word": "dew.",
+    "start": 25.874,
+    "end": 26.23
+  },
+  {
+    "word": "Pitch",
+    "start": 26.344,
+    "end": 26.524
+  },
+  {
+    "word": "batting",
+    "start": 26.564,
+    "end": 26.844
+  },
+  {
+    "word": "friendly",
+    "start": 26.844,
+    "end": 27.164
+  },
+  {
+    "word": "hai,",
+    "start": 27.204,
+    "end": 27.404
+  },
+  {
+    "word": "aur",
+    "start": 27.457,
+    "end": 27.564
+  },
+  {
+    "word": "three",
+    "start": 27.644,
+    "end": 27.804
+  },
+  {
+    "word": "hundred",
+    "start": 27.844,
+    "end": 28.124
+  },
+  {
+    "word": "plus",
+    "start": 28.164,
+    "end": 28.285
+  },
+  {
+    "word": "ka",
+    "start": 28.364,
+    "end": 28.524
+  },
+  {
+    "word": "chance",
+    "start": 28.564,
+    "end": 28.844
+  },
+  {
+    "word": "strong",
+    "start": 28.924,
+    "end": 29.324
+  },
+  {
+    "word": "hai!",
+    "start": 29.404,
+    "end": 29.564
+  },
+  {
+    "word": "Rohit",
+    "start": 29.704,
+    "end": 29.96
+  },
+  {
+    "word": "versus",
+    "start": 29.987,
+    "end": 30.28
+  },
+  {
+    "word": "Chameera,",
+    "start": 30.36,
+    "end": 30.984
+  },
+  {
+    "word": "Kohli",
+    "start": 30.984,
+    "end": 31.26
+  },
+  {
+    "word": "versus",
+    "start": 31.313,
+    "end": 31.58
+  },
+  {
+    "word": "Hasaranga,",
+    "start": 31.66,
+    "end": 32.344
+  },
+  {
+    "word": "aur",
+    "start": 32.344,
+    "end": 32.45
+  },
+  {
+    "word": "Kusal",
+    "start": 32.49,
+    "end": 32.77
+  },
+  {
+    "word": "Mendis",
+    "start": 32.81,
+    "end": 33.17
+  },
+  {
+    "word": "versus",
+    "start": 33.223,
+    "end": 33.57
+  },
+  {
+    "word": "Bumrah!",
+    "start": 33.73,
+    "end": 34.21
+  },
+  {
+    "word": "In",
+    "start": 34.334,
+    "end": 34.683
+  },
+  {
+    "word": "battles",
+    "start": 34.763,
+    "end": 35.163
+  },
+  {
+    "word": "par",
+    "start": 35.216,
+    "end": 35.323
+  },
+  {
+    "word": "match",
+    "start": 35.403,
+    "end": 35.643
+  },
+  {
+    "word": "ka",
+    "start": 35.683,
+    "end": 35.803
+  },
+  {
+    "word": "result",
+    "start": 35.843,
+    "end": 36.203
+  },
+  {
+    "word": "depend",
+    "start": 36.243,
+    "end": 36.524
+  },
+  {
+    "word": "kar",
+    "start": 36.576,
+    "end": 36.683
+  },
+  {
+    "word": "sakta",
+    "start": 36.763,
+    "end": 37.043
+  },
+  {
+    "word": "hai.",
+    "start": 37.063,
+    "end": 37.163
+  },
+  {
+    "word": "India",
+    "start": 37.303,
+    "end": 37.471
+  },
+  {
+    "word": "ke",
+    "start": 37.551,
+    "end": 37.711
+  },
+  {
+    "word": "paas",
+    "start": 37.751,
+    "end": 37.951
+  },
+  {
+    "word": "experience",
+    "start": 37.978,
+    "end": 38.671
+  },
+  {
+    "word": "aur",
+    "start": 38.778,
+    "end": 38.971
+  },
+  {
+    "word": "Bumrah",
+    "start": 39.011,
+    "end": 39.291
+  },
+  {
+    "word": "ki",
+    "start": 39.331,
+    "end": 39.451
+  },
+  {
+    "word": "firepower",
+    "start": 39.471,
+    "end": 40.011
+  },
+  {
+    "word": "hai,",
+    "start": 40.051,
+    "end": 40.481
+  },
+  {
+    "word": "jabki",
+    "start": 40.541,
+    "end": 40.801
+  },
+  {
+    "word": "Sri",
+    "start": 40.821,
+    "end": 41.084
+  },
+  {
+    "word": "Lanka",
+    "start": 41.084,
+    "end": 41.521
+  },
+  {
+    "word": "confidence",
+    "start": 41.641,
+    "end": 42.241
+  },
+  {
+    "word": "ke",
+    "start": 42.281,
+    "end": 42.361
+  },
+  {
+    "word": "saath",
+    "start": 42.381,
+    "end": 42.561
+  },
+  {
+    "word": "utregi.",
+    "start": 42.588,
+    "end": 43.131
+  },
+  {
+    "word": "Humari",
+    "start": 43.271,
+    "end": 43.452
+  },
+  {
+    "word": "prediction",
+    "start": 43.492,
+    "end": 43.932
+  },
+  {
+    "word": "mein",
+    "start": 43.972,
+    "end": 44.092
+  },
+  {
+    "word": "India",
+    "start": 44.172,
+    "end": 44.492
+  },
+  {
+    "word": "ko",
+    "start": 44.532,
+    "end": 44.652
+  },
+  {
+    "word": "slight",
+    "start": 44.692,
+    "end": 45.212
+  },
+  {
+    "word": "edge",
+    "start": 45.212,
+    "end": 45.532
+  },
+  {
+    "word": "hai!",
+    "start": 45.532,
+    "end": 45.852
+  },
+  {
+    "word": "Lekin",
+    "start": 45.952,
+    "end": 46.202
+  },
+  {
+    "word": "kya",
+    "start": 46.242,
+    "end": 46.442
+  },
+  {
+    "word": "Sri",
+    "start": 46.482,
+    "end": 46.677
+  },
+  {
+    "word": "Lanka",
+    "start": 46.677,
+    "end": 47.002
+  },
+  {
+    "word": "Bengaluru",
+    "start": 47.042,
+    "end": 47.442
+  },
+  {
+    "word": "mein",
+    "start": 47.462,
+    "end": 47.562
+  },
+  {
+    "word": "hi",
+    "start": 47.602,
+    "end": 47.722
+  },
+  {
+    "word": "series",
+    "start": 47.882,
+    "end": 48.352
+  },
+  {
+    "word": "seal",
+    "start": 48.392,
+    "end": 48.512
+  },
+  {
+    "word": "kar",
+    "start": 48.565,
+    "end": 48.672
+  },
+  {
+    "word": "payegi?",
+    "start": 48.752,
+    "end": 49.232
+  },
+  {
+    "word": "Comment",
+    "start": 49.372,
+    "end": 49.479
+  },
+  {
+    "word": "karke",
+    "start": 49.519,
+    "end": 49.719
+  },
+  {
+    "word": "batao,",
+    "start": 49.772,
+    "end": 50.199
+  },
+  {
+    "word": "aapke",
+    "start": 50.279,
+    "end": 50.599
+  },
+  {
+    "word": "according",
+    "start": 50.626,
+    "end": 50.919
+  },
+  {
+    "word": "winner",
+    "start": 50.959,
+    "end": 51.159
+  },
+  {
+    "word": "kaun?",
+    "start": 51.239,
+    "end": 51.559
+  },
+  {
+    "word": "Aur",
+    "start": 51.719,
+    "end": 51.799
+  },
+  {
+    "word": "aise",
+    "start": 51.812,
+    "end": 52.012
+  },
+  {
+    "word": "hi",
+    "start": 52.032,
+    "end": 52.132
+  },
+  {
+    "word": "breakdowns",
+    "start": 52.152,
+    "end": 52.532
+  },
+  {
+    "word": "ke",
+    "start": 52.572,
+    "end": 52.692
+  },
+  {
+    "word": "liye,",
+    "start": 52.692,
+    "end": 53.0
+  },
+  {
+    "word": "follow",
+    "start": 53.092,
+    "end": 53.372
+  },
+  {
+    "word": "karo",
+    "start": 53.425,
+    "end": 53.692
+  },
+  {
+    "word": "Odds",
+    "start": 53.852,
+    "end": 54.172
+  },
+  {
+    "word": "Decoded!",
+    "start": 54.212,
+    "end": 54.812
+  }
+]
