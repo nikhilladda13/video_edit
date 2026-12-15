@@ -1,0 +1,12 @@
+# IND vs SL 2nd ODI: full preview (user's 7-section plan) with a probable-XI section, reference-reel visual style. eleven_v3 + emotion tags.
+hook after=0.06    | [excited] एक तरफ़ सीरीज़ जीतने का मौका, दूसरी तरफ़ कमबैक की जंग! || Ek taraf series jeetne ka mauka, doosri taraf comeback ki jung!
+normal after=0.08  | [energetic] दूसरा वनडे, बेंगलुरु में। श्रीलंका एक-ज़ीरो से आगे। || Doosra ODI, Bengaluru mein. Sri Lanka ek zero se aage.
+normal after=0.08  | इंडिया की तरफ़ से रोहित, विराट और बुमराह पर नज़र होगी, जबकि श्रीलंका के लिए कुसल मेंडिस, निसंका और हसरंगा गेम चेंजर्स हो सकते हैं! || India ki taraf se Rohit, Virat aur Bumrah par nazar hogi, jabki Sri Lanka ke liye Kusal Mendis, Nissanka aur Hasaranga game changers ho sakte hain!
+punch after=0.1    | [confident] हेड-टू-हेड में इंडिया का डॉमिनेंस रहा है... [dramatic] लेकिन इस सीरीज़ में श्रीलंका ने पहला पंच मारा है! || Head to head mein India ka dominance raha hai, lekin is series mein Sri Lanka ne pehla punch maara hai!
+normal after=0.08  | [analytical] चिन्नास्वामी में छोटी बाउंड्रीज़, ट्रू बाउंस, और शाम की ड्यू। थ्री हंड्रेड प्लस का चांस स्ट्रॉन्ग है! || Chinnaswamy mein chhoti boundaries, true bounce, aur shaam ki dew. Three hundred plus ka chance strong hai!
+normal after=0.06  | [curious] और इंडिया का प्लेइंग इलेवन? [serious] रिपोर्ट्स के मुताबिक़, किशन की फ़िटनेस पे सवाल है, और अर्शदीप की जगह सिराज आ सकते हैं। || Aur India ka playing eleven? Reports ke mutabik, Kishan ki fitness pe sawaal hai, aur Arshdeep ki jagah Siraj aa sakte hain.
+fast after=0.06    | ओपनर्स रोहित और कैप्टन गिल, तीन पे कोहली, फिर अय्यर और राहुल। नीतीश, जडेजा, कुलदीप, बराड़, सिराज, और बुमराह। || Openers Rohit aur captain Gill, teen pe Kohli, phir Iyer aur Rahul. Nitish, Jadeja, Kuldeep, Brar, Siraj, aur Bumrah.
+fast after=0.08    | [excited] और बड़े बैटल्स: रोहित वर्सेस चमीरा, कोहली वर्सेस हसरंगा, और कुसल मेंडिस वर्सेस बुमराह! || Aur bade battles: Rohit versus Chameera, Kohli versus Hasaranga, aur Kusal Mendis versus Bumrah!
+punch after=0.1    | [confident] हमारी प्रेडिक्शन में इंडिया को स्लाइट एज है! || Humari prediction mein India ko slight edge hai!
+cliff after=0.08   | [curious] लेकिन क्या श्रीलंका बेंगलुरु में ही सीरीज़ सील कर पाएगी? || Lekin kya Sri Lanka Bengaluru mein hi series seal kar payegi?
+normal after=0.1   | [friendly] अपना विनर और प्लेइंग इलेवन कमेंट करो! [energetic] और फ़ॉलो करो ऑड्स डिकोडेड! || Apna winner aur playing eleven comment karo! Aur follow karo Odds Decoded!

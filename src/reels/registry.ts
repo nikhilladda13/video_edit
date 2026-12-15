@@ -14,6 +14,7 @@ import * as r_pp_ep01 from "./pp-ep01/Reel";
 import * as r_pp_s1p1 from "./pp-s1p1/Reel";
 import * as r_pp_s1p2 from "./pp-s1p2/Reel";
 import * as r_ind_sl_odi2_preview from "./ind-sl-odi2-preview/Reel";
+import * as r_ind_sl_odi2_full from "./ind-sl-odi2-full/Reel";
 // <new-reel-imports>
 
 export type ReelEntry = {
@@ -46,6 +47,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-s1p1", Component: r_pp_s1p1.Reel, durationInFrames: r_pp_s1p1.durationInFrames },
   { id: "pp-s1p2", Component: r_pp_s1p2.Reel, durationInFrames: r_pp_s1p2.durationInFrames },
   { id: "ind-sl-odi2-preview", Component: r_ind_sl_odi2_preview.Reel, durationInFrames: r_ind_sl_odi2_preview.durationInFrames },
+  { id: "ind-sl-odi2-full", Component: r_ind_sl_odi2_full.Reel, durationInFrames: r_ind_sl_odi2_full.durationInFrames },
   // <new-reel-entries>
 ];
 
