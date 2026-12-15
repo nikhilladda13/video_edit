@@ -57,6 +57,55 @@ def parse(path):
     return rows
 
 
+def squeeze(clip, words, max_gap, floor_db=-34.0):
+    """Shorten every silent stretch inside a clip (by audio level) to max_gap seconds; shift word times to match."""
+    import array
+    smp = array.array("h"); smp.frombytes(clip)
+    hop = int(SR * 0.01)
+    n = len(smp) // hop
+    if n == 0:
+        return clip, words
+    lv = []
+    for k in range(n):
+        seg = smp[k * hop:(k + 1) * hop]
+        lv.append(max(abs(v) for v in seg))
+    peak = max(lv) or 1
+    import math
+    quiet = [20 * math.log10((v or 1) / peak) < floor_db for v in lv]
+    cuts = []  # (start_s, end_s) removed
+    k = 0
+    while k < n:
+        if quiet[k]:
+            j = k
+            while j < n and quiet[j]:
+                j += 1
+            dur = (j - k) * 0.01
+            if k == 0 and dur > 0.04:
+                cuts.append((0.0, j * 0.01 - 0.03))          # leading silence
+            elif j == n and dur > 0.06:
+                cuts.append((k * 0.01 + 0.05, n * 0.01))     # trailing silence
+            elif dur > max_gap and k > 0:
+                keep = max_gap / 2
+                cuts.append((k * 0.01 + keep, j * 0.01 - keep))
+            k = j
+        else:
+            k += 1
+    if not cuts:
+        return clip, words
+    out = bytearray(); cur = 0
+    for a0, a1 in cuts:
+        out += clip[int(cur * SR) * 2:int(a0 * SR) * 2]; cur = a1
+    if cur < len(clip) / 2 / SR:
+        out += clip[int(cur * SR) * 2:]
+    def mv(t):
+        sh = 0.0
+        for a0, a1 in cuts:
+            if t >= a1: sh += a1 - a0
+            elif t > a0: sh += t - a0
+        return t - sh
+    return bytes(out), [{"word": w["word"], "start": mv(w["start"]), "end": mv(w["end"])} for w in words]
+
+
 async def speak(text, voice, rate, pitch, vol, mp3):
     import edge_tts
     for attempt in range(4):
@@ -124,6 +173,7 @@ def main():
             local.append({"word": w["word"], "start": w["start"] - a0 - shift, "end": w["end"] - a0 - shift})
         segs.append((cur, a1))
         clip = b"".join(audio[int(x * SR) * 2: int(y * SR) * 2] for x, y in segs)
+        clip, local = squeeze(clip, local, a.max_gap)
         base = len(pcm) / 2 / SR
         for w in local:
             words.append({"word": w["word"], "start": round(base + w["start"], 3), "end": round(base + w["end"], 3)})

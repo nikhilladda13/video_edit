@@ -1,0 +1,18 @@
+# EP 01 v3: continuous, energetic delivery (references: ~90% speech, almost no silence).
+hook pitch=+12Hz after=0.08     | रात के ग्यारह सैंतालीस। रोहन के अकाउंट में सिर्फ़ आठ सौ रुपये। || Raat ke gyaarah saintaalis. Rohan ke account mein sirf aath sau rupaye.
+punch pitch=-2Hz after=0.08     | और तभी... एक मैसेज आया। || Aur tabhi... ek message aaya.
+soft pitch=-6Hz after=0.12      | जिसने अगले तीन महीने बर्बाद कर दिए। || Jisne agle teen mahine barbaad kar diye.
+fast pitch=+8Hz after=0.08      | पर ये शुरू कहाँ से हुआ? पाँच दिन पीछे चलते हैं। || Par ye shuru kahan se hua? Paanch din peeche chalte hain.
+hook pitch=+14Hz after=0.08     | पहली सैलरी। बत्तीस हज़ार! || Pehli salary. Battees hazaar!
+fast after=0.04                 | किराया, ग्यारह हज़ार। || Kiraya, gyaarah hazaar.
+fast pitch=+2Hz after=0.04      | घर भेजे, आठ हज़ार। || Ghar bheje, aath hazaar.
+fast pitch=+4Hz after=0.04      | फ़ोन की ईएमआई, साढ़े चार हज़ार। || Phone ki EMI, saadhe chaar hazaar.
+fast pitch=+6Hz after=0.08      | पार्टी और स्विगी, सात हज़ार सात सौ। || Party aur Swiggy, saat hazaar saat sau.
+punch pitch=+6Hz after=0.05     | पाँच दिन। बत्तीस हज़ार। || Paanch din. Battees hazaar.
+beat 0.28
+punch rate=-4% pitch=-10Hz vol=+15% after=0.12 | ख़त्म। || Khatam.
+normal pitch=+4Hz after=0.05    | और फिर वो मैसेज। || Aur phir woh message.
+hook pitch=+10Hz after=0.05     | बधाई हो रोहन! दो लाख का लोन, बस एक क्लिक दूर। || Badhaai ho Rohan! Do lakh ka loan, bas ek click door.
+punch pitch=-6Hz after=0.12     | रोहन ने क्लिक कर दिया। || Rohan ne click kar diya.
+normal pitch=+8Hz after=0.06    | आप रोहन होते, तो क्या करते? कमेंट में बताओ। || Aap Rohan hote, toh kya karte? Comment mein batao.
+cliff pitch=-6Hz after=0.1      | कल, एपिसोड दो। असली कहानी अब शुरू होगी। || Kal, episode do. Asli kahani ab shuru hogi.
