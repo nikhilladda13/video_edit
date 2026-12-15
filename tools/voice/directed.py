@@ -17,7 +17,7 @@ Providers: --provider edge (free, default) or --provider elevenlabs (paid Starte
 --voice is the ElevenLabs voice ID, delivery per style comes from elevenlabs_tts.STYLE_SETTINGS;
 rate=/pitch=/vol= only apply to Edge, speed=0.7-1.2 overrides ElevenLabs speed for a line).
 """
-import argparse, asyncio, json, os, subprocess, sys, tempfile
+import argparse, re, asyncio, json, os, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -205,7 +205,7 @@ def main():
             words.append({"word": w["word"], "start": round(base + w["start"], 3), "end": round(base + w["end"], 3)})
         pcm += clip
         pcm += bytes(int(val["after"] * SR) * 2)
-        texts.append(val["text"])
+        texts.append(re.sub(r"\[[^\]]*\]\s*", "", val["text"]))
         caps.append(val["cap"])
         print(f"  {val['style']:6} {val['rate']:>5} {val['pitch']:>5} | {val['text']}")
     pcm += bytes(int(0.5 * SR) * 2)

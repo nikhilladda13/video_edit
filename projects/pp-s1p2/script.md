@@ -1,6 +1,6 @@
 # Paisa Plot · Series 1 "Do Dost, Same Salary" · Part 2 of 3
 
-Approved by the user. Voice: ElevenLabs FZkK3TvQ0pjyDmT8fzIW. Spoken lines: `direction.txt`.
+Approved by the user. Voice: ElevenLabs FZkK3TvQ0pjyDmT8fzIW on eleven_v3 with emotion tags (re-voiced after "voice isnt carrying emotions"). Spoken lines: `direction.txt`.
 
 Story fiction; amounts (₹25,000 course, ₹32k -> ₹55k switch, Aman ₹40k after 3 years) are story details, not statistics. The lesson is an opinion. No course, platform or company named.
 

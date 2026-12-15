@@ -3,7 +3,7 @@
 The key is read from ELEVENLABS_API_KEY (environment, or the project's .env, loaded here).
 It is never written to files or printed. Word timings come from the /with-timestamps endpoint.
 """
-import base64, json, os, time, urllib.error, urllib.request
+import base64, json, os, re, time, urllib.error, urllib.request
 from pathlib import Path
 
 API = "https://api.elevenlabs.io/v1"
@@ -18,6 +18,12 @@ STYLE_SETTINGS = {
     "soft":   {"stability": 0.60, "similarity_boost": 0.8, "style": 0.25, "speed": 0.95},
     "cliff":  {"stability": 0.55, "similarity_boost": 0.8, "style": 0.40, "speed": 0.93},
 }
+
+
+# eleven_v3 (most expressive) takes emotion tags in the text, e.g. "[excited]", "[whispers]", "[sighs]".
+# Its stability must be 0.0 (creative), 0.5 (natural) or 1.0 (robust).
+V3_STABILITY = {"hook": 0.0, "punch": 0.0, "cliff": 0.0, "fast": 0.5, "normal": 0.5, "soft": 0.5}
+TAG = re.compile(r"^\[[^\]]*\]$")
 
 
 def load_env(root: Path):
@@ -45,10 +51,14 @@ def speak(text, voice_id, style="normal", model=None, speed=None, previous_text=
     settings = dict(STYLE_SETTINGS.get(style, STYLE_SETTINGS["normal"]))
     if speed is not None:
         settings["speed"] = max(0.7, min(1.2, speed))
-    body = {"text": text, "model_id": model or os.environ.get("ELEVENLABS_MODEL", DEFAULT_MODEL), "voice_settings": settings}
-    if previous_text:
+    model = model or os.environ.get("ELEVENLABS_MODEL", DEFAULT_MODEL)
+    v3 = model.startswith("eleven_v3")
+    if v3:
+        settings = {"stability": V3_STABILITY.get(style, 0.5), "similarity_boost": 0.8, "speed": settings["speed"]}
+    body = {"text": text, "model_id": model, "voice_settings": settings}
+    if previous_text and not v3:
         body["previous_text"] = previous_text
-    if next_text:
+    if next_text and not v3:
         body["next_text"] = next_text
     req = urllib.request.Request(
         f"{API}/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128",
@@ -71,8 +81,14 @@ def speak(text, voice_id, style="normal", model=None, speed=None, previous_text=
     audio = base64.b64decode(d["audio_base64"])
     al = d.get("alignment") or d.get("normalized_alignment") or {}
     chars, st, en = al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", [])
-    words, cur, s0, e0 = [], "", None, None
+    words, cur, s0, e0, depth = [], "", None, None, 0
     for c, a, b in zip(chars, st, en):
+        if c == "[":
+            depth += 1
+        if depth:  # inside an emotion tag such as "[dramatic pause]": not spoken
+            if c == "]":
+                depth -= 1
+            continue
         if c.isspace():
             if cur:
                 words.append({"word": cur, "start": s0, "end": e0})
@@ -84,4 +100,5 @@ def speak(text, voice_id, style="normal", model=None, speed=None, previous_text=
         e0 = b
     if cur:
         words.append({"word": cur, "start": s0, "end": e0})
+    words = [x for x in words if not TAG.match(x["word"])]  # emotion tags are not spoken
     return audio, words
