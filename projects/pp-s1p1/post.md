@@ -13,8 +13,10 @@ Ab sach sach batana 👇
 Pehli salary pe phone lena galat hai? Ya life enjoy karna bhi zaroori hai?
 Comment mein apna side likho. Rahul ka secret: Part 2, kal 8 PM. 🎬
 
-❤️ Like karo agar aap bhi kabhi Rahul the.
-➕ Follow @the.paisa.plot, warna Rahul ka secret miss ho jaayega. Money, but make it a story.
+Part 2 jaldi chahiye? 👀
+❤️ Reel ko like karo + 🔔 page ko follow karo, warna Rahul ka secret miss ho jaayega.
+
+Money, but make it a story. 📖
 
 ## Hashtags
 #paisaplot #moneystories #personalfinanceindia #firstsalary #salary #emergencyfund #investing #moneytips #financeinhindi #hinglish #reelsindia #genz #moneymindset #savingmoney #series

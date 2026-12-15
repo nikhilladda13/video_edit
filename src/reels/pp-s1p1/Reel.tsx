@@ -3,7 +3,7 @@
 // Decision 1 (first salary) -> Decision 2 (salary day) -> Decision 3 = "?" and Rahul overtakes ->
 // debate question (phone on first salary: wrong, or enjoying life matters?) -> Part 2 card.
 import React from "react";
-import { AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { paisaPlot } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
 import { Sfx, Shake } from "../../motion";
@@ -30,7 +30,7 @@ const S = {
   end: [Math.round((words[words.length - 1].end + 0.25) * 30), END],
 } as const;
 const CH = 6;
-const KEYS = /^(Aman|Rahul|salary|battees|hazaar|decision|emergency|fund|phone|EMI|paanch|investment|zero|teen|secret|galat|zaroori|comment|side|palat|Part|like|follow|miss)/i;
+const KEYS = /^(Aman|Rahul|salary|battees|hazaar|decision|emergency|fund|phone|EMI|paanch|investment|zero|teen|secret|galat|zaroori|comment|side|palat|Part|like|follow|miss|jaldi)/i;
 
 const Frame: React.FC<{ s: keyof typeof S; surface: Surface; ch: number; label: string; wipeFrom?: Surface }> = ({ s, surface, ch, label, wipeFrom }) => (
   <PlotFrame surface={surface} chapter={ch} chapters={CH} label={label} from={S[s][0]} total={S[s][1] - S[s][0]} wipeFrom={wipeFrom} />
@@ -113,6 +113,25 @@ const Step: React.FC<{ at: number; text: string; tone: "ink" | "lime" | "alert" 
 const Arrow: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
   return <span style={{ fontFamily: DISPLAY, fontSize: 46, opacity: interpolate(f, [at, at + 4], [0, 1], clamp), margin: "0 10px" }}>→</span>;
+};
+
+/** One of the two matching CTA cards (iOS emoji, big word, small line, state chip). */
+const Ask: React.FC<{ at: number; on: number; left: number; emoji: string; word: string; sub: string; done: string }> = ({ at, on, left, emoji, word, sub, done }) => {
+  const f = useCurrentFrame();
+  const lit = f >= on;
+  const k = interpolate(f, [on, on + 6, on + 14], [0, 1, 0], clamp);
+  return (
+    <Card at={at} surface="ink" top={700} left={left} width={420} dark>
+      <div style={{ padding: "30px 26px 30px", display: "flex", flexDirection: "column", alignItems: "center", minHeight: 330 }}>
+        <Img src={staticFile(`emoji/${emoji}.png`)} style={{ width: 120, height: 120, filter: lit ? "none" : "grayscale(1) opacity(0.45)", transform: `scale(${1 + 0.1 * k})` }} />
+        <div style={{ fontFamily: DISPLAY, fontSize: 80, lineHeight: 1, marginTop: 18, textTransform: "uppercase" }}>{word}</div>
+        <div style={{ fontFamily: UI, fontWeight: 600, fontSize: 28, opacity: 0.65, marginTop: 6 }}>{sub}</div>
+        <div style={{ marginTop: 20, fontFamily: UI, fontWeight: 800, fontSize: 28, padding: "10px 26px", borderRadius: 12, background: lit ? LIME : "transparent", color: lit ? INK : PAPER, border: `3px solid ${lit ? LIME : PAPER}` }}>
+          {lit ? `${done} ✓` : word}
+        </div>
+      </div>
+    </Card>
+  );
 };
 
 const Visuals: React.FC = () => {
@@ -287,40 +306,21 @@ const Visuals: React.FC = () => {
         </Reveal>
       </SceneBlock>
 
-      {/* 7. like + follow */}
+      {/* 7. like + follow, both for Part 2 */}
       <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
-        <Frame s="cta" surface="ink" ch={6} label="AAP BHI RAHUL THE?" wipeFrom="paper" />
+        <Frame s="cta" surface="ink" ch={6} label="PART 2 UNLOCK" wipeFrom="paper" />
         <Reveal from={S.cta[0]}>
-          <Headline surface="ink" size={130} top={350} lines={[[{ t: "Aap bhi", at: S.cta[0] }], [{ t: "Rahul the?", at: w(162, 46.14), accent: true }]]} />
-          <Card at={w(164, 46.62)} surface="ink" top={690}>
-            <div style={{ padding: "30px 34px", display: "flex", alignItems: "center", gap: 30 }}>
-              <svg width="130" height="120" viewBox="0 0 24 22">
-                <path d="M12 21s-8.5-5.3-10.6-10.2C-0.1 6.2 3 1.6 7.1 1.6c2.1 0 3.8 1.1 4.9 2.8 1.1-1.7 2.8-2.8 4.9-2.8 4.1 0 7.2 4.6 5.7 9.2C20.5 15.7 12 21 12 21z" fill={f >= w(165, 46.74) ? ALERT : "none"} stroke={f >= w(165, 46.74) ? ALERT : PAPER} strokeWidth="1.6" style={{ transformOrigin: "12px 11px", transform: `scale(${1 + 0.12 * interpolate(f, [w(165, 46.74), w(165, 46.74) + 5, w(165, 46.74) + 12], [0, 1, 0], clamp)})` }} />
-              </svg>
-              <div>
-                <div style={{ fontFamily: DISPLAY, fontSize: 84, lineHeight: 1, textTransform: "uppercase" }}>Like karo</div>
-                <div style={{ fontFamily: UI, fontWeight: 600, fontSize: 32, opacity: 0.7, marginTop: 10 }}>agar aap bhi kabhi Rahul the</div>
+          <Headline surface="ink" size={130} top={350} lines={[[{ t: "Part 2", at: S.cta[0], accent: true }], [{ t: "jaldi chahiye?", at: w(160, 45.83) }]]} />
+          <Ask at={w(163, 46.63)} on={w(165, 46.99)} left={60} emoji="heart" word="Like" sub="is reel ko" done="Liked" />
+          <Ask at={w(168, 47.62)} on={w(170, 48.05)} left={540} emoji="bell" word="Follow" sub="page ko" done="Following" />
+          <Card at={w(172, 48.56)} surface="ink" top={1130} dark>
+            <div style={{ padding: "22px 30px", display: "flex", alignItems: "center", gap: 22 }}>
+              <Img src={staticFile("emoji/eyes.png")} style={{ width: 84, height: 84 }} />
+              <div style={{ fontFamily: DISPLAY, fontSize: 56, lineHeight: 1.05, textTransform: "uppercase" }}>
+                warna Rahul ka secret <span style={{ color: LIME }}>miss</span>
               </div>
             </div>
           </Card>
-          <Card at={w(168, 47.39)} surface="ink" top={980}>
-            <div style={{ padding: "26px 34px", display: "flex", alignItems: "center", gap: 24 }}>
-              <div style={{ width: 96, height: 96, borderRadius: "50%", background: LIME, border: `4px solid ${PAPER}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 38, color: INK }}>pp.</div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: 800, fontSize: 36 }}>the.paisa.plot</div>
-                <div style={{ fontSize: 26, opacity: 0.65, marginTop: 4 }}>Money, but make it a story.</div>
-              </div>
-              {(() => {
-                const on = f >= w(169, 47.58) + 4;
-                return (
-                  <div style={{ fontWeight: 800, fontSize: 32, padding: "14px 30px", borderRadius: 14, background: on ? "#2A2A2A" : "#2F6BFF", color: PAPER, border: on ? `2px solid ${PAPER}` : "2px solid transparent", whiteSpace: "nowrap" }}>
-                    {on ? "Following ✓" : "Follow"}
-                  </div>
-                );
-              })()}
-            </div>
-          </Card>
-          <Sticker at={w(176, 49.47)} text="warna secret miss" top={1250} left={430} rotate={-4} tone="lime" size={50} />
         </Reveal>
       </SceneBlock>
 
@@ -366,9 +366,9 @@ const Sounds: React.FC = () => (
     <Sfx at={w(146, 42.31)} name="pop" volume={0.35} />
     {[0, 4, 8, 12, 16, 20].map((d) => <Sfx key={d} at={w(153, 44.15) + d} name="tick" volume={0.15} />)}
     <Sfx at={S.cta[0]} name="whoosh" />
-    <Sfx at={w(165, 46.74)} name="pop" volume={0.35} />
-    <Sfx at={w(169, 47.58) + 4} name="click" volume={0.45} />
-    <Sfx at={w(176, 49.47)} name="pop" volume={0.3} />
+    <Sfx at={w(165, 46.99)} name="click" volume={0.4} />
+    <Sfx at={w(170, 48.05)} name="click" volume={0.4} />
+    <Sfx at={w(172, 48.56)} name="pop" volume={0.3} />
     <Sfx at={S.end[0]} name="impact" volume={0.45} />
   </>
 );

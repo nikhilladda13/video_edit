@@ -10,7 +10,7 @@ Story fiction; amounts are story details. "3 months emergency fund" and "pay you
 - Decision 2 (salary aate hi): Aman ₹5,000 invest first, Rahul spends first, ends with zero. 2-0.
 - Turn: Decision 3 flips the game; 3 saal mein Rahul aage.
 - Question: pehli salary pe phone lena galat hai? Ya life enjoy karna bhi zaroori hai? Comment mein apna side likho.
-- Like + follow: Agar aap bhi kabhi Rahul the, toh like thok do. Aur follow kar lo... warna Rahul ka secret miss ho jaayega.
+- Like + follow (both for Part 2): Part 2 jaldi chahiye? Toh reel ko like karo, aur page ko follow karo. Warna Rahul ka secret miss ho jaayega. On screen: matching Like and Follow cards with iOS-style emoji images (public/emoji, from the emoji-datasource-apple package).
 - End: Part 2 kal 8 PM.
 
 Part 2 plan: decision 3 = Rahul invested in himself (skill -> job switch -> salary jump); show best comment views; set up Aman's mistake.

@@ -790,108 +790,108 @@
     "end": 45.319
   },
   {
-    "word": "Agar",
+    "word": "Part",
     "start": 45.41,
-    "end": 45.614
+    "end": 45.743
   },
   {
-    "word": "aap",
-    "start": 45.683,
-    "end": 45.776
+    "word": "2",
+    "start": 45.79,
+    "end": 45.825
   },
   {
-    "word": "bhi",
-    "start": 45.834,
-    "end": 45.914
+    "word": "jaldi",
+    "start": 45.825,
+    "end": 45.999
   },
   {
-    "word": "kabhi",
-    "start": 45.939,
-    "end": 46.101
+    "word": "chahiye?",
+    "start": 46.057,
+    "end": 46.377
   },
   {
-    "word": "Rahul",
-    "start": 46.136,
-    "end": 46.345
+    "word": "Toh",
+    "start": 46.427,
+    "end": 46.536
   },
   {
-    "word": "the,",
-    "start": 46.438,
-    "end": 46.601
+    "word": "reel",
+    "start": 46.629,
+    "end": 46.815
   },
   {
-    "word": "toh",
-    "start": 46.624,
-    "end": 46.704
+    "word": "ko",
+    "start": 46.873,
+    "end": 46.953
   },
   {
     "word": "like",
-    "start": 46.74,
-    "end": 46.903
+    "start": 46.989,
+    "end": 47.175
   },
   {
-    "word": "thok",
-    "start": 46.949,
-    "end": 47.135
+    "word": "karo,",
+    "start": 47.21,
+    "end": 47.454
   },
   {
-    "word": "do.",
-    "start": 47.17,
-    "end": 47.326
+    "word": "aur",
+    "start": 47.477,
+    "end": 47.616
   },
   {
-    "word": "Aur",
-    "start": 47.386,
-    "end": 47.519
+    "word": "page",
+    "start": 47.616,
+    "end": 47.941
+  },
+  {
+    "word": "ko",
+    "start": 47.941,
+    "end": 48.021
   },
   {
     "word": "follow",
-    "start": 47.577,
-    "end": 47.832
+    "start": 48.046,
+    "end": 48.266
   },
   {
-    "word": "kar",
-    "start": 47.878,
-    "end": 47.971
+    "word": "karo.",
+    "start": 48.301,
+    "end": 48.497
   },
   {
-    "word": "lo...",
-    "start": 48.018,
-    "end": 48.246
-  },
-  {
-    "word": "warna",
-    "start": 48.261,
-    "end": 48.563
+    "word": "Warna",
+    "start": 48.557,
+    "end": 48.963
   },
   {
     "word": "Rahul",
-    "start": 48.632,
-    "end": 48.876
+    "start": 49.056,
+    "end": 49.335
   },
   {
     "word": "ka",
-    "start": 48.934,
-    "end": 49.014
+    "start": 49.381,
+    "end": 49.461
   },
   {
     "word": "secret",
-    "start": 49.074,
-    "end": 49.41
+    "start": 49.497,
+    "end": 49.822
   },
   {
     "word": "miss",
-    "start": 49.468,
-    "end": 49.608
+    "start": 49.892,
+    "end": 50.066
   },
   {
     "word": "ho",
-    "start": 49.654,
-    "end": 49.734
+    "start": 50.113,
+    "end": 50.193
   },
   {
     "word": "jaayega.",
-    "start": 49.77,
-    "end": 50.1
+    "start": 50.24,
+    "end": 50.635
   }
 ]
