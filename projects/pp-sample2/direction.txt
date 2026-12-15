@@ -1,0 +1,21 @@
+# EP 01 cold open v2: open loop first, rewind, payoff, cliffhanger. Devanagari for the voice.
+hook after=0.25           | रात के ग्यारह बजकर सैंतालीस मिनट। || Raat ke gyaarah bajkar saintaalis minute.
+normal after=0.2          | रोहन के अकाउंट में सिर्फ़ आठ सौ रुपये थे। || Rohan ke account mein sirf aath sau rupaye the.
+beat 0.3
+punch after=0.5           | तभी फ़ोन पर एक मैसेज आया। || Tabhi phone par ek message aaya.
+soft rate=-2% after=0.15  | और अगले तीन महीने... || Aur agle teen mahine...
+cliff after=0.55          | उसकी ज़िंदगी के सबसे बुरे महीने थे। || uski zindagi ke sabse bure mahine the.
+normal after=0.35         | पर ये शुरू कहाँ से हुआ? || Par ye shuru kahan se hua?
+fast after=0.4            | पाँच दिन पहले चलते हैं। || Paanch din pehle chalte hain.
+hook after=0.3            | पहली सैलरी। बत्तीस हज़ार। || Pehli salary. Battees hazaar.
+fast after=0.1            | किराया, ग्यारह हज़ार। || Kiraya, gyaarah hazaar.
+fast after=0.1            | घर भेजे, आठ हज़ार। || Ghar bheje, aath hazaar.
+fast after=0.1            | फ़ोन की ईएमआई, साढ़े चार हज़ार। || Phone ki EMI, saadhe chaar hazaar.
+fast after=0.3            | पार्टी और स्विगी, सात हज़ार सात सौ। || Party aur Swiggy, saat hazaar saat sau.
+punch rate=+2% after=0.2  | पाँच दिन। बत्तीस हज़ार। || Paanch din. Battees hazaar.
+beat 0.25
+punch rate=-6% pitch=-6Hz after=0.6 | ख़त्म। || Khatam.
+soft after=0.3            | और अब... वो मैसेज। || Aur ab... woh message.
+normal after=0.35         | बधाई हो रोहन! दो लाख का लोन, बस एक क्लिक दूर। || Badhaai ho Rohan! Do lakh ka loan, bas ek click door.
+punch after=0.6           | रोहन ने क्लिक कर दिया। || Rohan ne click kar diya.
+cliff rate=-6% pitch=-6Hz after=0.3 | यहीं से असली कहानी शुरू होती है। || Yahin se asli kahani shuru hoti hai.

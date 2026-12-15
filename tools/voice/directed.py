@@ -41,6 +41,9 @@ def parse(path):
             rows.append(("beat", float(line.split()[1])))
             continue
         head, text = [p.strip() for p in line.split("|", 1)]
+        cap = text
+        if "||" in text:
+            text, cap = [p.strip() for p in text.split("||", 1)]
         parts = head.split()
         style = parts[0]
         rate, pitch, vol, after = STYLES[style]
@@ -50,7 +53,7 @@ def parse(path):
             elif k == "pitch": pitch = v
             elif k == "vol": vol = v
             elif k == "after": after = float(v)
-        rows.append(("say", dict(text=text, rate=rate, pitch=pitch, vol=vol, after=after, style=style)))
+        rows.append(("say", dict(text=text, cap=cap, rate=rate, pitch=pitch, vol=vol, after=after, style=style)))
     return rows
 
 
@@ -87,20 +90,23 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--project-dir", required=True, help="writes voice.txt and captions.txt here")
     ap.add_argument("--voice", default="hi-IN-SwaraNeural")
+    ap.add_argument("--boost", type=int, default=0, help="add this many percent to every line's rate")
     ap.add_argument("--max-gap", type=float, default=0.32, help="longest pause the voice may keep inside one line")
     a = ap.parse_args()
     use_env_ca_bundle()
     rows = parse(a.script)
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     pcm = bytearray(int(0.15 * SR) * 2)  # small lead-in
-    words, texts = [], []
+    words, texts, caps = [], [], []
     tmp = tempfile.mkdtemp()
     for i, (kind, val) in enumerate(rows):
         if kind == "beat":
             pcm += bytes(int(val * SR) * 2)
             continue
         mp3 = f"{tmp}/l{i}.mp3"
-        ws = asyncio.run(speak(val["text"], a.voice, val["rate"], val["pitch"], val["vol"], mp3))
+        rate = f"{int(val['rate'].rstrip('%')) + a.boost:+d}%"
+        val["rate"] = rate
+        ws = asyncio.run(speak(val["text"], a.voice, rate, val["pitch"], val["vol"], mp3))
         audio = to_pcm(mp3)
         # trim the clip to its spoken part (small margins) so pauses are only the ones we direct
         a0 = max(0.0, ws[0]["start"] - 0.06); a1 = min(len(audio) / 2 / SR, ws[-1]["end"] + 0.12)
@@ -124,6 +130,7 @@ def main():
         pcm += clip
         pcm += bytes(int(val["after"] * SR) * 2)
         texts.append(val["text"])
+        caps.append(val["cap"])
         print(f"  {val['style']:6} {val['rate']:>5} {val['pitch']:>5} | {val['text']}")
     pcm += bytes(int(0.5 * SR) * 2)
     raw = f"{tmp}/all.pcm"; Path(raw).write_bytes(bytes(pcm))
@@ -133,7 +140,7 @@ def main():
     pd = Path(a.project_dir); pd.mkdir(parents=True, exist_ok=True)
     text = " ".join(texts)
     (pd / "voice.txt").write_text(text + "\n", encoding="utf-8")
-    (pd / "captions.txt").write_text(text + "\n", encoding="utf-8")
+    (pd / "captions.txt").write_text(" ".join(caps) + "\n", encoding="utf-8")
     print(f"Wrote {out/'vo.wav'} ({len(pcm)/2/SR:.1f} s), {len(words)} words")
 
 

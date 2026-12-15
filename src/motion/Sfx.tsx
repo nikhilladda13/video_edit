@@ -3,12 +3,12 @@
 import React from "react";
 import { Audio, Sequence, staticFile } from "remotion";
 
-export type SfxName = "whoosh" | "pop" | "ding" | "impact" | "click" | "rise";
+export type SfxName = "whoosh" | "pop" | "ding" | "impact" | "click" | "rise" | "heartbeat" | "tick" | "boom" | "rewind" | "glitch" | "riser";
 
-const DEFAULT_VOL: Record<SfxName, number> = { whoosh: 0.35, pop: 0.45, ding: 0.5, impact: 0.55, click: 0.4, rise: 0.3 };
+const DEFAULT_VOL: Record<SfxName, number> = { whoosh: 0.35, pop: 0.45, ding: 0.5, impact: 0.55, click: 0.4, rise: 0.3, heartbeat: 0.7, tick: 0.35, boom: 0.6, rewind: 0.35, glitch: 0.3, riser: 0.35 };
 
 export const Sfx: React.FC<{ at: number; name: SfxName; volume?: number }> = ({ at, name, volume }) => (
-  <Sequence from={Math.max(0, at)} durationInFrames={60} layout="none">
+  <Sequence from={Math.max(0, at)} durationInFrames={80} layout="none">
     <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume ?? DEFAULT_VOL[name]} />
   </Sequence>
 );

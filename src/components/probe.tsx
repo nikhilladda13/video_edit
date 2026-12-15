@@ -41,6 +41,20 @@ const measure = (frame: number) => {
     e.style.filter = "none";
   });
   const boxes = els.map((e) => ({ e, name: e.dataset.el || "el", r: e.getBoundingClientRect() }));
+  // Overflow is measured on the settled layout too: animation offsets (slide-ins, glitch layers) don't count.
+  for (const { e, name } of boxes) {
+    for (const n of [e, ...Array.from(e.querySelectorAll<HTMLElement>("*"))]) {
+      if (n.clientWidth > 0 && n.scrollWidth > n.clientWidth + 2) {
+        issues.push({ type: "overflow", el: name, detail: `text is ${n.scrollWidth}px wide in a ${n.clientWidth}px box` });
+        break;
+      }
+      if (n.clientHeight > 0 && n.scrollHeight > n.clientHeight + 2 && getComputedStyle(n).overflow !== "visible") {
+        issues.push({ type: "overflow", el: name, detail: `content is ${n.scrollHeight}px tall in a ${n.clientHeight}px box` });
+        break;
+      }
+    }
+  }
+
   moved.forEach((e, i) => {
     e.style.transform = saved[i][0];
     e.style.filter = saved[i][1];
@@ -53,16 +67,6 @@ const measure = (frame: number) => {
         el: name,
         detail: `box ${Math.round(r.left)},${Math.round(r.top)} to ${Math.round(r.right)},${Math.round(r.bottom)} leaves the safe box`,
       });
-    }
-    for (const n of [e, ...Array.from(e.querySelectorAll<HTMLElement>("*"))]) {
-      if (n.clientWidth > 0 && n.scrollWidth > n.clientWidth + 2) {
-        issues.push({ type: "overflow", el: name, detail: `text is ${n.scrollWidth}px wide in a ${n.clientWidth}px box` });
-        break;
-      }
-      if (n.clientHeight > 0 && n.scrollHeight > n.clientHeight + 2 && getComputedStyle(n).overflow !== "visible") {
-        issues.push({ type: "overflow", el: name, detail: `content is ${n.scrollHeight}px tall in a ${n.clientHeight}px box` });
-        break;
-      }
     }
   }
 

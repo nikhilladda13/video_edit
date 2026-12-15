@@ -39,3 +39,28 @@ const hat = "0.07*(2*random(0)-1)*exp(-70*mod(t+0.25,0.5))";
 const pad = "0.10*(sin(2*PI*110*t)+0.6*sin(2*PI*164.8*t)+0.5*sin(2*PI*220*t))*(0.75+0.25*sin(2*PI*t/8))";
 ff(["-f", "lavfi", "-i", `aevalsrc='${kick}+${hat}+${pad}':s=44100:d=8`, "-af", "lowpass=f=6000,volume=0.9"], path.join(musicDir, "pulse.wav"));
 console.log("Done. Use <Sfx at={frame} name=\"pop\" /> and <MusicBed src=\"music/pulse.wav\" total={durationInFrames} /> in a reel.");
+
+// ---- story / tension set (Paisa Plot) ----
+// heartbeat: two low thumps (lub-dub)
+ff(expr("0.95*sin(2*PI*55*t)*exp(-28*t)+0.8*sin(2*PI*50*(t-0.22))*exp(-30*(t-0.22))*gte(t,0.22)", 0.7), path.join(sfxDir, "heartbeat.wav"));
+// tick: clock tick
+ff(expr("0.7*sin(2*PI*3200*t)*exp(-180*t)+0.4*sin(2*PI*1900*t)*exp(-140*t)", 0.08), path.join(sfxDir, "tick.wav"));
+// boom: cinematic sub drop with a noisy tail
+ff(["-f", "lavfi", "-i", "aevalsrc='1.0*sin(2*PI*(30+120*exp(-9*t))*t)*exp(-2.2*t)':s=44100:d=2.2",
+  "-f", "lavfi", "-i", "anoisesrc=d=2.2:c=brown:a=0.5",
+  "-filter_complex", "[1]lowpass=f=300,afade=t=out:st=0.05:d=1.6[n];[0][n]amix=inputs=2:normalize=0,volume=1.3,aecho=0.6:0.4:90:0.3"], path.join(sfxDir, "boom.wav"));
+// rewind: tape rewind, a rising chirpy sweep with noise
+ff(["-f", "lavfi", "-i", "aevalsrc='0.4*sin(2*PI*(300*t+900*t*t)*1)*(1+0.5*sin(2*PI*28*t))':s=44100:d=0.9",
+  "-f", "lavfi", "-i", "anoisesrc=d=0.9:c=white:a=0.25",
+  "-filter_complex", "[1]highpass=f=2000,lowpass=f=6000[n];[0][n]amix=inputs=2:normalize=0,afade=t=in:d=0.1,afade=t=out:st=0.7:d=0.2"], path.join(sfxDir, "rewind.wav"));
+// glitch: digital stutter
+ff(["-f", "lavfi", "-i", "anoisesrc=d=0.35:c=white:a=0.6", "-af",
+  "volume='if(lt(mod(t,0.05),0.025),1,0)':eval=frame,bandpass=f=2500:w=3000,afade=t=out:st=0.25:d=0.1"], path.join(sfxDir, "glitch.wav"));
+// riser: tension build into a hit
+ff(["-f", "lavfi", "-i", "anoisesrc=d=2.0:c=pink:a=0.7", "-af",
+  "highpass=f=400,volume='0.05+0.95*pow(t/2,2)':eval=frame,afade=t=out:st=1.92:d=0.08"], path.join(sfxDir, "riser.wav"));
+// tension bed: dark drone (low fifth + slow pulse + air), loops
+ff(["-f", "lavfi", "-i",
+  "aevalsrc='0.22*sin(2*PI*55*t)+0.14*sin(2*PI*82.4*t)+0.08*sin(2*PI*110*t+0.3*sin(2*PI*0.2*t))+0.18*sin(2*PI*41*t)*(0.5+0.5*sin(2*PI*1.0*t))':s=44100:d=16",
+  "-f", "lavfi", "-i", "anoisesrc=d=16:c=pink:a=0.04",
+  "-filter_complex", "[1]lowpass=f=1200[n];[0][n]amix=inputs=2:normalize=0,afade=t=in:d=0.5,afade=t=out:st=15.5:d=0.5"], path.join(musicDir, "tension.wav"));
