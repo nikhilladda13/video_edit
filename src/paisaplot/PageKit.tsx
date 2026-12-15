@@ -125,27 +125,24 @@ export const IntroPost: React.FC = () => (
 );
 
 /** Reel cover, lime style (1080x1920). Content kept inside the 3:4 grid crop (y 240..1680). */
-export const CoverS1P1Lime: React.FC = () => (
+export type CoverProps = { kicker: string; count: string; title: string[]; hook: string[]; chips: [string, string]; pill: string };
+export const SeriesCover: React.FC<CoverProps> = ({ kicker, count, title, hook, chips, pill }) => (
   <Page w={1080} h={1920}>
     <div style={{ width: 900, display: "flex", flexDirection: "column", height: 1920, padding: "330px 0 310px", boxSizing: "border-box" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <div style={{ fontWeight: 700, fontSize: 36, letterSpacing: 2 }}>series 1 · part 1<Dot size={12} ml={4} /></div>
-        <div style={{ background: INK, color: LIME, fontWeight: 700, fontSize: 30, padding: "12px 26px", borderRadius: 999 }}>1/3</div>
+        <div style={{ fontWeight: 700, fontSize: 36, letterSpacing: 2 }}>{kicker}<Dot size={12} ml={4} /></div>
+        <div style={{ background: INK, color: LIME, fontWeight: 700, fontSize: 30, padding: "12px 26px", borderRadius: 999 }}>{count}</div>
       </div>
       <div style={{ fontWeight: 800, fontSize: 170, lineHeight: 0.9, letterSpacing: -8, marginTop: 70 }}>
-        do dost.
-        <br />
-        same salary.
+        {title.map((l, i) => <div key={i}>{l}</div>)}
       </div>
       <div style={{ fontWeight: 500, fontSize: 50, lineHeight: 1.3, marginTop: 60 }}>
-        2 saal tak ek jeet raha tha.
-        <br />
-        phir sab palat gaya.
+        {hook.map((l, i) => <div key={i}>{l}</div>)}
       </div>
       <div style={{ display: "flex", gap: 20, marginTop: 60 }}>
-        <div style={{ background: INK, color: LIME, fontWeight: 800, fontSize: 44, padding: "16px 34px", borderRadius: 999 }}>aman</div>
+        <div style={{ background: INK, color: LIME, fontWeight: 800, fontSize: 44, padding: "16px 34px", borderRadius: 999 }}>{chips[0]}</div>
         <div style={{ fontWeight: 800, fontSize: 44, padding: "16px 4px" }}>vs</div>
-        <div style={{ border: `5px solid ${INK}`, fontWeight: 800, fontSize: 44, padding: "11px 30px", borderRadius: 999 }}>rahul</div>
+        <div style={{ border: `5px solid ${INK}`, fontWeight: 800, fontSize: 44, padding: "11px 30px", borderRadius: 999 }}>{chips[1]}</div>
       </div>
       <div style={{ flex: 1 }} />
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
@@ -154,8 +151,15 @@ export const CoverS1P1Lime: React.FC = () => (
           <br />
           plot<Dot size={20} ml={4} />
         </div>
-        <div style={{ background: INK, color: LIME, fontWeight: 700, fontSize: 34, padding: "16px 30px", borderRadius: 999 }}>rahul ka secret?</div>
+        <div style={{ background: INK, color: LIME, fontWeight: 700, fontSize: 34, padding: "16px 30px", borderRadius: 999 }}>{pill}</div>
       </div>
     </div>
   </Page>
+);
+
+export const CoverS1P1Lime: React.FC = () => (
+  <SeriesCover kicker="series 1 · part 1" count="1/3" title={["do dost.", "same salary."]} hook={["2 saal tak ek jeet raha tha.", "phir sab palat gaya."]} chips={["aman", "rahul"]} pill="rahul ka secret?" />
+);
+export const CoverS1P2Lime: React.FC = () => (
+  <SeriesCover kicker="series 1 · part 2" count="2/3" title={["rahul ka", "secret."]} hook={["paisa nahi,", "khud ko invest kiya."]} chips={["skill", "SIP"]} pill="₹32K → ₹55K" />
 );

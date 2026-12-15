@@ -1,0 +1,867 @@
+[
+  {
+    "word": "Kal",
+    "start": 0.15,
+    "end": 0.319
+  },
+  {
+    "word": "sab",
+    "start": 0.389,
+    "end": 0.528
+  },
+  {
+    "word": "ne",
+    "start": 0.598,
+    "end": 0.678
+  },
+  {
+    "word": "poocha:",
+    "start": 0.69,
+    "end": 1.09
+  },
+  {
+    "word": "Rahul",
+    "start": 1.167,
+    "end": 1.446
+  },
+  {
+    "word": "ne",
+    "start": 1.492,
+    "end": 1.572
+  },
+  {
+    "word": "aisa",
+    "start": 1.585,
+    "end": 1.713
+  },
+  {
+    "word": "kya",
+    "start": 1.748,
+    "end": 1.887
+  },
+  {
+    "word": "kiya?",
+    "start": 1.945,
+    "end": 2.177
+  },
+  {
+    "word": "Toh",
+    "start": 2.237,
+    "end": 2.353
+  },
+  {
+    "word": "suno.",
+    "start": 2.4,
+    "end": 2.677
+  },
+  {
+    "word": "Rahul",
+    "start": 2.769,
+    "end": 3.026
+  },
+  {
+    "word": "ne",
+    "start": 3.071,
+    "end": 3.151
+  },
+  {
+    "word": "paisa",
+    "start": 3.176,
+    "end": 3.443
+  },
+  {
+    "word": "invest",
+    "start": 3.489,
+    "end": 3.779
+  },
+  {
+    "word": "nahi",
+    "start": 3.826,
+    "end": 3.93
+  },
+  {
+    "word": "kiya.",
+    "start": 3.954,
+    "end": 4.221
+  },
+  {
+    "word": "Usne...",
+    "start": 4.281,
+    "end": 4.901
+  },
+  {
+    "word": "khud",
+    "start": 4.939,
+    "end": 5.148
+  },
+  {
+    "word": "ko",
+    "start": 5.194,
+    "end": 5.274
+  },
+  {
+    "word": "invest",
+    "start": 5.31,
+    "end": 5.612
+  },
+  {
+    "word": "kiya.",
+    "start": 5.659,
+    "end": 5.984
+  },
+  {
+    "word": "Score",
+    "start": 6.104,
+    "end": 6.359
+  },
+  {
+    "word": "yaad",
+    "start": 6.417,
+    "end": 6.545
+  },
+  {
+    "word": "hai?",
+    "start": 6.615,
+    "end": 6.704
+  },
+  {
+    "word": "Aman",
+    "start": 6.775,
+    "end": 7.007
+  },
+  {
+    "word": "do,",
+    "start": 7.053,
+    "end": 7.234
+  },
+  {
+    "word": "Rahul",
+    "start": 7.323,
+    "end": 7.579
+  },
+  {
+    "word": "zero.",
+    "start": 7.625,
+    "end": 7.845
+  },
+  {
+    "word": "Decision",
+    "start": 7.905,
+    "end": 8.346
+  },
+  {
+    "word": "number",
+    "start": 8.416,
+    "end": 8.648
+  },
+  {
+    "word": "teen:",
+    "start": 8.718,
+    "end": 8.985
+  },
+  {
+    "word": "khud",
+    "start": 9.014,
+    "end": 9.211
+  },
+  {
+    "word": "pe",
+    "start": 9.269,
+    "end": 9.408
+  },
+  {
+    "word": "invest.",
+    "start": 9.432,
+    "end": 10.447
+  },
+  {
+    "word": "Saal",
+    "start": 10.447,
+    "end": 10.54
+  },
+  {
+    "word": "ek.",
+    "start": 10.54,
+    "end": 10.754
+  },
+  {
+    "word": "Rahul",
+    "start": 10.832,
+    "end": 11.134
+  },
+  {
+    "word": "ne",
+    "start": 11.18,
+    "end": 11.26
+  },
+  {
+    "word": "party",
+    "start": 11.285,
+    "end": 11.517
+  },
+  {
+    "word": "band",
+    "start": 11.552,
+    "end": 11.691
+  },
+  {
+    "word": "ki.",
+    "start": 11.749,
+    "end": 11.874
+  },
+  {
+    "word": "Har",
+    "start": 11.883,
+    "end": 12.08
+  },
+  {
+    "word": "shaam",
+    "start": 12.161,
+    "end": 12.37
+  },
+  {
+    "word": "do",
+    "start": 12.452,
+    "end": 12.568
+  },
+  {
+    "word": "ghante,",
+    "start": 12.637,
+    "end": 13.014
+  },
+  {
+    "word": "ek",
+    "start": 13.117,
+    "end": 13.279
+  },
+  {
+    "word": "skill",
+    "start": 13.326,
+    "end": 13.523
+  },
+  {
+    "word": "seekhi.",
+    "start": 13.604,
+    "end": 14.133
+  },
+  {
+    "word": "Course",
+    "start": 14.193,
+    "end": 14.475
+  },
+  {
+    "word": "ki",
+    "start": 14.521,
+    "end": 14.601
+  },
+  {
+    "word": "fees?",
+    "start": 14.637,
+    "end": 15.103
+  },
+  {
+    "word": "Pachchees",
+    "start": 15.138,
+    "end": 15.544
+  },
+  {
+    "word": "hazaar.",
+    "start": 15.591,
+    "end": 16.025
+  },
+  {
+    "word": "Aman",
+    "start": 16.085,
+    "end": 16.37
+  },
+  {
+    "word": "hasa:",
+    "start": 16.451,
+    "end": 16.845
+  },
+  {
+    "word": "itne",
+    "start": 16.877,
+    "end": 17.202
+  },
+  {
+    "word": "mein",
+    "start": 17.249,
+    "end": 17.353
+  },
+  {
+    "word": "toh",
+    "start": 17.4,
+    "end": 17.493
+  },
+  {
+    "word": "paanch",
+    "start": 17.562,
+    "end": 17.795
+  },
+  {
+    "word": "mahine",
+    "start": 17.864,
+    "end": 18.12
+  },
+  {
+    "word": "ki",
+    "start": 18.166,
+    "end": 18.246
+  },
+  {
+    "word": "SIP",
+    "start": 18.246,
+    "end": 18.654
+  },
+  {
+    "word": "ho",
+    "start": 18.654,
+    "end": 18.734
+  },
+  {
+    "word": "jaati.",
+    "start": 18.747,
+    "end": 19.106
+  },
+  {
+    "word": "Dedh",
+    "start": 19.509,
+    "end": 19.578
+  },
+  {
+    "word": "saal",
+    "start": 19.578,
+    "end": 19.658
+  },
+  {
+    "word": "baad,",
+    "start": 19.718,
+    "end": 19.973
+  },
+  {
+    "word": "Rahul",
+    "start": 20.043,
+    "end": 20.31
+  },
+  {
+    "word": "ko",
+    "start": 20.368,
+    "end": 20.448
+  },
+  {
+    "word": "naya",
+    "start": 20.484,
+    "end": 20.716
+  },
+  {
+    "word": "offer",
+    "start": 20.798,
+    "end": 21.099
+  },
+  {
+    "word": "aaya.",
+    "start": 21.181,
+    "end": 21.728
+  },
+  {
+    "word": "Battees",
+    "start": 21.807,
+    "end": 22.225
+  },
+  {
+    "word": "hazaar",
+    "start": 22.26,
+    "end": 22.573
+  },
+  {
+    "word": "se...",
+    "start": 22.631,
+    "end": 23.017
+  },
+  {
+    "word": "pachpan",
+    "start": 23.041,
+    "end": 23.447
+  },
+  {
+    "word": "hazaar.",
+    "start": 23.493,
+    "end": 23.998
+  },
+  {
+    "word": "Aur",
+    "start": 24.118,
+    "end": 24.274
+  },
+  {
+    "word": "Aman?",
+    "start": 24.32,
+    "end": 24.588
+  },
+  {
+    "word": "Same",
+    "start": 24.588,
+    "end": 24.972
+  },
+  {
+    "word": "job,",
+    "start": 24.972,
+    "end": 25.278
+  },
+  {
+    "word": "saal",
+    "start": 25.36,
+    "end": 25.615
+  },
+  {
+    "word": "ka",
+    "start": 25.685,
+    "end": 25.765
+  },
+  {
+    "word": "thoda",
+    "start": 25.765,
+    "end": 26.103
+  },
+  {
+    "word": "sa",
+    "start": 26.103,
+    "end": 26.184
+  },
+  {
+    "word": "hike.",
+    "start": 26.219,
+    "end": 26.538
+  },
+  {
+    "word": "Teen",
+    "start": 26.538,
+    "end": 26.802
+  },
+  {
+    "word": "saal",
+    "start": 26.848,
+    "end": 27.022
+  },
+  {
+    "word": "baad,",
+    "start": 27.092,
+    "end": 27.368
+  },
+  {
+    "word": "chaalis",
+    "start": 27.438,
+    "end": 27.786
+  },
+  {
+    "word": "hazaar.",
+    "start": 27.821,
+    "end": 28.325
+  },
+  {
+    "word": "Har",
+    "start": 28.385,
+    "end": 28.564
+  },
+  {
+    "word": "mahine",
+    "start": 28.634,
+    "end": 28.889
+  },
+  {
+    "word": "ka",
+    "start": 28.935,
+    "end": 29.015
+  },
+  {
+    "word": "farak:",
+    "start": 29.052,
+    "end": 29.415
+  },
+  {
+    "word": "pandrah",
+    "start": 29.438,
+    "end": 29.809
+  },
+  {
+    "word": "hazaar.",
+    "start": 29.879,
+    "end": 30.441
+  },
+  {
+    "word": "Aman",
+    "start": 30.521,
+    "end": 30.811
+  },
+  {
+    "word": "ki",
+    "start": 30.858,
+    "end": 30.938
+  },
+  {
+    "word": "poori",
+    "start": 30.985,
+    "end": 31.218
+  },
+  {
+    "word": "SIP",
+    "start": 31.218,
+    "end": 31.705
+  },
+  {
+    "word": "se",
+    "start": 31.705,
+    "end": 31.833
+  },
+  {
+    "word": "teen",
+    "start": 31.937,
+    "end": 32.228
+  },
+  {
+    "word": "guna.",
+    "start": 32.286,
+    "end": 32.957
+  },
+  {
+    "word": "Shuruaat",
+    "start": 33.038,
+    "end": 33.398
+  },
+  {
+    "word": "mein",
+    "start": 33.456,
+    "end": 33.536
+  },
+  {
+    "word": "sabse",
+    "start": 33.572,
+    "end": 33.839
+  },
+  {
+    "word": "bada",
+    "start": 34.071,
+    "end": 34.194
+  },
+  {
+    "word": "return,",
+    "start": 34.194,
+    "end": 34.408
+  },
+  {
+    "word": "aapki",
+    "start": 34.454,
+    "end": 34.721
+  },
+  {
+    "word": "skill",
+    "start": 34.756,
+    "end": 34.93
+  },
+  {
+    "word": "deti",
+    "start": 34.988,
+    "end": 35.197
+  },
+  {
+    "word": "hai.",
+    "start": 35.244,
+    "end": 35.361
+  },
+  {
+    "word": "Ab",
+    "start": 35.461,
+    "end": 35.618
+  },
+  {
+    "word": "aap",
+    "start": 35.723,
+    "end": 35.803
+  },
+  {
+    "word": "batao:",
+    "start": 35.827,
+    "end": 36.231
+  },
+  {
+    "word": "pehle",
+    "start": 36.258,
+    "end": 36.514
+  },
+  {
+    "word": "khud",
+    "start": 36.56,
+    "end": 36.757
+  },
+  {
+    "word": "pe",
+    "start": 36.804,
+    "end": 36.908
+  },
+  {
+    "word": "invest",
+    "start": 36.932,
+    "end": 37.245
+  },
+  {
+    "word": "karna",
+    "start": 37.291,
+    "end": 37.5
+  },
+  {
+    "word": "zaroori",
+    "start": 37.547,
+    "end": 37.849
+  },
+  {
+    "word": "hai,",
+    "start": 37.918,
+    "end": 38.058
+  },
+  {
+    "word": "ya",
+    "start": 38.116,
+    "end": 38.232
+  },
+  {
+    "word": "pehle",
+    "start": 38.278,
+    "end": 38.557
+  },
+  {
+    "word": "SIP?",
+    "start": 38.557,
+    "end": 39.097
+  },
+  {
+    "word": "Comment",
+    "start": 39.097,
+    "end": 39.387
+  },
+  {
+    "word": "mein",
+    "start": 39.422,
+    "end": 39.502
+  },
+  {
+    "word": "apna",
+    "start": 39.527,
+    "end": 39.689
+  },
+  {
+    "word": "side",
+    "start": 39.759,
+    "end": 39.956
+  },
+  {
+    "word": "likho.",
+    "start": 40.003,
+    "end": 40.255
+  },
+  {
+    "word": "Par",
+    "start": 40.314,
+    "end": 40.458
+  },
+  {
+    "word": "kahani",
+    "start": 40.539,
+    "end": 40.888
+  },
+  {
+    "word": "yahan",
+    "start": 40.911,
+    "end": 41.097
+  },
+  {
+    "word": "khatam",
+    "start": 41.143,
+    "end": 41.364
+  },
+  {
+    "word": "nahi",
+    "start": 41.399,
+    "end": 41.538
+  },
+  {
+    "word": "hui.",
+    "start": 41.561,
+    "end": 42.054
+  },
+  {
+    "word": "Salary",
+    "start": 42.114,
+    "end": 42.462
+  },
+  {
+    "word": "badhte",
+    "start": 42.509,
+    "end": 42.776
+  },
+  {
+    "word": "hi,",
+    "start": 42.811,
+    "end": 43.094
+  },
+  {
+    "word": "decision",
+    "start": 43.186,
+    "end": 43.744
+  },
+  {
+    "word": "number",
+    "start": 43.802,
+    "end": 44.034
+  },
+  {
+    "word": "chaar",
+    "start": 44.127,
+    "end": 44.359
+  },
+  {
+    "word": "mein...",
+    "start": 44.417,
+    "end": 44.604
+  },
+  {
+    "word": "ek",
+    "start": 44.682,
+    "end": 44.879
+  },
+  {
+    "word": "dost",
+    "start": 44.984,
+    "end": 45.378
+  },
+  {
+    "word": "phir",
+    "start": 45.488,
+    "end": 45.732
+  },
+  {
+    "word": "se",
+    "start": 45.801,
+    "end": 45.894
+  },
+  {
+    "word": "galti",
+    "start": 45.987,
+    "end": 46.359
+  },
+  {
+    "word": "karne",
+    "start": 46.394,
+    "end": 46.614
+  },
+  {
+    "word": "wala",
+    "start": 46.649,
+    "end": 46.835
+  },
+  {
+    "word": "tha.",
+    "start": 46.893,
+    "end": 47.097
+  },
+  {
+    "word": "Part",
+    "start": 47.217,
+    "end": 47.477
+  },
+  {
+    "word": "3",
+    "start": 47.721,
+    "end": 47.756
+  },
+  {
+    "word": "jaldi",
+    "start": 47.756,
+    "end": 47.93
+  },
+  {
+    "word": "chahiye?",
+    "start": 47.988,
+    "end": 48.395
+  },
+  {
+    "word": "Toh",
+    "start": 48.445,
+    "end": 48.559
+  },
+  {
+    "word": "reel",
+    "start": 48.64,
+    "end": 48.838
+  },
+  {
+    "word": "ko",
+    "start": 48.884,
+    "end": 48.964
+  },
+  {
+    "word": "like",
+    "start": 49.0,
+    "end": 49.163
+  },
+  {
+    "word": "karo,",
+    "start": 49.198,
+    "end": 49.465
+  },
+  {
+    "word": "aur",
+    "start": 49.5,
+    "end": 49.65
+  },
+  {
+    "word": "page",
+    "start": 49.65,
+    "end": 49.964
+  },
+  {
+    "word": "ko",
+    "start": 49.964,
+    "end": 50.044
+  },
+  {
+    "word": "follow",
+    "start": 50.08,
+    "end": 50.277
+  },
+  {
+    "word": "karo.",
+    "start": 50.312,
+    "end": 50.53
+  },
+  {
+    "word": "Warna",
+    "start": 50.59,
+    "end": 50.942
+  },
+  {
+    "word": "final",
+    "start": 51.034,
+    "end": 51.336
+  },
+  {
+    "word": "score",
+    "start": 51.371,
+    "end": 51.568
+  },
+  {
+    "word": "miss",
+    "start": 51.627,
+    "end": 51.754
+  },
+  {
+    "word": "ho",
+    "start": 51.789,
+    "end": 51.869
+  },
+  {
+    "word": "jaayega.",
+    "start": 51.894,
+    "end": 52.237
+  }
+]

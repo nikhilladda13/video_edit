@@ -1,0 +1,21 @@
+# Series "Do Dost, Same Salary", Part 2 of 3. Decision 3 reveal (Rahul invested in himself), skill vs SIP debate, cliff on decision 4.
+hook after=0.06    | कल सब ने पूछा: राहुल ने ऐसा क्या किया? || Kal sab ne poocha: Rahul ne aisa kya kiya?
+normal after=0.06  | तो सुनो। राहुल ने पैसा इन्वेस्ट नहीं किया। || Toh suno. Rahul ne paisa invest nahi kiya.
+punch after=0.12   | उसने... ख़ुद को इन्वेस्ट किया। || Usne... khud ko invest kiya.
+fast after=0.06    | स्कोर याद है? अमन दो, राहुल ज़ीरो। || Score yaad hai? Aman do, Rahul zero.
+fast after=0.08    | डिसीज़न नंबर तीन: ख़ुद पे इन्वेस्ट। || Decision number teen: khud pe invest.
+normal after=0.06  | साल एक। राहुल ने पार्टी बंद की। हर शाम दो घंटे, एक स्किल सीखी। || Saal ek. Rahul ne party band ki. Har shaam do ghante, ek skill seekhi.
+normal after=0.06  | कोर्स की फ़ीस? पच्चीस हज़ार। || Course ki fees? Pachchees hazaar.
+soft after=0.1     | अमन हँसा: इतने में तो पाँच महीने की एसआईपी हो जाती। || Aman hasa: itne mein toh paanch mahine ki SIP ho jaati.
+punch after=0.08   | डेढ़ साल बाद, राहुल को नया ऑफ़र आया। || Dedh saal baad, Rahul ko naya offer aaya.
+punch after=0.12   | बत्तीस हज़ार से... पचपन हज़ार। || Battees hazaar se... pachpan hazaar.
+normal after=0.06  | और अमन? सेम जॉब, साल का थोड़ा सा हाइक। तीन साल बाद, चालीस हज़ार। || Aur Aman? Same job, saal ka thoda sa hike. Teen saal baad, chaalis hazaar.
+punch after=0.08   | हर महीने का फ़र्क़: पंद्रह हज़ार। || Har mahine ka farak: pandrah hazaar.
+normal after=0.08  | अमन की पूरी एसआईपी से तीन गुना। || Aman ki poori SIP se teen guna.
+soft after=0.1     | शुरुआत में सबसे बड़ा रिटर्न, आपकी स्किल देती है। || Shuruaat mein sabse bada return, aapki skill deti hai.
+normal after=0.06  | अब आप बताओ: पहले ख़ुद पे इन्वेस्ट करना ज़रूरी है, या पहले एसआईपी? कमेंट में अपना साइड लिखो। || Ab aap batao: pehle khud pe invest karna zaroori hai, ya pehle SIP? Comment mein apna side likho.
+normal after=0.06  | पर कहानी यहाँ ख़त्म नहीं हुई। || Par kahani yahan khatam nahi hui.
+cliff after=0.12   | सैलरी बढ़ते ही, डिसीज़न नंबर चार में... एक दोस्त फिर से ग़लती करने वाला था। || Salary badhte hi, decision number chaar mein... ek dost phir se galti karne wala tha.
+hook after=0.05    | पार्ट थ्री जल्दी चाहिए? || Part 3 jaldi chahiye?
+normal after=0.06  | तो रील को लाइक करो, और पेज को फ़ॉलो करो। || Toh reel ko like karo, aur page ko follow karo.
+cliff after=0.1    | वरना फ़ाइनल स्कोर मिस हो जाएगा। || Warna final score miss ho jaayega.
