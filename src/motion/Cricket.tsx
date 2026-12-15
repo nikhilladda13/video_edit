@@ -1,6 +1,7 @@
 // Cricket-broadcast graphics: fixture card, player badges and stat cards, score compare,
-// collapse strip, pitch card and a 100-dot record grid. No player photos (rights):
-// players are shown as team-coloured initial badges.
+// collapse strip, pitch card and a 100-dot record grid. Players show a freely licensed
+// headshot from public/players/ when there is one (credits in each reel's post.md),
+// otherwise a team-coloured initial badge.
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { useBrand } from "../brand-context";
@@ -41,7 +42,7 @@ export const CricketBackground: React.FC = () => {
  * (a cut-out on transparent background looks best) and list its initials here.
  * Players without a photo fall back to the initial badge.
  */
-export const PLAYER_PHOTOS: string[] = [];
+export const PLAYER_PHOTOS: string[] = ["RS", "SG", "VK", "SI", "KLR", "IK", "NKR", "RJ", "KY", "MS", "JB", "AS", "WH"];
 
 export const PlayerBadge: React.FC<{ initials: string; team: Team; size?: number; at: number; label?: string }> = ({ initials, team, size = 220, at, label }) => {
   const b = useBrand();
@@ -70,7 +71,7 @@ export const PlayerBadge: React.FC<{ initials: string; team: Team; size?: number
         }}
       >
         {PLAYER_PHOTOS.includes(initials) ? (
-          <Img src={staticFile(`players/${initials}.png`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 15%", borderRadius: "50%" }} />
+          <Img src={staticFile(`players/${initials}.png`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 50%", borderRadius: "50%" }} />
         ) : (
           initials
         )}
