@@ -36,6 +36,13 @@ export const CricketBackground: React.FC = () => {
   );
 };
 
+/**
+ * Player photos. Put a photo you have the right to use in public/players/<INITIALS>.png
+ * (a cut-out on transparent background looks best) and list its initials here.
+ * Players without a photo fall back to the initial badge.
+ */
+export const PLAYER_PHOTOS: string[] = [];
+
 export const PlayerBadge: React.FC<{ initials: string; team: Team; size?: number; at: number; label?: string }> = ({ initials, team, size = 220, at, label }) => {
   const b = useBrand();
   const lit = useLit(at);
@@ -62,7 +69,11 @@ export const PlayerBadge: React.FC<{ initials: string; team: Team; size?: number
           filter: `grayscale(${1 - lit})`,
         }}
       >
-        {initials}
+        {PLAYER_PHOTOS.includes(initials) ? (
+          <Img src={staticFile(`players/${initials}.png`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 15%", borderRadius: "50%" }} />
+        ) : (
+          initials
+        )}
       </div>
       {label ? <div style={{ fontSize: Math.max(26, size * 0.14), fontWeight: 800, color: b.colors.text, textTransform: "uppercase" }}>{label}</div> : null}
     </div>

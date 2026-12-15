@@ -1,7 +1,8 @@
 # IND vs SL 2nd ODI preview, 7-section analytics format (@odds._.decoded)
 Match: Wed 16 Dec 2026, 2 PM IST, M. Chinnaswamy, Bengaluru. SL lead 1-0. Post before the match (15 Dec evening or 16 Dec morning).
 Script: the user's plan (pasted), voice lines kept; facts corrected to what sources support.
-Voice: ElevenLabs FZkK3TvQ0pjyDmT8fzIW, eleven_v3 + emotion tags. 56.2 s. Brand: oddsDecoded + logo.
+Voice: ElevenLabs P1bg08DkjqiVEzOn76yG (Odds Decoded voice, chosen by the user), eleven_v3 + emotion tags, sped up 7% to fit. Brand: oddsDecodedBlue (blue look from the user's Team India reference) + logo.
+Player photos: add rights-cleared PNGs as public/players/<INITIALS>.png and list the initials in PLAYER_PHOTOS (src/motion/Cricket.tsx).
 
 ## Facts used (web-search results; cricket sites blocked here; re-check before posting)
 - Squads: India captain Shubman Gill, with Rohit, Kohli, Iyer, Rahul, Kishan, Gaikwad, Sundar, Jadeja, Nitish Reddy, Kuldeep, Bumrah, Arshdeep, Brar, Siraj (ICC, Khelnow, Wisden). SL captain Kusal Mendis, with Nissanka, Avishka, Kamindu, Rathnayake, Liyanage, Shanaka, Hasaranga, Wellalage, Theekshana, Chameera (Wisden; one source).

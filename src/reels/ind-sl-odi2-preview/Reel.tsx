@@ -3,7 +3,7 @@
 // prediction (our view) -> comment + follow. No player photos or team logos (rights): initial badges + flag emoji.
 import React from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { oddsDecoded } from "../../presets";
+import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
 import { CAPTION_BOTTOM, SAFE_BOX } from "../../layout";
 import { useBrand } from "../../brand-context";
@@ -107,7 +107,7 @@ const Split: React.FC<{ at: number; left: { label: string; v: number }; right: {
       <div style={{ display: "flex", height: big ? 54 : 36, marginTop: 14, borderRadius: 999, overflow: "hidden", border: `3px solid ${b.colors.text}` }}>
         <div style={{ width: `${left.v * k}%`, background: b.colors.accent }} />
         <div style={{ flex: 1 }} />
-        <div style={{ width: `${right.v * k}%`, background: "#2F4AA0" }} />
+        <div style={{ width: `${right.v * k}%`, background: b.colors.accent2 }} />
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: 10, fontWeight: 800, fontSize: 28, opacity: 0.8 }}>
         <span>{left.label}</span>
@@ -145,17 +145,20 @@ const Edge: React.FC<{ at: number; dept: string; edge: Team | "EVEN"; note: stri
         <div style={{ fontWeight: 900, fontSize: 40 }}>{dept}</div>
         <div style={{ fontWeight: 600, fontSize: 26, opacity: 0.7 }}>{note}</div>
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: 30, padding: "8px 18px", borderRadius: 999, background: edge === "EVEN" ? "transparent" : b.colors.accent, color: edge === "EVEN" ? b.colors.text : "#111", border: `3px solid ${b.colors.accent}` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: 30, padding: "8px 18px", borderRadius: 999, background: edge === "EVEN" ? "transparent" : b.colors.accent, color: edge === "EVEN" ? b.colors.text : b.colors.bg, border: `3px solid ${b.colors.accent}` }}>
         {edge === "EVEN" ? "EVEN" : <><Emoji name={FLAG[edge]} size={36} />{edge}</>}
       </div>
     </div>
   );
 };
 
-export const Reel: React.FC<ReelProps> = ({ brand = oddsDecoded, debugSafeZones, probe }) => (
+export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
     <CricketBackground />
     <ProgressBar total={durationInFrames} />
+    <div style={{ position: "absolute", right: 70, top: 226 }}>
+      <LogoMark at={-30} size={96} />
+    </div>
     <MusicBed src="music/pulse.wav" volume={0.07} total={durationInFrames} />
 
     {/* 1. INTRO */}
@@ -348,7 +351,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecoded, debugSafeZones,
     </SceneBlock>
 
     <div style={{ position: "absolute", left: SAFE_BOX.x, width: SAFE_BOX.width, bottom: CAPTION_BOTTOM }}>
-      <BigCaptions words={words} perChunk={3} size={54} keywords={["India", "Sri", "Lanka", "series", "Chinnaswamy", "Rohit", "Virat", "Kohli", "Bumrah", "Kusal", "Mendis", "Nissanka", "Hasaranga", "Chameera", "edge", "winner", "follow"]} />
+      <BigCaptions words={words} perChunk={3} size={50} keywords={["India", "Sri", "Lanka", "series", "Chinnaswamy", "Rohit", "Virat", "Kohli", "Bumrah", "Kusal", "Mendis", "Nissanka", "Hasaranga", "Chameera", "edge", "winner", "follow"]} />
     </div>
   </ReelFrame>
 );

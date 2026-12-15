@@ -49,10 +49,16 @@ export const oddsDecoded: Brand = {
   font: "Montserrat", radius: 20, shadow: true, handle: "@odds._.decoded",
 };
 
+/** Odds Decoded, blue broadcast look (from the user's Team India reference reel). */
+export const oddsDecodedBlue: Brand = {
+  colors: { bg: "#051A2C", surface: "#0C3555", text: "#FFFFFF", accent: "#4FC3F7", accent2: "#FFC94A", warn: "#FF5A5F" },
+  font: "Montserrat", radius: 22, shadow: true, handle: "@odds._.decoded",
+};
+
 /** Paisa Plot (@the.paisa.plot): electric lime + ink, bold lowercase Bricolage Grotesque. */
 export const paisaPlot: Brand = {
   colors: { bg: "#111111", surface: "#1D1D1D", text: "#F5F5EF", accent: "#D8FF3E", accent2: "#FFFFFF", warn: "#FF5A4E" },
   font: "Bricolage", radius: 26, shadow: false, handle: "@the.paisa.plot",
 };
 
-export const PRESETS = { neonPulse, cricketBlue, oddsDecoded, paisaPlot, cleanLight, boldDark, softPastel };
+export const PRESETS = { neonPulse, cricketBlue, oddsDecoded, oddsDecodedBlue, paisaPlot, cleanLight, boldDark, softPastel };
