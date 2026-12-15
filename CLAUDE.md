@@ -47,7 +47,10 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 
 ## Ground rules
 
-- Audio is free only: Edge TTS, Kokoro, or the user's own recording. Never add a paid voice service.
+- Voice: the user chose ElevenLabs (paid Starter plan) for Paisa Plot reel voiceovers:
+  `tools/.venv/bin/python tools/voice/directed.py --provider elevenlabs --voice <voice id> --script projects/<id>/direction.txt --out-dir public/reels/<id> --project-dir projects/<id>`.
+  The key comes from ELEVENLABS_API_KEY (environment secret or `.env`); never print, commit or hard-code it.
+  Free voices (Edge, Kokoro, own recording) stay as the fallback when credits run out. Add no other paid service.
 - Never put API keys in files. Settings come from the environment or `.env` (see `.env.example`). Never print secrets.
 - Never skip the script approval gate. Research and write the script, show it, wait for a yes.
 - Facts need sources. No number or claim goes into the script without a source you actually opened; otherwise cut it or say it is an opinion.

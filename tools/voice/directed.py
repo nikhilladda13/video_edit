@@ -12,12 +12,17 @@ Script format (projects/<id>/direction.txt), one spoken line per row:
     soft rate=-10% | Sach batao...
 A row is "<style> [rate=..] [pitch=..] [vol=..] [after=..] | text".  "beat <sec>" adds silence.
 Styles: hook, normal, fast, punch, soft, cliff (see STYLES). Lines starting with # are notes.
+
+Providers: --provider edge (free, default) or --provider elevenlabs (paid Starter plan;
+--voice is the ElevenLabs voice ID, delivery per style comes from elevenlabs_tts.STYLE_SETTINGS;
+rate=/pitch=/vol= only apply to Edge, speed=0.7-1.2 overrides ElevenLabs speed for a line).
 """
 import argparse, asyncio, json, os, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from free_tts import use_env_ca_bundle  # noqa: E402
+from elevenlabs_tts import STYLE_SETTINGS as STYLE_11, load_env, speak as speak_11  # noqa: E402
 
 SR = 24000
 STYLES = {
@@ -47,13 +52,15 @@ def parse(path):
         parts = head.split()
         style = parts[0]
         rate, pitch, vol, after = STYLES[style]
+        extra_speed = None
         for kv in parts[1:]:
             k, v = kv.split("=")
             if k == "rate": rate = v
             elif k == "pitch": pitch = v
             elif k == "vol": vol = v
             elif k == "after": after = float(v)
-        rows.append(("say", dict(text=text, cap=cap, rate=rate, pitch=pitch, vol=vol, after=after, style=style)))
+            elif k == "speed": extra_speed = float(v)
+        rows.append(("say", dict(text=text, cap=cap, rate=rate, pitch=pitch, vol=vol, after=after, style=style, speed=extra_speed)))
     return rows
 
 
@@ -138,11 +145,20 @@ def main():
     ap.add_argument("--script", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--project-dir", required=True, help="writes voice.txt and captions.txt here")
-    ap.add_argument("--voice", default="hi-IN-SwaraNeural")
+    ap.add_argument("--provider", choices=["edge", "elevenlabs"], default=os.environ.get("VOICE_PROVIDER_DIRECTED", "edge"))
+    ap.add_argument("--voice", default=None, help="Edge voice name, or ElevenLabs voice ID (default from ELEVENLABS_VOICE_ID)")
+    ap.add_argument("--model", default=None, help="ElevenLabs model (default eleven_multilingual_v2)")
     ap.add_argument("--boost", type=int, default=0, help="add this many percent to every line's rate")
     ap.add_argument("--max-gap", type=float, default=0.32, help="longest pause the voice may keep inside one line")
     a = ap.parse_args()
     use_env_ca_bundle()
+    load_env(Path(__file__).resolve().parents[2])
+    if a.provider == "elevenlabs":
+        a.voice = a.voice or os.environ.get("ELEVENLABS_VOICE_ID")
+        if not a.voice:
+            raise SystemExit("Give --voice <ElevenLabs voice ID> or set ELEVENLABS_VOICE_ID.")
+    else:
+        a.voice = a.voice or "hi-IN-SwaraNeural"
     rows = parse(a.script)
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     pcm = bytearray(int(0.15 * SR) * 2)  # small lead-in
@@ -155,7 +171,17 @@ def main():
         mp3 = f"{tmp}/l{i}.mp3"
         rate = f"{int(val['rate'].rstrip('%')) + a.boost:+d}%"
         val["rate"] = rate
-        ws = asyncio.run(speak(val["text"], a.voice, rate, val["pitch"], val["vol"], mp3))
+        if a.provider == "elevenlabs":
+            says = [v for k, v in rows if k == "say"]
+            j = next(n for n, v in enumerate(says) if v is val)
+            sp = val["speed"] if val["speed"] is not None else (STYLE_11[val["style"]]["speed"] * (1 + a.boost / 100) if val["style"] in STYLE_11 else None)
+            audio_mp3, ws = speak_11(val["text"], a.voice, style=val["style"], model=a.model, speed=sp,
+                                     previous_text=says[j - 1]["text"] if j else None,
+                                     next_text=says[j + 1]["text"] if j + 1 < len(says) else None)
+            Path(mp3).write_bytes(audio_mp3)
+            val["rate"] = f"x{sp:.2f}" if sp else "-"
+        else:
+            ws = asyncio.run(speak(val["text"], a.voice, rate, val["pitch"], val["vol"], mp3))
         audio = to_pcm(mp3)
         # trim the clip to its spoken part (small margins) so pauses are only the ones we direct
         a0 = max(0.0, ws[0]["start"] - 0.06); a1 = min(len(audio) / 2 / SR, ws[-1]["end"] + 0.12)
