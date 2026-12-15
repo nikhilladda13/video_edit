@@ -1,5 +1,6 @@
 import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
 import { CoverS1P1 } from "./paisaplot/Cover";
+import { CoverBbl16M3 } from "./reels/bbl16-m3/Cover";
 import { CoverS1P1Lime, CoverS1P2Lime } from "./paisaplot/PageKit";
 import React from "react";
 import { Composition, Folder } from "remotion";
@@ -64,6 +65,9 @@ export const Root: React.FC = () => (
       <Composition id="ppsf-a-midnight" component={SFMidnight} width={1080} height={1920} fps={30} durationInFrames={1} />
       <Composition id="ppsf-b-paper" component={SFPaper} width={1080} height={1920} fps={30} durationInFrames={1} />
       <Composition id="ppsf-c-forest" component={SFForest} width={1080} height={1920} fps={30} durationInFrames={1} />
+    </Folder>
+    <Folder name="OD-Covers">
+      <Composition id="odc-bbl16-m3" component={CoverBbl16M3} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
     </Folder>
     <Folder name="PaisaPlot-Covers">
       <Composition id="cover-pp-s1p2-lime" component={CoverS1P2Lime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
