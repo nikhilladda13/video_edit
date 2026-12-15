@@ -42,7 +42,7 @@ export const CricketBackground: React.FC = () => {
  * (a cut-out on transparent background looks best) and list its initials here.
  * Players without a photo fall back to the initial badge.
  */
-export const PLAYER_PHOTOS: string[] = ["RS", "SG", "VK", "SI", "KLR", "IK", "NKR", "RJ", "KY", "MS", "JB", "AS", "WH"];
+export const PLAYER_PHOTOS: string[] = ["RS", "SG", "VK", "SI", "KLR", "IK", "NKR", "RJ", "KY", "MS", "JB", "AS", "GB"];
 
 export const PlayerBadge: React.FC<{ initials: string; team: Team; size?: number; at: number; label?: string }> = ({ initials, team, size = 220, at, label }) => {
   const b = useBrand();

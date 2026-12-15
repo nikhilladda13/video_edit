@@ -1,15 +1,14 @@
-// Reel "ind-sl-odi2-full" (@odds._.decoded): IND vs SL 2nd ODI full preview in the reference "probable XI" style.
-// Hook -> fixture -> players to watch -> head-to-head -> pitch -> reports -> probable XI on a field circle ->
-// key battles -> prediction (our view) -> comment + follow. Player headshots are freely licensed
-// (Wikimedia Commons; credits in projects/ind-sl-odi2-full/post.md); players without one get an initial badge.
+// Reel "ind-sl-odi2-full" (@odds._.decoded): IND vs SL 2nd ODI preview, built to match the user's
+// reference reel: flat navy-to-steel-blue, big waist-up player cutouts that light up from dark when named,
+// calendar + venue pin, white "as per reports" card, openers / No.3, diagonal 4|5, stacked 6/7/8,
+// pace attack, field circle that fills with the XI, bench, "comment below". No subtitles (the reference has none).
+// India player images: public/players/cut/<ID>.png (cutouts) and public/players/<ID>.png (round headshots).
 import React from "react";
-import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
-import { CAPTION_BOTTOM, SAFE_BOX } from "../../layout";
-import { useBrand } from "../../brand-context";
-import { BigCaptions, Kinetic, MusicBed, Pill, ProgressBar, Punch, Sfx } from "../../motion";
-import { CricketBackground, FixtureCard, LogoMark, PitchCard, PlayerBadge, Stamp, type Team } from "../../motion/Cricket";
+import { MusicBed, Sfx } from "../../motion";
+import { LogoMark } from "../../motion/Cricket";
 import { timing } from "../../timing";
 import words from "../../../public/reels/ind-sl-odi2-full/captions.words.json";
 
@@ -20,361 +19,233 @@ const w = (i: number, fb: number) => t.at(i, fb);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.out(Easing.cubic);
 
+const FONT = "Montserrat";
+const WHITE = "#FFFFFF";
+const SKY = "#5BC0F2";
+const DIM = "rgba(255,255,255,0.22)";
+
 const S = {
   hook: [0, w(11, 4.12)],
   fixture: [w(11, 4.12), w(21, 7.5)],
-  watch: [w(21, 7.5), w(47, 15.62)],
+  watchIn: [w(21, 7.5), w(33, 11.08)],
+  watchSl: [w(33, 11.08), w(47, 15.62)],
   h2h: [w(47, 15.62), w(67, 21.22)],
   pitch: [w(67, 21.22), w(84, 26.99)],
-  report: [w(84, 26.99), w(106, 32.96)],
-  xi: [w(106, 32.96), w(125, 40.74)],
+  report: [w(84, 26.99), w(102, 31.85)],
+  siraj: [w(102, 31.85), w(106, 32.96)],
+  top3: [w(106, 32.96), w(114, 35.75)],
+  mid: [w(114, 35.75), w(118, 37.09)],
+  low: [w(118, 37.09), w(121, 39.08)],
+  pace: [w(121, 39.08), w(125, 40.74)],
   battles: [w(125, 40.74), w(139, 47.05)],
   predict: [w(139, 47.05), w(158, 52.85)],
   cta: [w(158, 52.85), durationInFrames],
 } as const;
 
-const box = (top: number): React.CSSProperties => ({ position: "absolute", left: SAFE_BOX.x, top, width: SAFE_BOX.width });
-const center = (top: number, gap = 40): React.CSSProperties => ({ ...box(top), display: "flex", justifyContent: "center", alignItems: "center", gap });
-
-const Emoji: React.FC<{ name: string; size: number }> = ({ name, size }) => <Img src={staticFile(`emoji/${name}.png`)} style={{ width: size, height: size }} />;
-const FLAG: Record<Team, string> = { IND: "flag-in", SL: "flag-lk" };
-
-/** Fade + small rise, the calm entrance used for every panel. */
-const useIn = (at: number) => {
+/** 0 -> 1 over 8 frames from `at` (the "light turns on" reveal). */
+const useK = (at: number, len = 8) => {
   const f = useCurrentFrame();
-  const k = interpolate(f, [at, at + 12], [0, 1], { ...clamp, easing: ease });
-  return { opacity: k, transform: `translateY(${(1 - k) * 24}px)` } as React.CSSProperties;
+  return interpolate(f, [at, at + len], [0, 1], { ...clamp, easing: ease });
 };
 
-const Panel: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ at, children, style }) => {
-  const b = useBrand();
+/* ---------------------------------------------------------------- building blocks */
+
+const Background: React.FC = () => {
+  const f = useCurrentFrame();
   return (
-    <div data-el="card" data-kind="content" style={{ background: b.colors.surface, border: `3px solid ${b.colors.accent}`, borderRadius: b.radius, padding: "22px 28px", color: b.colors.text, fontFamily: b.fontFamily, ...useIn(at), ...style }}>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, #06182A 0%, #0B2A45 35%, #15507A 70%, #1F6C9C 100%)", overflow: "hidden" }}>
+      <AbsoluteFill style={{ background: "linear-gradient(120deg, transparent 42%, rgba(255,255,255,0.05) 50%, transparent 58%)", transform: `translateX(${((f * 4) % 2400) - 1200}px)` }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 100%, rgba(91,192,242,0.18), transparent 60%)" }} />
+    </AbsoluteFill>
+  );
+};
+
+const Footer: React.FC = () => (
+  <div style={{ position: "absolute", left: 0, right: 0, bottom: 64, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 26, color: "rgba(255,255,255,0.85)", letterSpacing: 1 }}>
+    <span style={{ marginRight: 14 }}>ⓕ ◎ 𝕏</span>@odds._.decoded
+  </div>
+);
+
+/** Text that is faint until its word, then white (or sky). */
+const T: React.FC<{ at: number; size: number; color?: string; weight?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ at, size, color = WHITE, weight = 900, style, children }) => {
+  const k = useK(at);
+  return (
+    <div data-el="title" data-kind="content" style={{ fontFamily: FONT, fontWeight: weight, fontSize: size, lineHeight: 1.05, color, opacity: 0.22 + 0.78 * k, letterSpacing: -0.5, ...style }}>
       {children}
     </div>
   );
 };
 
-/** Section header: "0X · LABEL" in the accent colour. */
-const Section: React.FC<{ n: number; label: string; at: number }> = ({ n, label, at }) => {
-  const b = useBrand();
+/** First name small (sky), LAST NAME big (white). */
+const Name: React.FC<{ first: string; last: string; at: number; size?: number; align?: "left" | "center" | "right"; style?: React.CSSProperties; cap?: boolean }> = ({ first, last, at, size = 54, align = "center", style, cap }) => {
+  const k = useK(at);
   return (
-    <div style={{ ...box(240), ...useIn(at), fontFamily: b.fontFamily, fontWeight: 800, fontSize: 34, letterSpacing: 4, color: b.colors.accent }}>
-      {`${n < 10 ? "0" + n : n} / 08 · ${label}`}
-    </div>
-  );
-};
-
-/** One team's watch list: flag, team name, 3-4 names lighting up on their words. */
-const WatchList: React.FC<{ team: Team; title: string; names: { n: string; at: number }[]; at: number }> = ({ team, title, names, at }) => {
-  const b = useBrand();
-  const f = useCurrentFrame();
-  return (
-    <Panel at={at} style={{ width: 430, minHeight: 470 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <Emoji name={FLAG[team]} size={58} />
-        <span style={{ fontWeight: 900, fontSize: 40 }}>{title}</span>
-      </div>
-      {names.map((p) => {
-        const lit = interpolate(f, [p.at, p.at + 8], [0.28, 1], clamp);
-        return (
-          <div key={p.n} style={{ marginTop: 22, fontWeight: 900, fontSize: 46, opacity: lit, color: f >= p.at ? b.colors.text : b.colors.text, borderLeft: `6px solid ${f >= p.at ? b.colors.accent : "transparent"}`, paddingLeft: 16 }}>
-            {p.n}
-          </div>
-        );
-      })}
-    </Panel>
-  );
-};
-
-/** Two-sided bar (e.g. 55 / 45) that fills on its frame. */
-const Split: React.FC<{ at: number; left: { label: string; v: number }; right: { label: string; v: number }; big?: boolean }> = ({ at, left, right, big }) => {
-  const b = useBrand();
-  const f = useCurrentFrame();
-  const k = interpolate(f, [at, at + 20], [0, 1], { ...clamp, easing: ease });
-  const L = Math.round(left.v * k);
-  const R = Math.round(right.v * k);
-  const fs = big ? 110 : 64;
-  return (
-    <div data-el="card" data-kind="content" style={{ fontFamily: b.fontFamily, color: b.colors.text, ...useIn(at) }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <Emoji name="flag-in" size={big ? 70 : 50} />
-          <span style={{ fontWeight: 900, fontSize: fs, color: b.colors.accent }}>{L}%</span>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <span style={{ fontWeight: 900, fontSize: fs }}>{R}%</span>
-          <Emoji name="flag-lk" size={big ? 70 : 50} />
-        </div>
-      </div>
-      <div style={{ display: "flex", height: big ? 54 : 36, marginTop: 14, borderRadius: 999, overflow: "hidden", border: `3px solid ${b.colors.text}` }}>
-        <div style={{ width: `${left.v * k}%`, background: b.colors.accent }} />
-        <div style={{ flex: 1 }} />
-        <div style={{ width: `${right.v * k}%`, background: b.colors.accent2 }} />
-      </div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginTop: 10, fontWeight: 800, fontSize: 28, opacity: 0.8 }}>
-        <span>{left.label}</span>
-        <span>{right.label}</span>
+    <div style={{ fontFamily: FONT, textAlign: align, opacity: 0.22 + 0.78 * k, ...style }}>
+      <div style={{ fontWeight: 700, fontSize: size * 0.42, color: SKY, letterSpacing: 1 }}>{first.toUpperCase()}</div>
+      <div style={{ fontWeight: 900, fontSize: size, color: WHITE, lineHeight: 1, display: "inline-flex", alignItems: "center", gap: 10 }}>
+        {last.toUpperCase()}
+        {cap ? <span style={{ fontSize: size * 0.5, width: size * 0.75, height: size * 0.75, borderRadius: "50%", background: WHITE, color: "#0B2A45", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>C</span> : null}
       </div>
     </div>
   );
 };
 
-/** "A vs B" battle row with initial badges. */
-const Battle: React.FC<{ at: number; a: { i: string; name: string; team: Team }; b: { i: string; name: string; team: Team }; n: number }> = ({ at, a, b: bb, n }) => {
-  const b = useBrand();
+/** Waist-up cutout: a dark silhouette until `at`, then lights up in colour. */
+const Cut: React.FC<{ id: string; at: number; x: number; y: number; h: number; z?: number }> = ({ id, at, x, y, h, z }) => {
+  const k = useK(at, 10);
   return (
-    <Panel at={at} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "22px 18px", marginTop: 26 }}>
-      <div style={{ fontWeight: 900, fontSize: 30, color: b.colors.accent, width: 24 }}>{n}</div>
-      <div style={{ display: "flex", alignItems: "center", gap: 14, width: 370 }}>
-        <PlayerBadge initials={a.i} team={a.team} size={130} at={at} />
-        <span style={{ fontWeight: 900, fontSize: 30 }}>{a.name}</span>
-      </div>
-      <Emoji name="swords" size={44} />
-      <div style={{ display: "flex", alignItems: "center", gap: 14, width: 370, justifyContent: "flex-end" }}>
-        <span style={{ fontWeight: 900, fontSize: 30 }}>{bb.name}</span>
-        <PlayerBadge initials={bb.i} team={bb.team} size={130} at={at} />
-      </div>
-    </Panel>
+    <Img
+      data-el="avatar"
+      src={staticFile(`players/cut/${id}.png`)}
+      style={{ position: "absolute", left: x, top: y, height: h, zIndex: z, filter: `brightness(${0.16 + 0.84 * k}) saturate(${k})`, transform: `scale(${0.985 + 0.015 * k})`, transformOrigin: "50% 100%", WebkitMaskImage: "linear-gradient(180deg, #000 72%, transparent 100%)", maskImage: "linear-gradient(180deg, #000 72%, transparent 100%)" }}
+    />
   );
 };
 
-/** Department | edge row for the tactical table. */
-const Edge: React.FC<{ at: number; dept: string; edge: Team | "EVEN"; note: string }> = ({ at, dept, edge, note }) => {
-  const b = useBrand();
+/** Round headshot with a white ring; dark until `at`. */
+const Head: React.FC<{ id: string; at: number; size: number; grey?: boolean; style?: React.CSSProperties }> = ({ id, at, size, grey, style }) => {
+  const k = useK(at, 8);
   return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 0", borderBottom: `2px solid ${b.colors.text}22`, ...useIn(at) }}>
-      <div>
-        <div style={{ fontWeight: 900, fontSize: 40 }}>{dept}</div>
-        <div style={{ fontWeight: 600, fontSize: 26, opacity: 0.7 }}>{note}</div>
-      </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: 30, padding: "8px 18px", borderRadius: 999, background: edge === "EVEN" ? "transparent" : b.colors.accent, color: edge === "EVEN" ? b.colors.text : b.colors.bg, border: `3px solid ${b.colors.accent}` }}>
-        {edge === "EVEN" ? "EVEN" : <><Emoji name={FLAG[edge]} size={36} />{edge}</>}
+    <div style={{ width: size, height: size, borderRadius: "50%", overflow: "hidden", border: `${Math.max(3, size / 30)}px solid ${WHITE}`, boxShadow: "0 12px 30px rgba(0,0,0,0.4)", boxSizing: "border-box", ...style }}>
+      <Img src={staticFile(`players/${id}.png`)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: grey ? "grayscale(1) brightness(0.7)" : `brightness(${0.16 + 0.84 * k}) saturate(${k})` }} />
+    </div>
+  );
+};
+
+/** Sri Lanka player (no photo): initials on the SL navy, gold ring. */
+const SlHead: React.FC<{ initials: string; at: number; size: number }> = ({ initials, at, size }) => {
+  const k = useK(at, 8);
+  return (
+    <div style={{ width: size, height: size, borderRadius: "50%", border: `${Math.max(3, size / 30)}px solid #FFC94A`, background: "radial-gradient(circle at 35% 30%, #2B3A9E, #0B1340)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: size * 0.36, color: WHITE, opacity: 0.3 + 0.7 * k, boxSizing: "border-box" }}>
+      {initials}
+    </div>
+  );
+};
+
+/** White pill with dark text (reference "COULD GET A CHANCE"); outlined until lit. */
+const Pill: React.FC<{ at: number; text: string; top: number }> = ({ at, text, top }) => {
+  const k = useK(at);
+  return (
+    <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div data-el="pill" data-kind="content" style={{ fontFamily: FONT, fontWeight: 900, fontSize: 34, padding: "12px 34px", borderRadius: 999, background: k > 0.5 ? WHITE : "rgba(255,255,255,0.08)", color: k > 0.5 ? "#0B2A45" : DIM, border: `3px solid ${k > 0.5 ? WHITE : DIM}`, letterSpacing: 1 }}>
+        {text}
       </div>
     </div>
   );
 };
 
-/** Headshot that lights up on its frame; can carry a small tag (red / gold) and go grey for the bench. */
-const Face: React.FC<{ i: string; team: Team; at: number; size: number; label?: string; tag?: { text: string; at: number; tone: "warn" | "accent2" }; grey?: boolean }> = ({ i, team, at, size, label, tag, grey }) => {
-  const b = useBrand();
-  const f = useCurrentFrame();
-  const tk = tag ? interpolate(f, [tag.at, tag.at + 10], [0, 1], { ...clamp, easing: ease }) : 0;
-  const tone = tag?.tone === "warn" ? b.colors.warn ?? "#FF5A5F" : b.colors.accent2;
+/** Outlined fielding circle with dashed inner ring and the pitch. */
+const Field: React.FC<{ cx: number; cy: number; r: number; at: number; children?: React.ReactNode }> = ({ cx, cy, r, at, children }) => {
+  const k = useK(at, 12);
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", position: "relative", filter: grey ? "grayscale(1) brightness(0.75)" : "none" }}>
-      <PlayerBadge initials={i} team={team} size={size} at={at} label={label} />
-      {tag ? (
-        <div style={{ position: "absolute", top: size - 26, padding: "4px 14px", borderRadius: 999, background: tone, color: "#051A2C", fontFamily: b.fontFamily, fontWeight: 900, fontSize: Math.max(20, size * 0.13), whiteSpace: "nowrap", opacity: tk, transform: `scale(${0.7 + 0.3 * tk})` }}>
-          {tag.text}
-        </div>
-      ) : null}
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: cx - r, top: cy - r, width: 2 * r, height: 2 * r, opacity: 0.35 + 0.65 * k }}>
+      <svg width={2 * r} height={2 * r} style={{ position: "absolute", inset: 0 }}>
+        <circle cx={r} cy={r} r={r - 3} fill="rgba(91,192,242,0.10)" stroke={WHITE} strokeOpacity={0.85} strokeWidth={4} />
+        <circle cx={r} cy={r} r={r * 0.55} fill="none" stroke={WHITE} strokeOpacity={0.45} strokeWidth={3} strokeDasharray="12 12" />
+        <rect x={r - r * 0.06} y={r - r * 0.22} width={r * 0.12} height={r * 0.44} rx={6} fill={WHITE} fillOpacity={0.9} />
+      </svg>
+      {children}
     </div>
   );
 };
 
-/** Empty fielding spot ("?") that turns into the player's headshot on its frame. */
-const Spot: React.FC<{ i: string; name: string; at: number; x: number; y: number; size: number; cap?: boolean }> = ({ i, name, at, x, y, size, cap }) => {
-  const b = useBrand();
-  const f = useCurrentFrame();
-  const k = interpolate(f, [at, at + 8], [0, 1], { ...clamp, easing: ease });
-  return (
-    <div style={{ position: "absolute", left: x - 120, top: y - size / 2, width: 240, display: "flex", flexDirection: "column", alignItems: "center" }}>
-      <div style={{ position: "relative", width: size, height: size }}>
-        {k < 1 ? <div style={{ position: "absolute", inset: 0, borderRadius: "50%", border: `3px dashed ${b.colors.text}55`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: b.fontFamily, fontWeight: 900, fontSize: size * 0.42, color: `${b.colors.text}66`, opacity: 1 - k }}>?</div> : null}
-        <div style={{ position: "absolute", inset: 0, opacity: k, transform: `scale(${0.8 + 0.2 * k})` }}>
-          <PlayerBadge initials={i} team="IND" size={size} at={at} />
-        </div>
-        {cap ? <div style={{ position: "absolute", right: -6, top: -6, width: 44, height: 44, borderRadius: "50%", background: b.colors.accent2, color: "#051A2C", fontFamily: b.fontFamily, fontWeight: 900, fontSize: 26, display: "flex", alignItems: "center", justifyContent: "center", opacity: k }}>C</div> : null}
-      </div>
-      <div style={{ marginTop: 6, width: 240, textAlign: "center", fontFamily: b.fontFamily, fontWeight: 900, fontSize: 24, color: b.colors.text, opacity: k, whiteSpace: "nowrap" }}>{name}</div>
-    </div>
-  );
-};
 
-/** Top-down cricket ground: boundary, dashed 30-yard circle, pitch strip. */
-const Ground: React.FC<{ w: number; h: number; at: number; short?: boolean }> = ({ w: W, h: H, at, short }) => {
-  const b = useBrand();
-  const f = useCurrentFrame();
-  const k = interpolate(f, [at, at + 14], [0, 1], { ...clamp, easing: ease });
-  return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0, opacity: k }}>
-      <defs>
-        <radialGradient id="gr" cx="50%" cy="50%" r="60%">
-          <stop offset="0%" stopColor="#1F7A4A" />
-          <stop offset="100%" stopColor="#0E3B2A" />
-        </radialGradient>
-      </defs>
-      <ellipse cx={W / 2} cy={H / 2} rx={W / 2 - 4} ry={H / 2 - 4} fill="url(#gr)" stroke={b.colors.accent} strokeWidth={4} />
-      <ellipse cx={W / 2} cy={H / 2} rx={W * 0.27} ry={H * 0.3} fill="none" stroke="#ffffff55" strokeWidth={3} strokeDasharray="14 12" />
-      <rect x={W / 2 - 18} y={H / 2 - 70} width={36} height={140} rx={4} fill="#C9A66B" />
-      {short ? (
-        <>
-          <line x1={W * 0.18} y1={H / 2} x2={W * 0.04} y2={H / 2} stroke={b.colors.accent2} strokeWidth={6} />
-          <line x1={W * 0.82} y1={H / 2} x2={W * 0.96} y2={H / 2} stroke={b.colors.accent2} strokeWidth={6} />
-        </>
-      ) : null}
-    </svg>
-  );
-};
 
-/** Fades a group in on its frame (keeps rows hidden until the voice reaches them). */
-const FadeIn: React.FC<{ at: number; children: React.ReactNode }> = ({ at, children }) => <div style={useIn(at)}>{children}</div>;
-
-const Note: React.FC<{ text: string; top: number; size?: number }> = ({ text, top, size = 26 }) => (
-  <div style={{ ...center(top), fontFamily: "Montserrat", fontWeight: 700, fontSize: size, color: "#ffffffaa", textAlign: "center" }}>{text}</div>
-);
+/* ---------------------------------------------------------------- reel */
 
 export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
-    <CricketBackground />
-    <ProgressBar total={durationInFrames} />
-    <div style={{ position: "absolute", right: 70, top: 226 }}>
-      <LogoMark at={-30} size={96} />
+    <Background />
+    <div style={{ position: "absolute", right: 48, top: 40 }}>
+      <LogoMark at={-30} size={110} />
     </div>
+    <Footer />
     <MusicBed src="music/pulse.wav" volume={0.07} total={durationInFrames} />
 
-    {/* HOOK */}
+    {/* 1. HOOK: two players behind the desk */}
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
-      <Section n={1} label="MATCH PREVIEW" at={-8} />
-      <Punch at={-12}>
-        <div style={box(330)}>
-          <Kinetic size={124} lines={[[{ text: "SERIES", at: -8 }, { text: "ON THE", at: -8 }], [{ text: "LINE!", at: -8, color: "accent" }]]} />
-        </div>
-        <div style={{ ...center(700, 50) }}>
-          <Face i="RS" team="IND" at={-4} size={230} />
-          <span style={{ fontWeight: 900, fontSize: 70, color: "#fff", fontFamily: "Montserrat" }}>VS</span>
-          <Face i="WH" team="SL" at={w(6, 2.1)} size={230} />
-        </div>
-        <div style={center(1000, 30)}>
-          <Emoji name="flag-in" size={80} />
-          <Pill text="COMEBACK KI JUNG" at={w(8, 3.02)} tone="warn" />
-          <Emoji name="flag-lk" size={80} />
-        </div>
-      </Punch>
+      <T at={-10} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 90, top: 250 }}>INDIA vs SRI LANKA · 2ND ODI</T>
+      <T at={-10} size={84} style={{ position: "absolute", left: 90, top: 296, width: 860 }}>SERIES ON THE LINE!</T>
+      <T at={w(8, 3.02)} size={64} color={SKY} style={{ position: "absolute", left: 90, top: 486 }}>COMEBACK KI JUNG?</T>
+      <Cut id="RS" at={-6} x={70} y={640} h={540} />
+      <Cut id="VK" at={w(6, 2.1)} x={480} y={650} h={530} />
+      <div style={{ position: "absolute", left: 50, width: 980, top: 1150, height: 70, borderRadius: 14, background: "linear-gradient(180deg, #4FA6D6, #2D7DB0)", boxShadow: "0 18px 40px rgba(0,0,0,0.35)" }} />
+      <div style={{ position: "absolute", left: 90, width: 900, top: 1220, height: 260, background: "linear-gradient(180deg, #1C5D8A, #123F63)", display: "flex", gap: 8, padding: 18, boxSizing: "border-box" }}>
+        {[0, 1, 2].map((i) => (
+          <div key={i} style={{ flex: 1, border: "3px solid rgba(255,255,255,0.18)", borderRadius: 8 }} />
+        ))}
+      </div>
       <Sfx at={0} name="whoosh" />
-      <Sfx at={w(6, 2.1)} name="impact" />
-      <Sfx at={w(8, 3.02)} name="pop" />
+      <Sfx at={w(6, 2.1)} name="click" />
+      <Sfx at={w(8, 3.02)} name="impact" />
     </SceneBlock>
 
-    {/* FIXTURE */}
+    {/* 2. FIXTURE: calendar + venue pin */}
     <SceneBlock name="fixture" from={S.fixture[0]} to={S.fixture[1]}>
-      <Section n={1} label="MATCH PREVIEW" at={S.fixture[0] - 30} />
-      <div style={box(330)}>
-        <FixtureCard at={S.fixture[0]} month="DEC" day="16" vs="SRI LANKA" match="2ND ODI · 2 PM" venue="BENGALURU" ground="M. CHINNASWAMY STADIUM" />
-      </div>
-      <div style={center(1060)}>
-        <Stamp text="SL LEAD 1-0" at={w(17, 6.47)} size={92} />
-      </div>
+      <Fixture at={S.fixture[0]} />
       <Sfx at={S.fixture[0]} name="whoosh" />
-      <Sfx at={S.fixture[0] + 12} name="click" />
+      <Sfx at={w(13, 4.49)} name="click" />
       <Sfx at={w(17, 6.47)} name="impact" />
     </SceneBlock>
 
-    {/* PLAYERS TO WATCH */}
-    <SceneBlock name="watch" from={S.watch[0]} to={S.watch[1]}>
-      <Section n={2} label="PLAYERS TO WATCH" at={S.watch[0]} />
-      <div data-el="title" data-kind="content" style={{ ...box(300), display: "flex", alignItems: "center", gap: 16 }}>
-        <Emoji name="flag-in" size={54} />
-        <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 44, color: "#fff" }}>INDIA</span>
-      </div>
-      <FadeIn at={w(25, 8.28)}>
-      <div data-el="card" data-kind="content" style={{ ...center(380, 60), alignItems: "flex-start" }}>
-        <Face i="RS" team="IND" at={w(25, 8.28)} size={220} label="Rohit" />
-        <Face i="VK" team="IND" at={w(26, 8.79)} size={220} label="Virat" />
-        <Face i="JB" team="IND" at={w(28, 9.48)} size={220} label="Bumrah" />
-      </div>
-      </FadeIn>
-      <FadeIn at={w(37, 11.62)}>
-      <div style={{ ...box(720), display: "flex", alignItems: "center", gap: 16 }}>
-        <Emoji name="flag-lk" size={54} />
-        <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 44, color: "#fff" }}>SRI LANKA</span>
-      </div>
-      <div data-el="card" data-kind="content" style={{ ...center(800, 60), alignItems: "flex-start" }}>
-        <Face i="KM" team="SL" at={w(37, 11.62)} size={220} label="Kusal Mendis" />
-        <Face i="PN" team="SL" at={w(39, 12.87)} size={220} label="Nissanka" />
-        <Face i="WH" team="SL" at={w(41, 13.73)} size={220} label="Hasaranga" />
-      </div>
-      </FadeIn>
-      <div style={center(1150)}>
-        <Pill text="GAME CHANGERS" at={w(42, 14.33)} tone="accent2" />
-      </div>
-      <Sfx at={S.watch[0]} name="whoosh" />
+    {/* 3a. PLAYERS TO WATCH: INDIA (pace-attack composition) */}
+    <SceneBlock name="watchIn" from={S.watchIn[0]} to={S.watchIn[1]}>
+      <T at={S.watchIn[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>PLAYERS TO WATCH · INDIA</T>
+      <Name first="Rohit" last="Sharma" at={w(25, 8.28)} size={50} style={{ position: "absolute", left: 60, top: 330, width: 360 }} />
+      <Name first="Virat" last="Kohli" at={w(26, 8.79)} size={50} style={{ position: "absolute", right: 60, top: 330, width: 360 }} />
+      <Cut id="RS" at={w(25, 8.28)} x={0} y={560} h={560} />
+      <Cut id="VK" at={w(26, 8.79)} x={560} y={570} h={550} />
+      <Cut id="JB" at={w(28, 9.48)} x={225} y={640} h={700} z={2} />
+      <div style={{ position: "absolute", left: 60, right: 120, top: 1300, height: 200, background: "linear-gradient(180deg, rgba(21,80,122,0), #16547F 55%)", zIndex: 3 }} />
+      <Name first="Jasprit" last="Bumrah" at={w(28, 9.48)} size={64} style={{ position: "absolute", left: 60, right: 120, top: 1340, zIndex: 4 }} />
+      <Sfx at={S.watchIn[0]} name="whoosh" />
       <Sfx at={w(25, 8.28)} name="click" />
       <Sfx at={w(26, 8.79)} name="click" />
-      <Sfx at={w(28, 9.48)} name="click" />
+      <Sfx at={w(28, 9.48)} name="impact" />
+    </SceneBlock>
+
+    {/* 3b. PLAYERS TO WATCH: SRI LANKA (stacked cards) */}
+    <SceneBlock name="watchSl" from={S.watchSl[0]} to={S.watchSl[1]}>
+      <T at={S.watchSl[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>PLAYERS TO WATCH · SRI LANKA</T>
+      <SlCard top={330} at={w(37, 11.62)} initials="KM" first="Kusal" last="Mendis" role="CAPTAIN · WK-BAT" />
+      <SlCard top={630} at={w(39, 12.87)} initials="PN" first="Pathum" last="Nissanka" role="OPENER" flip />
+      <SlCard top={930} at={w(41, 13.73)} initials="WH" first="Wanindu" last="Hasaranga" role="LEG-SPIN" />
+      <Pill at={w(42, 14.33)} text="GAME CHANGERS" top={1290} />
+      <Sfx at={S.watchSl[0]} name="whoosh" />
       <Sfx at={w(37, 11.62)} name="click" />
       <Sfx at={w(39, 12.87)} name="click" />
       <Sfx at={w(41, 13.73)} name="click" />
       <Sfx at={w(42, 14.33)} name="pop" />
     </SceneBlock>
 
-    {/* HEAD TO HEAD */}
+    {/* 4. HEAD TO HEAD: stat style (big number, dots, bar) */}
     <SceneBlock name="h2h" from={S.h2h[0]} to={S.h2h[1]}>
-      <Section n={3} label="HEAD TO HEAD" at={S.h2h[0]} />
-      <Punch at={S.h2h[0]}>
-        <div style={box(320)}>
-          <Panel at={S.h2h[0] + 2}>
-            <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-              <Emoji name="flag-in" size={70} />
-              <div>
-                <div style={{ fontWeight: 900, fontSize: 120, lineHeight: 1 }}>99</div>
-                <div style={{ fontWeight: 800, fontSize: 30, opacity: 0.8 }}>INDIA ODI WINS vs SRI LANKA</div>
-              </div>
-            </div>
-          </Panel>
-          <div style={{ display: "flex", gap: 20, marginTop: 24 }}>
-            <Panel at={w(53, 17.03)} style={{ flex: 1 }}>
-              <div style={{ fontWeight: 800, fontSize: 26, opacity: 0.8 }}>ICC ODI RANK</div>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 8 }}>
-                <Emoji name="flag-in" size={46} /><span style={{ fontWeight: 900, fontSize: 64 }}>#1</span>
-                <span style={{ width: 20 }} />
-                <Emoji name="flag-lk" size={46} /><span style={{ fontWeight: 900, fontSize: 64 }}>#6</span>
-              </div>
-            </Panel>
-            <Panel at={w(58, 18.35)} style={{ flex: 1 }}>
-              <div style={{ fontWeight: 800, fontSize: 26, opacity: 0.8 }}>THIS SERIES</div>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 8 }}>
-                <Emoji name="flag-lk" size={46} /><span style={{ fontWeight: 900, fontSize: 64 }}>1-0</span>
-              </div>
-            </Panel>
-          </div>
-        </div>
-        <div style={center(1000)}>
-          <Stamp text="FIRST PUNCH: SL" at={w(63, 19.98)} size={66} />
-        </div>
-      </Punch>
+      <H2H />
       <Sfx at={S.h2h[0]} name="whoosh" />
+      <Sfx at={w(51, 16.56)} name="impact" />
       <Sfx at={w(53, 17.03)} name="click" />
-      <Sfx at={w(58, 18.35)} name="click" />
       <Sfx at={w(63, 19.98)} name="impact" />
     </SceneBlock>
 
-    {/* PITCH */}
+    {/* 5. PITCH */}
     <SceneBlock name="pitch" from={S.pitch[0]} to={S.pitch[1]}>
-      <Section n={4} label="PITCH REPORT" at={S.pitch[0]} />
-      <div style={{ ...box(300), height: 300, left: SAFE_BOX.x + 150, width: 600 }}>
-        <div style={{ position: "relative", width: 600, height: 300 }}>
-          <Ground w={600} h={300} at={S.pitch[0]} />
-          <div style={{ position: "absolute", left: 0, right: 0, top: 118, textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, color: "#fff", textShadow: "0 3px 10px #000" }}>
-            <span style={{ marginRight: 120 }}>◀ SHORT</span><span>SHORT ▶</span>
-          </div>
+      <T at={S.pitch[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 90, top: 250 }}>PITCH REPORT</T>
+      <T at={S.pitch[0]} size={96} style={{ position: "absolute", left: 90, top: 292 }}>CHINNASWAMY</T>
+      <Field cx={540} cy={700} r={250} at={S.pitch[0] + 4}>
+        <div style={{ position: "absolute", left: -10, top: 235, fontFamily: FONT, fontWeight: 900, fontSize: 26, color: SKY, opacity: 1 }}>◀ SHORT</div>
+        <div style={{ position: "absolute", right: -10, top: 235, fontFamily: FONT, fontWeight: 900, fontSize: 26, color: SKY }}>SHORT ▶</div>
+      </Field>
+      {[
+        { a: w(69, 22.1), t: "CHHOTI BOUNDARIES", s: "India's highest here: 410/4" },
+        { a: w(71, 23.09), t: "TRUE BOUNCE", s: "Batting-friendly surface" },
+        { a: w(74, 24.07), t: "SHAAM KI DEW", s: "Chasing side ko help" },
+      ].map((r, i) => (
+        <div key={i} style={{ position: "absolute", left: 90, right: 120, top: 990 + i * 95, borderBottom: "2px solid rgba(255,255,255,0.15)", paddingBottom: 10 }}>
+          <T at={r.a} size={46}>{r.t}</T>
+          <T at={r.a} size={24} weight={700} color={SKY}>{r.s}</T>
         </div>
-      </div>
-      <div style={box(640)}>
-        <PitchCard
-          at={S.pitch[0] + 4}
-          title="CHINNASWAMY"
-          rows={[
-            { icon: "🏏", title: "Chhoti boundaries", detail: "India's highest here: 410/4", at: w(69, 22.1) },
-            { icon: "🎯", title: "True bounce", detail: "Batting-friendly surface", at: w(71, 23.09) },
-            { icon: "💧", title: "Shaam ki dew", detail: "Chasing side ko help", at: w(74, 24.07) },
-          ]}
-        />
-      </div>
-      <div style={center(1290)}>
-        <Pill text="300+ ON THE CARDS?" at={w(77, 24.81)} tone="accent2" />
-      </div>
+      ))}
+      <Pill at={w(77, 24.81)} text="300+ ON THE CARDS?" top={1290} />
       <Sfx at={S.pitch[0]} name="whoosh" />
       <Sfx at={w(69, 22.1)} name="click" />
       <Sfx at={w(71, 23.09)} name="click" />
@@ -382,140 +253,342 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
       <Sfx at={w(77, 24.81)} name="pop" />
     </SceneBlock>
 
-    {/* REPORTS */}
+    {/* 6. AS PER REPORTS: white card with two headshots */}
     <SceneBlock name="report" from={S.report[0]} to={S.report[1]}>
-      <Section n={5} label="TEAM NEWS" at={S.report[0]} />
-      <div style={box(310)}>
-        <Kinetic size={100} lines={[[{ text: "INDIA KA", at: S.report[0] }], [{ text: "PLAYING XI?", at: w(87, 27.65), color: "accent" }]]} />
-      </div>
-      <div style={box(590)}>
-        <div data-el="card" data-kind="content" style={{ background: "#fff", color: "#051A2C", borderRadius: 26, padding: "26px 30px", fontFamily: "Montserrat", boxShadow: "0 24px 70px rgba(0,0,0,0.5)", ...useIn(w(89, 28.3)) }}>
-          <div style={{ fontWeight: 900, fontSize: 34, letterSpacing: 3, color: "#1E88E5" }}>AS PER REPORTS</div>
-          <div style={{ display: "flex", justifyContent: "space-around", marginTop: 26 }}>
-            <Face i="IK" team="IND" at={w(92, 29.24)} size={190} tag={{ text: "FITNESS?", at: w(94, 29.66), tone: "warn" }} />
-            <Face i="AS" team="IND" at={w(99, 30.95)} size={190} tag={{ text: "OUT?", at: w(100, 31.39), tone: "warn" }} />
-            <Face i="MS" team="IND" at={w(102, 31.85)} size={190} tag={{ text: "IN?", at: w(103, 32.4), tone: "accent2" }} />
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-around", marginTop: 34, fontWeight: 900, fontSize: 30 }}>
-            <span style={{ width: 230, textAlign: "center" }}>Ishan Kishan</span>
-            <span style={{ width: 230, textAlign: "center" }}>Arshdeep</span>
-            <span style={{ width: 230, textAlign: "center" }}>Siraj</span>
-          </div>
-        </div>
-      </div>
-      <div style={center(1130)}>
-        <Stamp text="BIG CHANGE?" at={w(103, 32.4)} size={80} />
-      </div>
+      <Report />
       <Sfx at={S.report[0]} name="whoosh" />
       <Sfx at={w(89, 28.3)} name="click" />
-      <Sfx at={w(94, 29.66)} name="impact" />
+      <Sfx at={w(92, 29.24)} name="click" />
+      <Sfx at={w(99, 30.95)} name="click" />
       <Sfx at={w(100, 31.39)} name="impact" />
-      <Sfx at={w(103, 32.4)} name="ding" />
     </SceneBlock>
 
-    {/* PROBABLE XI */}
-    <SceneBlock name="xi" from={S.xi[0]} to={S.xi[1]}>
-      <Section n={5} label="TEAM NEWS" at={S.xi[0] - 30} />
-      <div style={{ ...box(290), display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 64, color: "#fff" }}>PROBABLE <span style={{ color: "#4FC3F7" }}>XI</span></span>
-        <Emoji name="flag-in" size={64} />
+    {/* 7. SIRAJ IN? */}
+    <SceneBlock name="siraj" from={S.siraj[0]} to={S.siraj[1]}>
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 270, top: 290, width: 540, height: 130, border: "4px solid rgba(255,255,255,0.85)", borderRadius: 18, background: "rgba(6,24,42,0.6)", display: "flex", alignItems: "center", gap: 28, padding: "0 30px", boxSizing: "border-box" }}>
+        <div style={{ width: 70, height: 70, borderRadius: 12, background: "#1F6C9C", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 48, color: WHITE, fontWeight: 900 }}>↑</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 64, color: WHITE }}>SIRAJ</div>
       </div>
-      <div style={{ ...box(380), height: 820 }}>
-        <div data-el="card" data-kind="content" style={{ position: "relative", width: SAFE_BOX.width, height: 820 }}>
-          <Ground w={SAFE_BOX.width} h={820} at={S.xi[0]} />
-          <Spot i="RS" name="ROHIT" at={w(107, 33.37)} x={330} y={95} size={124} />
-          <Spot i="SG" name="GILL" at={w(110, 34.42)} x={570} y={95} size={124} cap />
-          <Spot i="VK" name="KOHLI" at={w(113, 35.09)} x={180} y={290} size={124} />
-          <Spot i="SI" name="IYER" at={w(115, 35.93)} x={450} y={270} size={124} />
-          <Spot i="KLR" name="RAHUL (WK)" at={w(117, 36.55)} x={720} y={290} size={124} />
-          <Spot i="NKR" name="NITISH" at={w(118, 37.09)} x={180} y={500} size={124} />
-          <Spot i="RJ" name="JADEJA" at={w(119, 37.7)} x={720} y={500} size={124} />
-          <Spot i="KY" name="KULDEEP" at={w(120, 38.32)} x={450} y={545} size={124} />
-          <Spot i="GB" name="BRAR" at={w(121, 39.08)} x={250} y={700} size={124} />
-          <Spot i="MS" name="SIRAJ" at={w(122, 39.51)} x={450} y={725} size={124} />
-          <Spot i="JB" name="BUMRAH" at={w(124, 40.16)} x={650} y={700} size={124} />
-        </div>
-      </div>
-      <div style={{ ...box(1226), display: "flex", alignItems: "center", justifyContent: "center", gap: 26, fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, color: "#fff" }}>
-        <span style={{ letterSpacing: 3, opacity: 0.8 }}>BENCH</span>
-        <Face i="IK" team="IND" at={S.xi[0] + 6} size={92} grey />
-        <Face i="AS" team="IND" at={S.xi[0] + 6} size={92} grey />
-        <span style={{ fontSize: 22, opacity: 0.6, fontWeight: 700 }}>Prediction, not team news</span>
-      </div>
-      <Sfx at={S.xi[0]} name="whoosh" />
-      {[107, 110, 113, 115, 117, 118, 119, 120, 121, 122, 124].map((i) => (
-        <Sfx key={i} at={w(i, 33.4)} name="click" />
-      ))}
+      <Cut id="MS" at={S.siraj[0]} x={190} y={520} h={760} />
+      <div style={{ position: "absolute", left: 60, right: 120, top: 1240, height: 160, background: "linear-gradient(180deg, rgba(21,80,122,0), #16547F 60%)" }} />
+      <T at={w(103, 32.4)} size={60} style={{ position: "absolute", left: 60, right: 120, top: 1310, textAlign: "center" }}>COULD COME IN</T>
+      <Sfx at={S.siraj[0]} name="ding" />
     </SceneBlock>
 
-    {/* KEY BATTLES */}
+    {/* 8. OPENERS + No.3 */}
+    <SceneBlock name="top3" from={S.top3[0]} to={S.top3[1]}>
+      <T at={S.top3[0]} size={44} color={SKY} weight={900} style={{ position: "absolute", left: 90, top: 250 }}>OPENERS</T>
+      <Cut id="RS" at={w(107, 33.37)} x={70} y={350} h={400} />
+      <Cut id="SG" at={w(110, 34.42)} x={530} y={355} h={395} />
+      <div style={{ position: "absolute", left: 60, right: 120, top: 750, height: 140, background: "linear-gradient(180deg, #0F3A5E, #0B2E4C)" }} />
+      <Name first="Rohit" last="Sharma" at={w(107, 33.37)} size={52} style={{ position: "absolute", left: 90, top: 770, width: 380 }} />
+      <Name first="Shubman" last="Gill" at={w(110, 34.42)} size={52} cap style={{ position: "absolute", left: 520, top: 770, width: 380 }} />
+      <div style={{ position: "absolute", left: 90, right: 150, top: 905, height: 3, background: SKY, opacity: 0.8 }} />
+      <T at={w(111, 34.73)} size={30} weight={800} style={{ position: "absolute", left: 90, top: 930 }}>No.</T>
+      <T at={w(111, 34.73)} size={270} color={SKY} style={{ position: "absolute", left: 80, top: 950, letterSpacing: -8 }}>3</T>
+      <Name first="Virat" last="Kohli" at={w(113, 35.09)} size={60} align="left" style={{ position: "absolute", left: 90, top: 1250 }} />
+      <Cut id="VK" at={w(113, 35.09)} x={480} y={960} h={430} />
+      <Sfx at={S.top3[0]} name="whoosh" />
+      <Sfx at={w(107, 33.37)} name="click" />
+      <Sfx at={w(110, 34.42)} name="click" />
+      <Sfx at={w(113, 35.09)} name="impact" />
+    </SceneBlock>
+
+    {/* 9. 4 | 5 diagonal split */}
+    <SceneBlock name="mid" from={S.mid[0]} to={S.mid[1]}>
+      <Diag />
+      <Sfx at={S.mid[0]} name="whoosh" />
+      <Sfx at={w(115, 35.93)} name="click" />
+      <Sfx at={w(117, 36.55)} name="click" />
+    </SceneBlock>
+
+    {/* 10. 6 / 7 / 8 stacked cards */}
+    <SceneBlock name="low" from={S.low[0]} to={S.low[1]}>
+      <Slot n={6} top={260} at={w(118, 37.09)} id="NKR" first="Nitish Kumar" last="Reddy" />
+      <Slot n={7} top={630} at={w(119, 37.7)} id="RJ" first="Ravindra" last="Jadeja" flip />
+      <Slot n={8} top={1000} at={w(120, 38.32)} id="KY" first="Kuldeep" last="Yadav" />
+      <Sfx at={w(118, 37.09)} name="click" />
+      <Sfx at={w(119, 37.7)} name="click" />
+      <Sfx at={w(120, 38.32)} name="click" />
+    </SceneBlock>
+
+    {/* 11. PACE ATTACK */}
+    <SceneBlock name="pace" from={S.pace[0]} to={S.pace[1]}>
+      <T at={S.pace[0]} size={84} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>PACE ATTACK</T>
+      <Name first="Gurnoor" last="Brar" at={w(121, 39.08)} size={46} style={{ position: "absolute", left: 50, top: 380, width: 340 }} />
+      <Name first="Mohammed" last="Siraj" at={w(122, 39.51)} size={46} style={{ position: "absolute", right: 130, top: 380, width: 340 }} />
+      <Cut id="GB" at={w(121, 39.08)} x={0} y={520} h={600} />
+      <Cut id="MS" at={w(122, 39.51)} x={560} y={540} h={560} />
+      <Cut id="JB" at={w(124, 40.16)} x={225} y={600} h={720} z={2} />
+      <div style={{ position: "absolute", left: 60, right: 120, top: 1290, height: 200, background: "linear-gradient(180deg, rgba(21,80,122,0), #16547F 55%)", zIndex: 3 }} />
+      <Name first="Jasprit" last="Bumrah" at={w(124, 40.16)} size={64} style={{ position: "absolute", left: 60, right: 120, top: 1330, zIndex: 4 }} />
+      <Sfx at={S.pace[0]} name="whoosh" />
+      <Sfx at={w(121, 39.08)} name="click" />
+      <Sfx at={w(122, 39.51)} name="click" />
+      <Sfx at={w(124, 40.16)} name="impact" />
+    </SceneBlock>
+
+    {/* 12. KEY BATTLES */}
     <SceneBlock name="battles" from={S.battles[0]} to={S.battles[1]}>
-      <Section n={6} label="KEY BATTLES" at={S.battles[0]} />
-      <div style={box(300)}>
-        <Kinetic size={96} lines={[[{ text: "BADE", at: S.battles[0] }, { text: "BATTLES", at: w(127, 41.45), color: "accent" }]]} />
-      </div>
-      <div style={box(440)}>
-        <Battle n={1} at={w(128, 41.95)} a={{ i: "RS", name: "ROHIT", team: "IND" }} b={{ i: "DC", name: "CHAMEERA", team: "SL" }} />
-        <Battle n={2} at={w(131, 43.33)} a={{ i: "VK", name: "KOHLI", team: "IND" }} b={{ i: "WH", name: "HASARANGA", team: "SL" }} />
-        <Battle n={3} at={w(135, 44.94)} a={{ i: "KM", name: "MENDIS", team: "SL" }} b={{ i: "JB", name: "BUMRAH", team: "IND" }} />
-      </div>
-      <div style={center(1080)}>
-        <Pill text="RESULT YAHIN SE? ⚔" at={w(137, 46.0)} tone="accent2" />
-      </div>
+      <T at={S.battles[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>WHERE THE MATCH IS DECIDED</T>
+      <T at={w(126, 41.23)} size={84} style={{ position: "absolute", left: 60, right: 120, top: 292, textAlign: "center" }}>KEY BATTLES</T>
+      <Battle top={440} at={w(128, 41.95)} left={{ id: "RS", first: "Rohit", last: "Sharma" }} right={{ sl: "DC", first: "Dushmantha", last: "Chameera" }} />
+      <Battle top={760} at={w(131, 43.33)} left={{ id: "VK", first: "Virat", last: "Kohli" }} right={{ sl: "WH", first: "Wanindu", last: "Hasaranga" }} />
+      <Battle top={1080} at={w(135, 44.94)} left={{ id: "JB", first: "Jasprit", last: "Bumrah" }} right={{ sl: "KM", first: "Kusal", last: "Mendis" }} />
       <Sfx at={w(128, 41.95)} name="impact" />
       <Sfx at={w(131, 43.33)} name="impact" />
       <Sfx at={w(135, 44.94)} name="impact" />
     </SceneBlock>
 
-    {/* PREDICTION */}
+    {/* 13. PREDICTION */}
     <SceneBlock name="predict" from={S.predict[0]} to={S.predict[1]}>
-      <Section n={7} label="OUR PREDICTION" at={S.predict[0]} />
-      <Punch at={S.predict[0]}>
-        <div style={box(320)}>
-          <Kinetic size={104} lines={[[{ text: "WHO WINS", at: S.predict[0] }], [{ text: "2ND ODI?", at: S.predict[0] + 4, color: "accent" }]]} />
-        </div>
-        <div style={box(620)}>
-          <Split at={w(142, 48.07)} big left={{ label: "INDIA", v: 55 }} right={{ label: "SRI LANKA", v: 45 }} />
-        </div>
-        <Note text="Our opinion, not a model or a guarantee" top={880} />
-        <div style={center(1000)}>
-          <Stamp text="EDGE: INDIA" at={w(145, 49.05)} tone="accent" size={72} />
-        </div>
-        <div style={center(1220)}>
-          <Pill text="SERIES SEAL KAREGA SL?" at={w(155, 51.43)} tone="warn" />
-        </div>
-      </Punch>
+      <Predict />
       <Sfx at={S.predict[0]} name="rise" />
       <Sfx at={w(142, 48.07)} name="whoosh" />
       <Sfx at={w(145, 49.05)} name="impact" />
       <Sfx at={w(155, 51.43)} name="pop" />
     </SceneBlock>
 
-    {/* CTA */}
+    {/* 14. BEST PLAYING XI? field circle fills + bench + comment */}
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
-      <Section n={8} label="YOUR CALL" at={S.cta[0]} />
-      <Punch at={S.cta[0]}>
-        <div style={box(300)}>
-          <Kinetic size={92} lines={[[{ text: "APNA WINNER", at: S.cta[0] }], [{ text: "+ PLAYING XI", at: w(161, 53.64), color: "accent" }]]} />
-        </div>
-        <div style={center(560)}>
-          <Pill text="COMMENT BELOW 👇" at={w(163, 54.27)} tone="accent2" />
-        </div>
-        <div style={center(680)}>
-          <LogoMark at={w(165, 55)} size={340} />
-        </div>
-        <div style={center(1080)}>
-          <Pill text="FOLLOW @odds._.decoded" at={w(166, 55.05)} tone="accent" />
-        </div>
-        <Note text="Photos: Wikimedia Commons (PMO India GODL, CC BY / BY-SA). Credits in caption." top={1200} size={22} />
-      </Punch>
+      <XiCircle at={S.cta[0]} />
       <Sfx at={S.cta[0]} name="whoosh" />
       <Sfx at={w(163, 54.27)} name="pop" />
       <Sfx at={w(166, 55.05)} name="ding" />
     </SceneBlock>
-
-    <div style={{ position: "absolute", left: SAFE_BOX.x, width: SAFE_BOX.width, bottom: CAPTION_BOTTOM }}>
-      <BigCaptions words={words} perChunk={3} size={50} keywords={["India", "Sri", "Lanka", "series", "Chinnaswamy", "Rohit", "Virat", "Kohli", "Bumrah", "Kusal", "Mendis", "Nissanka", "Hasaranga", "Chameera", "Gill", "Siraj", "Kishan", "Arshdeep", "eleven?", "edge", "winner", "follow"]} />
-    </div>
   </ReelFrame>
 );
+
+/* ---------------------------------------------------------------- scenes */
+
+const Fixture: React.FC<{ at: number }> = ({ at }) => {
+  const f = useCurrentFrame();
+  const cal = interpolate(f, [at, at + 10], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+  const pinAt = w(13, 4.49);
+  const pin = interpolate(f, [pinAt, pinAt + 10], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
+  const wave = interpolate(f, [at + 10, at + 40], [0, 1], { ...clamp, easing: ease });
+  return (
+    <>
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, top: 290, width: 270, borderRadius: 26, overflow: "hidden", background: WHITE, boxShadow: "0 24px 60px rgba(0,0,0,0.45)", transform: `scale(${0.6 + 0.4 * cal})`, opacity: cal }}>
+        <div style={{ background: "#1F7FC4", color: WHITE, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 50, padding: "10px 0", letterSpacing: 3 }}>DEC</div>
+        <div style={{ color: "#06182A", textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 1, padding: "14px 0 22px" }}>16</div>
+      </div>
+      <T at={at} size={32} weight={800} color={SKY} style={{ position: "absolute", left: 410, top: 310 }}>VS</T>
+      <T at={at} size={80} style={{ position: "absolute", left: 410, top: 350 }}>SRI LANKA</T>
+      <div style={{ position: "absolute", left: 410, top: 450, fontFamily: FONT, fontWeight: 900, fontSize: 34, padding: "8px 26px", borderRadius: 999, background: "#1F7FC4", color: WHITE, opacity: cal }}>2ND ODI · 2 PM</div>
+      <svg width={120} height={160} viewBox="0 0 24 32" style={{ position: "absolute", left: 100, top: 700, transform: `translateY(${(1 - pin) * -90}px)`, opacity: Math.min(1, 0.25 + pin) }}>
+        <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z" fill={WHITE} />
+        <circle cx="12" cy="12" r="5" fill="#1F7FC4" />
+      </svg>
+      <div style={{ position: "absolute", left: 120, top: 870, width: 80, height: 14, borderRadius: "50%", background: "rgba(0,0,0,0.35)" }} />
+      <T at={pinAt} size={30} weight={800} color={SKY} style={{ position: "absolute", left: 260, top: 720 }}>VENUE</T>
+      <T at={pinAt} size={92} style={{ position: "absolute", left: 255, top: 760, letterSpacing: -3 }}>BENGALURU</T>
+      <T at={pinAt} size={30} weight={700} color={SKY} style={{ position: "absolute", left: 260, top: 875 }}>M. CHINNASWAMY STADIUM</T>
+      <svg width={900} height={160} style={{ position: "absolute", left: 90, top: 1000 }}>
+        <path d="M0 110 C 120 60, 220 150, 340 100 S 560 40, 640 90 S 820 130, 900 80" fill="none" stroke={WHITE} strokeOpacity={0.6} strokeWidth={5} strokeDasharray="1200" strokeDashoffset={1200 * (1 - wave)} />
+      </svg>
+      <T at={w(17, 6.47)} size={110} style={{ position: "absolute", left: 60, right: 120, top: 1190, textAlign: "center", letterSpacing: -2 }}>SL LEAD 1-0</T>
+    </>
+  );
+};
+
+const SlCard: React.FC<{ top: number; at: number; initials: string; first: string; last: string; role: string; flip?: boolean }> = ({ top, at, initials, first, last, role, flip }) => {
+  const k = useK(at);
+  return (
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 70, width: 890, top, height: 260, borderRadius: 22, background: `linear-gradient(${flip ? 270 : 90}deg, rgba(31,127,196,${0.35 + 0.5 * k}), rgba(11,42,69,0.9))`, display: "flex", flexDirection: flip ? "row-reverse" : "row", alignItems: "center", justifyContent: "space-between", padding: "0 44px", boxSizing: "border-box" }}>
+      <div style={{ textAlign: flip ? "right" : "left" }}>
+        <Name first={first} last={last} at={at} size={72} align={flip ? "right" : "left"} />
+        <T at={at} size={26} weight={800} color={SKY} style={{ marginTop: 10 }}>{role}</T>
+      </div>
+      <SlHead initials={initials} at={at} size={170} />
+    </div>
+  );
+};
+
+const H2H: React.FC = () => {
+  const f = useCurrentFrame();
+  const a = w(51, 16.56);
+  const n = Math.round(interpolate(f, [a, a + 22], [0, 99], { ...clamp, easing: ease }));
+  const dots = Math.round(interpolate(f, [a, a + 22], [0, 20], clamp));
+  return (
+    <>
+      <T at={S.h2h[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 90, top: 250 }}>HEAD TO HEAD · ODIs</T>
+      <T at={S.h2h[0]} size={64} style={{ position: "absolute", left: 90, top: 292 }}>INDIA vs SRI LANKA</T>
+      <div style={{ position: "absolute", left: 90, top: 400, display: "flex", alignItems: "baseline", gap: 22, fontFamily: FONT }}>
+        <T at={a} size={230} style={{ letterSpacing: -8 }}>{n}</T>
+        <T at={a} size={70} color={SKY}>INDIA WINS</T>
+      </div>
+      <div style={{ position: "absolute", left: 90, top: 680, display: "flex", gap: 14 }}>
+        {Array.from({ length: 20 }).map((_, i) => (
+          <div key={i} style={{ width: 30, height: 30, borderRadius: "50%", background: i < dots ? WHITE : "rgba(255,255,255,0.18)", boxShadow: i < dots ? "inset -5px -4px 0 rgba(0,0,0,0.15)" : "none" }} />
+        ))}
+      </div>
+      <div style={{ position: "absolute", left: 90, top: 760, width: 870, height: 10, borderRadius: 5, background: "rgba(255,255,255,0.15)" }}>
+        <div style={{ width: `${(dots / 20) * 100}%`, height: "100%", borderRadius: 5, background: SKY }} />
+      </div>
+      <div style={{ position: "absolute", left: 90, top: 830, display: "flex", gap: 110 }}>
+        <div>
+          <T at={w(53, 17.03)} size={110}>#1</T>
+          <T at={w(53, 17.03)} size={26} weight={800} color={SKY}>INDIA · ICC ODI RANK</T>
+        </div>
+        <div>
+          <T at={w(53, 17.03)} size={110}>#6</T>
+          <T at={w(53, 17.03)} size={26} weight={800} color={SKY}>SRI LANKA · ICC ODI RANK</T>
+        </div>
+      </div>
+      <T at={w(56, 18.08)} size={34} weight={800} color={SKY} style={{ position: "absolute", left: 90, top: 1090 }}>BUT THIS SERIES</T>
+      <T at={w(63, 19.98)} size={120} style={{ position: "absolute", left: 90, top: 1130, letterSpacing: -3 }}>SL LEAD 1-0</T>
+    </>
+  );
+};
+
+const Report: React.FC = () => {
+  const at = w(89, 28.3);
+  return (
+    <>
+      <T at={S.report[0]} size={30} color={SKY} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>SO, HOW WILL</T>
+      <T at={S.report[0]} size={70} style={{ position: "absolute", left: 60, right: 120, top: 290, textAlign: "center" }}>TEAM INDIA'S</T>
+      <T at={w(87, 27.65)} size={84} color={SKY} style={{ position: "absolute", left: 60, right: 120, top: 370, textAlign: "center" }}>PLAYING XI?</T>
+      <T at={at} size={30} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 500, textAlign: "center" }}>AS PER REPORTS</T>
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 150, width: 780, top: 550, height: 560, borderRadius: 26, background: WHITE, boxShadow: "0 24px 60px rgba(0,0,0,0.45)", padding: 36, boxSizing: "border-box", opacity: 0.4 + 0.6 * useK(at) }}>
+        <div style={{ display: "inline-block", fontFamily: FONT, fontWeight: 900, fontSize: 22, color: WHITE, background: "#1F7FC4", borderRadius: 999, padding: "6px 18px" }}>REPORT</div>
+        {[0.92, 0.84, 0.7].map((wd, i) => (
+          <div key={i} style={{ marginTop: 18, height: 12, width: `${wd * 100}%`, borderRadius: 6, background: "#5BA9DB" }} />
+        ))}
+        <div style={{ display: "flex", justifyContent: "space-around", marginTop: 44 }}>
+          {[
+            { id: "IK", n: "KISHAN", a: w(92, 29.24), tag: "FITNESS?" },
+            { id: "AS", n: "ARSHDEEP", a: w(99, 30.95), tag: "7-0-65-0" },
+          ].map((p) => (
+            <div key={p.id} style={{ textAlign: "center", fontFamily: FONT }}>
+              <Head id={p.id} at={p.a} size={210} style={{ border: "6px solid #1F7FC4" }} />
+              <div style={{ marginTop: 12, fontWeight: 900, fontSize: 32, color: "#06182A" }}>{p.n}</div>
+              <div style={{ fontWeight: 800, fontSize: 24, color: "#E5383B", opacity: useK(p.a + 6) }}>{p.tag}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <T at={w(100, 31.39)} size={60} style={{ position: "absolute", left: 60, right: 120, top: 1170, textAlign: "center" }}>BOTH COULD SIT OUT</T>
+    </>
+  );
+};
+
+const Diag: React.FC = () => {
+  const a = w(115, 35.93);
+  const b = w(117, 36.55);
+  const kb = useK(b);
+  return (
+    <>
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, right: 120, top: 260, height: 1120, overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #2A86C2, #1B5F8F)", clipPath: "polygon(0 0, 56% 0, 46% 100%, 0 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(14,52,84,${0.6 + 0.4 * kb}), #0B2A45)`, clipPath: "polygon(57% 0, 100% 0, 100% 100%, 47% 100%)" }} />
+        <T at={a} size={260} style={{ position: "absolute", left: 70, top: 30, letterSpacing: -8 }}>4</T>
+        <T at={b} size={260} color={SKY} style={{ position: "absolute", right: 150, top: 30, letterSpacing: -8 }}>5</T>
+        <Cut id="SI" at={a} x={-40} y={480} h={560} />
+        <Cut id="KLR" at={b} x={520} y={470} h={580} />
+        <div style={{ position: "absolute", left: 60, right: 120, top: 920, height: 200, background: "linear-gradient(180deg, transparent, rgba(6,24,42,0.9))" }} />
+        <Name first="Shreyas" last="Iyer" at={a} size={62} align="left" style={{ position: "absolute", left: 70, top: 980 }} />
+        <Name first="KL" last="Rahul" at={b} size={62} align="right" style={{ position: "absolute", right: 150, top: 980 }} />
+      </div>
+      <Pill at={b + 6} text="MIDDLE ORDER" top={1405} />
+    </>
+  );
+};
+
+const Slot: React.FC<{ n: number; top: number; at: number; id: string; first: string; last: string; flip?: boolean }> = ({ n, top, at, id, first, last, flip }) => {
+  const k = useK(at);
+  return (
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, width: 900, top, height: 340, borderRadius: 22, overflow: "hidden", background: `linear-gradient(180deg, rgba(42,134,194,${0.25 + 0.75 * k}), rgba(27,95,143,${0.25 + 0.75 * k}))` }}>
+      <T at={at} size={150} style={{ position: "absolute", [flip ? "right" : "left"]: 40, top: 10, letterSpacing: -4 }}>{n}</T>
+      <Name first={first} last={last} at={at} size={62} align={flip ? "right" : "left"} style={{ position: "absolute", [flip ? "right" : "left"]: 44, top: 200 }} />
+      <Cut id={id} at={at} x={flip ? 40 : 520} y={40} h={300} />
+    </div>
+  );
+};
+
+const Battle: React.FC<{ top: number; at: number; left: { id: string; first: string; last: string }; right: { sl: string; first: string; last: string } }> = ({ top, at, left, right }) => (
+  <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, width: 900, top, height: 280, borderRadius: 22, background: "rgba(11,42,69,0.55)", border: "2px solid rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 34px", boxSizing: "border-box", opacity: 0.35 + 0.65 * useK(at) }}>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 330 }}>
+      <Head id={left.id} at={at} size={170} />
+      <Name first={left.first} last={left.last} at={at} size={38} style={{ marginTop: 8 }} />
+    </div>
+    <T at={at} size={64} color={SKY}>VS</T>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 330 }}>
+      <SlHead initials={right.sl} at={at} size={170} />
+      <Name first={right.first} last={right.last} at={at} size={38} style={{ marginTop: 8 }} />
+    </div>
+  </div>
+);
+
+const Predict: React.FC = () => {
+  const f = useCurrentFrame();
+  const a = w(142, 48.07);
+  const k = interpolate(f, [a, a + 22], [0, 1], { ...clamp, easing: ease });
+  return (
+    <>
+      <T at={S.predict[0]} size={34} color={SKY} weight={800} style={{ position: "absolute", left: 90, top: 250 }}>OUR PREDICTION</T>
+      <T at={S.predict[0]} size={84} style={{ position: "absolute", left: 90, top: 292 }}>WHO WINS</T>
+      <T at={S.predict[0]} size={84} color={SKY} style={{ position: "absolute", left: 90, top: 380 }}>2ND ODI?</T>
+      <div style={{ position: "absolute", left: 90, right: 120, top: 540, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+        <div>
+          <T at={a} size={190} style={{ letterSpacing: -6 }}>{Math.round(55 * k)}%</T>
+          <T at={a} size={34} weight={800} color={SKY}>INDIA</T>
+        </div>
+        <div style={{ textAlign: "right" }}>
+          <T at={a} size={130} style={{ letterSpacing: -4, opacity: 0.75 }}>{Math.round(45 * k)}%</T>
+          <T at={a} size={34} weight={800} color={SKY}>SRI LANKA</T>
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 90, width: 870, top: 840, height: 22, borderRadius: 11, background: "rgba(255,255,255,0.15)", display: "flex", overflow: "hidden" }}>
+        <div style={{ width: `${55 * k}%`, background: WHITE }} />
+        <div style={{ flex: 1 }} />
+        <div style={{ width: `${45 * k}%`, background: SKY }} />
+      </div>
+      <Pill at={w(145, 49.05)} text="EDGE: INDIA" top={930} />
+      <T at={w(145, 49.05)} size={24} weight={700} color="rgba(255,255,255,0.7)" style={{ position: "absolute", left: 60, right: 120, top: 1030, textAlign: "center" }}>Our opinion, not a model or a guarantee</T>
+      <T at={w(151, 50.22)} size={34} weight={800} color={SKY} style={{ position: "absolute", left: 60, right: 120, top: 1150, textAlign: "center" }}>LEKIN KYA SRI LANKA</T>
+      <T at={w(155, 51.43)} size={76} style={{ position: "absolute", left: 60, right: 120, top: 1195, textAlign: "center" }}>SERIES SEAL KAREGA?</T>
+    </>
+  );
+};
+
+const XI_POS: [string, number, number][] = [
+  ["RS", -120, -280], ["SG", 120, -280],
+  ["VK", -275, -125], ["SI", -115, -120], ["KLR", 115, -120], ["NKR", 275, -125],
+  ["RJ", -280, 95], ["KY", 280, 95],
+  ["GB", -170, 255], ["MS", 0, 290], ["JB", 170, 255],
+];
+
+const XiCircle: React.FC<{ at: number }> = ({ at }) => {
+  const f = useCurrentFrame();
+  const cx = 540;
+  const cy = 830;
+  const r = 380;
+  return (
+    <>
+      <T at={at} size={28} weight={800} color={SKY} style={{ position: "absolute", left: 60, right: 120, top: 250, textAlign: "center" }}>WITHOUT KISHAN & ARSHDEEP</T>
+      <T at={at} size={56} style={{ position: "absolute", left: 60, right: 120, top: 288, textAlign: "center" }}>TEAM INDIA'S</T>
+      <T at={at + 4} size={80} color={SKY} style={{ position: "absolute", left: 60, right: 120, top: 345, textAlign: "center" }}>BEST PLAYING XI?</T>
+      <Field cx={cx} cy={cy} r={r} at={at}>
+        {XI_POS.map(([id, dx, dy], i) => {
+          const s = at + 6 + i * 3;
+          const k = interpolate(f, [s, s + 8], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.8)) });
+          return (
+            <div key={id} style={{ position: "absolute", left: r + dx - 58, top: r + dy - 58, transform: `scale(${k})`, opacity: Math.min(1, k * 1.5) }}>
+              <Head id={id} at={s} size={116} />
+            </div>
+          );
+        })}
+      </Field>
+      <div style={{ position: "absolute", left: 60, right: 120, top: 1240, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, fontFamily: FONT, fontWeight: 900, fontSize: 28, color: WHITE }}>
+        <span style={{ letterSpacing: 3, opacity: 0.85 }}>BENCH</span>
+        <Head id="IK" at={at} size={84} grey />
+        <Head id="AS" at={at} size={84} grey />
+      </div>
+      <Pill at={w(163, 54.27)} text="💬 COMMENT BELOW" top={1350} />
+      <T at={w(166, 55.05)} size={30} weight={800} color={SKY} style={{ position: "absolute", left: 60, right: 120, top: 1450, textAlign: "center" }}>FOLLOW @odds._.decoded</T>
+    </>
+  );
+};
+
+
