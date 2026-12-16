@@ -1,48 +1,48 @@
 [
   {
-    "word": "Kal",
-    "start": 0.21,
-    "end": 0.29
+    "word": "Same",
+    "start": 0.15,
+    "end": 0.49
   },
   {
-    "word": "sab",
-    "start": 0.317,
-    "end": 0.477
+    "word": "salary.",
+    "start": 0.49,
+    "end": 0.967
   },
   {
-    "word": "ne",
-    "start": 0.517,
-    "end": 0.637
-  },
-  {
-    "word": "poocha:",
-    "start": 0.677,
-    "end": 1.227
+    "word": "Phir",
+    "start": 0.967,
+    "end": 1.307
   },
   {
     "word": "Rahul",
     "start": 1.307,
-    "end": 1.547
-  },
-  {
-    "word": "ne",
-    "start": 1.587,
     "end": 1.707
   },
   {
-    "word": "aisa",
+    "word": "32",
+    "start": 1.707,
+    "end": 1.76
+  },
+  {
+    "word": "se",
     "start": 1.76,
     "end": 1.907
   },
   {
-    "word": "kya",
-    "start": 1.927,
-    "end": 2.028
+    "word": "55",
+    "start": 1.907,
+    "end": 2.004
   },
   {
-    "word": "kiya?",
-    "start": 2.107,
-    "end": 2.427
+    "word": "kaise",
+    "start": 2.004,
+    "end": 2.197
+  },
+  {
+    "word": "pahuncha?",
+    "start": 2.197,
+    "end": 2.487
   },
   {
     "word": "Toh",
@@ -401,7 +401,7 @@
   },
   {
     "word": "Same",
-    "start": 26.89,
+    "start": 26.792,
     "end": 27.172
   },
   {

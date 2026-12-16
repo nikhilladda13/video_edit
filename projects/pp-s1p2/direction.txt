@@ -1,5 +1,5 @@
 # Series "Do Dost, Same Salary", Part 2 of 3. Voiced with eleven_v3 + emotion tags (tags are not spoken or captioned).
-hook after=0.06    | [curious] कल सब ने पूछा: राहुल ने ऐसा क्या किया? || Kal sab ne poocha: Rahul ne aisa kya kiya?
+hook after=0.06    | [excited] सेम सैलरी। फिर राहुल बत्तीस से पचपन कैसे पहुँचा? || Same salary. Phir Rahul 32 se 55 kaise pahuncha?
 normal after=0.06  | [whispers] तो सुनो... [mischievously] राहुल ने पैसा इन्वेस्ट नहीं किया। || Toh suno. Rahul ne paisa invest nahi kiya.
 punch after=0.12   | [dramatic pause] उसने... [excited] ख़ुद को इन्वेस्ट किया! || Usne... khud ko invest kiya.
 fast after=0.06    | [playful] स्कोर याद है? अमन दो, राहुल ज़ीरो। || Score yaad hai? Aman do, Rahul zero.

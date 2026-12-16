@@ -100,8 +100,8 @@ const Visuals: React.FC = () => {
     <>
       {/* 1. the secret */}
       <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
-        <Frame s="hook" surface="ink" ch={1} label="PART 2 / 3" />
-        <Headline surface="ink" size={160} top={350} lines={[[{ t: "Rahul ka", at: -8 }], [{ t: "secret.", at: -8, accent: true }]]} />
+        <Frame s="hook" surface="ink" ch={1} label="SAME SALARY. PHIR?" />
+        <Headline surface="ink" size={170} top={350} lines={[[{ t: "₹32K →", at: -8 }], [{ t: "₹55K?", at: w(6, 1.9), accent: true }]]} />
         <Card at={w(13, 3.18)} surface="ink" top={760} dark>
           <div style={{ padding: "20px 34px 30px" }}>
             <Row at={w(13, 3.18)} text="Paisa invest kiya" mark="x" strike dark />
