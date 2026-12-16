@@ -48,3 +48,20 @@ Official team logos for all 10 teams: public/logos/<team>.svg (iplt20.com).
 - Still no "auction over" line on Cricbuzz (live blog 141304, report 141306). Top 6 unchanged.
 - New (Cricbuzz squads page): James Coles ₹7.2 Cr (same list as Nahid Rana, so likely RR), Richard Gleeson ₹1.5 Cr, Dushmantha Chameera ₹1 Cr,
   Nikhil Chaudhary ₹1 Cr, Shamar Joseph ₹75 L (same list as Stokes, so likely KKR; was unsold earlier), plus several ₹30 L buys.
+
+## FINAL (auction ended, checked 20:10 IST 16 Dec)
+Cricbuzz live blog (141304, now "auction-as-it-happened"): "That brings us to the end of this year's mini-auction!"
+Final list: Cricbuzz 141305 (now "full-squad-list"). Our count from that list: 68 players bought, ₹223.25 Cr total bids.
+| Team | Buys | Spent (Cr) | Biggest buy |
+|---|---|---|---|
+| DC | 9 | 36.80 | Sonny Baker 24 |
+| LSG | 8 | 34.05 | Siddharth Joon 19.75 |
+| KKR | 8 | 31.40 | Ben Stokes 14 |
+| MI | 8 | 30.10 | Matheesha Pathirana 28 |
+| SRH | 7 | 29.55 | B Yeswanth 15.25 |
+| RR | 6 | 25.70 | Nahid Rana 15 |
+| CSK | 7 | 14.70 | Samant Jakhar 5.2 |
+| PBKS | 7 | 12.65 | Trent Boult 5.2 |
+| RCB | 5 | 4.50 | Tom Curran 2 |
+| GT | 3 | 3.80 | Anrich Nortje 3.2 |
+Top 6 unchanged from 18:01. Rachin Ravindra ended at SRH ₹2 Cr (base price) after going unsold first.
