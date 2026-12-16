@@ -3,7 +3,6 @@ import { CoverS1P1 } from "./paisaplot/Cover";
 import { NandiMood, NandiNet, NandiWhy, NANDI_MOOD_FRAMES, NANDI_NET_FRAMES, NANDI_WHY_FRAMES } from "./nandi/Nandi";
 import { CoverBbl16M3 } from "./reels/bbl16-m3/Cover";
 import { CoverIpl27Pathirana } from "./reels/ipl27-pathirana/Cover";
-import { CoverIpl27Joon } from "./reels/ipl27-joon/Cover";
 import { CoverS1P1Lime, CoverS1P2Lime } from "./paisaplot/PageKit";
 import React from "react";
 import { Composition, Folder } from "remotion";
@@ -75,7 +74,6 @@ export const Root: React.FC = () => (
       <Composition id="nandi-net" component={NandiNet} width={1080} height={1920} fps={30} durationInFrames={NANDI_NET_FRAMES} />
     </Folder>
     <Folder name="OD-Covers">
-      <Composition id="odc-ipl27-joon" component={CoverIpl27Joon} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-pathirana" component={CoverIpl27Pathirana} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-bbl16-m3" component={CoverBbl16M3} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
     </Folder>
