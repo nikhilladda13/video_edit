@@ -3,12 +3,14 @@
 import React from "react";
 import { AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
+import { loadFont as loadScript } from "@remotion/google-fonts/GreatVibes";
 
 const FPS = 30;
 const XF = 10; // crossfade frames
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const SANS = loadFont("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin"] }).fontFamily;
 loadFont("italic", { weights: ["400", "500"], subsets: ["latin"] });
+const SCRIPT = loadScript("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
 
 type Shot = { src: string; sec: number; from?: number };
 
@@ -154,12 +156,13 @@ export const NandiNet: React.FC = () => (
 /* ------------------------------------------------------------ Reel 3: "Morning 4:30am. Bruh, why?" -> "For this." */
 // Dark, cold fog shots, then a hard cut to vivid sunrise shots every ~2 s (public/reels/nandi/why/*.mp4).
 const WHY: { src: string; sec: number }[] = [
-  { src: "d1", sec: 1.4 }, { src: "d2", sec: 1.3 }, { src: "d3", sec: 1.4 }, { src: "d4", sec: 1.4 },
+  { src: "d1", sec: 1.65 }, { src: "d2", sec: 1.5 }, { src: "d3", sec: 1.65 }, { src: "d4", sec: 1.6 },
   // "For this." shots get ~3 s each so the view can breathe
-  { src: "r1", sec: 2.4 }, { src: "n2", sec: 3.5 }, { src: "n1", sec: 3.0 }, { src: "n3", sec: 3.4 },
-  { src: "r3", sec: 2.0 }, { src: "n4", sec: 3.0 }, { src: "r7", sec: 3.8 },
+  { src: "r1", sec: 2.4 }, { src: "n2", sec: 3.4 }, { src: "n1", sec: 3.0 }, { src: "n3", sec: 3.3 },
+  { src: "r3", sec: 1.6 }, { src: "n4", sec: 2.9 }, { src: "r7", sec: 3.3 },
 ];
-export const WHY_SWITCH = 5.5;
+// 6.4 s = the exact moment the reference reel cuts to the sunrise, so its audio (added via "Use audio") drops on "For this."
+export const WHY_SWITCH = 6.4;
 export const NANDI_WHY_FRAMES = WHY.reduce((n, s) => n + Math.round(s.sec * FPS), 0);
 
 const Cut: React.FC<{ src: string; len: number; reward: boolean }> = ({ src, len, reward }) => {
@@ -189,6 +192,23 @@ const Caption: React.FC<{ lines: string[]; from: number; to: number; pop?: boole
   );
 };
 
+/** Creator handle at the bottom centre: script font with a slowly moving holographic shimmer. */
+export const Handle: React.FC<{ handle?: string }> = ({ handle = "nikhil._.ladda" }) => {
+  const f = useCurrentFrame();
+  const shift = (f * 2.2) % 400;
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 250, pointerEvents: "none" }}>
+      <div style={{ position: "relative", fontFamily: SCRIPT, fontSize: 64, lineHeight: 1.2, padding: "0 20px" }}>
+        <div style={{ position: "absolute", inset: 0, padding: "0 20px", color: "transparent",
+          textShadow: "0 0 18px rgba(180,220,255,0.55), 0 2px 10px rgba(0,0,0,0.55)" }}>{handle}</div>
+        <div style={{ position: "relative", color: "transparent", WebkitBackgroundClip: "text", backgroundClip: "text",
+          backgroundImage: "linear-gradient(100deg, #ffd6f5 0%, #a7f3ff 18%, #fdfbff 30%, #c8b6ff 45%, #9ff5d2 60%, #fff3b0 75%, #ffd6f5 100%)",
+          backgroundSize: "400px 100%", backgroundPosition: `${shift}px 0`, opacity: 0.92 }}>{handle}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const NandiWhy: React.FC = () => {
   const f = useCurrentFrame();
   const end = NANDI_WHY_FRAMES;
@@ -207,8 +227,10 @@ export const NandiWhy: React.FC = () => {
         );
       })}
       <Film />
+      <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [WHY_SWITCH * FPS - 6, WHY_SWITCH * FPS - 1, WHY_SWITCH * FPS], [0, 0.8, 0], clamp) }} />
       <Caption lines={["Morning 4:30am.", "Bruh, why?"]} from={0.15} to={WHY_SWITCH} />
       <Caption lines={["For this."]} from={WHY_SWITCH} to={end / FPS} pop />
+      <Handle />
       <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [end - 18, end], [0, 1], clamp) }} />
     </AbsoluteFill>
   );
