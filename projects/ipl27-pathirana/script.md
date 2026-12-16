@@ -16,5 +16,5 @@ https://openthemagazine.com/sports/ipl-2027-auction-28-crore-for-pathirana-52-cr
 One eleven_v3 take (tools/voice/onetake.py, voice P1bg08DkjqiVEzOn76yG), silences over 0.22 s trimmed, 1.04x, Whisper re-timed.
 
 ## Photos
-User-supplied posters (MI / Delhi T20 / SportsGully), cut out above the overlaid text (rb/iplcut2.py logic).
+User-supplied posters (Pathirana: sportsclaus MI card; Pant: Delhi T20; Boult: SportsGully), cut out above the overlaid text (rb/iplcut2.py logic).
 Pant's photo shows a DC jersey, so his card says "2025 AUCTION" rather than LSG.

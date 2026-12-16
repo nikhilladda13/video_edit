@@ -98,7 +98,7 @@ const LiveBar: React.FC = () => {
 };
 
 // Where each cut-out ends (fraction of its 1000 px canvas): the photo fades out just above that line.
-const CUT_END: Record<string, number> = { pathirana: 0.927, pant: 1.0, boult: 0.838 };
+const CUT_END: Record<string, number> = { pathirana: 1.0, pant: 1.0, boult: 0.838 };
 
 /** Official headshot in a gold-ringed circle; the bottom fades into the team colour. */
 const Photo: React.FC<{ id: string; size: number; at: number; ring?: string; fill?: string; gray?: boolean; style?: React.CSSProperties }> = ({ id, size, at, ring = GOLD, fill = "#1B2A6B", gray, style }) => {
