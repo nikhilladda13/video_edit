@@ -1,7 +1,7 @@
 // Aesthetic travel reels from the user's own Nandi Hills clips (public/reels/nandi/*.mp4, pre-graded with ffmpeg).
-// Silent on purpose: the trending song is added in the Instagram app.
+// Music: original tracks from tools/music/compose.py (synthesised, royalty-free). Silent copies: out/<id>-silent.mp4.
 import React from "react";
-import { AbsoluteFill, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
 
 const FPS = 30;
@@ -87,6 +87,7 @@ export const NandiMood: React.FC = () => {
   const black = interpolate(f, [end - 50, end - 30], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
+      <Audio src={staticFile("reels/nandi/music-mood.wav")} />
       <Shots shots={MOOD} />
       <Film />
       <Line from={0.2} to={3.5} text="subah 4:30 ka alarm..." />
@@ -102,16 +103,20 @@ export const NandiMood: React.FC = () => {
 };
 
 /* ------------------------------------------------------------ Reel 2: 5G -> 3G -> no internet */
-const NET: Shot[] = [{ src: "clear", sec: 3.4 }, { src: "fogblue", sec: 3.6 }, { src: "sun", sec: 5.6, from: 0.4 }];
+// One shot per network step, each foggier than the last, then the sunrise with no signal at all.
+const NET: Shot[] = [
+  { src: "clear", sec: 2.4 }, { src: "rider", sec: 2.3 }, { src: "trees", sec: 2.3 },
+  { src: "fogblue", sec: 2.3 }, { src: "road", sec: 2.3 }, { src: "sunlong", sec: 9.0, from: 0.2 },
+];
 export const NANDI_NET_FRAMES = total(NET);
 
-const Signal: React.FC<{ bars: number; label: string; from: number; to: number; strike?: boolean }> = ({ bars, label, from, to, strike }) => {
+const Signal: React.FC<{ bars: number; label: string; from: number; to: number; strike?: boolean; weak?: boolean }> = ({ bars, label, from, to, strike, weak }) => {
   const f = useCurrentFrame();
   const a = from * FPS, b = to * FPS;
   if (f < a || f > b) return null;
   const op = interpolate(f, [a, a + 8, b - 8, b], [0, 1, 1, 0], clamp);
   const s = interpolate(f, [a, a + 10], [0.85, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
-  const blink = strike ? (Math.floor((f - a) / 9) % 2 === 0 ? 1 : 0.35) : 1;
+  const blink = strike || weak ? (Math.floor((f - a) / 9) % 2 === 0 ? 1 : 0.35) : 1;
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
       <div style={{ opacity: op, transform: `scale(${s})`, display: "flex", alignItems: "flex-end", gap: 18,
@@ -132,12 +137,16 @@ const Signal: React.FC<{ bars: number; label: string; from: number; to: number; 
 
 export const NandiNet: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
+    <Audio src={staticFile("reels/nandi/music-net.wav")} />
     <Shots shots={NET} />
     <Film />
-    <Signal bars={4} label="5G" from={0.15} to={3.1} />
-    <Signal bars={2} label="3G" from={3.1} to={6.4} />
-    <Signal bars={0} label="" from={6.4} to={8.6} strike />
-    <Line from={6.9} to={11.6} text="no internet." size={50} y={110} />
-    <Line from={8.8} to={11.6} text="full peace." size={36} y={180} italic />
+    <Signal bars={4} label="5G" from={0.15} to={2.07} />
+    <Signal bars={3} label="4G" from={2.07} to={4.03} />
+    <Signal bars={2} label="3G" from={4.03} to={6.0} />
+    <Signal bars={1} label="2G" from={6.0} to={7.97} />
+    <Signal bars={1} label="E" from={7.97} to={9.93} weak />
+    <Signal bars={0} label="" from={9.93} to={12.0} strike />
+    <Line from={10.4} to={18.5} text="no internet." size={50} y={110} />
+    <Line from={12.6} to={18.5} text="lost signal, found sunrise." size={36} y={180} italic />
   </AbsoluteFill>
 );

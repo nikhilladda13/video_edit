@@ -1,0 +1,229 @@
+"""Original, royalty-free background music for the travel reels, synthesised from scratch (numpy + scipy).
+No samples, no third-party audio: everything here is generated, so it is free to use on Instagram.
+Usage: python compose.py mood OUT.wav [SEC] | net OUT.wav SEC T4G,T3G,T2G,TE TDROP
+"""
+import sys
+import numpy as np
+from scipy.signal import butter, sosfilt, fftconvolve
+from scipy.io import wavfile
+
+SR = 48000
+rng = np.random.default_rng(7)
+N = lambda name: 440.0 * 2 ** ((NOTES[name[:-1]] + 12 * (int(name[-1]) - 4) - 9) / 12)
+NOTES = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11}
+
+
+def lp(x, hz, order=2):
+    return sosfilt(butter(order, hz, "low", fs=SR, output="sos"), x)
+
+
+def hp(x, hz, order=2):
+    return sosfilt(butter(order, hz, "high", fs=SR, output="sos"), x)
+
+
+class Track:
+    def __init__(self, sec):
+        self.L = np.zeros(int(sec * SR) + SR * 4)
+        self.R = np.zeros_like(self.L)
+
+    def add(self, sig, at, gain=1.0, pan=0.0):
+        i = int(at * SR)
+        n = min(len(sig), len(self.L) - i)
+        if n <= 0:
+            return
+        self.L[i:i + n] += sig[:n] * gain * np.sqrt(0.5 * (1 - pan))
+        self.R[i:i + n] += sig[:n] * gain * np.sqrt(0.5 * (1 + pan))
+
+
+def piano(f, dur=3.5, vel=1.0, bright=1.0):
+    t = np.arange(int(dur * SR)) / SR
+    s = np.zeros_like(t)
+    for k in range(1, 9):
+        fk = f * k * np.sqrt(1 + 0.00012 * k * k)
+        if fk > 12000:
+            break
+        a = (1 / k ** 1.6) * (bright if k > 2 else 1)
+        s += a * np.sin(2 * np.pi * fk * t + rng.random() * 6) * np.exp(-t * (1.1 + 0.55 * k))
+    s *= np.minimum(1, t / 0.004)
+    ham = lp(rng.standard_normal(len(t)) * np.exp(-t * 90), 2500) * 0.05
+    return (s + ham) * vel * 0.32
+
+
+def pad(freqs, dur, attack=1.6, release=1.8, cutoff=1800):
+    t = np.arange(int((dur + release) * SR)) / SR
+    s = np.zeros_like(t)
+    for f in freqs:
+        for d in (-0.07, 0.0, 0.06):
+            ff = f * 2 ** (d / 12)
+            s += np.sin(2 * np.pi * ff * t + rng.random() * 6) + 0.25 * np.sin(4 * np.pi * ff * t)
+    env = np.minimum(1, t / attack) * np.clip((dur + release - t) / release, 0, 1)
+    env *= 1 + 0.08 * np.sin(2 * np.pi * 0.23 * t)
+    return lp(s * env, cutoff) / (len(freqs) * 3) * 0.55
+
+
+def bass(f, dur):
+    t = np.arange(int(dur * SR)) / SR
+    s = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t)
+    return s * np.minimum(1, t / 0.02) * np.exp(-t * 0.6) * np.clip((dur - t) / 0.3, 0, 1) * 0.35
+
+
+def kick():
+    t = np.arange(int(0.35 * SR)) / SR
+    f = 48 + 90 * np.exp(-t * 28)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 11) * 0.8
+
+
+def hat(open_=False):
+    t = np.arange(int(0.12 * SR)) / SR
+    return lp(hp(rng.standard_normal(len(t)), 7000), 11000) * np.exp(-t * (25 if open_ else 70)) * 0.07
+
+
+def snap():
+    t = np.arange(int(0.25 * SR)) / SR
+    n = sosfilt(butter(2, [900, 5000], "band", fs=SR, output="sos"), rng.standard_normal(len(t)))
+    return n * np.exp(-t * 22) * 0.25
+
+
+def wind(sec, level=0.05):
+    n = rng.standard_normal(int(sec * SR))
+    b = np.cumsum(n); b -= np.convolve(b, np.ones(4000) / 4000, "same")  # brownish
+    b = sosfilt(butter(2, [180, 1400], "band", fs=SR, output="sos"), b)
+    t = np.arange(len(b)) / SR
+    b *= 0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t + 1) * np.sin(2 * np.pi * 0.07 * t)
+    return b / (np.abs(b).max() + 1e-9) * level
+
+
+def bird(f0=3800):
+    t = np.arange(int(0.18 * SR)) / SR
+    f = f0 + 900 * np.sin(np.pi * t / 0.18) + 300 * np.sin(2 * np.pi * 38 * t)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / 0.18) ** 2 * 0.05
+
+
+def static(sec):
+    n = rng.standard_normal(int(sec * SR))
+    t = np.arange(len(n)) / SR
+    gate = (np.sin(2 * np.pi * 23 * t) > 0.2) * 0.7 + 0.3
+    return sosfilt(butter(2, [1200, 6000], "band", fs=SR, output="sos"), n) * gate * np.minimum(1, t / 0.05) * np.clip((sec - t) / 0.25, 0, 1) * 0.10
+
+
+def reverb(L, R, wet=0.32, decay=2.2):
+    n = int(decay * SR)
+    t = np.arange(n) / SR
+    out = []
+    for x, seed in ((L, 1), (R, 2)):
+        ir = np.random.default_rng(seed).standard_normal(n) * np.exp(-t * 6.9 / decay)
+        ir = lp(ir, 5000); ir /= np.sqrt((ir ** 2).sum())
+        out.append(x * (1 - wet) + fftconvolve(x, ir)[: len(x)] * wet * 1.6)
+    return out
+
+
+def chord(*names):
+    return [N(n) for n in names]
+
+
+def master(tr, sec, path, fade_in=0.4, fade_out=2.0):
+    L, R = reverb(tr.L, tr.R)
+    n = int(sec * SR)
+    L, R = L[:n], R[:n]
+    t = np.arange(n) / SR
+    env = np.minimum(1, t / fade_in) * np.clip((sec - t) / fade_out, 0, 1)
+    st = np.stack([L * env, R * env], 1)
+    st = np.tanh(st / (np.abs(st).max() + 1e-9) * 1.3) * 0.82
+    wavfile.write(path, SR, (st * 32767).astype(np.int16))
+
+
+# ---------------------------------------------------------------- mood reel: dreamy, slow build to the sunrise
+def mood(path, sec=21.3):
+    bar = 3.667  # one bar per shot, so the swell lands on the sunrise at 14.67 s
+    beat = bar / 4
+    tr = Track(sec)
+    prog = [("F3", "A3", "C4", "E4"), ("A2", "E3", "G3", "C4"), ("D3", "F3", "A3", "C4"), ("C3", "E3", "G3", "B3"),
+            ("F3", "A3", "C4", "E4", "G4"), ("C3", "G3", "C4", "E4")]
+    roots = ["F2", "A1", "D2", "C2", "F2", "C2"]
+    arps = [["C5", "E5", "A4", "E5"], ["C5", "E5", "G4", "E5"], ["A4", "D5", "F5", "D5"], ["G4", "B4", "E5", "B4"],
+            ["C5", "E5", "G5", "A5"], ["G4", "C5", "E5", "G5"]]
+    melody = {4: [(0, "A5", 1.4), (1.5, "G5", 0.8), (2.5, "E5", 1.2), (3.5, "C5", 1.0)], 5: [(0, "E5", 1.2), (1, "D5", 0.8), (2, "C5", 2.0)]}
+    tr.add(wind(sec, 0.06), 0, 1.0)
+    for i, (ch, rt) in enumerate(zip(prog, roots)):
+        at = i * bar
+        if at >= sec:
+            break
+        tr.add(pad(chord(*ch), bar * 1.02, attack=1.2 if i else 2.5, cutoff=1400 + 300 * i), at, 0.9 + 0.12 * (i >= 4))
+        if i >= 2:
+            tr.add(bass(N(rt), bar), at, 0.9)
+        # arpeggio: sparse in bars 0-1, full 8ths from bar 2
+        steps = [0, 2] if i < 2 else list(range(8))
+        for s in steps:
+            nn = arps[i][s % 4]
+            tr.add(piano(N(nn), 2.5, vel=0.55 + 0.1 * (s % 2 == 0), bright=0.8), at + s * beat / 2, 0.8, pan=0.3 * np.sin(s))
+        for off, nn, d in melody.get(i, []):
+            tr.add(piano(N(nn), 4.0, vel=0.95, bright=1.1), at + off * beat, 1.0, pan=-0.15)
+    for b in (1.2, 1.5, 5.1, 9.4, 12.2):
+        tr.add(bird(3600 + 400 * rng.random()), b, 1.0, pan=0.6 * (rng.random() - 0.5))
+    tr.add(piano(N("C4"), 6, 0.7), 20.2 - 1.8, 0.8)
+    master(tr, sec, path, fade_out=1.6)
+
+
+# ---------------------------------------------------------------- net reel: lofi beat -> muffled -> static -> sunrise
+def net(path, sec, stages, tdrop):
+    bpm = 84
+    beat = 60 / bpm
+    city = Track(sec)
+    prog = [("A2", "E3", "G3", "C4"), ("F2", "C3", "E3", "A3"), ("C3", "G3", "B3", "E4"), ("G2", "D3", "F3", "B3")]
+    t = 0.0
+    k = 0
+    while t < tdrop:
+        ch = prog[(k // 4) % 4]
+        if k % 4 == 0:
+            city.add(pad(chord(*ch), beat * 4, attack=0.2, release=0.6, cutoff=2400), t, 0.8)
+            city.add(bass(N(ch[0][:-1] + "1") * 2, beat * 3.5), t, 1.0)
+        if k % 4 == 0:
+            city.add(kick(), t, 0.9)
+        if k % 4 == 2:
+            city.add(kick(), t + beat / 2, 0.6)
+        if k % 2 == 1:
+            city.add(snap(), t, 1.0)
+        city.add(hat(), t, 1.0); city.add(hat(), t + beat / 2, 0.6)
+        city.add(piano(N(["E5", "G5", "C5", "D5"][k % 4]), 1.6, 0.5), t + beat / 2, 0.6, pan=0.3)
+        t += beat; k += 1
+    # signal dying: each network step (5G > 4G > 3G > 2G > E) sounds more muffled; E also stutters
+    L, R = city.L.copy(), city.R.copy()
+    cut = [None, 4200, 1900, 900, 480]
+    n = len(L)
+    tt = np.arange(n) / SR
+    outL, outR = np.zeros(n), np.zeros(n)
+    edges = [0.0] + list(stages) + [tdrop + 1]
+    for j, c in enumerate(cut):
+        fl = L if c is None else lp(L, c) * (1 + 0.15 * j)
+        fr = R if c is None else lp(R, c) * (1 + 0.15 * j)
+        a, b = edges[j], edges[j + 1]
+        w = np.clip((tt - a) / 0.06 + 1, 0, 1) * np.clip((b - tt) / 0.06, 0, 1)
+        outL += fl * w; outR += fr * w
+    e0 = stages[-1]
+    stut = np.where(tt > e0, 0.35 + 0.65 * (np.sin(2 * np.pi * 7 * tt) > -0.2), 1.0)
+    L, R = outL * stut, outR * stut
+    idrop = int(tdrop * SR)
+    gate = np.clip((idrop - np.arange(len(L))) / (0.12 * SR), 0, 1)
+    tr = Track(sec)
+    tr.L += L * gate; tr.R += R * gate
+    tr.add(static(0.55), tdrop - 0.35, 1.0)
+    # sunrise: open, warm, slow
+    s0 = tdrop + 0.35
+    sun = [("F3", "A3", "C4", "E4", "G4"), ("C3", "G3", "C4", "E4"), ("A2", "E3", "G3", "C4")]
+    bar = 2.9
+    tr.add(wind(sec - tdrop, 0.05), tdrop, 1.0)
+    for i, ch in enumerate(sun):
+        tr.add(pad(chord(*ch), bar, attack=1.4 if i == 0 else 0.8, cutoff=1600), s0 + i * bar, 1.0)
+        tr.add(bass(N(["F2", "C2", "A1"][i]), bar), s0 + i * bar, 0.8)
+    for j, (off, nn) in enumerate([(0.4, "C5"), (1.2, "E5"), (2.0, "G5"), (2.9, "A5"), (4.1, "G5"), (5.2, "E5"), (6.4, "C5"), (7.4, "E5")]):
+        tr.add(piano(N(nn), 3.5, 0.85, 1.1), s0 + off, 1.0, pan=0.2 * np.sin(j))
+    tr.add(bird(3900), s0 + 1.8, 1.0, pan=0.4); tr.add(bird(3500), s0 + 4.6, 1.0, pan=-0.4)
+    master(tr, sec, path, fade_out=1.8)
+
+
+if __name__ == "__main__":
+    kind, out = sys.argv[1], sys.argv[2]
+    if kind == "mood":
+        mood(out, float(sys.argv[3]) if len(sys.argv) > 3 else 21.3)
+    else:
+        net(out, float(sys.argv[3]), [float(x) for x in sys.argv[4].split(",")], float(sys.argv[5]))
