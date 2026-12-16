@@ -21,8 +21,8 @@ Par salary badhte hi, decision 4 mein ek dost phir galti karne wala tha… 👀
 Missed Part 1? Profile pe dekho. 🎬
 Money, but make it a story. 📖
 
-## Hashtags
-#paisaplot #moneystories #personalfinanceindia #investinyourself #skills #careergrowth #salaryhike #jobswitch #sip #moneytips #financeinhindi #hinglish #reelsindia #genz #series
+## Hashtags (Instagram now counts max 5)
+#paisaplot #personalfinanceindia #investinyourself #moneytips #financeinhindi
 
 ## Keywords
 invest in yourself, skill vs SIP, salary hike, job switch salary, upskilling, career growth India, first job salary, SIP for beginners, personal finance India, money story, finance in Hindi, Hinglish finance
