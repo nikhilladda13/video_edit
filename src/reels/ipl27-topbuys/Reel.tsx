@@ -37,14 +37,14 @@ const TEAMS: Record<string, Team> = {
 };
 
 const S = {
-  hook: [0, w(14, 5.0)],
-  stokes: [w(14, 5.0), w(26, 9.29)],
-  rana: [w(26, 9.29), w(46, 16.38)],
-  yes: [w(46, 16.38), w(60, 21.93)],
-  joon: [w(60, 21.93), w(76, 28.27)],
-  baker: [w(76, 28.27), w(84, 31.52)],
-  pat: [w(84, 31.52), w(96, 37.36)],
-  cta: [w(96, 37.36), durationInFrames],
+  hook: [0, w(13, 4.2)],
+  stokes: [w(13, 4.2), w(34, 10.28)],
+  rana: [w(34, 10.28), w(53, 16.39)],
+  yes: [w(53, 16.39), w(72, 23.06)],
+  joon: [w(72, 23.06), w(90, 28.77)],
+  baker: [w(90, 28.77), w(105, 33.58)],
+  pat: [w(105, 33.58), w(127, 42.44)],
+  cta: [w(127, 42.44), durationInFrames],
 } as const;
 
 const useK = (at: number, len = 8) => {
@@ -160,27 +160,84 @@ const BaseBars: React.FC<{ at: number; soldAt: number; base: string; baseFrac: n
   );
 };
 
-/** One countdown slot: rank label, name, headshot + logo, price, extra line. */
+type Stat = { v: string; l: string; hot?: boolean };
+
+/** A stat card: small title, then tiles (big value, small label). Lights up on `at`. */
+const StatCard: React.FC<{ title: string; at: number; items: Stat[]; top: number; cols?: number }> = ({ title, at, items, top, cols }) => {
+  const f = useCurrentFrame();
+  const k = useK(at, 8);
+  const n = cols ?? items.length;
+  return (
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, width: 870, top, boxSizing: "border-box", padding: "18px 20px 20px", borderRadius: 24,
+      background: k > 0.3 ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.04)", border: `2px solid ${k > 0.3 ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.08)"}`,
+      opacity: 0.35 + 0.65 * k, transform: `translateY(${(1 - k) * 16}px)` }}>
+      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 24, color: ACC, letterSpacing: 2, marginBottom: 12 }}>{title}</div>
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(${n}, 1fr)`, rowGap: 14, columnGap: 10 }}>
+        {items.map((it, i) => {
+          const ki = interpolate(f, [at + i * 2, at + i * 2 + 8], [0, 1], { ...clamp, easing: ease });
+          return (
+            <div key={it.l} style={{ textAlign: "center", opacity: 0.3 + 0.7 * ki }}>
+              <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: n > 4 ? 46 : 52, color: it.hot ? RED : WHITE, lineHeight: 1.05, letterSpacing: -1 }}>{it.v}</div>
+              <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 20, color: "rgba(255,255,255,0.7)", letterSpacing: 1, marginTop: 4 }}>{it.l}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+/** White record pill with a trophy, left-aligned under the cards. */
+const Record: React.FC<{ at: number; text: string; top: number; emoji?: string }> = ({ at, text, top, emoji = "trophy" }) => {
+  const k = useK(at, 8);
+  const f = useCurrentFrame();
+  return (
+    <div style={{ position: "absolute", left: 90, width: 870, top, display: "flex", justifyContent: "center" }}>
+      <div data-el="pill" data-kind="content" style={{ display: "inline-flex", alignItems: "center", gap: 14, padding: "12px 28px", borderRadius: 999, fontFamily: FONT, fontWeight: 900, fontSize: 30,
+        background: k > 0.5 ? WHITE : "rgba(255,255,255,0.08)", color: k > 0.5 ? NAVY : DIM, border: `3px solid ${k > 0.5 ? WHITE : DIM}`,
+        transform: `scale(${f >= at ? interpolate(f, [at, at + 5, at + 9], [1.12, 0.97, 1], clamp) : 1})` }}>
+        <Emoji name={emoji} size={42} /> {text}
+      </div>
+    </div>
+  );
+};
+
+/** One countdown slot: rank + name, headshot + logo on the left, team / role / price on the right, then cards. */
 const Player: React.FC<{
-  rank: string; first: string; last: string; id: string; team: Team; a: number; nameAt: number; priceAt: number; price: number;
+  rank: string; first: string; last: string; id: string; team: Team; role: string; a: number; nameAt: number; priceAt: number; price: number;
   children?: React.ReactNode;
-}> = ({ rank, first, last, id, team, a, nameAt, priceAt, price, children }) => {
+}> = ({ rank, first, last, id, team, role, a, nameAt, priceAt, price, children }) => {
+  const f = useCurrentFrame();
   const kn = useK(nameAt - 4);
+  const v = useCount(priceAt, priceAt + 14, price);
+  const shown = f >= priceAt ? (Number.isInteger(price) ? Math.round(v).toString() : v.toFixed(2)) : "??";
   return (
     <>
       <TeamGlow team={team} at={a} />
-      <T at={a - 4} size={32} color={ACC} weight={800} style={{ position: "absolute", left: 90, top: 250 }}>IPL AUCTION 2027 · TOP BUYS</T>
-      <div style={{ position: "absolute", left: 90, top: 292, display: "flex", alignItems: "flex-end", gap: 24 }}>
-        <T at={a - 4} size={150} color={ACC} style={{ letterSpacing: -6 }}>#{rank}</T>
-        <div style={{ fontFamily: FONT, opacity: 0.22 + 0.78 * kn, paddingBottom: 14 }}>
-          <div style={{ fontWeight: 700, fontSize: 34, color: ACC, letterSpacing: 1 }}>{first.toUpperCase()}</div>
-          <div style={{ fontWeight: 900, fontSize: last.length > 8 ? 78 : 96, color: WHITE, lineHeight: 1 }}>{last.toUpperCase()}</div>
+      <T at={a - 4} size={30} color={ACC} weight={800} style={{ position: "absolute", left: 90, top: 240 }}>IPL AUCTION 2027 · TOP 6 BUYS</T>
+      <div style={{ position: "absolute", left: 90, top: 278, display: "flex", alignItems: "flex-end", gap: 22 }}>
+        <T at={a - 4} size={130} color={ACC} style={{ letterSpacing: -6 }}>#{rank}</T>
+        <div style={{ fontFamily: FONT, opacity: 0.22 + 0.78 * kn, paddingBottom: 12 }}>
+          <div style={{ fontWeight: 700, fontSize: 32, color: ACC, letterSpacing: 1 }}>{first.toUpperCase()}</div>
+          <div style={{ fontWeight: 900, fontSize: last.length > 8 ? 74 : 90, color: WHITE, lineHeight: 1 }}>{last.toUpperCase()}</div>
         </div>
       </div>
-      <Head id={id} team={team} at={nameAt - 4} size={580} left={230} top={500} />
-      <T at={nameAt} size={30} weight={800} style={{ position: "absolute", left: 60, right: 120, top: 1115, textAlign: "center", letterSpacing: 2 }}>{team.name}</T>
-      <Price at={priceAt} to={price} top={1165} />
+      <Head id={id} team={team} at={nameAt - 4} size={370} left={90} top={460} />
+      <div style={{ position: "absolute", left: 510, width: 450, top: 480 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, opacity: 0.22 + 0.78 * kn }}>
+          <div style={{ width: 70, height: 70, borderRadius: "50%", background: team.bb ?? WHITE, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <Img src={staticFile(team.logo)} style={{ width: "80%", height: "80%", objectFit: "contain" }} />
+          </div>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 30, color: WHITE, lineHeight: 1.1, letterSpacing: 1 }}>{team.name}</div>
+        </div>
+        <div style={{ marginTop: 20, display: "inline-block", fontFamily: FONT, fontWeight: 800, fontSize: 24, color: NAVY, background: kn > 0.5 ? ACC : DIM, padding: "8px 18px", borderRadius: 10, letterSpacing: 1 }}>{role}</div>
+        <div data-el="title" data-kind="content" style={{ marginTop: 22, fontFamily: FONT, fontWeight: 900, fontSize: 112, color: f >= priceAt ? ACC : DIM, letterSpacing: -4, lineHeight: 1,
+          transform: `scale(${interpolate(f, [priceAt, priceAt + 5, priceAt + 10], [1, 1.08, 1], clamp)})`, transformOrigin: "0% 50%", textShadow: f >= priceAt ? "0 10px 40px rgba(255,199,44,0.35)" : "none" }}>
+          ₹{shown}<span style={{ fontSize: 52, marginLeft: 10 }}>CR</span>
+        </div>
+      </div>
       {children}
+      <div style={{ position: "absolute", left: 90, width: 870, top: 1505, textAlign: "right", fontFamily: FONT, fontWeight: 600, fontSize: 18, color: "rgba(255,255,255,0.5)" }}>Stats: Cricbuzz, Wikipedia · Dec 2026</div>
     </>
   );
 };
@@ -198,8 +255,8 @@ const ORDER = [
 
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const record = w(2, 1.33);
-  const rest = w(8, 3.39);
+  const record = w(2, 0.85);
+  const rest = w(8, 2.54);
   return (
     <>
       <TeamGlow team={TEAMS.mi} at={-10} />
@@ -226,65 +283,60 @@ const Hook: React.FC = () => {
   );
 };
 
-const Stokes: React.FC = () => {
-  const a = S.stokes[0];
-  return (
-    <Player rank="6" first="Ben" last="Stokes" id="stokes" team={TEAMS.kkr} a={a} nameAt={w(16, 5.84)} priceAt={w(24, 8.83)} price={14}>
-      <Pill at={w(18, 6.61)} top={1370} text={<>KKR BEAT RCB <Emoji name="swords" size={40} /></>} />
-    </Player>
-  );
-};
+const Stokes: React.FC = () => (
+  <Player rank="6" first="Ben" last="Stokes" id="stokes" team={TEAMS.kkr} role="ALL-ROUNDER" a={S.stokes[0]} nameAt={w(15, 4.82)} priceAt={w(18, 5.9)} price={14}>
+    <StatCard title="T20I BATTING" at={w(19, 6.24)} top={900} items={[{ v: "43", l: "MATCHES" }, { v: "585", l: "RUNS" }, { v: "128.01", l: "STRIKE RATE" }, { v: "52", l: "HIGHEST" }]} />
+    <StatCard title="T20I BOWLING" at={w(20, 6.49)} top={1100} items={[{ v: "26", l: "WICKETS" }, { v: "8.39", l: "ECONOMY" }, { v: "32.92", l: "AVERAGE" }, { v: "3/26", l: "BEST" }]} />
+    <Record at={w(25, 8.11)} top={1310} text="T20 WORLD CUP 2022 · 52* IN FINAL" />
+    <T at={w(25, 8.11)} size={24} weight={700} color={ACC} style={{ position: "absolute", left: 90, width: 870, top: 1405, textAlign: "center" }}>IPL: 935 RUNS · 2 HUNDREDS · 28 WICKETS</T>
+  </Player>
+);
 
-const Rana: React.FC = () => {
-  const a = S.rana[0];
-  return (
-    <Player rank="5" first="Nahid" last="Rana" id="rana" team={TEAMS.rr} a={a} nameAt={w(28, 10.2)} priceAt={w(38, 13.1)} price={15}>
-      <Pill at={w(30, 10.92)} top={1340} bg={RED} color={WHITE} size={30} text={<>0 IPL MATCHES <Emoji name="flushed" size={38} /></>} />
-      <Pill at={w(40, 14.05)} top={1430} size={28} text={<>MOST EXPENSIVE BANGLADESH PLAYER</>} />
-      <T at={w(40, 14.05)} size={26} weight={700} color={ACC} style={{ position: "absolute", left: 60, right: 120, top: 1515, textAlign: "center" }}>BASE PRICE ₹2 CR</T>
-    </Player>
-  );
-};
+const Rana: React.FC = () => (
+  <Player rank="5" first="Nahid" last="Rana" id="rana" team={TEAMS.rr} role="FAST BOWLER · BAN" a={S.rana[0]} nameAt={w(36, 11.0)} priceAt={w(40, 12.35)} price={15}>
+    <StatCard title="T20I BOWLING" at={w(42, 13.0)} top={900} cols={3} items={[{ v: "5", l: "MATCHES" }, { v: "8", l: "WICKETS" }, { v: "4/26", l: "BEST" }, { v: "18.38", l: "AVERAGE" }, { v: "9.48", l: "ECONOMY" }, { v: "0", l: "IPL MATCHES", hot: true }]} />
+    <Record at={w(48, 14.96)} top={1250} text="MOST EXPENSIVE BANGLADESH PLAYER" emoji="flushed" />
+    <T at={w(48, 14.96)} size={24} weight={700} color={ACC} style={{ position: "absolute", left: 90, width: 870, top: 1345, textAlign: "center" }}>BASE PRICE ₹2 CR → SOLD ₹15 CR</T>
+  </Player>
+);
 
-const Yeswanth: React.FC = () => {
-  const a = S.yes[0];
-  return (
-    <Player rank="4" first="B" last="Yeswanth" id="yeswanth" team={TEAMS.srh} a={a} nameAt={w(48, 17.13)} priceAt={w(55, 20.14)} price={15.25}>
-      <BaseBars at={w(52, 18.93)} soldAt={w(55, 20.14)} base="₹30 L" baseFrac={0.3 / 15.25} sold="₹15.25 CR" top={1345} jump="51x" />
-    </Player>
-  );
-};
+const Yeswanth: React.FC = () => (
+  <Player rank="4" first="Bailapudi" last="Yeswanth" id="yeswanth" team={TEAMS.srh} role="LEG-SPINNER · UNCAPPED" a={S.yes[0]} nameAt={w(55, 16.84)} priceAt={w(63, 19.72)} price={15.25}>
+    <BaseBars at={w(59, 18.76)} soldAt={w(63, 19.72)} base="₹30 L" baseFrac={0.3 / 15.25} sold="₹15.25 CR" top={900} jump="51x" />
+    <StatCard title="SMAT 2026-27 · DOMESTIC T20" at={w(67, 21.02)} top={1100} items={[{ v: "12", l: "WICKETS" }, { v: "11", l: "MATCHES" }, { v: "115", l: "KPH LEG-SPIN" }]} />
+    <Record at={w(71, 22.52)} top={1310} text="APL CHAMPION · VIZAG WARRIORS" />
+  </Player>
+);
 
-const Joon: React.FC = () => {
-  const a = S.joon[0];
-  return (
-    <Player rank="3" first="Siddharth" last="Joon" id="joon" team={TEAMS.lsg} a={a} nameAt={w(62, 22.73)} priceAt={w(66, 25.27)} price={19.75}>
-      <Pill at={w(64, 23.84)} top={1370} text={<>UNCAPPED RECORD <Emoji name="fire" size={40} /></>} />
-    </Player>
-  );
-};
+const Joon: React.FC = () => (
+  <Player rank="3" first="Siddharth" last="Joon" id="joon" team={TEAMS.lsg} role="WK-BATTER · UNCAPPED" a={S.joon[0]} nameAt={w(74, 23.64)} priceAt={w(77, 25.01)} price={19.75}>
+    <StatCard title="DPL 2026 · DOMESTIC T20" at={w(81, 26.2)} top={900} items={[{ v: "13", l: "MATCHES" }, { v: "327", l: "RUNS" }, { v: "204.38", l: "STRIKE RATE" }, { v: "34", l: "SIXES (MOST)", hot: true }]} />
+    <StatCard title="U-23 T20" at={w(84, 27.15)} top={1100} items={[{ v: "231.91", l: "STRIKE RATE" }, { v: "18", l: "SIXES" }]} />
+    <Record at={w(88, 27.79)} top={1310} text="MOST EXPENSIVE UNCAPPED EVER" emoji="fire" />
+  </Player>
+);
 
-const Baker: React.FC = () => {
-  const a = S.baker[0];
-  return (
-    <Player rank="2" first="Sonny" last="Baker" id="baker" team={TEAMS.dc} a={a} nameAt={w(78, 28.71)} priceAt={w(82, 30.59)} price={24}>
-      <Pill at={w(80, 29.77)} top={1370} text={<>ENGLAND PACER</>} />
-    </Player>
-  );
-};
+const Baker: React.FC = () => (
+  <Player rank="2" first="Sonny" last="Baker" id="baker" team={TEAMS.dc} role="FAST BOWLER · ENG" a={S.baker[0]} nameAt={w(92, 29.12)} priceAt={w(96, 30.69)} price={24}>
+    <StatCard title="T20I BOWLING" at={w(97, 31.13)} top={900} items={[{ v: "4", l: "MATCHES" }, { v: "6", l: "WICKETS" }]} />
+    <StatCard title="THE HUNDRED 2026" at={w(100, 31.95)} top={1100} items={[{ v: "9", l: "MATCHES" }, { v: "13", l: "WICKETS" }]} />
+    <Record at={w(102, 32.45)} top={1310} text="THE HUNDRED 2026 CHAMPION" />
+  </Player>
+);
 
 const Pathirana: React.FC = () => {
-  const a = S.pat[0];
   const f = useCurrentFrame();
-  const rec = w(93, 35.62);
+  const rec = w(125, 41.58);
   return (
-    <Player rank="1" first="Matheesha" last="Pathirana" id="pathirana" team={TEAMS.mi} a={a} nameAt={w(87, 32.51)} priceAt={w(91, 34.67)} price={28}>
+    <Player rank="1" first="Matheesha" last="Pathirana" id="pathirana" team={TEAMS.mi} role="FAST BOWLER · SL" a={S.pat[0]} nameAt={w(108, 34.52)} priceAt={w(112, 36.55)} price={28}>
+      <StatCard title="T20I BOWLING" at={w(114, 37.52)} top={900} cols={5} items={[{ v: "28", l: "MATCHES" }, { v: "40", l: "WICKETS" }, { v: "18.4", l: "AVERAGE" }, { v: "8.48", l: "ECONOMY" }, { v: "4/24", l: "BEST" }]} />
+      <StatCard title="IPL BOWLING" at={w(116, 38.42)} top={1100} cols={5} items={[{ v: "33", l: "MATCHES" }, { v: "47", l: "WICKETS" }, { v: "21.81", l: "AVERAGE" }, { v: "8.66", l: "ECONOMY" }, { v: "4/28", l: "BEST" }]} />
+      <Record at={w(118, 39.75)} top={1310} text="IPL 2023 CHAMPION WITH CSK" />
       {f >= rec ? (
-        <div style={{ position: "absolute", left: 650, top: 500, zIndex: 4, transform: `rotate(-10deg) scale(${interpolate(f, [rec, rec + 5, rec + 9], [2, 0.92, 1], clamp)})`, fontFamily: FONT, fontWeight: 900, fontSize: 40, color: WHITE, background: RED, padding: "8px 24px", borderRadius: 14, boxShadow: "0 12px 30px rgba(0,0,0,0.45)", letterSpacing: 2, textAlign: "center", lineHeight: 1.1 }}>
+        <div style={{ position: "absolute", left: 300, top: 440, zIndex: 4, transform: `rotate(-10deg) scale(${interpolate(f, [rec, rec + 5, rec + 9], [2, 0.92, 1], clamp)})`, fontFamily: FONT, fontWeight: 900, fontSize: 34, color: WHITE, background: RED, padding: "8px 20px", borderRadius: 14, boxShadow: "0 12px 30px rgba(0,0,0,0.45)", letterSpacing: 2, textAlign: "center", lineHeight: 1.1 }}>
           ALL-TIME<br />RECORD
         </div>
       ) : null}
-      <Pill at={rec} top={1370} text={<>IPL HISTORY KI SABSE BADI BOLI <Emoji name="hammer" size={40} /></>} size={28} />
     </Player>
   );
 };
@@ -292,7 +344,7 @@ const Pathirana: React.FC = () => {
 const Cta: React.FC = () => {
   const a = S.cta[0];
   const f = useCurrentFrame();
-  const ov = w(100, 38.66);
+  const ov = w(129, 43.13);
   return (
     <>
       <T at={a - 4} size={32} color={ACC} weight={800} style={{ position: "absolute", left: 90, top: 250 }}>IPL AUCTION 2027 · TOP 6</T>
@@ -316,8 +368,8 @@ const Cta: React.FC = () => {
           );
         })}
       </div>
-      <Pill at={w(102, 39.62)} top={1370} text={<>COMMENT BELOW <Emoji name="point-down" size={44} /></>} />
-      <T at={w(106, 40.74)} size={30} weight={800} color={ACC} style={{ position: "absolute", left: 60, right: 120, top: 1470, textAlign: "center" }}>FOLLOW @odds._.decoded</T>
+      <Pill at={w(131, 44.03)} top={1370} text={<>COMMENT BELOW <Emoji name="point-down" size={44} /></>} />
+      <T at={w(135, 44.81)} size={30} weight={800} color={ACC} style={{ position: "absolute", left: 60, right: 120, top: 1470, textAlign: "center" }}>FOLLOW @odds._.decoded</T>
     </>
   );
 };
@@ -336,48 +388,57 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
       <Hook />
       <Sfx at={0} name="impact" />
-      <Sfx at={w(8, 3.39)} name="riser" />
+      <Sfx at={w(8, 2.54)} name="riser" />
     </SceneBlock>
     <SceneBlock name="stokes" from={S.stokes[0]} to={S.stokes[1]}>
       <Stokes />
       <Sfx at={S.stokes[0]} name="whoosh" />
-      <Sfx at={w(18, 6.61)} name="click" />
-      <Sfx at={w(24, 8.83)} name="ding" />
+      <Sfx at={w(18, 5.9)} name="ding" />
+      <Sfx at={w(19, 6.24)} name="click" />
+      <Sfx at={w(20, 6.49)} name="click" />
+      <Sfx at={w(25, 8.11)} name="pop" />
     </SceneBlock>
     <SceneBlock name="rana" from={S.rana[0]} to={S.rana[1]}>
       <Rana />
       <Sfx at={S.rana[0]} name="whoosh" />
-      <Sfx at={w(30, 10.92)} name="click" />
-      <Sfx at={w(38, 13.1)} name="ding" />
-      <Sfx at={w(40, 14.05)} name="pop" />
+      <Sfx at={w(40, 12.35)} name="ding" />
+      <Sfx at={w(42, 13.0)} name="click" />
+      <Sfx at={w(48, 14.96)} name="pop" />
     </SceneBlock>
     <SceneBlock name="yeswanth" from={S.yes[0]} to={S.yes[1]}>
       <Yeswanth />
       <Sfx at={S.yes[0]} name="whoosh" />
-      <Sfx at={w(52, 18.93)} name="click" />
-      <Sfx at={w(55, 20.14)} name="rise" />
+      <Sfx at={w(59, 18.76)} name="click" />
+      <Sfx at={w(63, 19.72)} name="rise" />
+      <Sfx at={w(67, 21.02)} name="click" />
+      <Sfx at={w(71, 22.52)} name="pop" />
     </SceneBlock>
     <SceneBlock name="joon" from={S.joon[0]} to={S.joon[1]}>
       <Joon />
       <Sfx at={S.joon[0]} name="whoosh" />
-      <Sfx at={w(64, 23.84)} name="click" />
-      <Sfx at={w(66, 25.27)} name="ding" />
+      <Sfx at={w(77, 25.01)} name="ding" />
+      <Sfx at={w(81, 26.2)} name="click" />
+      <Sfx at={w(88, 27.79)} name="pop" />
     </SceneBlock>
     <SceneBlock name="baker" from={S.baker[0]} to={S.baker[1]}>
       <Baker />
       <Sfx at={S.baker[0]} name="whoosh" />
-      <Sfx at={w(82, 30.59)} name="ding" />
+      <Sfx at={w(96, 30.69)} name="ding" />
+      <Sfx at={w(97, 31.13)} name="click" />
+      <Sfx at={w(102, 32.45)} name="pop" />
     </SceneBlock>
     <SceneBlock name="pathirana" from={S.pat[0]} to={S.pat[1]}>
       <Pathirana />
       <Sfx at={S.pat[0]} name="riser" />
-      <Sfx at={w(91, 34.67)} name="impact" />
-      <Sfx at={w(93, 35.62)} name="boom" />
+      <Sfx at={w(112, 36.55)} name="impact" />
+      <Sfx at={w(114, 37.52)} name="click" />
+      <Sfx at={w(118, 39.75)} name="pop" />
+      <Sfx at={w(125, 41.58)} name="boom" />
     </SceneBlock>
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
       <Cta />
       <Sfx at={S.cta[0]} name="whoosh" />
-      <Sfx at={w(102, 39.62)} name="ding" />
+      <Sfx at={w(131, 44.03)} name="ding" />
     </SceneBlock>
   </ReelFrame>
 );

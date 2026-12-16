@@ -1,10 +1,10 @@
-# IPL 2027 auction top 6 buys. Same voice + method as ipl27-joon (eleven_v3 + emotion tags).
-hook after=0.08    | [excited] अट्ठाईस करोड़! आईपीएल हिस्ट्री की सबसे महंगी बोली... और ये तो सिर्फ़ शुरुआत थी! || 28 crore! IPL history ki sabse mehngi boli... aur ye toh sirf shuruaat thi!
-normal after=0.08  | [confident] नंबर छह: बेन स्टोक्स। केकेआर ने आरसीबी को पीछे छोड़ा, चौदह करोड़। || Number 6: Ben Stokes. KKR ne RCB ko peechhe chhoda, 14 crore.
-punch after=0.08   | [excited] नंबर पाँच: नाहिद राणा! एक भी आईपीएल मैच नहीं खेला, फिर भी पंद्रह करोड़। बांग्लादेश का सबसे महंगा आईपीएल प्लेयर! || Number 5: Nahid Rana! Ek bhi IPL match nahi khela, phir bhi 15 crore. Bangladesh ka sabse mehnga IPL player!
-punch after=0.08   | [dramatic] नंबर चार: बी यशवंत। बेस प्राइस तीस लाख... बिका पंद्रह करोड़ पच्चीस लाख में! || Number 4: B Yeswanth. Base price 30 lakh... bika 15 crore 25 lakh mein!
-normal after=0.08  | [excited] नंबर तीन: सिद्धार्थ जून। अनकैप्ड प्लेयर, उन्नीस करोड़ पचहत्तर लाख! लखनऊ ने सब कुछ लगा दिया। || Number 3: Siddharth Joon. Uncapped player, 19 crore 75 lakh! Lucknow ne sab kuch laga diya.
-normal after=0.08  | [confident] नंबर दो: सनी बेकर, दिल्ली कैपिटल्स, चौबीस करोड़। || Number 2: Sonny Baker, Delhi Capitals, 24 crore.
-punch after=0.1    | [dramatic] और नंबर वन: मथीशा पथिराना, मुंबई इंडियंस, अट्ठाईस करोड़! ऑल-टाइम आईपीएल रिकॉर्ड! || Aur number 1: Matheesha Pathirana, Mumbai Indians, 28 crore! All-time IPL record!
-cliff after=0.08   | [curious] इनमें से सबसे बड़ा ओवरपे कौन? || Inme se sabse bada overpay kaun?
-normal after=0.1   | [friendly] कमेंट में बताओ, [energetic] और फ़ॉलो करो ऑड्स डिकोडेड! || Comment mein batao, aur follow karo Odds Decoded!
+# IPL 2027 auction top 6 buys, v2 (with T20 stats). Voice T3s9anIvGvoeogXyFyMt. Names in Devanagari for pronunciation. Full stats are on screen; the voice says the headline.
+hook after=0.06    | [excited] अट्ठाईस करोड़! आईपीएल हिस्ट्री की सबसे महंगी बोली... पर पहले, बाक़ी टॉप सिक्स! || 28 crore! IPL history ki sabse mehngi boli... par pehle, baaki top six!
+fast after=0.06    | [confident] नंबर छह: बेन स्टोक्स, केकेआर, चौदह करोड़। [excited] टी-ट्वेंटी वर्ल्ड कप फ़ाइनल में नाबाद बावन मार के इंग्लैंड को चैंपियन बनाया था! || Number 6: Ben Stokes, KKR, 14 crore. T20 World Cup final mein naabad 52 maar ke England ko champion banaya tha!
+fast after=0.06    | [confident] नंबर पाँच: नाहिद राणा, राजस्थान रॉयल्स, पंद्रह करोड़। पाँच टी-ट्वेंटी में आठ विकेट, [excited] और एक भी आईपीएल मैच नहीं! || Number 5: Nahid Rana, Rajasthan Royals, 15 crore. 5 T20I mein 8 wickets, aur ek bhi IPL match nahi!
+fast after=0.06    | [dramatic] नंबर चार: बी यशवंत, Sunrisers Hyderabad। तीस लाख से सीधे पंद्रह करोड़ पच्चीस लाख! [confident] एक सौ पंद्रह की स्पीड वाला लेग स्पिनर। || Number 4: B Yeswanth, Sunrisers Hyderabad. 30 lakh se seedhe 15 crore 25 lakh! 115 ki speed wala leg-spinner.
+fast after=0.06    | [excited] नंबर तीन: सिद्धार्थ जून, लखनऊ, उन्नीस करोड़ पचहत्तर लाख। डीपीएल में दो सौ चार का स्ट्राइक रेट और चौंतीस छक्के! || Number 3: Siddharth Joon, Lucknow, 19 crore 75 lakh. DPL mein 204 ka strike rate aur 34 chhakke!
+fast after=0.06    | [confident] नंबर दो: सनी बेकर, दिल्ली कैपिटल्स, चौबीस करोड़। इस साल The Hundred चैंपियन, तेरह विकेट। || Number 2: Sonny Baker, Delhi Capitals, 24 crore. Is saal The Hundred champion, 13 wickets.
+punch after=0.08   | [dramatic] और नंबर वन: मथीशा पथिराना, मुंबई इंडियंस, अट्ठाईस करोड़! [confident] टी-ट्वेंटी में चालीस विकेट, सीएसके के साथ आईपीएल चैंपियन, [excited] और अब ऑल-टाइम रिकॉर्ड! || Aur number 1: Matheesha Pathirana, Mumbai Indians, 28 crore! T20I mein 40 wickets, CSK ke saath IPL champion, aur ab all-time record!
+cliff after=0.06   | [curious] सबसे बड़ा overpay कौन? || Sabse bada overpay kaun?
+fast after=0.1     | [friendly] कमेंट में बताओ, [energetic] और फ़ॉलो करो Odds Decoded! || Comment mein batao, aur follow karo Odds Decoded!

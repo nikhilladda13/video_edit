@@ -2,551 +2,696 @@
   {
     "word": "28",
     "start": 0.15,
-    "end": 0.861
+    "end": 0.511
   },
   {
     "word": "crore!",
-    "start": 0.861,
-    "end": 1.29
+    "start": 0.511,
+    "end": 0.81
   },
   {
     "word": "IPL",
-    "start": 1.329,
-    "end": 1.724
+    "start": 0.847,
+    "end": 1.149
   },
   {
     "word": "history",
-    "start": 1.793,
-    "end": 2.084
+    "start": 1.195,
+    "end": 1.45
   },
   {
     "word": "ki",
-    "start": 2.13,
-    "end": 2.211
+    "start": 1.485,
+    "end": 1.578
   },
   {
     "word": "sabse",
-    "start": 2.281,
-    "end": 2.583
+    "start": 1.698,
+    "end": 1.988
   },
   {
     "word": "mehngi",
-    "start": 2.653,
-    "end": 2.931
+    "start": 2.058,
+    "end": 2.255
   },
   {
     "word": "boli...",
-    "start": 2.978,
-    "end": 3.32
+    "start": 2.29,
+    "end": 2.5
   },
   {
-    "word": "aur",
-    "start": 3.389,
-    "end": 3.528
+    "word": "par",
+    "start": 2.545,
+    "end": 2.65
   },
   {
-    "word": "ye",
-    "start": 3.598,
-    "end": 3.714
+    "word": "pehle,",
+    "start": 2.696,
+    "end": 3.04
   },
   {
-    "word": "toh",
-    "start": 3.76,
-    "end": 3.853
+    "word": "baaki",
+    "start": 3.051,
+    "end": 3.365
   },
   {
-    "word": "sirf",
-    "start": 3.958,
-    "end": 4.15
+    "word": "top",
+    "start": 3.434,
+    "end": 3.632
   },
   {
-    "word": "shuruaat",
-    "start": 4.238,
-    "end": 4.668
-  },
-  {
-    "word": "thi!",
-    "start": 4.714,
-    "end": 4.86
+    "word": "six!",
+    "start": 3.701,
+    "end": 4.114
   },
   {
     "word": "Number",
-    "start": 5.0,
-    "end": 5.325
+    "start": 4.204,
+    "end": 4.401
   },
   {
     "word": "6:",
-    "start": 5.739,
-    "end": 5.837
+    "start": 4.747,
+    "end": 4.817
   },
   {
     "word": "Ben",
-    "start": 5.837,
-    "end": 5.983
+    "start": 4.817,
+    "end": 4.922
   },
   {
-    "word": "Stokes.",
-    "start": 6.029,
-    "end": 6.58
+    "word": "Stokes,",
+    "start": 4.945,
+    "end": 5.374
   },
   {
-    "word": "KKR",
-    "start": 6.609,
-    "end": 7.05
-  },
-  {
-    "word": "ne",
-    "start": 7.131,
-    "end": 7.211
-  },
-  {
-    "word": "RCB",
-    "start": 7.259,
-    "end": 7.689
-  },
-  {
-    "word": "ko",
-    "start": 7.735,
-    "end": 7.815
-  },
-  {
-    "word": "peechhe",
-    "start": 7.863,
-    "end": 8.107
-  },
-  {
-    "word": "chhoda,",
-    "start": 8.554,
-    "end": 8.833
+    "word": "KKR,",
+    "start": 5.412,
+    "end": 5.904
   },
   {
     "word": "14",
-    "start": 8.833,
-    "end": 8.879
+    "start": 5.904,
+    "end": 6.236
   },
   {
     "word": "crore.",
-    "start": 8.879,
-    "end": 9.15
+    "start": 6.236,
+    "end": 6.494
   },
   {
-    "word": "Number",
-    "start": 9.291,
-    "end": 9.582
+    "word": "T20",
+    "start": 6.494,
+    "end": 7.206
   },
   {
-    "word": "5:",
-    "start": 10.124,
-    "end": 10.203
+    "word": "World",
+    "start": 7.206,
+    "end": 7.566
   },
   {
-    "word": "Nahid",
-    "start": 10.203,
-    "end": 10.402
+    "word": "Cup",
+    "start": 7.566,
+    "end": 7.601
   },
   {
-    "word": "Rana!",
-    "start": 10.449,
-    "end": 10.791
-  },
-  {
-    "word": "Ek",
-    "start": 10.92,
-    "end": 11.106
-  },
-  {
-    "word": "bhi",
-    "start": 11.175,
-    "end": 11.315
-  },
-  {
-    "word": "IPL",
-    "start": 11.384,
-    "end": 11.744
-  },
-  {
-    "word": "match",
-    "start": 11.814,
-    "end": 12.034
-  },
-  {
-    "word": "nahi",
-    "start": 12.116,
-    "end": 12.278
-  },
-  {
-    "word": "khela,",
-    "start": 12.313,
-    "end": 12.691
-  },
-  {
-    "word": "phir",
-    "start": 12.712,
-    "end": 12.91
-  },
-  {
-    "word": "bhi",
-    "start": 12.968,
-    "end": 13.095
-  },
-  {
-    "word": "15",
-    "start": 13.095,
-    "end": 13.641
-  },
-  {
-    "word": "crore.",
-    "start": 13.641,
-    "end": 13.961
-  },
-  {
-    "word": "Bangladesh",
-    "start": 14.047,
-    "end": 14.605
-  },
-  {
-    "word": "ka",
-    "start": 14.663,
-    "end": 14.744
-  },
-  {
-    "word": "sabse",
-    "start": 14.814,
-    "end": 15.092
-  },
-  {
-    "word": "mehnga",
-    "start": 15.162,
-    "end": 15.452
-  },
-  {
-    "word": "IPL",
-    "start": 15.475,
-    "end": 15.812
-  },
-  {
-    "word": "player!",
-    "start": 15.87,
-    "end": 16.241
-  },
-  {
-    "word": "Number",
-    "start": 16.381,
-    "end": 16.636
-  },
-  {
-    "word": "4:",
-    "start": 16.636,
-    "end": 17.13
-  },
-  {
-    "word": "B",
-    "start": 17.13,
-    "end": 17.397
-  },
-  {
-    "word": "Yeswanth.",
-    "start": 17.513,
-    "end": 18.161
-  },
-  {
-    "word": "Base",
-    "start": 18.193,
-    "end": 18.472
-  },
-  {
-    "word": "price",
-    "start": 18.53,
-    "end": 18.925
-  },
-  {
-    "word": "30",
-    "start": 18.925,
-    "end": 19.503
-  },
-  {
-    "word": "lakh...",
-    "start": 19.503,
-    "end": 19.781
-  },
-  {
-    "word": "bika",
-    "start": 19.872,
-    "end": 20.139
-  },
-  {
-    "word": "15",
-    "start": 20.139,
-    "end": 20.627
-  },
-  {
-    "word": "crore",
-    "start": 20.627,
-    "end": 20.871
-  },
-  {
-    "word": "25",
-    "start": 20.871,
-    "end": 21.37
-  },
-  {
-    "word": "lakh",
-    "start": 21.37,
-    "end": 21.556
-  },
-  {
-    "word": "mein!",
-    "start": 21.626,
-    "end": 21.79
-  },
-  {
-    "word": "Number",
-    "start": 21.929,
-    "end": 22.184
-  },
-  {
-    "word": "3:",
-    "start": 22.184,
-    "end": 22.725
-  },
-  {
-    "word": "Siddharth",
-    "start": 22.725,
-    "end": 23.319
-  },
-  {
-    "word": "Joon.",
-    "start": 23.418,
-    "end": 23.809
-  },
-  {
-    "word": "Uncapped",
-    "start": 23.844,
-    "end": 24.355
-  },
-  {
-    "word": "player,",
-    "start": 24.424,
-    "end": 25.265
-  },
-  {
-    "word": "19",
-    "start": 25.265,
-    "end": 25.323
-  },
-  {
-    "word": "crore",
-    "start": 25.323,
-    "end": 25.59
-  },
-  {
-    "word": "75",
-    "start": 25.59,
-    "end": 26.171
-  },
-  {
-    "word": "lakh!",
-    "start": 26.171,
-    "end": 26.409
-  },
-  {
-    "word": "Lucknow",
-    "start": 26.49,
-    "end": 26.85
-  },
-  {
-    "word": "ne",
-    "start": 26.931,
-    "end": 27.013
-  },
-  {
-    "word": "sab",
-    "start": 27.106,
-    "end": 27.28
-  },
-  {
-    "word": "kuch",
-    "start": 27.349,
-    "end": 27.489
-  },
-  {
-    "word": "laga",
-    "start": 27.593,
-    "end": 27.814
-  },
-  {
-    "word": "diya.",
-    "start": 27.872,
-    "end": 28.13
-  },
-  {
-    "word": "Number",
-    "start": 28.27,
-    "end": 28.526
-  },
-  {
-    "word": "2:",
-    "start": 28.526,
-    "end": 28.708
-  },
-  {
-    "word": "Sonny",
-    "start": 28.708,
-    "end": 29.254
-  },
-  {
-    "word": "Baker,",
-    "start": 29.254,
-    "end": 29.625
-  },
-  {
-    "word": "Delhi",
-    "start": 29.765,
-    "end": 30.078
-  },
-  {
-    "word": "Capitals,",
-    "start": 30.125,
-    "end": 30.589
-  },
-  {
-    "word": "24",
-    "start": 30.589,
-    "end": 31.077
-  },
-  {
-    "word": "crore.",
-    "start": 31.077,
-    "end": 31.439
-  },
-  {
-    "word": "Aur",
-    "start": 31.519,
-    "end": 31.697
-  },
-  {
-    "word": "number",
-    "start": 31.79,
-    "end": 32.034
-  },
-  {
-    "word": "1:",
-    "start": 32.418,
-    "end": 32.509
-  },
-  {
-    "word": "Matheesha",
-    "start": 32.509,
-    "end": 32.917
-  },
-  {
-    "word": "Pathirana,",
-    "start": 32.987,
-    "end": 33.569
-  },
-  {
-    "word": "Mumbai",
-    "start": 33.63,
-    "end": 34.025
-  },
-  {
-    "word": "Indians,",
-    "start": 34.083,
-    "end": 34.669
-  },
-  {
-    "word": "28",
-    "start": 34.669,
-    "end": 35.147
-  },
-  {
-    "word": "crore!",
-    "start": 35.147,
-    "end": 35.489
-  },
-  {
-    "word": "All-time",
-    "start": 35.618,
-    "end": 36.233
-  },
-  {
-    "word": "IPL",
-    "start": 36.349,
-    "end": 36.732
-  },
-  {
-    "word": "record!",
-    "start": 36.79,
-    "end": 37.264
-  },
-  {
-    "word": "Inme",
-    "start": 37.364,
-    "end": 37.669
-  },
-  {
-    "word": "se",
-    "start": 37.716,
-    "end": 37.809
-  },
-  {
-    "word": "sabse",
-    "start": 37.913,
-    "end": 38.296
-  },
-  {
-    "word": "bada",
-    "start": 38.296,
-    "end": 38.656
-  },
-  {
-    "word": "overpay",
-    "start": 38.656,
-    "end": 39.121
-  },
-  {
-    "word": "kaun?",
-    "start": 39.144,
-    "end": 39.537
-  },
-  {
-    "word": "Comment",
-    "start": 39.617,
-    "end": 39.909
+    "word": "final",
+    "start": 7.601,
+    "end": 7.798
   },
   {
     "word": "mein",
-    "start": 39.967,
-    "end": 40.047
+    "start": 7.856,
+    "end": 8.054
   },
   {
-    "word": "batao,",
-    "start": 40.071,
-    "end": 40.397
+    "word": "naabad",
+    "start": 8.107,
+    "end": 8.49
+  },
+  {
+    "word": "52",
+    "start": 8.49,
+    "end": 8.827
+  },
+  {
+    "word": "maar",
+    "start": 8.827,
+    "end": 8.919
+  },
+  {
+    "word": "ke",
+    "start": 8.954,
+    "end": 9.036
+  },
+  {
+    "word": "England",
+    "start": 9.117,
+    "end": 9.372
+  },
+  {
+    "word": "ko",
+    "start": 9.395,
+    "end": 9.475
+  },
+  {
+    "word": "champion",
+    "start": 9.5,
+    "end": 9.744
+  },
+  {
+    "word": "banaya",
+    "start": 9.779,
+    "end": 9.964
+  },
+  {
+    "word": "tha!",
+    "start": 10.011,
+    "end": 10.157
+  },
+  {
+    "word": "Number",
+    "start": 10.277,
+    "end": 10.44
+  },
+  {
+    "word": "5:",
+    "start": 10.92,
+    "end": 10.996
+  },
+  {
+    "word": "Nahid",
+    "start": 10.996,
+    "end": 11.187
+  },
+  {
+    "word": "Rana,",
+    "start": 11.222,
+    "end": 11.577
+  },
+  {
+    "word": "Rajasthan",
+    "start": 11.629,
+    "end": 12.047
+  },
+  {
+    "word": "Royals,",
+    "start": 12.093,
+    "end": 12.345
+  },
+  {
+    "word": "15",
+    "start": 12.345,
+    "end": 12.425
+  },
+  {
+    "word": "crore.",
+    "start": 12.775,
+    "end": 13.0
+  },
+  {
+    "word": "5",
+    "start": 13.0,
+    "end": 13.08
+  },
+  {
+    "word": "T20I",
+    "start": 13.08,
+    "end": 13.999
+  },
+  {
+    "word": "mein",
+    "start": 13.999,
+    "end": 14.397
+  },
+  {
+    "word": "8",
+    "start": 14.397,
+    "end": 14.443
+  },
+  {
+    "word": "wickets,",
+    "start": 14.443,
+    "end": 14.657
   },
   {
     "word": "aur",
-    "start": 40.481,
-    "end": 40.656
+    "start": 14.698,
+    "end": 14.837
+  },
+  {
+    "word": "ek",
+    "start": 14.957,
+    "end": 15.142
+  },
+  {
+    "word": "bhi",
+    "start": 15.212,
+    "end": 15.386
+  },
+  {
+    "word": "IPL",
+    "start": 15.436,
+    "end": 15.796
+  },
+  {
+    "word": "match",
+    "start": 15.854,
+    "end": 16.039
+  },
+  {
+    "word": "nahi!",
+    "start": 16.121,
+    "end": 16.266
+  },
+  {
+    "word": "Number",
+    "start": 16.385,
+    "end": 16.536
+  },
+  {
+    "word": "4:",
+    "start": 16.536,
+    "end": 16.842
+  },
+  {
+    "word": "B",
+    "start": 16.842,
+    "end": 16.982
+  },
+  {
+    "word": "Yeswanth,",
+    "start": 17.005,
+    "end": 17.415
+  },
+  {
+    "word": "Sunrisers",
+    "start": 17.462,
+    "end": 17.938
+  },
+  {
+    "word": "Hyderabad.",
+    "start": 17.996,
+    "end": 18.76
+  },
+  {
+    "word": "30",
+    "start": 18.76,
+    "end": 18.83
+  },
+  {
+    "word": "lakh",
+    "start": 18.83,
+    "end": 19.073
+  },
+  {
+    "word": "se",
+    "start": 19.132,
+    "end": 19.294
+  },
+  {
+    "word": "seedhe",
+    "start": 19.387,
+    "end": 19.724
+  },
+  {
+    "word": "15",
+    "start": 19.724,
+    "end": 20.204
+  },
+  {
+    "word": "crore",
+    "start": 20.204,
+    "end": 20.39
+  },
+  {
+    "word": "25",
+    "start": 20.39,
+    "end": 20.82
+  },
+  {
+    "word": "lakh!",
+    "start": 20.82,
+    "end": 21.015
+  },
+  {
+    "word": "115",
+    "start": 21.015,
+    "end": 21.088
+  },
+  {
+    "word": "ki",
+    "start": 21.088,
+    "end": 21.262
+  },
+  {
+    "word": "speed",
+    "start": 21.831,
+    "end": 22.179
+  },
+  {
+    "word": "wala",
+    "start": 22.226,
+    "end": 22.423
+  },
+  {
+    "word": "leg-spinner.",
+    "start": 22.516,
+    "end": 22.972
+  },
+  {
+    "word": "Number",
+    "start": 23.062,
+    "end": 23.259
+  },
+  {
+    "word": "3:",
+    "start": 23.259,
+    "end": 23.637
+  },
+  {
+    "word": "Siddharth",
+    "start": 23.637,
+    "end": 24.055
+  },
+  {
+    "word": "Joon,",
+    "start": 24.125,
+    "end": 24.472
+  },
+  {
+    "word": "Lucknow,",
+    "start": 24.543,
+    "end": 25.012
+  },
+  {
+    "word": "19",
+    "start": 25.012,
+    "end": 25.368
+  },
+  {
+    "word": "crore",
+    "start": 25.368,
+    "end": 25.554
+  },
+  {
+    "word": "75",
+    "start": 25.554,
+    "end": 25.995
+  },
+  {
+    "word": "lakh.",
+    "start": 25.995,
+    "end": 26.202
+  },
+  {
+    "word": "DPL",
+    "start": 26.205,
+    "end": 26.554
+  },
+  {
+    "word": "mein",
+    "start": 26.612,
+    "end": 26.809
+  },
+  {
+    "word": "204",
+    "start": 26.809,
+    "end": 27.146
+  },
+  {
+    "word": "ka",
+    "start": 27.146,
+    "end": 27.226
+  },
+  {
+    "word": "strike",
+    "start": 27.227,
+    "end": 27.424
+  },
+  {
+    "word": "rate",
+    "start": 27.471,
+    "end": 27.633
+  },
+  {
+    "word": "aur",
+    "start": 27.663,
+    "end": 27.791
+  },
+  {
+    "word": "34",
+    "start": 27.791,
+    "end": 28.337
+  },
+  {
+    "word": "chhakke!",
+    "start": 28.337,
+    "end": 28.673
+  },
+  {
+    "word": "Number",
+    "start": 28.773,
+    "end": 28.971
+  },
+  {
+    "word": "2:",
+    "start": 28.971,
+    "end": 29.124
+  },
+  {
+    "word": "Sonny",
+    "start": 29.124,
+    "end": 29.583
+  },
+  {
+    "word": "Baker,",
+    "start": 29.583,
+    "end": 29.893
+  },
+  {
+    "word": "Delhi",
+    "start": 29.939,
+    "end": 30.171
+  },
+  {
+    "word": "Capitals,",
+    "start": 30.206,
+    "end": 30.693
+  },
+  {
+    "word": "24",
+    "start": 30.693,
+    "end": 31.133
+  },
+  {
+    "word": "crore.",
+    "start": 31.133,
+    "end": 31.373
+  },
+  {
+    "word": "Is",
+    "start": 31.411,
+    "end": 31.551
+  },
+  {
+    "word": "saal",
+    "start": 31.574,
+    "end": 31.887
+  },
+  {
+    "word": "The",
+    "start": 31.947,
+    "end": 32.075
+  },
+  {
+    "word": "Hundred",
+    "start": 32.144,
+    "end": 32.411
+  },
+  {
+    "word": "champion,",
+    "start": 32.446,
+    "end": 32.893
+  },
+  {
+    "word": "13",
+    "start": 32.893,
+    "end": 33.232
+  },
+  {
+    "word": "wickets.",
+    "start": 33.232,
+    "end": 33.458
+  },
+  {
+    "word": "Aur",
+    "start": 33.578,
+    "end": 33.706
+  },
+  {
+    "word": "number",
+    "start": 33.826,
+    "end": 34.116
+  },
+  {
+    "word": "1:",
+    "start": 34.442,
+    "end": 34.518
+  },
+  {
+    "word": "Matheesha",
+    "start": 34.518,
+    "end": 34.86
+  },
+  {
+    "word": "Pathirana,",
+    "start": 34.907,
+    "end": 35.545
+  },
+  {
+    "word": "Mumbai",
+    "start": 35.592,
+    "end": 35.952
+  },
+  {
+    "word": "Indians,",
+    "start": 36.01,
+    "end": 36.548
+  },
+  {
+    "word": "28",
+    "start": 36.548,
+    "end": 37.097
+  },
+  {
+    "word": "crore!",
+    "start": 37.097,
+    "end": 37.463
+  },
+  {
+    "word": "T20I",
+    "start": 37.52,
+    "end": 38.187
+  },
+  {
+    "word": "mein",
+    "start": 38.187,
+    "end": 38.419
+  },
+  {
+    "word": "40",
+    "start": 38.419,
+    "end": 38.952
+  },
+  {
+    "word": "wickets,",
+    "start": 38.952,
+    "end": 39.747
+  },
+  {
+    "word": "CSK",
+    "start": 39.747,
+    "end": 39.805
+  },
+  {
+    "word": "ke",
+    "start": 39.805,
+    "end": 39.885
+  },
+  {
+    "word": "saath",
+    "start": 39.921,
+    "end": 40.211
+  },
+  {
+    "word": "IPL",
+    "start": 40.281,
+    "end": 40.629
+  },
+  {
+    "word": "champion,",
+    "start": 40.687,
+    "end": 41.128
+  },
+  {
+    "word": "aur",
+    "start": 41.128,
+    "end": 41.334
+  },
+  {
+    "word": "ab",
+    "start": 41.392,
+    "end": 41.508
+  },
+  {
+    "word": "all-time",
+    "start": 41.578,
+    "end": 41.988
+  },
+  {
+    "word": "record!",
+    "start": 42.023,
+    "end": 42.323
+  },
+  {
+    "word": "Sabse",
+    "start": 42.442,
+    "end": 42.744
+  },
+  {
+    "word": "bada",
+    "start": 42.744,
+    "end": 43.127
+  },
+  {
+    "word": "overpay",
+    "start": 43.127,
+    "end": 43.522
+  },
+  {
+    "word": "kaun?",
+    "start": 43.557,
+    "end": 43.909
+  },
+  {
+    "word": "Comment",
+    "start": 44.029,
+    "end": 44.215
+  },
+  {
+    "word": "mein",
+    "start": 44.238,
+    "end": 44.318
+  },
+  {
+    "word": "batao,",
+    "start": 44.331,
+    "end": 44.599
+  },
+  {
+    "word": "aur",
+    "start": 44.644,
+    "end": 44.748
   },
   {
     "word": "follow",
-    "start": 40.737,
-    "end": 41.004
+    "start": 44.806,
+    "end": 44.992
   },
   {
     "word": "karo",
-    "start": 41.039,
-    "end": 41.224
+    "start": 45.027,
+    "end": 45.212
   },
   {
     "word": "Odds",
-    "start": 41.306,
-    "end": 41.526
+    "start": 45.272,
+    "end": 45.492
   },
   {
     "word": "Decoded!",
-    "start": 41.573,
-    "end": 42.076
+    "start": 45.515,
+    "end": 45.852
   }
 ]
