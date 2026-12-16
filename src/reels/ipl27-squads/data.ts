@@ -3,7 +3,7 @@
 // Marks: C = captain, O = overseas, T = traded in.
 export type Team = {
   id: string; name: string; short: string; logo: string;
-  bg: [string, string]; accent: string; ink: string;
+  bg: [string, string]; accent: string; ink: string; tile?: [string, string]; nameC?: string;
   slots: string; slotsLabel: string; purse: string;
   players: string[];
 };
@@ -12,8 +12,11 @@ const T = (id: string, name: string, short: string, logo: string, bg: [string, s
   slots: string, slotsLabel: string, purse: string, players: string) =>
   ({ id, name, short, logo, bg, accent, ink, slots, slotsLabel, purse, players: players.trim().split("\n").map((s) => s.trim()) }) as Team;
 
+const X = (id: string, tile: [string, string], nameC: string, ...rest: Parameters<typeof T> extends [string, ...infer R] ? R : never) =>
+  ({ ...T(id, ...rest), tile, nameC }) as Team;
+
 export const TEAMS: Team[] = [
-  T("dc", "Delhi Capitals", "DC", "logos/dc.svg", ["#0B1E4D", "#17449B"], "#EF1B23", "#fff", "25/25", "SLOTS FILLED", "₹2.70 CR", `
+  X("dc", ["#3C6BD6", "#B3122B"], "#FFFFFF", "Delhi Capitals", "DC", "logos/dc.svg", ["#0A1A4A", "#173F96"], "#EF1B23", "#fff", "25/25", "SLOTS FILLED", "₹2.70 CR", `
     KL Rahul|C
     Prithvi Shaw
     Tristan Stubbs|O
@@ -39,7 +42,7 @@ export const TEAMS: Team[] = [
     Sahil Parakh
     Ashwin Hebbar
     Vivek Shelar`),
-  T("lsg", "Lucknow Super Giants", "LSG", "logos/lsg.svg", ["#3A0712", "#A1162B"], "#E8C27A", "#fff", "25/25", "SLOTS FILLED", "₹16.80 CR", `
+  X("lsg", ["#F1DDB4", "#A8733F"], "#F3DDB0", "Lucknow Super Giants", "LSG", "logos/lsg.svg", ["#3E070D", "#9C1B24"], "#E8C88E", "#fff", "25/25", "SLOTS FILLED", "₹16.80 CR", `
     Aiden Markram|O
     Nicholas Pooran|O
     Akshat Raghuwanshi
@@ -65,7 +68,7 @@ export const TEAMS: Team[] = [
     Raj Limbani
     Emanjot Chahal
     Rohan Rana`),
-  T("pbks", "Punjab Kings", "PBKS", "logos/pbks.svg", ["#5A0A0E", "#D71920"], "#DCDDDF", "#fff", "25/25", "SLOTS FILLED", "₹11.95 CR", `
+  X("pbks", ["#FFE2D3", "#EE6A4C"], "#FFF1E0", "Punjab Kings", "PBKS", "logos/pbks.svg", ["#7E0B10", "#DE2129"], "#FFE3C8", "#fff", "25/25", "SLOTS FILLED", "₹11.95 CR", `
     Shreyas Iyer|C
     Priyansh Arya
     Prabhsimran Singh
@@ -91,7 +94,7 @@ export const TEAMS: Team[] = [
     Tejasvi Dahiya
     Kartik Chadha
     Aman Khan`),
-  T("gt", "Gujarat Titans", "GT", "logos/gt.svg", ["#0B1222", "#1B2B4B"], "#D4B26A", "#fff", "25/25", "SLOTS FILLED", "₹5.25 CR", `
+  X("gt", ["#33497A", "#C9A96A"], "#E8CF92", "Gujarat Titans", "GT", "logos/gt.svg", ["#08112A", "#1C2D57"], "#D9B873", "#fff", "25/25", "SLOTS FILLED", "₹5.25 CR", `
     Shubman Gill|C
     Sai Sudharsan
     Jos Buttler|O
@@ -117,7 +120,7 @@ export const TEAMS: Team[] = [
     Anrich Nortje|O
     Kounain Quraishi
     Yash Rathod`),
-  T("srh", "Sunrisers Hyderabad", "SRH", "logos/srh.svg", ["#1A0A02", "#C2410C"], "#FFB347", "#fff", "25/25", "SLOTS FILLED", "₹10.60 CR", `
+  X("srh", ["#FFB37A", "#2A1206"], "#FFFFFF", "Sunrisers Hyderabad", "SRH", "logos/srh.svg", ["#5E2004", "#E85D1C"], "#FFD089", "#fff", "25/25", "SLOTS FILLED", "₹10.60 CR", `
     Pat Cummins|CO
     Abhishek Sharma
     Ishan Kishan
@@ -143,7 +146,7 @@ export const TEAMS: Team[] = [
     Shimron Hetmyer|O
     Rachin Ravindra|O
     Abhilash Shetty`),
-  T("rr", "Rajasthan Royals", "RR", "logos/rr.svg", ["#3D0628", "#C2187A"], "#7EA6FF", "#fff", "25/25", "SLOTS FILLED", "₹1.35 CR", `
+  X("rr", ["#F6BEDD", "#4B2A86"], "#FFFFFF", "Rajasthan Royals", "RR", "logos/rr.svg", ["#7E0B4A", "#E0187E"], "#C9D5FF", "#fff", "25/25", "SLOTS FILLED", "₹1.35 CR", `
     Yashasvi Jaiswal
     Vaibhav Sooryavanshi
     Riyan Parag|C
@@ -169,7 +172,7 @@ export const TEAMS: Team[] = [
     Pukhraj Mann
     Kodimela Himateja
     JJ Basson|O`),
-  T("rcb", "Royal Challengers Bengaluru", "RCB", "logos/rcb.svg", ["#1A0406", "#9E0F16"], "#E5C07B", "#fff", "25/25", "SLOTS FILLED", "₹9.65 CR", `
+  X("rcb", ["#EDCB86", "#6B0F12"], "#F0D28E", "Royal Challengers Bengaluru", "RCB", "logos/rcb.svg", ["#4A0609", "#AE141B"], "#E6C27A", "#fff", "25/25", "SLOTS FILLED", "₹9.65 CR", `
     Rajat Patidar|C
     Virat Kohli
     Phil Salt|O
@@ -195,7 +198,7 @@ export const TEAMS: Team[] = [
     Pratyush Kumar
     Badal Rawat
     Manvanth Kumar`),
-  T("kkr", "Kolkata Knight Riders", "KKR", "logos/kkr.svg", ["#16082B", "#3A225D"], "#F2C94C", "#fff", "25/25", "SLOTS FILLED", "₹10.25 CR", `
+  X("kkr", ["#F2D27A", "#3A225D"], "#F4C542", "Kolkata Knight Riders", "KKR", "logos/kkr.svg", ["#1E0C37", "#4B2A7B"], "#F4C542", "#fff", "25/25", "SLOTS FILLED", "₹10.25 CR", `
     Rinku Singh
     Finn Allen|O
     Tim Seifert|O
@@ -221,7 +224,7 @@ export const TEAMS: Team[] = [
     Sairaj Patil
     Onkar Tarmale
     Yudhvir Singh`),
-  T("csk", "Chennai Super Kings", "CSK", "logos/csk.svg", ["#06204A", "#0A4DA2"], "#FDB913", "#fff", "25/25", "SLOTS FILLED", "₹19.35 CR", `
+  X("csk", ["#FFE066", "#1A4FA8"], "#FDB913", "Chennai Super Kings", "CSK", "logos/csk.svg", ["#082E73", "#1563C9"], "#FDB913", "#fff", "25/25", "SLOTS FILLED", "₹19.35 CR", `
     Ruturaj Gaikwad|C
     Sanju Samson
     Ayush Mhatre
@@ -247,7 +250,7 @@ export const TEAMS: Team[] = [
     Samant Jakhar
     Daksh Kamra
     Prashant Veer`),
-  T("mi", "Mumbai Indians", "MI", "logos/mi.svg", ["#031A3D", "#004BA0"], "#D1AB3E", "#fff", "1/25", "SLOT LEFT", "₹0.15 CR", `
+  X("mi", ["#E6C784", "#0A3F8A"], "#FFFFFF", "Mumbai Indians", "MI", "logos/mi.svg", ["#051F4D", "#0A4EA2"], "#D1AB3E", "#fff", "1/25", "SLOT LEFT", "₹0.15 CR", `
     Rohit Sharma|C
     Suryakumar Yadav
     Jasprit Bumrah
