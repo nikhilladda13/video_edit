@@ -43,3 +43,8 @@ Official team logos for all 10 teams: public/logos/<team>.svg (iplt20.com).
 - New on Cricbuzz since 18:01: Rachin Ravindra SRH ₹2 Cr (was unsold earlier, came back), Mahli Beardman DC ₹4.4 Cr, Anrich Nortje ₹3.2 Cr, Akash Deep ₹3.2 Cr,
   Avesh Khan ₹3.2 Cr, Tushar Deshpande ₹3.2 Cr, Shai Hope ₹3.8 Cr, Abishek Porel ₹3 Cr, Tom Curran ₹2 Cr, Spencer Johnson ₹2 Cr, Shimron Hetmyer ₹2 Cr.
 - Sources: Cricbuzz cricket-news/141305; https://www.iplt20.com/auction/2027
+
+## Update 19:10 IST (16 Dec)
+- Still no "auction over" line on Cricbuzz (live blog 141304, report 141306). Top 6 unchanged.
+- New (Cricbuzz squads page): James Coles ₹7.2 Cr (same list as Nahid Rana, so likely RR), Richard Gleeson ₹1.5 Cr, Dushmantha Chameera ₹1 Cr,
+  Nikhil Chaudhary ₹1 Cr, Shamar Joseph ₹75 L (same list as Stokes, so likely KKR; was unsold earlier), plus several ₹30 L buys.
