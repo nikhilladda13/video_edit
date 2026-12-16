@@ -1,0 +1,10 @@
+# IPL 2027 Rating series, Part 1: RCB. XI given by the user. Voice T3s9anIvGvoeogXyFyMt (eleven_v3). Facts: Wikipedia 2026 IPL final + 2026 RCB season.
+hook after=0.06    | [excited] दो साल, दो ट्रॉफ़ी! RCB back-to-back champion. [curious] और auction में सिर्फ़ backup ख़रीदा। क्या तीसरी ट्रॉफ़ी पक्की है? रेटिंग एंड में। || Do saal, do trophy! RCB back-to-back champion. Aur auction mein sirf backup kharida. Kya teesri trophy pakki hai? Rating end mein.
+punch after=0.06   | [proud] तीन फ़ाइनल हारने के बाद, twenty twenty-five और twenty twenty-six में लगातार दो टाइटल। IPL history में सिर्फ़ तीसरी टीम जो back-to-back जीती। और IPL, WPL दोनों एक ही साल जीतने वाली पहली टीम। || Teen final haarne ke baad, 2025 aur 2026 mein lagaatar do title. IPL history mein sirf teesri team jo back-to-back jeeti. Aur IPL, WPL dono ek hi saal jeetne wali pehli team.
+normal after=0.06  | [confident] होम ग्राउंड, M. Chinnaswamy Stadium, बेंगलुरु। || Home ground, M. Chinnaswamy Stadium, Bengaluru.
+fast after=0.05    | [energetic] ओपनिंग, Virat Kohli और Phil Salt. नंबर तीन पे Devdutt Padikkal, और चार पे कैप्टन Rajat Patidar. || Opening, Virat Kohli aur Phil Salt. Number 3 pe Devdutt Padikkal, aur 4 pe captain Rajat Patidar.
+fast after=0.05    | [energetic] फ़िनिशर्स, Tim David और कीपर Jitesh Sharma. फिर Krunal Pandya और Romario Shepherd. || Finishers, Tim David aur keeper Jitesh Sharma. Phir Krunal Pandya aur Romario Shepherd.
+fast after=0.06    | [confident] पेस, Bhuvneshwar Kumar, Josh Hazlewood और Rasikh Salam. और impact player, Suyash Sharma की स्पिन। || Pace, Bhuvneshwar Kumar, Josh Hazlewood aur Rasikh Salam. Aur impact player, Suyash Sharma ki spin.
+normal after=0.06  | [serious] स्ट्रेंथ, champion core बिल्कुल वही है। वीकनेस, स्पिन पतली, Krunal और Suyash पे ही भरोसा। || Strength, champion core bilkul wahi hai. Weakness, spin patli, Krunal aur Suyash pe hi bharosa.
+cliff after=0.08   | [dramatic] हमारी रेटिंग... नौ, आउट ऑफ़ टेन! || Humari rating... 9 out of 10!
+normal after=0.1   | [energetic] आप RCB को कितने दोगे? कमेंट करो! || Aap RCB ko kitne doge? Comment karo!
