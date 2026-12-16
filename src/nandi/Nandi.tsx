@@ -150,3 +150,65 @@ export const NandiNet: React.FC = () => (
     <Line from={12.6} to={22.7} text="lost signal, found sunrise." size={36} y={180} italic />
   </AbsoluteFill>
 );
+
+/* ------------------------------------------------------------ Reel 3: "Morning 4:30am. Bruh, why?" -> "For this." */
+// Dark, cold fog shots, then a hard cut to vivid sunrise shots every ~2 s (public/reels/nandi/why/*.mp4).
+const WHY: { src: string; sec: number }[] = [
+  { src: "d1", sec: 1.4 }, { src: "d2", sec: 1.3 }, { src: "d3", sec: 1.4 }, { src: "d4", sec: 1.4 },
+  { src: "r1", sec: 2.0 }, { src: "r2", sec: 1.8 }, { src: "r3", sec: 1.8 }, { src: "r4", sec: 1.8 },
+  { src: "r5", sec: 1.7 }, { src: "r6", sec: 2.6 }, { src: "r7", sec: 3.8 },
+];
+export const WHY_SWITCH = 5.5;
+export const NANDI_WHY_FRAMES = WHY.reduce((n, s) => n + Math.round(s.sec * FPS), 0);
+
+const Cut: React.FC<{ src: string; len: number; reward: boolean }> = ({ src, len, reward }) => {
+  const f = useCurrentFrame();
+  const sc = interpolate(f, [0, len], reward ? [1.04, 1.0] : [1.0, 1.05]);
+  return (
+    <AbsoluteFill>
+      <OffthreadVideo src={staticFile(`reels/nandi/why/${src}.mp4`)} muted
+        style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${sc})` }} />
+    </AbsoluteFill>
+  );
+};
+
+const Caption: React.FC<{ lines: string[]; from: number; to: number; pop?: boolean }> = ({ lines, from, to, pop }) => {
+  const f = useCurrentFrame();
+  const a = Math.round(from * FPS), b = Math.round(to * FPS);
+  if (f < a || f >= b) return null;
+  const op = interpolate(f, [a, a + (pop ? 2 : 8), b - 10, b], [0, 1, 1, 0], clamp);
+  const s = pop ? interpolate(f, [a, a + 6], [1.12, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 1;
+  return (
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+      <div style={{ opacity: op, transform: `scale(${s})`, textAlign: "center", color: "#fff", fontFamily: SANS,
+        fontWeight: 600, fontSize: 46, lineHeight: 1.3, textShadow: "0 2px 16px rgba(0,0,0,0.6)" }}>
+        {lines.map((l, i) => <div key={i}>{l}</div>)}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const NandiWhy: React.FC = () => {
+  const f = useCurrentFrame();
+  const end = NANDI_WHY_FRAMES;
+  let at = 0;
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Audio src={staticFile("reels/nandi/music-why.wav")} />
+      {WHY.map((s, i) => {
+        const len = Math.round(s.sec * FPS);
+        const start = at;
+        at += len;
+        return (
+          <Sequence key={i} from={start} durationInFrames={len}>
+            <Cut src={s.src} len={len} reward={s.src.startsWith("r")} />
+          </Sequence>
+        );
+      })}
+      <Film />
+      <Caption lines={["Morning 4:30am.", "Bruh, why?"]} from={0.15} to={WHY_SWITCH} />
+      <Caption lines={["For this."]} from={WHY_SWITCH} to={end / FPS} pop />
+      <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [end - 18, end], [0, 1], clamp) }} />
+    </AbsoluteFill>
+  );
+};

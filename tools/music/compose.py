@@ -227,9 +227,53 @@ def net(path, sec, stages, tdrop):
     master(tr, sec, path, fade_out=1.8)
 
 
+# ---------------------------------------------------------------- "bruh why" reel: sleepy drone, then a bright drop at the sunrise
+def why(path, sec, tswitch):
+    tr = Track(sec)
+    # setup: low cold drone, a ticking clock and a sleepy two-note piano
+    tr.add(pad(chord("D2", "A2", "D3", "F3"), tswitch, attack=0.6, release=0.4, cutoff=700), 0, 1.1)
+    tr.add(wind(tswitch, 0.05), 0, 1.0)
+    t = 0.3
+    while t < tswitch - 0.2:
+        tr.add(hat() * 0.8, t, 0.9); t += 0.5
+    for off, nn in [(0.4, "F4"), (1.8, "D4"), (3.2, "F4"), (4.4, "E4")]:
+        tr.add(lp(piano(N(nn), 2.0, 0.6, 0.6), 1500), off, 0.8)
+    # riser into the cut
+    rl = 0.9
+    tt = np.arange(int(rl * SR)) / SR
+    rise = hp(rng.standard_normal(len(tt)), 1500) * (tt / rl) ** 2 * 0.12
+    tr.add(rise, tswitch - rl, 1.0)
+    # reward: warm major progression with a soft beat, 96 bpm
+    bpm = 96; beat = 60 / bpm; bar = beat * 4
+    prog = [("C3", "G3", "C4", "E4", "G4"), ("G2", "D3", "G3", "B3", "D4"), ("A2", "E3", "A3", "C4", "E4"), ("F2", "C3", "F3", "A3", "C4")]
+    roots = ["C2", "G1", "A1", "F1"]
+    arp = [["E5", "G5", "C6", "G5"], ["D5", "G5", "B5", "G5"], ["C5", "E5", "A5", "E5"], ["C5", "F5", "A5", "F5"]]
+    tr.add(kick(), tswitch, 1.0)
+    tr.add(static(0.08) * 0, tswitch, 0)
+    i = 0
+    while tswitch + i * bar < sec:
+        at = tswitch + i * bar
+        k = i % 4
+        tr.add(pad(chord(*prog[k]), bar, attack=0.05 if i == 0 else 0.3, release=0.8, cutoff=3200), at, 1.0)
+        tr.add(bass(N(roots[k]) * 2, bar * 0.95), at, 1.0)
+        for b in range(4):
+            if b in (0, 2):
+                tr.add(kick(), at + b * beat, 0.75)
+            if b in (1, 3):
+                tr.add(snap(), at + b * beat, 0.8)
+            tr.add(hat(), at + b * beat + beat / 2, 0.8)
+        for s in range(8):
+            tr.add(piano(N(arp[k][s % 4]), 1.8, 0.6, 1.1), at + s * beat / 2, 0.7, pan=0.35 * np.sin(s))
+        i += 1
+    tr.add(bird(3900), tswitch + 0.6, 1.0, pan=0.5)
+    master(tr, sec, path, fade_in=0.2, fade_out=1.2)
+
+
 if __name__ == "__main__":
     kind, out = sys.argv[1], sys.argv[2]
-    if kind == "mood":
+    if kind == "why":
+        why(out, float(sys.argv[3]), float(sys.argv[4]))
+    elif kind == "mood":
         mood(out, float(sys.argv[3]) if len(sys.argv) > 3 else 21.3)
     else:
         net(out, float(sys.argv[3]), [float(x) for x in sys.argv[4].split(",")], float(sys.argv[5]))

@@ -1,6 +1,6 @@
 import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
 import { CoverS1P1 } from "./paisaplot/Cover";
-import { NandiMood, NandiNet, NANDI_MOOD_FRAMES, NANDI_NET_FRAMES } from "./nandi/Nandi";
+import { NandiMood, NandiNet, NandiWhy, NANDI_MOOD_FRAMES, NANDI_NET_FRAMES, NANDI_WHY_FRAMES } from "./nandi/Nandi";
 import { CoverBbl16M3 } from "./reels/bbl16-m3/Cover";
 import { CoverS1P1Lime, CoverS1P2Lime } from "./paisaplot/PageKit";
 import React from "react";
@@ -69,6 +69,7 @@ export const Root: React.FC = () => (
     </Folder>
     <Folder name="Travel">
       <Composition id="nandi-mood" component={NandiMood} width={1080} height={1920} fps={30} durationInFrames={NANDI_MOOD_FRAMES} />
+      <Composition id="nandi-why" component={NandiWhy} width={1080} height={1920} fps={30} durationInFrames={NANDI_WHY_FRAMES} />
       <Composition id="nandi-net" component={NandiNet} width={1080} height={1920} fps={30} durationInFrames={NANDI_NET_FRAMES} />
     </Folder>
     <Folder name="OD-Covers">
