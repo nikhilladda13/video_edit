@@ -1,0 +1,32 @@
+# IPL 2027 auction wrap-up reel: research log (Odds Decoded)
+
+Status 16 Dec 2026, 17:30 IST: auction still running (Goa). Wait for it to end, then re-fetch everything below.
+
+## Sources (opened)
+- Cricbuzz squads as they happen: squads-cricbuzz.txt (official-looking full lists, every buy with price)
+- Cricbuzz auction hub: https://www.cricbuzz.com/cricket-series/ipl-2027/auction
+- Cricket Winner sold/unsold list (updated 17:11 IST), Sportstralia list (36 sold / 45 unsold)
+- Outlook / The Federal / Crex live blogs (Pathirana, Joon facts)
+
+## Top buys so far (Cricbuzz squads + Cricket Winner + Sportstralia agree)
+1. Matheesha Pathirana MI ₹28 Cr (all-time record; overseas cap: he gets ₹18 Cr, ₹10 Cr to IPL welfare fund, per Cricket Winner)
+2. Sonny Baker DC ₹24 Cr
+3. Siddharth Joon LSG ₹19.75 Cr (most expensive uncapped ever)
+4. B Yeswanth SRH ₹15.25 Cr (base ₹30 L)
+5. Ben Stokes KKR ₹14 Cr (beat RCB)
+6. Dan Lawrence KKR ₹9 Cr
+7. Uday Saharan LSG ₹6.4 Cr
+8. Nehal Wadhera KKR ₹6 Cr
+9. Trent Boult PBKS ₹5.2 Cr / Samant Jakhar CSK ₹5.2 Cr / Paul Walter DC ₹5.2 Cr
+
+## Unsold (so far): Rachin Ravindra, Devon Conway, Rahmanullah Gurbaz, Mayank Agarwal, Mujeeb, Ghazanfar,
+Wiaan Mulder, Theekshana, Umran Malik, Karun Nair, Deepak Hooda, Shivam Mavi, Shamar Joseph, Kumar Kartikeya.
+
+## Side stories seen on Cricbuzz (open before using): Livingstone announces IPL retirement; IPL withdrawals,
+BCCI backs franchises; "steep drop in price for Prashant Veer" (CSK ₹30 L).
+
+## Photos (projects/ipl27-auction/photos)
+Cricbuzz official headshots: Baker, Stokes, Shai Hope, Conway, Rachin, Ghazanfar, Mujeeb, Gurbaz, Maphaka; Pathirana, Boult, Pant.
+Article photos: Yeswanth (Andhra), Joon + Saharan (art-trio). Joon cut-outs in public/players/ipl.
+Missing: Dan Lawrence, Nehal Wadhera (Cricbuzz has no photo), Uday Saharan headshot, Mayank Agarwal.
+Team logos: Cricbuzz only has generic icons; use official team sites (LSG done: public/logos/lsg.png).

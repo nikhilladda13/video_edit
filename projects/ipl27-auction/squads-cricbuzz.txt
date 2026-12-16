@@ -1,0 +1,43 @@
+# Cricbuzz "IPL 2027 Auction: Squads As They Happen", fetched 16 Dec 2026 ~17:30 IST (auction still running)
+# https://www.cricbuzz.com/cricket-news/141305/ipl-2027-auction-squads-as-they-happen
+
+Chennai Super Kings (CSK):
+Akeal Hosein, Anshul Kamboj, Ayush Mhatre, Dewald Brevis, Gurjapneet Singh, Jack Edwards, Jamie Overton, Kartik Sharma, Mukesh Choudhary, Noor Ahmad, Rahul Chahar, Ramakrishna Ghosh, Ruturaj Gaikwad, Sanju Samson, Sarfaraz Khan, Shivam Dube, Shreyas Gopal, Urvil Patel
+Bought at the auction:
+Nathan Smith (INR 2 Cr), Avesh Khan (INR 3.2 Cr), Tushar Deshpande (INR 3.2 Cr), Nitish Rana (INR 50 Lac), Prashant Veer (INR 30 Lac), Samant Jakhar (INR 5.2 Cr)
+Delhi Capitals (DC):
+Ashutosh Sharma, Auqib Dar, Axar Patel, David Miller, KL Rahul, Kyle Jamieson, Lungisani Ngidi, Madhav Tiwari, Mukesh Kumar, Prithvi Shaw, Rishabh Pant, Sameer Rizvi, Tripurana Vijay, Tristan Stubbs, Vipraj Nigam, Zeeshan Ansari
+Bought at the auction:
+Jaydev Unadkat (INR 1 Cr), Sukhdeep Singh Bajwa (INR 1 Cr), Sonny Baker (INR 24 Cr), Mahli Beardman (INR 4.4 Crore), Ashwin Hebbar (INR 30 Lac), Paul Walter (INR 5.2 Cr)
+Gujarat Titans (GT):
+Anuj Rawat, Ashok Sharma, Glenn Phillips, Harshal Patel, Jason Holder, Jayant Yadav, Jos Buttler, Kagiso Rabada, Kumar Kushagra, Manav Suthar, Mohammad Siraj, Mohd. Arshad Khan, Nishant Sindhu, Prasidh Krishna, R Sai Kishore, Rahul Tewatia, Rashid Khan, Sai Sudharsan, Shubman Gill, Tom Banton, Washington Sundar, Suryansh Shedge
+Bought at the auction:
+Anrich Nortje (INR 3.2 Cr), Md Kounain Quraishi (INR 30 Lac)
+Kolkata Knight Riders (KKR):
+Angkrish Raghuvanshi, Anukul Roy, Cameron Green, Finn Allen, Harshit Rana, Kartik Tyagi, Manish Pandey, Prashant Solanki, Ramandeep Singh, Rinku Singh, Rovman Powell, Sarthak Ranjan, Saurabh Dubey, Sunil Narine, Tim Seifert, Vaibhav Arora, Varun Chakaravarthy
+Bought at the auction:
+Ben Stokes (INR 14 Cr), Nehal Wadhera (INR 6 Cr), Onkar Tarmale (INR 30 Lac), Dan Lawrence (INR 9 Cr), Yudhvir Singh (INR 30 Lac)
+Lucknow Super Giants (LSG):
+Abdul Samad, Aiden Markram, Akash Singh, Akshat Raghuwanshi, Arjun Tendulkar, Arshin Kulkarni, Ayush Badoni, Digvesh Rathi, Josh Inglis, Kuldeep Yadav, Mayank Yadav, Mohsin Khan, Mukul Choudhary, Nicholas Pooran, Prince Yadav, Sam Curran, Shahbaz Ahmed
+Bought at the auction:
+Deepak Chahar (INR 4 Cr), Uday Saharan (INR 6.4 Cr), Siddharth Joon (INR 19.75 Cr), Raj Limbai (INR 30 Lac), Spencer Johnson (INR 2 Cr)
+Mumbai Indians (MI):
+Arshdeep Singh, Ashwani Kumar, Corbin Bosch, Jasprit Bumrah, Mitchell Santner, Naman Dhir, Quinton de Kock, Raghu Sharma, Raj Angad Bawa, Rohit Sharma, Ryan Rickelton, Shardul Thakur, Sherfane Rutherford, Suryakumar Yadav, Tilak Varma, Will Jacks
+Bought at the auction:
+Matheesha Pathirana (INR 28 Cr), Jhathavedh Subramanyam (30 Lac)
+Punjab Kings (PBKS):
+Azmatullah Omarzai, Ben Dwarshuis, Cooper Connolly, Hardik Pandya, Harnoor Pannu, Harpreet Brar, Marco Jansen, Marcus Stoinis, Musheer Khan, Prabhsimran Singh, Priyansh Arya, Shashank Singh, Shreyas Iyer, Vishnu Vinod, Vyshak Vijaykumar, Xavier Bartlett, Yash Thakur, Yuzvendra Chahal, Gurnoor Brar
+Bought at the auction:
+Akash Deep (INR 3.2 Cr), Trent Boult (INR 5.2 Cr), Tejasvi Dahiya (INR 80 Lac), Kartik Chadha (INR 65 Lac)
+Rajasthan Royals (RR):
+Aman Rao Perala, Brijesh Sharma, Dasun Shanaka, Dhruv Jurel, Donovan Ferreira, Jofra Archer, Lhuan-dre Pretorius, Manimaran Siddharth, Mohammed Shami, Nandre Burger, Ravi Bishnoi, Ravindra Jadeja, Riyan Parag, Sandeep Sharma, Shubham Dubey, Sushant Mishra, Vaibhav Sooryavanshi, Yash Raj Punja, Yashasvi Jaiswal
+Bought at the auction:
+Vikalp Tiwari (INR 2.6 Cr)
+Royal Challengers Bengaluru (RCB):
+Abhinandan Singh, Bhuvneshwar Kumar, Devdutt Padikkal, Jacob Duffy, Jitesh Sharma, Jordan Cox, Josh Hazlewood, Kanishk Chouhan, Krunal Pandya, Nuwan Thushara, Phil Salt, Rajat Patidar, Rasikh Dar, Romario Shepherd, Suyash Sharma, Tim David, Venkatesh Iyer, Vicky Ostwal, Virat Kohli, Yash Dayal
+Bought at the auction:
+Shahrukh Khan (INR 1.6 Cr), Manvanth Kumar (INR 30 Lac), Badal Rawat (INR 30 Lac), Pratyush Kumar (INR 30 Lac), Tom Curran (INR 2 Cr)
+Sunrisers Hyderabad (SRH):
+Abhishek Sharma, Aniket Verma, Brydon Carse, Eshan Malinga, Harsh Dubey, Heinrich Klaasen, Ishan Kishan, Khaleel Ahmed, Krains Fuletra, Nathan Ellis, Nitish Kumar Reddy, Pat Cummins, Praful Hinge, Sakib Hussain, Salil Arora, Shivang Kumar, Smaran Ravichandran, T Natarajan
+Bought at the auction:
+Shimron Hetmyer (INR 2 Cr), Shai Hope (INR 3.8 Cr), Ravi Singh (INR 3.2 Cr), Abishek Porel (INR 3 Cr), Abhilash Shetty (INR 30 Lac), B Yeswanth (INR 15.25 Cr)
