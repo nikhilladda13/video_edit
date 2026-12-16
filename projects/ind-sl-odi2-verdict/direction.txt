@@ -1,0 +1,8 @@
+# IND vs SL 2nd ODI verdict. Voice T3s9anIvGvoeogXyFyMt. Names/numbers in Devanagari for pronunciation; English team terms in Latin.
+hook after=0.06    | [excited] हमने कहा था: इंडिया जीतेगा, और थ्री हंड्रेड प्लस बनेगा। [dramatic] रिज़ल्ट? इंडिया तीन सौ सत्तानवे, और छियानवे रन से जीत! || Humne kaha tha: India jeetega, aur 300 plus banega. Result? India 397, aur 96 runs se jeet!
+punch after=0.06   | [excited] रोहित शर्मा: एक सौ बाईस बॉल्स में एक सौ उन्यासी! सोलह चौके, ग्यारह छक्के। || Rohit Sharma: 122 balls mein 179! Solah chauke, gyarah chhakke.
+fast after=0.06    | [confident] हमारी कॉल्स: इंडिया की जीत, सही। थ्री हंड्रेड प्लस, सही। सिराज को लाने की बात, सही, तीन विकेट। || Humari calls: India ki jeet, sahi. 300 plus, sahi. Siraj ko laane ki baat, sahi, teen wicket.
+normal after=0.06  | [serious] और ग़लती भी मानेंगे: हमने किशन की फ़िटनेस पे शक किया था। [excited] उन्होंने छियालीस बॉल्स में चौंसठ मार दिए। || Aur galti bhi maanenge: humne Kishan ki fitness pe shak kiya tha. Unhone 46 balls mein 64 maar diye.
+fast after=0.06    | [confident] श्रीलंका से वेल्लालगे ने पैंसठ बॉल्स में चौरानवे मारे, पर बुमराह ने दो विकेट लिए, और श्रीलंका तीन सौ एक पे ऑल आउट। || Sri Lanka se Wellalage ne 65 balls mein 94 maare, par Bumrah ne 2 wicket liye aur Sri Lanka 301 pe all out.
+cliff after=0.06   | [curious] सीरीज़ अब वन-वन। तीसरा वनडे कौन जीतेगा? || Series ab 1-1. Teesra ODI kaun jeetega?
+normal after=0.1   | [energetic] कमेंट करो! || Comment karo!
