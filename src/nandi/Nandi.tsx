@@ -106,7 +106,7 @@ export const NandiMood: React.FC = () => {
 // One shot per network step, each foggier than the last, then the sunrise with no signal at all.
 const NET: Shot[] = [
   { src: "clear", sec: 2.4 }, { src: "rider", sec: 2.3 }, { src: "trees", sec: 2.3 },
-  { src: "fogblue", sec: 2.3 }, { src: "road", sec: 2.3 }, { src: "sunlong", sec: 9.0, from: 0.2 },
+  { src: "fogblue", sec: 2.3 }, { src: "road", sec: 2.3 }, { src: "sunlong", sec: 13.0, from: 0.2 },
 ];
 export const NANDI_NET_FRAMES = total(NET);
 
@@ -146,7 +146,7 @@ export const NandiNet: React.FC = () => (
     <Signal bars={1} label="2G" from={6.0} to={7.97} />
     <Signal bars={1} label="E" from={7.97} to={9.93} weak />
     <Signal bars={0} label="" from={9.93} to={12.0} strike />
-    <Line from={10.4} to={18.5} text="no internet." size={50} y={110} />
-    <Line from={12.6} to={18.5} text="lost signal, found sunrise." size={36} y={180} italic />
+    <Line from={10.4} to={22.7} text="no internet." size={50} y={110} />
+    <Line from={12.6} to={22.7} text="lost signal, found sunrise." size={36} y={180} italic />
   </AbsoluteFill>
 );

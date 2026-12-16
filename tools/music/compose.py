@@ -212,11 +212,17 @@ def net(path, sec, stages, tdrop):
     sun = [("F3", "A3", "C4", "E4", "G4"), ("C3", "G3", "C4", "E4"), ("A2", "E3", "G3", "C4")]
     bar = 2.9
     tr.add(wind(sec - tdrop, 0.05), tdrop, 1.0)
-    for i, ch in enumerate(sun):
+    sun.append(("G2", "D3", "G3", "B3"))
+    nbars = int(np.ceil((sec - s0) / bar))
+    for i in range(nbars):
+        ch = sun[i % 4]
         tr.add(pad(chord(*ch), bar, attack=1.4 if i == 0 else 0.8, cutoff=1600), s0 + i * bar, 1.0)
-        tr.add(bass(N(["F2", "C2", "A1"][i]), bar), s0 + i * bar, 0.8)
-    for j, (off, nn) in enumerate([(0.4, "C5"), (1.2, "E5"), (2.0, "G5"), (2.9, "A5"), (4.1, "G5"), (5.2, "E5"), (6.4, "C5"), (7.4, "E5")]):
-        tr.add(piano(N(nn), 3.5, 0.85, 1.1), s0 + off, 1.0, pan=0.2 * np.sin(j))
+        tr.add(bass(N(["F2", "C2", "A1", "G1"][i % 4]), bar), s0 + i * bar, 0.8)
+    mel = [(0.4, "C5"), (1.2, "E5"), (2.0, "G5"), (2.9, "A5"), (4.1, "G5"), (5.2, "E5"), (6.4, "C5"), (7.4, "E5"),
+           (8.9, "D5"), (9.8, "G5"), (11.6, "E5"), (12.4, "C5")]
+    for j, (off, nn) in enumerate(mel):
+        if s0 + off < sec - 1.5:
+            tr.add(piano(N(nn), 3.5, 0.85, 1.1), s0 + off, 1.0, pan=0.2 * np.sin(j))
     tr.add(bird(3900), s0 + 1.8, 1.0, pan=0.4); tr.add(bird(3500), s0 + 4.6, 1.0, pan=-0.4)
     master(tr, sec, path, fade_out=1.8)
 
