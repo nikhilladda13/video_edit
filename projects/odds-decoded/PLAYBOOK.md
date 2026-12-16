@@ -27,3 +27,10 @@ Starting point (16 Dec 2026): 27 posts, 16 followers, ~800 views / 30 days, reel
 
 ## Review every Monday
 Insights per reel: skip rate, average watch time, shares, saves. Make more of the format that wins.
+
+## Template rule (Dec 2026)
+The IND vs SL ODI reel (src/reels/ind-sl-odi2-full) got 1,858 views; the other templates got ~100-135.
+Default for every Odds Decoded reel: that template. Flat deep-blue gradient, big cut-outs that light up from dark,
+left-aligned Montserrat 900 headline + small accent label, white pills, desk, clean stat graphics, footer handle.
+Change only the accent colour and logo for the team. No ticker, no stripes, no busy backgrounds.
+Place every cut-out by its FACE (face centre x, face top y), never by the image box, so it is always centred.
