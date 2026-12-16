@@ -1,30 +1,26 @@
-# Post: pp-s1p2
+# Post: Paisa Plot S1 Part 2 (@the.paisa.plot)
 
-Post: next day after Part 1, 8:00 PM IST. Cover: out/pp-s1p2/cover-lime.png. Audio name: "Do Dost, Same Salary · Part 2 · Paisa Plot". No extra music.
+Cover: out/pp-s1p2-cover.png (lime grid cover, matches Part 1)
 
 ## Caption
-Rahul ka secret? Paisa nahi... khud ko invest kiya. 🤫
+Salary ₹32K se ₹55K kaise? 💸 Same salary, same office, phir Rahul aage kaise nikla? Skill vs SIP 👀
 
-📌 Decision 3: Khud pe invest
-Party band, har shaam 2 ghante, ek nayi skill. Course: ₹25,000. Aman hasa. 😂
-Dedh saal baad: ₹32,000 → ₹55,000. 🚀
+Do dost. Same first salary, ₹32,000. Aman ne SIP shuru ki, Rahul ne ₹25,000 ka course kiya aur ek nayi skill seekhi. Dedh saal baad Rahul ko naya job offer aaya: ₹55,000 salary. Har mahine ₹15,000 ka farak, Aman ki poori SIP se teen guna 📈
 
-3 saal baad: har mahine ₹15,000 ka farak. Aman ki poori SIP se 3 guna.
-Score: Aman 2 – Rahul 1.
+Salary hike, skill development, first salary tips, SIP vs skill, personal finance India, money management, career growth, invest in yourself, salary negotiation, how to increase salary in India, finance for beginners, Gen Z money, middle class money mistakes.
 
-Ab aap batao 👇
-Pehle khud pe invest zaroori hai, ya pehle SIP? Comment mein apna side likho.
+Aap kya karte: pehle khud pe invest ya pehle SIP? Comment mein apna side likho 👇
+Share karo us dost ke saath jo sirf SIP ki baat karta hai 🔁
+Part 3 mein final score. Follow @the.paisa.plot taaki miss na ho 🔔
 
-Par salary badhte hi, decision 4 mein ek dost phir galti karne wala tha… 👀
-❤️ Reel ko like karo + 🔔 page ko follow karo, warna Part 3 ka final score miss ho jaayega.
+(Story is an illustrative example, not financial advice.)
 
-Missed Part 1? Profile pe dekho. 🎬
-Money, but make it a story. 📖
+## Hashtags (Instagram allows max 5)
+#personalfinance #salary #sip #moneytips #investinyourself
 
-## Hashtags (Instagram now counts max 5)
-#paisaplot #personalfinanceindia #investinyourself #moneytips #financeinhindi
+## Keywords (alt text: Advanced settings > Accessibility > Write alt text)
+salary hike, ₹32K to ₹55K salary, skill vs SIP, invest in yourself, first salary tips, personal finance India, SIP for beginners,
+how to increase salary, career growth, upskilling course, money management, Gen Z finance, middle class money, finance reels Hindi
 
-## Keywords
-invest in yourself, skill vs SIP, salary hike, job switch salary, upskilling, career growth India, first job salary, SIP for beginners, personal finance India, money story, finance in Hindi, Hinglish finance
-
-Alt text: "Story: Rahul invests in a skill, salary goes from 32k to 55k; skill vs SIP debate, personal finance India"
+## Audio name (if asked)
+Do Dost Same Salary · Part 2 · Paisa Plot
