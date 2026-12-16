@@ -3,6 +3,7 @@ import { CoverS1P1 } from "./paisaplot/Cover";
 import { NandiMood, NandiNet, NandiWhy, NANDI_MOOD_FRAMES, NANDI_NET_FRAMES, NANDI_WHY_FRAMES } from "./nandi/Nandi";
 import { CoverBbl16M3 } from "./reels/bbl16-m3/Cover";
 import { CoverIpl27Pathirana } from "./reels/ipl27-pathirana/Cover";
+import { SquadPost } from "./reels/ipl27-squads/Squad";
 import { CoverS1P1Lime, CoverS1P2Lime } from "./paisaplot/PageKit";
 import React from "react";
 import { Composition, Folder } from "remotion";
@@ -72,6 +73,11 @@ export const Root: React.FC = () => (
       <Composition id="nandi-mood" component={NandiMood} width={1080} height={1920} fps={30} durationInFrames={NANDI_MOOD_FRAMES} />
       <Composition id="nandi-why" component={NandiWhy} width={1080} height={1920} fps={30} durationInFrames={NANDI_WHY_FRAMES} />
       <Composition id="nandi-net" component={NandiNet} width={1080} height={1920} fps={30} durationInFrames={NANDI_NET_FRAMES} />
+    </Folder>
+    <Folder name="OD-Squads27">
+      {["dc", "lsg", "pbks", "gt", "srh", "rr", "rcb", "kkr", "csk", "mi"].map((t) => (
+        <Composition key={t} id={`sq27-${t}`} component={SquadPost} width={1080} height={1350} fps={1} durationInFrames={1} defaultProps={{ team: t }} />
+      ))}
     </Folder>
     <Folder name="OD-Covers">
       <Composition id="odc-ipl27-pathirana" component={CoverIpl27Pathirana} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
