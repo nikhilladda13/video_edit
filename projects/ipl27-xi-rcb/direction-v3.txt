@@ -1,0 +1,12 @@
+# IPL 2027 Rating series, Part 1: RCB (v3: more emotional delivery, CTA "Playing 11"). XI given by the user. Voice T3s9anIvGvoeogXyFyMt (eleven_v3).
+# Facts: Wikipedia 2026 IPL final + 2026 RCB season; prices: Cricbuzz auction list (Tom Curran 2 Cr, Shahrukh Khan 1.6 Cr).
+hook after=0.05    | [curious] सब पूछ रहे हैं... back-to-back champion RCB ने auction में कोई बड़ा नाम क्यों नहीं ख़रीदा? [whispers] जवाब... [dramatic] उनकी playing twelve में छुपा है! || Sab pooch rahe hain... back-to-back champion RCB ne auction mein koi bada naam kyun nahi khareeda? Jawaab... unki playing XII mein chhupa hai!
+punch after=0.05   | [sighs] तीन फ़ाइनल हारने के बाद... [excited] twenty twenty-five और twenty twenty-six, लगातार दो टाइटल! [proud] और IPL, WPL एक साल में जीतने वाली पहली टीम! || Teen final haarne ke baad... 2025 aur 2026, lagaatar do title! Aur IPL, WPL ek saal mein jeetne wali pehli team!
+fast after=0.05    | [confident] होम ग्राउंड, M. Chinnaswamy, बेंगलुरु! || Home ground, M. Chinnaswamy, Bengaluru!
+hook after=0.04    | [excited] ओपनिंग में ज़ीरो सरप्राइज़, Virat Kohli और Phil Salt! नंबर तीन Devdutt Padikkal, नंबर चार champion कैप्टन Rajat Patidar! || Opening mein zero surprise, Virat Kohli aur Phil Salt! Number 3 Devdutt Padikkal, number 4 champion captain Rajat Patidar!
+hook after=0.04    | [energetic] फ़िनिशिंग में Tim David और कीपर Jitesh Sharma, फिर Krunal Pandya और Romario Shepherd! || Finishing mein Tim David aur keeper Jitesh Sharma, phir Krunal Pandya aur Romario Shepherd!
+hook after=0.04    | [confident] बॉलिंग, भुवी, Hazlewood और Rasikh! इम्पैक्ट प्लेयर, Suyash Sharma! || Bowling, Bhuvi, Hazlewood aur Rasikh! Impact player, Suyash Sharma!
+fast after=0.05    | [casual] और बैकअप के लिए अब Tom Curran और Shahrukh Khan भी आ गए। || Aur backup ke liye ab Tom Curran aur Shahrukh Khan bhi aa gaye.
+punch after=0.05   | [serious] लेकिन... बस एक सवाल। [worried] स्पिन सिर्फ़ Krunal और Suyash के भरोसे? || Lekin... bas ek sawaal. Spin sirf Krunal aur Suyash ke bharose?
+cliff after=0.06   | [dramatic] हमारी रेटिंग... [pause] नौ, आउट ऑफ़ टेन! [shouts] हैट्रिक की पूरी तैयारी! || Humari rating... 9 out of 10! Hat-trick ki poori taiyaari!
+hook after=0.1     | [curious] अब आप बताओ, नंबर तीन पे Padikkal या Venkatesh Iyer? [laughs] और नौ कम है या ज़्यादा? [excited] कमेंट में अपनी playing eleven लिखो! || Ab aap batao, number 3 pe Padikkal ya Venkatesh Iyer? Aur 9 kam hai ya zyada? Comment mein apni Playing 11 likho!
