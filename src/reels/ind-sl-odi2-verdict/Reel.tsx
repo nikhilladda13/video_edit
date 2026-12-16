@@ -334,7 +334,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
       <LogoMark at={-30} size={110} />
     </div>
     <Footer />
-    <MusicBed src="music/pulse.wav" volume={0.07} total={durationInFrames} />
+    <MusicBed src="music/sport-verdict.wav" volume={0.16} total={durationInFrames} />
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
       <Hook />
       <Sfx at={0} name="impact" />

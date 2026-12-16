@@ -88,7 +88,7 @@ def squeeze(clip, words, max_gap, floor_db=-34.0):
                 j += 1
             dur = (j - k) * 0.01
             if k == 0 and dur > 0.04:
-                cuts.append((0.0, j * 0.01 - 0.03))          # leading silence
+                cuts.append((0.0, max(0.0, j * 0.01 - 0.10)))  # leading silence (keep the attack)
             elif j == n and dur > 0.06:
                 cuts.append((k * 0.01 + 0.05, n * 0.01))     # trailing silence
             elif dur > max_gap and k > 0:
@@ -184,7 +184,7 @@ def main():
             ws = asyncio.run(speak(val["text"], a.voice, rate, val["pitch"], val["vol"], mp3))
         audio = to_pcm(mp3)
         # trim the clip to its spoken part (small margins) so pauses are only the ones we direct
-        a0 = max(0.0, ws[0]["start"] - 0.06); a1 = min(len(audio) / 2 / SR, ws[-1]["end"] + 0.12)
+        a0 = max(0.0, ws[0]["start"] - 0.16); a1 = min(len(audio) / 2 / SR, ws[-1]["end"] + 0.12)
         # cap the voice's own sentence breaks inside a line (Edge adds ~0.8 s after each "."),
         # so the only long silences are the ones written in the script
         segs, shift, cur = [], 0.0, a0

@@ -269,10 +269,51 @@ def why(path, sec, tswitch):
     master(tr, sec, path, fade_in=0.2, fade_out=1.2)
 
 
+def sport(path, sec, drops):
+    """Energetic cricket-show bed, 124 bpm, A minor. Filtered build until the first drop, full groove after.
+    drops: times (s) of scene cuts; each gets a crash-like noise hit and a short riser before it."""
+    tr = Track(sec)
+    rng = np.random.default_rng(7)
+    bpm = 124; beat = 60 / bpm; bar = beat * 4
+    prog = [("A2", "E3", "A3", "C4", "E4"), ("F2", "C3", "F3", "A3", "C4"), ("C3", "G3", "C4", "E4", "G4"), ("G2", "D3", "G3", "B3", "D4")]
+    roots = ["A1", "F1", "C2", "G1"]
+    stab = [["A4", "C5", "E5", "A5"], ["F4", "A4", "C5", "F5"], ["G4", "C5", "E5", "G5"], ["G4", "B4", "D5", "G5"]]
+    first = drops[0] if drops else 0.0
+    i = 0
+    while i * bar < sec:
+        at = i * bar; k = i % 4
+        full = at >= first - 1e-3
+        g = 1.0 if full else 0.55
+        tr.add(lp(pad(chord(*prog[k]), bar, attack=0.05, release=0.5, cutoff=2600 if full else 900), 3000), at, 0.55 * g)
+        for e in range(8):
+            tr.add(bass(N(roots[k]) * 2, beat / 2 * 0.9), at + e * beat / 2, (0.9 if full else 0.5))
+        for b in range(4):
+            tr.add(kick(), at + b * beat, 0.9 if full else 0.6)
+            if full and b in (1, 3):
+                tr.add(snap(), at + b * beat, 0.9)
+            for h in range(2 if not full else 4):
+                tr.add(hat(open_=(h == 2)), at + b * beat + h * beat / (2 if not full else 4), 0.55)
+        if full:
+            for s_ in range(8):
+                if s_ in (0, 3, 6):
+                    tr.add(piano(N(stab[k][s_ % 4]), 0.5, 0.7, 1.4), at + s_ * beat / 2, 0.5, pan=0.3 * np.sin(s_))
+        i += 1
+    for d in drops:
+        rl = 0.7
+        tt = np.arange(int(rl * SR)) / SR
+        tr.add(hp(rng.standard_normal(len(tt)), 2000) * (tt / rl) ** 2 * 0.10, max(0.0, d - rl), 1.0)
+        cl = 1.2
+        tc = np.arange(int(cl * SR)) / SR
+        tr.add(hp(rng.standard_normal(len(tc)), 4000) * np.exp(-tc * 4) * 0.12, d, 1.0)
+    master(tr, sec, path, fade_in=0.05, fade_out=1.2)
+
+
 if __name__ == "__main__":
     kind, out = sys.argv[1], sys.argv[2]
     if kind == "why":
         why(out, float(sys.argv[3]), float(sys.argv[4]))
+    elif kind == "sport":
+        sport(out, float(sys.argv[3]), [float(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else [])
     elif kind == "mood":
         mood(out, float(sys.argv[3]) if len(sys.argv) > 3 else 21.3)
     else:
