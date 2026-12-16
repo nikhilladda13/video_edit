@@ -36,3 +36,10 @@ Team logos: Cricbuzz only has generic icons; use official team sites (LSG done: 
 New: Nahid Rana RR ₹15 Cr; ₹30 L buys Daksh Kamra (CSK), Aryaman Singh (DC), Sairaj Patil (KKR), Rahul Kumar + Divyansh Joshi (MI).
 Outlook live blog: "action to resume soon" (break). Cricbuzz headline: IPL 2027 begins March 27 (open before using).
 Official team logos for all 10 teams: public/logos/<team>.svg (iplt20.com).
+
+## Update 18:22 IST (16 Dec)
+- Not confirmed finished. Official IPL auction page snapshot: 54 players sold. No source says the auction has closed.
+- Top 6 unchanged: Pathirana MI 28, Baker DC 24, Joon LSG 19.75, Yeswanth SRH 15.25, Nahid Rana RR 15, Stokes KKR 14 (Cricbuzz squads page).
+- New on Cricbuzz since 18:01: Rachin Ravindra SRH ₹2 Cr (was unsold earlier, came back), Mahli Beardman DC ₹4.4 Cr, Anrich Nortje ₹3.2 Cr, Akash Deep ₹3.2 Cr,
+  Avesh Khan ₹3.2 Cr, Tushar Deshpande ₹3.2 Cr, Shai Hope ₹3.8 Cr, Abishek Porel ₹3 Cr, Tom Curran ₹2 Cr, Spencer Johnson ₹2 Cr, Shimron Hetmyer ₹2 Cr.
+- Sources: Cricbuzz cricket-news/141305; https://www.iplt20.com/auction/2027
