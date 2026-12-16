@@ -15,11 +15,13 @@ const out = outArg || `out/${id}.mp4`;
 fs.mkdirSync(path.dirname(path.join(root, out)), { recursive: true });
 
 const run = (browser) =>
-  spawnSync("npx", ["remotion", "render", id, out, "--crf=18", ...(browser ? [`--browser-executable=${browser}`] : [])], { cwd: root, stdio: "inherit" });
+  spawnSync("npx", ["remotion", "render", id, out, "--crf=18", "--concurrency=1", ...(browser ? [`--browser-executable=${browser}`] : [])], { cwd: root, stdio: "inherit" });
 
 let r = run(browserFlag());
 if (r.status !== 0 && !browserFlag() && fallbackBrowser()) {
   console.log("\nRetrying with your installed Chrome...\n");
   r = run(fallbackBrowser());
 }
+// One worker avoids one-frame tile glitches seen with parallel rendering; then scan every frame for them.
+if (r.status === 0) spawnSync("python3", [path.join(root, "tools/glitchscan.py"), path.join(root, out)], { cwd: root, stdio: "inherit" });
 process.exit(r.status ?? 1);

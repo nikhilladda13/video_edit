@@ -220,7 +220,8 @@ const Flash: React.FC<{ at: number; color?: string }> = ({ at, color = "#fff" })
 
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const shake = f >= w(8, 2.94) && f < w(8, 2.94) + 8 ? Math.sin(f * 3) * 10 : 0;
+  const hit = w(8, 2.94);
+  const shake = f >= hit && f < hit + 7 ? Math.sin((f - hit) * 1.6) * 7 * (1 - (f - hit) / 7) : 0; // short, settling shake on SOLD
   return (
     <AbsoluteFill style={{ transform: `translateX(${shake}px)` }}>
       <Txt at={-12} size={44} font="sans" color={GOLD2} style={{ top: 250, letterSpacing: 4 }}>IPL HISTORY KA</Txt>
