@@ -308,12 +308,99 @@ def sport(path, sec, drops):
     master(tr, sec, path, fade_in=0.05, fade_out=1.2)
 
 
+def tom(f0=110, dur=0.9):
+    """Big cinematic drum hit (taiko-like): pitched body + a little skin noise."""
+    t = np.arange(int(dur * SR)) / SR
+    f = f0 * (0.55 + 0.45 * np.exp(-t * 9))
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5.5)
+    skin = lp(rng.standard_normal(len(t)), 1800) * np.exp(-t * 30) * 0.35
+    return (body + skin) * 0.7
+
+
+def strings(freqs, dur, attack=0.25):
+    """Bowed-string ensemble: detuned saw-ish stack, slow vibrato, low-passed."""
+    t = np.arange(int((dur + 0.8) * SR)) / SR
+    s = np.zeros_like(t)
+    for f in freqs:
+        for d in (-0.09, 0.0, 0.08):
+            ff = f * 2 ** (d / 12) * (1 + 0.003 * np.sin(2 * np.pi * 5.2 * t))
+            ph = 2 * np.pi * np.cumsum(ff) / SR
+            s += sum(np.sin(k * ph) / k for k in range(1, 7))
+    env = np.minimum(1, t / attack) * np.clip((dur + 0.8 - t) / 0.8, 0, 1)
+    return lp(s * env, 3200) / (len(freqs) * 3) * 0.32
+
+
+def anthem(path, sec, marks):
+    """Emotional cricket anthem.  marks = [sad, rise, xi, tension, hit, cta] (s):
+    heartbeat suspense -> sad piano (sad..rise) -> heroic drums + strings (rise..tension, bigger from xi)
+    -> ticking-clock tension with a riser and a short gap -> huge hit + triumphant full mix (hit..) -> outro."""
+    sad, rise, xi, tension, hit, cta = marks
+    tr = Track(sec)
+    bpm = 128; beat = 60 / bpm; bar = beat * 4
+    hero = [("C3", "G3", "C4", "E4"), ("G2", "D3", "G3", "B3"), ("A2", "E3", "A3", "C4"), ("F2", "C3", "F3", "A3")]
+    roots = ["C2", "G1", "A1", "F1"]
+    mel = [["E5", "G5", "C6", "G5"], ["D5", "G5", "B5", "G5"], ["C5", "E5", "A5", "E5"], ["C5", "F5", "A5", "F5"]]
+    # 1) hook: heartbeat + dark drone + riser
+    t0 = 0.0
+    while t0 < sad - 0.3:
+        tr.add(kick(), t0, 0.75); tr.add(kick(), t0 + 0.22, 0.5); t0 += 0.86
+    tr.add(pad(chord("A2", "E3", "A3"), sad, attack=0.6, release=1.0, cutoff=700), 0, 0.9)
+    tt = np.arange(int(1.6 * SR)) / SR
+    tr.add(hp(rng.standard_normal(len(tt)), 2500) * (tt / 1.6) ** 2 * 0.12, sad - 1.6, 1.0)
+    # 2) sad piano for the lost finals
+    for j, (n1, n2) in enumerate([("A4", "C5"), ("F4", "A4")]):
+        tr.add(piano(N(n1), 2.5, 0.8, 0.9), sad + j * 0.75, 0.9); tr.add(piano(N(n2), 2.5, 0.6, 0.9), sad + j * 0.75 + 0.02, 0.8)
+    tr.add(pad(chord("A2", "E3", "C4"), rise - sad, attack=0.3, release=0.6, cutoff=900), sad, 0.7)
+    # 3) heroic groove, rise..tension, plus 5) triumphant reprise hit..end
+    def groove(a, b, big):
+        i = 0
+        while a + i * bar < b - 0.05:
+            at = a + i * bar; k = i % 4
+            L = min(bar, b - at)
+            tr.add(strings(chord(*hero[k]), L, 0.15), at, 0.9 if big else 0.7)
+            for e in range(8):
+                if at + e * beat / 2 < b: tr.add(bass(N(roots[k]) * 2, beat / 2 * 0.9), at + e * beat / 2, 0.85)
+            for bt in range(4):
+                tt_ = at + bt * beat
+                if tt_ >= b: break
+                tr.add(kick(), tt_, 0.9)
+                if bt in (1, 3): tr.add(snap(), tt_, 0.95)
+                if bt == 0: tr.add(tom(90), tt_, 0.55)
+                if big and bt == 2: tr.add(tom(130, 0.5), tt_ + beat / 2, 0.4)
+                for h in range(4 if big else 2):
+                    tr.add(hat(open_=(h == 2)), tt_ + h * beat / (4 if big else 2), 0.5)
+            for e in range(8):
+                ta = at + e * beat / 2
+                if ta < b: tr.add(piano(N(mel[k][e % 4]), 0.6, 0.65, 1.3), ta, 0.45, pan=0.35 * np.sin(e))
+            i += 1
+    tr.add(tom(70, 1.4), rise, 1.0)
+    groove(rise, xi, False)
+    tr.add(tom(70, 1.4), xi, 0.9)
+    groove(xi, tension, True)
+    # 4) tension: drone + ticking clock + riser, short silence before the hit
+    tr.add(pad(chord("A1", "E2", "A2", "D#3"), hit - tension - 0.3, attack=0.4, release=0.2, cutoff=600), tension, 1.0)
+    ck = tension
+    while ck < hit - 0.35:
+        tr.add(hat(), ck, 1.6); ck += beat / 2
+    rl = hit - tension - 0.3
+    tt = np.arange(int(rl * SR)) / SR
+    tr.add(hp(rng.standard_normal(len(tt)), 1500) * (tt / rl) ** 3 * 0.16, tension, 1.0)
+    tr.add(tom(55, 2.5), hit, 1.4); tr.add(kick(), hit, 1.0)
+    cl = 2.0; tc = np.arange(int(cl * SR)) / SR
+    tr.add(hp(rng.standard_normal(len(tc)), 3500) * np.exp(-tc * 2.5) * 0.16, hit, 1.0)
+    tr.add(pad(chord("C4", "E4", "G4", "C5"), sec - hit, attack=0.3, release=1.0, cutoff=3500), hit, 0.7)
+    groove(hit + 0.02, sec, True)
+    master(tr, sec, path, fade_in=0.05, fade_out=1.6)
+
+
 if __name__ == "__main__":
     kind, out = sys.argv[1], sys.argv[2]
     if kind == "why":
         why(out, float(sys.argv[3]), float(sys.argv[4]))
     elif kind == "sport":
         sport(out, float(sys.argv[3]), [float(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else [])
+    elif kind == "anthem":
+        anthem(out, float(sys.argv[3]), [float(x) for x in sys.argv[4].split(",")])
     elif kind == "mood":
         mood(out, float(sys.argv[3]) if len(sys.argv) > 3 else 21.3)
     else:
