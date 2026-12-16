@@ -18,6 +18,7 @@ import * as r_ind_sl_odi2_full from "./ind-sl-odi2-full/Reel";
 import * as r_bbl16_m3 from "./bbl16-m3/Reel";
 import * as r_bbl16_m3b from "./bbl16-m3b/Reel";
 import * as r_ipl27_pathirana from "./ipl27-pathirana/Reel";
+import * as r_ipl27_joon from "./ipl27-joon/Reel";
 // <new-reel-imports>
 
 export type ReelEntry = {
@@ -54,6 +55,7 @@ export const REELS: ReelEntry[] = [
   { id: "bbl16-m3", Component: r_bbl16_m3.Reel, durationInFrames: r_bbl16_m3.durationInFrames },
   { id: "bbl16-m3b", Component: r_bbl16_m3b.Reel, durationInFrames: r_bbl16_m3b.durationInFrames },
   { id: "ipl27-pathirana", Component: r_ipl27_pathirana.Reel, durationInFrames: r_ipl27_pathirana.durationInFrames },
+  { id: "ipl27-joon", Component: r_ipl27_joon.Reel, durationInFrames: r_ipl27_joon.durationInFrames },
   // <new-reel-entries>
 ];
 
