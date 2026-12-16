@@ -13,7 +13,8 @@ Status 16 Dec 2026, 17:30 IST: auction still running (Goa). Wait for it to end, 
 2. Sonny Baker DC ₹24 Cr
 3. Siddharth Joon LSG ₹19.75 Cr (most expensive uncapped ever)
 4. B Yeswanth SRH ₹15.25 Cr (base ₹30 L)
-5. Ben Stokes KKR ₹14 Cr (beat RCB)
+5. Nahid Rana (Bangladesh pacer) RR ₹15 Cr, base ₹2 Cr, GT/LSG/RR bid; most expensive Bangladesh player in IPL history (Cricbuzz squads, Cricket Addictor, CricTracker, Daily Jagran; 18:01 IST)
+6. Ben Stokes KKR ₹14 Cr (beat RCB)
 6. Dan Lawrence KKR ₹9 Cr
 7. Uday Saharan LSG ₹6.4 Cr
 8. Nehal Wadhera KKR ₹6 Cr
@@ -30,3 +31,8 @@ Cricbuzz official headshots: Baker, Stokes, Shai Hope, Conway, Rachin, Ghazanfar
 Article photos: Yeswanth (Andhra), Joon + Saharan (art-trio). Joon cut-outs in public/players/ipl.
 Missing: Dan Lawrence, Nehal Wadhera (Cricbuzz has no photo), Uday Saharan headshot, Mayank Agarwal.
 Team logos: Cricbuzz only has generic icons; use official team sites (LSG done: public/logos/lsg.png).
+
+## 18:01 IST update
+New: Nahid Rana RR ₹15 Cr; ₹30 L buys Daksh Kamra (CSK), Aryaman Singh (DC), Sairaj Patil (KKR), Rahul Kumar + Divyansh Joshi (MI).
+Outlook live blog: "action to resume soon" (break). Cricbuzz headline: IPL 2027 begins March 27 (open before using).
+Official team logos for all 10 teams: public/logos/<team>.svg (iplt20.com).
