@@ -230,7 +230,6 @@ export const NandiWhy: React.FC = () => {
       <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [WHY_SWITCH * FPS - 6, WHY_SWITCH * FPS - 1, WHY_SWITCH * FPS], [0, 0.8, 0], clamp) }} />
       <Caption lines={["Morning 4:30am.", "Bruh, why?"]} from={0.15} to={WHY_SWITCH} />
       <Caption lines={["For this."]} from={WHY_SWITCH} to={end / FPS} pop />
-      <Handle />
       <AbsoluteFill style={{ background: "#000", opacity: interpolate(f, [end - 18, end], [0, 1], clamp) }} />
     </AbsoluteFill>
   );
