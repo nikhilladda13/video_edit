@@ -155,8 +155,9 @@ export const NandiNet: React.FC = () => (
 // Dark, cold fog shots, then a hard cut to vivid sunrise shots every ~2 s (public/reels/nandi/why/*.mp4).
 const WHY: { src: string; sec: number }[] = [
   { src: "d1", sec: 1.4 }, { src: "d2", sec: 1.3 }, { src: "d3", sec: 1.4 }, { src: "d4", sec: 1.4 },
-  { src: "r1", sec: 2.0 }, { src: "r2", sec: 1.8 }, { src: "r3", sec: 1.8 }, { src: "r4", sec: 1.8 },
-  { src: "r5", sec: 1.7 }, { src: "r6", sec: 2.6 }, { src: "r7", sec: 3.8 },
+  // "For this." shots get ~3 s each so the view can breathe
+  { src: "r1", sec: 2.4 }, { src: "n2", sec: 3.5 }, { src: "n1", sec: 3.0 }, { src: "n3", sec: 3.4 },
+  { src: "r3", sec: 2.0 }, { src: "n4", sec: 3.0 }, { src: "r7", sec: 3.8 },
 ];
 export const WHY_SWITCH = 5.5;
 export const NANDI_WHY_FRAMES = WHY.reduce((n, s) => n + Math.round(s.sec * FPS), 0);
@@ -181,7 +182,7 @@ const Caption: React.FC<{ lines: string[]; from: number; to: number; pop?: boole
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
       <div style={{ opacity: op, transform: `scale(${s})`, textAlign: "center", color: "#fff", fontFamily: SANS,
-        fontWeight: 600, fontSize: 46, lineHeight: 1.3, textShadow: "0 2px 16px rgba(0,0,0,0.6)" }}>
+        fontWeight: 600, fontSize: 48, lineHeight: 1.3, textShadow: "0 1px 3px rgba(0,0,0,0.55), 0 2px 22px rgba(0,0,0,0.7)" }}>
         {lines.map((l, i) => <div key={i}>{l}</div>)}
       </div>
     </AbsoluteFill>
