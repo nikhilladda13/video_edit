@@ -7,9 +7,6 @@ import { TEAMS } from "./data";
 const MONT = FONTS.Montserrat;
 const COLS = 7, TW = 118, TH = 132, GAP = 20, HEAD = 30, ROW = 212, LEFT = 66, TOP = 262;
 const LAYOUT = [7, 7, 5, 4, 2];
-// cut-outs are the 117x128 source tile plus 8 px each side and 30 px above, at 3x.
-const S = TW / 117;
-const IW = 133 * S, IH = 158 * S, IX = -8 * S, IY = -30 * S;
 
 /** Dodecagon badge with a dotted ring, like a wax seal. */
 const Seal: React.FC<{ size: number; fill: string; ring: string; logo: string; logoBg: string }> = ({ size, fill, ring, logo, logoBg }) => {
@@ -97,24 +94,19 @@ export const SquadPostV2: React.FC<{ team: string }> = ({ team }) => {
         const words = name.split(" ");
         const l1 = words.length > 1 ? words.slice(0, -1).join(" ") : name;
         const l2 = words.length > 1 ? words[words.length - 1] : "";
-        const raw = t.id === "mi";
-        const src = staticFile(`squads27cut/${t.id}${raw ? "-raw" : ""}/${String(i + 1).padStart(2, "0")}.png`);
+                const src = staticFile(`squads27tile/${t.id}/${String(i + 1).padStart(2, "0")}.jpg`);
         return (
           <div key={i} style={{ position: "absolute", left: x, top: y, width: TW, height: HEAD + TH + 52 }}>
-            {/* arch */}
-            <div style={{ position: "absolute", left: 0, top: HEAD, width: TW, height: TH, borderRadius: `${TW / 2}px ${TW / 2}px 20px 20px`, overflow: "hidden",
-              background: `linear-gradient(180deg, ${tile[0]} 0%, ${tile[1]} 100%)`, boxShadow: `0 10px 22px rgba(0,0,0,0.45), inset 0 0 0 2px ${t.accent}88` }}>
-              <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 50% at 50% 30%, rgba(255,255,255,0.35), transparent 70%)" }} />
-              {p && <Img src={src} style={{ position: "absolute", left: IX, top: IY - HEAD + HEAD - 0, width: IW, height: IH, transform: `translateY(${0}px)` }} />}
-              {!p && <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 64, color: t.bg[0], opacity: 0.6 }}>?</div>}
+            {/* photo card */}
+            <div style={{ position: "absolute", left: 0, top: HEAD - 8, width: TW, height: TH + 8, borderRadius: 22, overflow: "hidden",
+              background: `linear-gradient(180deg, ${tile[0]}, ${tile[1]})`, border: `3px solid ${t.accent}`, boxShadow: "0 12px 24px rgba(0,0,0,0.5)" }}>
+              {p ? <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                : <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 64, color: t.bg[0], opacity: 0.6 }}>?</div>}
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(160deg, rgba(255,255,255,0.22) 0%, transparent 32%)" }} />
             </div>
-            {/* the head again, only the part above the arch, so it pops out */}
-            {p && !raw && <Img src={src} style={{ position: "absolute", left: IX, top: HEAD + IY, width: IW, height: IH,
-              WebkitMaskImage: `linear-gradient(180deg, #000 ${-IY + 16}px, transparent ${-IY + 17}px)`, maskImage: `linear-gradient(180deg, #000 ${-IY + 16}px, transparent ${-IY + 17}px)`,
-              clipPath: `ellipse(${TW / 2 + 4}px 400px at 50% 100%)`, filter: "drop-shadow(0 -2px 4px rgba(0,0,0,0.25))" }} />}
-            {marks.includes("O") && <Mark src="emoji/plane.png" bg="#fff" style={{ right: -10, top: HEAD - 6 }} />}
-            {marks.includes("T") && <Mark src="emoji/repeat.png" bg="#fff" style={{ left: -10, top: HEAD - 6 }} />}
-            {marks.includes("C") && <Mark text="C" bg={t.accent} style={{ left: -10, top: HEAD - 6 }} />}
+            {marks.includes("O") && <Mark src="emoji/plane.png" bg="#fff" style={{ right: -10, top: HEAD - 16 }} />}
+            {marks.includes("T") && <Mark src="emoji/repeat.png" bg="#fff" style={{ right: marks.includes("O") ? 28 : -10, top: HEAD - 16 }} />}
+            {marks.includes("C") && <Mark text="C" bg={t.accent} style={{ right: marks.includes("O") ? 28 : -10, top: HEAD - 16 }} />}
             <div style={{ position: "absolute", top: HEAD + TH + 8, left: -14, right: -14, textAlign: "center", fontFamily: MONT, fontWeight: 900, fontSize: 17,
               lineHeight: 1.08, color: nameC, textTransform: "uppercase", textShadow: "0 2px 6px rgba(0,0,0,0.55)", whiteSpace: "nowrap" }}>
               {p ? (<>{l1}<br />{l2}</>) : (<>SLOT<br />OPEN</>)}
