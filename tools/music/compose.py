@@ -334,7 +334,8 @@ def anthem(path, sec, marks):
     """Emotional cricket anthem.  marks = [sad, rise, xi, tension, hit, cta] (s):
     heartbeat suspense -> sad piano (sad..rise) -> heroic drums + strings (rise..tension, bigger from xi)
     -> ticking-clock tension with a riser and a short gap -> huge hit + triumphant full mix (hit..) -> outro."""
-    sad, rise, xi, tension, hit, cta = marks
+    sad, rise, xi, tension, hit, cta = marks[:6]
+    count = marks[6] if len(marks) > 6 else None
     tr = Track(sec)
     bpm = 128; beat = 60 / bpm; bar = beat * 4
     hero = [("C3", "G3", "C4", "E4"), ("G2", "D3", "G3", "B3"), ("A2", "E3", "A3", "C4"), ("F2", "C3", "F3", "A3")]
@@ -380,9 +381,19 @@ def anthem(path, sec, marks):
     # 4) tension: drone + ticking clock + riser, short silence before the hit
     tr.add(pad(chord("A1", "E2", "A2", "D#3"), hit - tension - 0.3, attack=0.4, release=0.2, cutoff=600), tension, 1.0)
     ck = tension
-    while ck < hit - 0.35:
+    while ck < (count or hit) - 0.35:
         tr.add(hat(), ck, 1.6); ck += beat / 2
-    rl = hit - tension - 0.3
+    if count:
+        # countdown build: toms that speed up (quarter -> eighth -> sixteenth) into the hit
+        tb = count
+        while tb < hit - 0.3:
+            frac = (tb - count) / max(0.1, hit - count)
+            step = beat if frac < 0.4 else (beat / 2 if frac < 0.8 else beat / 4)
+            tr.add(tom(100 + 60 * frac, 0.4), tb, 0.45 + 0.5 * frac)
+            tr.add(kick(), tb, 0.5 + 0.4 * frac)
+            tb += step
+    rl = hit - (count or tension) - 0.3
+    tension = count or tension
     tt = np.arange(int(rl * SR)) / SR
     tr.add(hp(rng.standard_normal(len(tt)), 1500) * (tt / rl) ** 3 * 0.16, tension, 1.0)
     tr.add(tom(55, 2.5), hit, 1.4); tr.add(kick(), hit, 1.0)

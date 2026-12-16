@@ -1,737 +1,542 @@
 [
-  {
-    "word": "Sab",
-    "start": 0.15,
-    "end": 0.39
-  },
-  {
-    "word": "pooch",
-    "start": 0.39,
-    "end": 0.59
-  },
-  {
-    "word": "rahe",
-    "start": 0.643,
-    "end": 0.83
-  },
-  {
-    "word": "hain...",
-    "start": 0.87,
-    "end": 1.27
-  },
-  {
-    "word": "back-to-back",
-    "start": 1.318,
-    "end": 1.83
-  },
-  {
-    "word": "champion",
-    "start": 1.874,
-    "end": 2.23
-  },
-  {
-    "word": "RCB",
-    "start": 2.35,
-    "end": 2.71
-  },
-  {
-    "word": "ne",
-    "start": 2.75,
-    "end": 2.87
-  },
-  {
-    "word": "auction",
-    "start": 2.99,
-    "end": 3.41
-  },
-  {
-    "word": "mein",
-    "start": 3.45,
-    "end": 3.57
-  },
-  {
-    "word": "koi",
-    "start": 3.61,
-    "end": 3.73
-  },
-  {
-    "word": "bada",
-    "start": 3.73,
-    "end": 4.01
-  },
-  {
-    "word": "naam",
-    "start": 4.01,
-    "end": 4.13
-  },
-  {
-    "word": "kyun",
-    "start": 4.21,
-    "end": 4.37
-  },
-  {
-    "word": "nahi",
-    "start": 4.397,
-    "end": 4.53
-  },
-  {
-    "word": "khareeda?",
-    "start": 4.57,
-    "end": 5.12
-  },
-  {
-    "word": "Jawaab...",
-    "start": 5.26,
-    "end": 5.627
-  },
-  {
-    "word": "unki",
-    "start": 5.767,
-    "end": 5.997
-  },
-  {
-    "word": "playing",
-    "start": 6.022,
-    "end": 6.144
-  },
-  {
-    "word": "XII",
-    "start": 6.144,
-    "end": 6.224
-  },
-  {
-    "word": "mein",
-    "start": 6.557,
-    "end": 6.677
-  },
-  {
-    "word": "chhupa",
-    "start": 6.717,
-    "end": 6.917
-  },
-  {
-    "word": "hai!",
-    "start": 6.957,
-    "end": 7.237
-  },
-  {
-    "word": "Teen",
-    "start": 7.397,
-    "end": 7.617
-  },
-  {
-    "word": "final",
-    "start": 7.657,
-    "end": 7.937
-  },
-  {
-    "word": "haarne",
-    "start": 7.977,
-    "end": 8.257
-  },
-  {
-    "word": "ke",
-    "start": 8.297,
-    "end": 8.417
-  },
-  {
-    "word": "baad...",
-    "start": 8.457,
-    "end": 8.957
-  },
-  {
-    "word": "2025",
-    "start": 9.02,
-    "end": 9.918
-  },
-  {
-    "word": "aur",
-    "start": 9.918,
-    "end": 10.238
-  },
-  {
-    "word": "2026,",
-    "start": 10.238,
-    "end": 11.4
-  },
-  {
-    "word": "lagaatar",
-    "start": 11.598,
-    "end": 12.158
-  },
-  {
-    "word": "do",
-    "start": 12.278,
-    "end": 12.478
-  },
-  {
-    "word": "title!",
-    "start": 12.558,
-    "end": 13.038
-  },
-  {
-    "word": "Aur",
-    "start": 13.178,
-    "end": 13.258
-  },
-  {
-    "word": "IPL,",
-    "start": 13.345,
-    "end": 13.845
-  },
-  {
-    "word": "WPL",
-    "start": 13.985,
-    "end": 14.705
-  },
-  {
-    "word": "ek",
-    "start": 14.838,
-    "end": 15.105
-  },
-  {
-    "word": "saal",
-    "start": 15.145,
-    "end": 15.345
-  },
-  {
-    "word": "mein",
-    "start": 15.385,
-    "end": 15.465
-  },
-  {
-    "word": "jeetne",
-    "start": 15.485,
-    "end": 15.825
-  },
-  {
-    "word": "wali",
-    "start": 15.865,
-    "end": 16.065
-  },
-  {
-    "word": "pehli",
-    "start": 16.205,
-    "end": 16.565
-  },
-  {
-    "word": "team!",
-    "start": 16.605,
-    "end": 16.885
-  },
-  {
-    "word": "Home",
-    "start": 17.007,
-    "end": 17.175
-  },
-  {
-    "word": "ground,",
-    "start": 17.215,
-    "end": 17.575
-  },
-  {
-    "word": "M.",
-    "start": 17.705,
-    "end": 17.955
-  },
-  {
-    "word": "Chinnaswamy,",
-    "start": 17.968,
-    "end": 18.635
-  },
-  {
-    "word": "Bengaluru!",
-    "start": 18.775,
-    "end": 19.485
-  },
-  {
-    "word": "Opening",
-    "start": 19.669,
-    "end": 19.925
-  },
-  {
-    "word": "mein",
-    "start": 19.965,
-    "end": 20.085
-  },
-  {
-    "word": "zero",
-    "start": 20.125,
-    "end": 20.325
-  },
-  {
-    "word": "surprise,",
-    "start": 20.405,
-    "end": 20.965
-  },
-  {
-    "word": "Virat",
-    "start": 21.005,
-    "end": 21.285
-  },
-  {
-    "word": "Kohli",
-    "start": 21.325,
-    "end": 21.685
-  },
-  {
-    "word": "aur",
-    "start": 21.765,
-    "end": 21.925
-  },
-  {
-    "word": "Phil",
-    "start": 21.973,
-    "end": 22.165
-  },
-  {
-    "word": "Salt!",
-    "start": 22.229,
-    "end": 22.565
-  },
-  {
-    "word": "Number",
-    "start": 22.675,
-    "end": 22.905
-  },
-  {
-    "word": "3",
-    "start": 23.365,
-    "end": 23.435
-  },
-  {
-    "word": "Devdutt",
-    "start": 23.435,
-    "end": 23.925
-  },
-  {
-    "word": "Padikkal,",
-    "start": 23.965,
-    "end": 24.515
-  },
-  {
-    "word": "number",
-    "start": 24.515,
-    "end": 24.705
-  },
-  {
-    "word": "4",
-    "start": 25.225,
-    "end": 25.271
-  },
-  {
-    "word": "champion",
-    "start": 25.271,
-    "end": 25.635
-  },
-  {
-    "word": "captain",
-    "start": 25.715,
-    "end": 26.115
-  },
-  {
-    "word": "Rajat",
-    "start": 26.235,
-    "end": 26.665
-  },
-  {
-    "word": "Patidar!",
-    "start": 26.745,
-    "end": 27.385
-  },
-  {
-    "word": "Finishing",
-    "start": 27.551,
-    "end": 27.815
-  },
-  {
-    "word": "mein",
-    "start": 27.855,
-    "end": 27.975
-  },
-  {
-    "word": "Tim",
-    "start": 28.115,
-    "end": 28.255
-  },
-  {
-    "word": "David",
-    "start": 28.322,
-    "end": 28.655
-  },
-  {
-    "word": "aur",
-    "start": 28.682,
-    "end": 28.762
-  },
-  {
-    "word": "keeper",
-    "start": 28.815,
-    "end": 29.135
-  },
-  {
-    "word": "Jitesh",
-    "start": 29.255,
-    "end": 29.785
-  },
-  {
-    "word": "Sharma,",
-    "start": 29.814,
-    "end": 30.115
-  },
-  {
-    "word": "phir",
-    "start": 30.115,
-    "end": 30.315
-  },
-  {
-    "word": "Krunal",
-    "start": 30.455,
-    "end": 30.715
-  },
-  {
-    "word": "Pandya",
-    "start": 30.779,
-    "end": 31.195
-  },
-  {
-    "word": "aur",
-    "start": 31.335,
-    "end": 31.518
-  },
-  {
-    "word": "Romario",
-    "start": 31.638,
-    "end": 32.148
-  },
-  {
-    "word": "Shepherd!",
-    "start": 32.192,
-    "end": 32.708
-  },
-  {
-    "word": "Bowling,",
-    "start": 32.82,
-    "end": 33.388
-  },
-  {
-    "word": "Bhuvi,",
-    "start": 33.428,
-    "end": 34.018
-  },
-  {
-    "word": "Hazlewood",
-    "start": 34.048,
-    "end": 34.548
-  },
-  {
-    "word": "aur",
-    "start": 34.655,
-    "end": 34.868
-  },
-  {
-    "word": "Rasikh!",
-    "start": 35.008,
-    "end": 35.598
-  },
-  {
-    "word": "Impact",
-    "start": 35.728,
-    "end": 36.078
-  },
-  {
-    "word": "player,",
-    "start": 36.118,
-    "end": 36.568
-  },
-  {
-    "word": "Suyash",
-    "start": 36.568,
-    "end": 36.998
-  },
-  {
-    "word": "Sharma!",
-    "start": 37.067,
-    "end": 37.638
-  },
-  {
-    "word": "Aur",
-    "start": 37.817,
-    "end": 37.897
-  },
-  {
-    "word": "backup",
-    "start": 37.918,
-    "end": 38.238
-  },
-  {
-    "word": "ke",
-    "start": 38.278,
-    "end": 38.358
-  },
-  {
-    "word": "liye",
-    "start": 38.358,
-    "end": 38.698
-  },
-  {
-    "word": "ab",
-    "start": 38.698,
-    "end": 38.945
-  },
-  {
-    "word": "Tom",
-    "start": 39.025,
-    "end": 39.265
-  },
-  {
-    "word": "Curran",
-    "start": 39.305,
-    "end": 39.585
-  },
-  {
-    "word": "aur",
-    "start": 39.692,
-    "end": 39.885
-  },
-  {
-    "word": "Shahrukh",
-    "start": 39.933,
-    "end": 40.285
-  },
-  {
-    "word": "Khan",
-    "start": 40.333,
-    "end": 40.525
-  },
-  {
-    "word": "bhi",
-    "start": 40.565,
-    "end": 40.765
-  },
-  {
-    "word": "aa",
-    "start": 40.765,
-    "end": 40.845
-  },
-  {
-    "word": "gaye.",
-    "start": 40.845,
-    "end": 40.865
-  },
-  {
-    "word": "Lekin...",
-    "start": 40.865,
-    "end": 41.715
-  },
-  {
-    "word": "bas",
-    "start": 41.822,
-    "end": 42.035
-  },
-  {
-    "word": "ek",
-    "start": 42.088,
-    "end": 42.195
-  },
-  {
-    "word": "sawaal.",
-    "start": 42.275,
-    "end": 42.675
-  },
-  {
-    "word": "Spin",
-    "start": 42.815,
-    "end": 42.943
-  },
-  {
-    "word": "sirf",
-    "start": 43.023,
-    "end": 43.343
-  },
-  {
-    "word": "Krunal",
-    "start": 43.483,
-    "end": 43.853
-  },
-  {
-    "word": "aur",
-    "start": 43.906,
-    "end": 44.013
-  },
-  {
-    "word": "Suyash",
-    "start": 44.153,
-    "end": 44.533
-  },
-  {
-    "word": "ke",
-    "start": 44.573,
-    "end": 44.693
-  },
-  {
-    "word": "bharose?",
-    "start": 44.72,
-    "end": 45.163
-  },
-  {
-    "word": "Humari",
-    "start": 45.373,
-    "end": 45.645
-  },
-  {
-    "word": "rating...",
-    "start": 45.685,
-    "end": 46.628
-  },
-  {
-    "word": "9",
-    "start": 46.628,
-    "end": 46.688
-  },
-  {
-    "word": "out",
-    "start": 46.688,
-    "end": 46.828
-  },
-  {
-    "word": "of",
-    "start": 46.881,
-    "end": 47.068
-  },
-  {
-    "word": "10!",
-    "start": 47.448,
-    "end": 47.531
-  },
-  {
-    "word": "Hat-trick",
-    "start": 47.531,
-    "end": 47.778
-  },
-  {
-    "word": "ki",
-    "start": 47.858,
-    "end": 48.018
-  },
-  {
-    "word": "poori",
-    "start": 48.138,
-    "end": 48.378
-  },
-  {
-    "word": "taiyaari!",
-    "start": 48.458,
-    "end": 48.948
-  },
-  {
-    "word": "Ab",
-    "start": 49.168,
-    "end": 49.248
-  },
-  {
-    "word": "aap",
-    "start": 49.248,
-    "end": 49.328
-  },
-  {
-    "word": "batao,",
-    "start": 49.381,
-    "end": 49.778
-  },
-  {
-    "word": "number",
-    "start": 49.801,
-    "end": 50.081
-  },
-  {
-    "word": "3",
-    "start": 50.081,
-    "end": 50.321
-  },
-  {
-    "word": "pe",
-    "start": 50.321,
-    "end": 50.481
-  },
-  {
-    "word": "Padikkal",
-    "start": 50.621,
-    "end": 51.121
-  },
-  {
-    "word": "ya",
-    "start": 51.261,
-    "end": 51.481
-  },
-  {
-    "word": "Venkatesh",
-    "start": 51.511,
-    "end": 51.921
-  },
-  {
-    "word": "Iyer?",
-    "start": 52.001,
-    "end": 52.321
-  },
-  {
-    "word": "Aur",
-    "start": 52.461,
-    "end": 52.541
-  },
-  {
-    "word": "9",
-    "start": 53.011,
-    "end": 53.064
-  },
-  {
-    "word": "kam",
-    "start": 53.064,
-    "end": 53.224
-  },
-  {
-    "word": "hai",
-    "start": 53.264,
-    "end": 53.384
-  },
-  {
-    "word": "ya",
-    "start": 53.524,
-    "end": 53.654
-  },
-  {
-    "word": "zyada?",
-    "start": 53.694,
-    "end": 54.148
-  },
-  {
-    "word": "Comment",
-    "start": 54.234,
-    "end": 54.42
-  },
-  {
-    "word": "mein",
-    "start": 54.421,
-    "end": 54.501
-  },
-  {
-    "word": "apni",
-    "start": 54.541,
-    "end": 54.741
-  },
-  {
-    "word": "Playing",
-    "start": 54.771,
-    "end": 55.221
-  },
-  {
-    "word": "11",
-    "start": 55.301,
-    "end": 55.401
-  },
-  {
-    "word": "likho!",
-    "start": 55.401,
-    "end": 55.701
-  }
+ {
+  "word": "Back-to-back",
+  "start": 0.0,
+  "end": 0.82
+ },
+ {
+  "word": "champion",
+  "start": 0.82,
+  "end": 1.24
+ },
+ {
+  "word": "RCB",
+  "start": 1.24,
+  "end": 1.76
+ },
+ {
+  "word": "ne",
+  "start": 1.76,
+  "end": 1.94
+ },
+ {
+  "word": "auction",
+  "start": 1.94,
+  "end": 2.42
+ },
+ {
+  "word": "mein...",
+  "start": 2.42,
+  "end": 2.92
+ },
+ {
+  "word": "ek",
+  "start": 2.92,
+  "end": 3.18
+ },
+ {
+  "word": "bhi",
+  "start": 3.18,
+  "end": 3.32
+ },
+ {
+  "word": "bada",
+  "start": 3.32,
+  "end": 3.6
+ },
+ {
+  "word": "naam",
+  "start": 3.6,
+  "end": 3.94
+ },
+ {
+  "word": "nahi",
+  "start": 3.94,
+  "end": 4.38
+ },
+ {
+  "word": "khareeda!",
+  "start": 4.38,
+  "end": 4.84
+ },
+ {
+  "word": "Pagalpan?",
+  "start": 4.84,
+  "end": 5.8
+ },
+ {
+  "word": "Ya",
+  "start": 5.8,
+  "end": 6.22
+ },
+ {
+  "word": "master",
+  "start": 6.22,
+  "end": 6.66
+ },
+ {
+  "word": "plan?",
+  "start": 6.66,
+  "end": 6.86
+ },
+ {
+  "word": "End",
+  "start": 6.86,
+  "end": 7.3
+ },
+ {
+  "word": "tak",
+  "start": 7.3,
+  "end": 7.46
+ },
+ {
+  "word": "rukna...",
+  "start": 7.46,
+  "end": 7.86
+ },
+ {
+  "word": "kyunki",
+  "start": 7.86,
+  "end": 8.34
+ },
+ {
+  "word": "ek",
+  "start": 8.34,
+  "end": 8.54
+ },
+ {
+  "word": "kamzori",
+  "start": 8.54,
+  "end": 9.02
+ },
+ {
+  "word": "hai,",
+  "start": 9.02,
+  "end": 9.2
+ },
+ {
+  "word": "jo",
+  "start": 9.2,
+  "end": 9.56
+ },
+ {
+  "word": "hat-trick",
+  "start": 9.56,
+  "end": 10.08
+ },
+ {
+  "word": "rok",
+  "start": 10.08,
+  "end": 10.56
+ },
+ {
+  "word": "sakti",
+  "start": 10.56,
+  "end": 10.88
+ },
+ {
+  "word": "hai.",
+  "start": 10.88,
+  "end": 10.98
+ },
+ {
+  "word": "Teen",
+  "start": 10.98,
+  "end": 11.52
+ },
+ {
+  "word": "final",
+  "start": 11.52,
+  "end": 11.92
+ },
+ {
+  "word": "haare...",
+  "start": 11.92,
+  "end": 12.28
+ },
+ {
+  "word": "Phir",
+  "start": 12.28,
+  "end": 12.72
+ },
+ {
+  "word": "2025,",
+  "start": 12.72,
+  "end": 13.14
+ },
+ {
+  "word": "2026...",
+  "start": 13.14,
+  "end": 14.94
+ },
+ {
+  "word": "lagaatar",
+  "start": 14.94,
+  "end": 16.0
+ },
+ {
+  "word": "do",
+  "start": 16.0,
+  "end": 16.22
+ },
+ {
+  "word": "title!",
+  "start": 16.22,
+  "end": 16.72
+ },
+ {
+  "word": "Ghar,",
+  "start": 16.72,
+  "end": 17.1
+ },
+ {
+  "word": "Chinnaswamy!",
+  "start": 17.1,
+  "end": 17.76
+ },
+ {
+  "word": "Kohli,",
+  "start": 17.76,
+  "end": 18.42
+ },
+ {
+  "word": "Salt,",
+  "start": 18.62,
+  "end": 18.94
+ },
+ {
+  "word": "Padikkal,",
+  "start": 19.14,
+  "end": 19.58
+ },
+ {
+  "word": "captain",
+  "start": 19.8,
+  "end": 20.18
+ },
+ {
+  "word": "Patidar!",
+  "start": 20.18,
+  "end": 20.84
+ },
+ {
+  "word": "Finishing,",
+  "start": 20.84,
+  "end": 21.44
+ },
+ {
+  "word": "Tim",
+  "start": 21.44,
+  "end": 21.747
+ },
+ {
+  "word": "David,",
+  "start": 21.747,
+  "end": 22.36
+ },
+ {
+  "word": "Jitesh,",
+  "start": 22.54,
+  "end": 23.0
+ },
+ {
+  "word": "Krunal,",
+  "start": 23.2,
+  "end": 23.58
+ },
+ {
+  "word": "Shepherd!",
+  "start": 23.58,
+  "end": 24.48
+ },
+ {
+  "word": "Bowling,",
+  "start": 24.48,
+  "end": 24.78
+ },
+ {
+  "word": "Bhuvi,",
+  "start": 25.08,
+  "end": 25.5
+ },
+ {
+  "word": "Hazlewood,",
+  "start": 25.66,
+  "end": 26.2
+ },
+ {
+  "word": "Rasikh...",
+  "start": 26.4,
+  "end": 26.76
+ },
+ {
+  "word": "Aur",
+  "start": 26.76,
+  "end": 27.12
+ },
+ {
+  "word": "number",
+  "start": 27.12,
+  "end": 27.52
+ },
+ {
+  "word": "12...",
+  "start": 27.52,
+  "end": 28.0
+ },
+ {
+  "word": "Suyash",
+  "start": 28.0,
+  "end": 28.62
+ },
+ {
+  "word": "Sharma!",
+  "start": 28.62,
+  "end": 29.22
+ },
+ {
+  "word": "Lekin...",
+  "start": 29.22,
+  "end": 30.06
+ },
+ {
+  "word": "wo",
+  "start": 30.38,
+  "end": 30.48
+ },
+ {
+  "word": "kamzori?",
+  "start": 30.48,
+  "end": 30.98
+ },
+ {
+  "word": "Spin.",
+  "start": 30.98,
+  "end": 31.64
+ },
+ {
+  "word": "Sirf",
+  "start": 31.64,
+  "end": 31.94
+ },
+ {
+  "word": "Krunal",
+  "start": 31.94,
+  "end": 32.44
+ },
+ {
+  "word": "aur",
+  "start": 32.44,
+  "end": 32.62
+ },
+ {
+  "word": "Suyash.",
+  "start": 32.62,
+  "end": 33.3
+ },
+ {
+  "word": "Agar",
+  "start": 33.3,
+  "end": 33.56
+ },
+ {
+  "word": "ek",
+  "start": 33.56,
+  "end": 33.88
+ },
+ {
+  "word": "bhi",
+  "start": 33.88,
+  "end": 34.06
+ },
+ {
+  "word": "fail...",
+  "start": 34.06,
+  "end": 34.36
+ },
+ {
+  "word": "toh",
+  "start": 34.36,
+  "end": 34.68
+ },
+ {
+  "word": "game",
+  "start": 34.68,
+  "end": 34.94
+ },
+ {
+  "word": "khatam.",
+  "start": 34.94,
+  "end": 35.28
+ },
+ {
+  "word": "Batting...",
+  "start": 35.28,
+  "end": 36.04
+ },
+ {
+  "word": "10.",
+  "start": 36.04,
+  "end": 36.58
+ },
+ {
+  "word": "Pace...",
+  "start": 36.58,
+  "end": 37.24
+ },
+ {
+  "word": "9.",
+  "start": 37.24,
+  "end": 37.74
+ },
+ {
+  "word": "Spin...",
+  "start": 37.74,
+  "end": 38.38
+ },
+ {
+  "word": "6.",
+  "start": 38.38,
+  "end": 38.8
+ },
+ {
+  "word": "Aur",
+  "start": 38.8,
+  "end": 39.04
+ },
+ {
+  "word": "overall",
+  "start": 39.04,
+  "end": 39.56
+ },
+ {
+  "word": "rating",
+  "start": 39.56,
+  "end": 39.94
+ },
+ {
+  "word": "hai...",
+  "start": 39.94,
+  "end": 40.1
+ },
+ {
+  "word": "9!",
+  "start": 40.1,
+  "end": 40.9
+ },
+ {
+  "word": "Hat-trick",
+  "start": 41.04,
+  "end": 41.64
+ },
+ {
+  "word": "ki",
+  "start": 41.64,
+  "end": 41.84
+ },
+ {
+  "word": "poori",
+  "start": 41.84,
+  "end": 42.2
+ },
+ {
+  "word": "taiyaari!",
+  "start": 42.2,
+  "end": 42.9
+ },
+ {
+  "word": "Number",
+  "start": 42.9,
+  "end": 43.2
+ },
+ {
+  "word": "3",
+  "start": 43.2,
+  "end": 43.4
+ },
+ {
+  "word": "pe",
+  "start": 43.4,
+  "end": 43.6
+ },
+ {
+  "word": "Padikkal,",
+  "start": 43.6,
+  "end": 44.2
+ },
+ {
+  "word": "ya",
+  "start": 44.2,
+  "end": 44.54
+ },
+ {
+  "word": "Venkatesh",
+  "start": 44.54,
+  "end": 44.94
+ },
+ {
+  "word": "Iyer?",
+  "start": 44.94,
+  "end": 45.36
+ },
+ {
+  "word": "Aur",
+  "start": 45.36,
+  "end": 45.92
+ },
+ {
+  "word": "9...",
+  "start": 45.92,
+  "end": 46.46
+ },
+ {
+  "word": "kam",
+  "start": 46.46,
+  "end": 46.7
+ },
+ {
+  "word": "hai",
+  "start": 46.7,
+  "end": 46.86
+ },
+ {
+  "word": "ya",
+  "start": 46.86,
+  "end": 46.98
+ },
+ {
+  "word": "zyada?",
+  "start": 46.95,
+  "end": 47.44
+ },
+ {
+  "word": "Comment",
+  "start": 47.44,
+  "end": 47.8
+ },
+ {
+  "word": "mein",
+  "start": 47.8,
+  "end": 47.98
+ },
+ {
+  "word": "apni",
+  "start": 47.98,
+  "end": 48.26
+ },
+ {
+  "word": "Playing",
+  "start": 48.26,
+  "end": 48.6
+ },
+ {
+  "word": "11",
+  "start": 48.6,
+  "end": 48.86
+ },
+ {
+  "word": "likho!",
+  "start": 48.86,
+  "end": 49.18
+ }
 ]
