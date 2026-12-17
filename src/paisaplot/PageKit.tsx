@@ -169,3 +169,6 @@ export const CoverS1P3Lime: React.FC = () => (
 export const CoverEmiLime: React.FC = () => (
   <SeriesCover kicker="rbi ne rate badhaya" count="EMI" title={["EMI same.", "₹10 lakh", "zyada?"]} hook={["bank ne EMI nahi badhayi…", "loan lamba kar diya."]} chips={["8%", "8.5%"]} pill="asli kahani" />
 );
+export const CoverLockLime: React.FC = () => (
+  <SeriesCover kicker="1 jan 2027 se · rbi" count="EMI" title={["EMI late?", "Phone", "lock? 🔒"]} hook={["bank kya kar sakta hai…", "aur kya bilkul nahi."]} chips={["30 din", "60 din"]} pill="naya rule" />
+);

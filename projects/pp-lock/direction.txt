@@ -1,0 +1,10 @@
+# Paisa Plot: "EMI miss, phone lock?" RBI loan-recovery directions in force 1 Jan 2027 (Business Standard 16 Aug 2026; Ventura 11 Aug 2026).
+hook after=0.08    | [worried] ई एम आई लेट हुई... और फ़ोन लॉक हो गया। [curious] क्या बैंक ये कर सकता है? || EMI late hui… aur phone lock ho gaya. Kya bank yeh kar sakta hai?
+punch after=0.08   | [mischievously] हाँ... [serious] पर एक जनवरी से, सिर्फ़ आर बी आई के नियमों से। || Haan… par 1 January se, sirf RBI ke niyamon se.
+normal after=0.06  | [storytelling] लॉक तभी, जब फ़ोन उसी लोन से ख़रीदा हो। || Lock tabhi, jab phone usi loan se khareeda ho.
+normal after=0.06  | [serious] तीस दिन ई एम आई लेट: थोड़ा लॉक। साठ दिन: पूरा लॉक। || Tees din EMI late: thoda lock. Saath din: poora lock.
+normal after=0.06  | [reassuring] पर इनकमिंग कॉल, एस एम एस, और इमरजेंसी... कभी बंद नहीं। || Par incoming call, SMS, aur emergency… kabhi band nahi.
+punch after=0.08   | [excited] पैसा भरा? एक घंटे में फ़ोन चालू। [mischievously] वरना बैंक, हर घंटे ढाई सौ रुपये तक देगा! || Paisa bhara? Ek ghante mein phone chalu. Warna bank, har ghante ₹250 tak dega!
+normal after=0.06  | [serious] रिकवरी कॉल? सिर्फ़ सुबह आठ से शाम सात। और सोशल मीडिया पे तुम्हारी फ़ोटो? बिल्कुल मना। || Recovery call? Sirf subah 8 se shaam 7. Aur social media pe tumhari photo? Bilkul mana.
+soft after=0.06    | [warm] उस दोस्त को भेजो, जिसके फ़ोन की ई एम आई चल रही है। || Us dost ko bhejo, jiske phone ki EMI chal rahi hai.
+normal after=0.0   | [friendly] फ़ॉलो करो, पैसा प्लॉट पे हर कहानी असली है। || Follow karo, Paisa Plot pe har kahani asli hai.
