@@ -163,3 +163,6 @@ export const CoverS1P1Lime: React.FC = () => (
 export const CoverS1P2Lime: React.FC = () => (
   <SeriesCover kicker="do dost · same salary" count="2/3" title={["₹32K →", "₹55K?"]} hook={["same salary.", "phir rahul aage kaise nikla?"]} chips={["skill", "SIP"]} pill="rahul ka secret" />
 );
+export const CoverS1P3Lime: React.FC = () => (
+  <SeriesCover kicker="do dost · same salary" count="3/3" title={["₹55,000", "→ ₹0?"]} hook={["salary badhi, kharcha bhi badha.", "final score: kaun jeeta?"]} chips={["kamaai", "bachat"]} pill="series finale" />
+);
