@@ -36,30 +36,30 @@ const tile = (n: number) => `players/rcb/${String(n).padStart(2, "0")}.png`;
 const PHOTO_BG = "radial-gradient(circle at 50% 38%, #C21A30 0%, #7A0B1B 55%, #2A0610 100%)";
 
 const S = {
-  hook: [0, w(28, 10.74)],
-  facts: [w(28, 10.74), w(37, 16.10)],
-  home: [w(37, 16.10), w(39, 17.32)],
-  xi: [w(39, 17.32), w(62, 28.54)],
-  weak: [w(62, 28.54), w(77, 34.70)],
-  rating: [w(77, 34.70), w(92, 42.00)],
-  cta: [w(92, 42.00), durationInFrames],
+  hook: [0, w(29, 10.42)],
+  facts: [w(29, 10.42), w(40, 17.38)],
+  home: [w(40, 17.38), w(42, 18.64)],
+  xi: [w(42, 18.64), w(68, 31.58)],
+  weak: [w(68, 31.58), w(84, 38.04)],
+  rating: [w(84, 38.04), w(104, 48.32)],
+  cta: [w(104, 48.32), durationInFrames],
 } as const;
 
 // Probable XII (user's list). n = photo number, at = the word where the name is spoken.
 type P = { name: string; role: string; n: number; at: number; o?: boolean; c?: boolean; wk?: boolean; imp?: boolean };
 const XI: P[] = [
-  { name: "Virat Kohli", role: "BAT", n: 2, at: w(41, 18.26) },
-  { name: "Phil Salt", role: "BAT", n: 3, at: w(42, 18.74), o: true },
-  { name: "D. Padikkal", role: "BAT", n: 4, at: w(43, 19.14) },
-  { name: "Rajat Patidar", role: "BAT", n: 1, at: w(46, 20.28), c: true },
-  { name: "Tim David", role: "BAT", n: 6, at: w(48, 21.86), o: true },
-  { name: "Jitesh Sharma", role: "WK", n: 5, at: w(50, 22.48), wk: true },
-  { name: "Krunal Pandya", role: "ALL-ROUND", n: 7, at: w(51, 23.06) },
-  { name: "R. Shepherd", role: "ALL-ROUND", n: 8, at: w(52, 23.60), o: true },
-  { name: "Bhuvneshwar", role: "PACE", n: 10, at: w(54, 24.88) },
-  { name: "J. Hazlewood", role: "PACE", n: 9, at: w(55, 25.40), o: true },
-  { name: "Rasikh Salam", role: "PACE", n: 13, at: w(56, 26.02) },
-  { name: "Suyash Sharma", role: "SPIN", n: 11, at: w(60, 27.70), imp: true },
+  { name: "Virat Kohli", role: "BAT", n: 2, at: w(47, 20.42) },
+  { name: "Phil Salt", role: "BAT", n: 3, at: w(48, 20.72), o: true },
+  { name: "D. Padikkal", role: "BAT", n: 4, at: w(49, 21.18) },
+  { name: "Rajat Patidar", role: "BAT", n: 1, at: w(52, 22.52), c: true },
+  { name: "Tim David", role: "BAT", n: 6, at: w(54, 24.10), o: true },
+  { name: "Jitesh Sharma", role: "WK", n: 5, at: w(56, 24.68), wk: true },
+  { name: "Krunal Pandya", role: "ALL-ROUND", n: 7, at: w(57, 25.14) },
+  { name: "R. Shepherd", role: "ALL-ROUND", n: 8, at: w(58, 25.60), o: true },
+  { name: "Bhuvneshwar", role: "PACE", n: 10, at: w(60, 26.96) },
+  { name: "J. Hazlewood", role: "PACE", n: 9, at: w(61, 27.62), o: true },
+  { name: "Rasikh Salam", role: "PACE", n: 13, at: w(62, 28.12) },
+  { name: "Suyash Sharma", role: "SPIN", n: 11, at: w(66, 30.00), imp: true },
 ];
 
 const useK = (at: number, len = 8) => {
@@ -184,8 +184,8 @@ const PlayerCard: React.FC<{ p: P; i: number; left: number; top: number; next?: 
 
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const loop1 = useK(w(12, 4.50), 7);
-  const loop2 = useK(w(16, 6.80), 8);
+  const loop1 = useK(w(13, 5.14), 7);
+  const loop2 = useK(w(17, 6.84), 8);
   const choice = (at: number, emoji: string, label: string, tilt: number) => {
     const k = interpolate(f, [at, at + 5, at + 9], [0, 1.15, 1], clamp);
     return (
@@ -203,11 +203,11 @@ const Hook: React.FC = () => {
         <span style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 30, color: GOLD2, letterSpacing: 2 }}>BACK-TO-BACK CHAMPIONS</span>
       </div>
       <Big at={-10} size={104} top={410}>AUCTION MEIN</Big>
-      <Big at={w(6, 2.92)} size={120} color={GOLD2} top={515}>0 BADA NAAM!</Big>
+      <Big at={w(7, 3.70)} size={120} color={GOLD2} top={515}>0 BADA NAAM!</Big>
       <div style={{ position: "absolute", top: 690, left: 60, width: 900, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: loop1 }}>
-        {choice(w(12, 4.50), "mindblown", "PAGALPAN?", -3)}
+        {choice(w(13, 5.14), "mindblown", "PAGALPAN?", -3)}
         <div style={{ ...HEAD, fontSize: 60, color: GOLD2 }}>YA</div>
-        {choice(w(13, 5.26), "think", "MASTER PLAN?", 3)}
+        {choice(w(14, 5.96), "think", "MASTER PLAN?", 3)}
       </div>
       <div style={{ position: "absolute", top: 990, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: loop2, transform: `translateY(${(1 - loop2) * 30}px)` }}>
         <div data-el="pill" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 16, padding: "18px 34px", borderRadius: 26, background: "#0B0104", border: `3px solid ${RED}`,
@@ -215,7 +215,7 @@ const Hook: React.FC = () => {
           <Emoji name="eyes" size={64} />
           <div>
             <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 40, color: WHITE, lineHeight: 1.05 }}>END TAK RUKNA...</div>
-            <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 30, color: "#FF8A9A", opacity: useK(w(21, 8.48), 6) }}>1 KAMZORI jo hat-trick rok sakti hai</div>
+            <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 30, color: "#FF8A9A", opacity: useK(w(22, 8.20), 6) }}>1 KAMZORI jo hat-trick rok sakti hai</div>
           </div>
         </div>
       </div>
@@ -224,19 +224,19 @@ const Hook: React.FC = () => {
 };
 
 const Facts: React.FC = () => {
-  const k = useK(w(34, 14.30), 9);
+  const k = useK(w(37, 15.78), 9);
   return (
     <>
       <Big at={S.facts[0]} size={86} color={GOLD2} top={330}>RCB KA SAFAR</Big>
       <div style={{ position: "absolute", top: 470, left: 60, width: 900, display: "flex", justifyContent: "space-between" }}>
-        <Chip at={w(28, 10.74)} text="2009" />
-        <Chip at={w(28, 10.74) + 4} text="2011" />
-        <Chip at={w(28, 10.74) + 8} text="2016" />
-        <Chip at={w(32, 12.46)} text="2025" win />
-        <Chip at={w(33, 12.86)} text="2026" win />
+        <Chip at={w(29, 10.42)} text="2009" />
+        <Chip at={w(29, 10.42) + 4} text="2011" />
+        <Chip at={w(29, 10.42) + 8} text="2016" />
+        <Chip at={w(35, 12.96)} text="2025" win />
+        <Chip at={w(36, 14.42)} text="2026" win />
       </div>
       <div style={{ position: "absolute", top: 650, left: 60, width: 900, textAlign: "center", fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 30, color: "rgba(255,255,255,0.85)" }}>3 FINAL HAARE... PHIR</div>
-      <div style={{ position: "absolute", top: 740, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: k, transform: `scale(${pop(useCurrentFrame(), w(34, 14.30))})` }}>
+      <div style={{ position: "absolute", top: 740, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: k, transform: `scale(${pop(useCurrentFrame(), w(37, 15.78))})` }}>
         <div data-el="card" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 20, padding: "26px 40px", borderRadius: 30, background: `linear-gradient(180deg, ${GOLD2}, ${GOLD})`, boxShadow: `0 0 60px ${GOLD}99` }}>
           <Emoji name="trophy" size={110} /><Emoji name="trophy" size={110} />
           <div style={{ ...HEAD, fontSize: 76, color: DARK, lineHeight: 0.95 }}>LAGAATAR<br />DO TITLE!</div>
@@ -250,15 +250,15 @@ const Home: React.FC = () => (
   <>
     <div style={{ position: "absolute", top: 600, left: 0, right: 60, display: "flex", justifyContent: "center" }}><Emoji name="stadium" size={150} at={S.home[0]} /></div>
     <Big at={S.home[0]} size={46} color={GOLD2} top={790}>GHAR</Big>
-    <Big at={w(38, 16.46)} size={120} top={850}>CHINNASWAMY</Big>
+    <Big at={w(41, 17.60)} size={120} top={850}>CHINNASWAMY</Big>
   </>
 );
 
 const XIScene: React.FC = () => {
   const f = useCurrentFrame();
   const overseas = XI.filter((p) => p.o && f >= p.at).length;
-  const section = f >= w(57, 26.62) ? "AUR NUMBER 12..." : f >= w(53, 24.30) ? "BOWLING" : f >= w(47, 21.08) ? "FINISHING" : "TOP ORDER";
-  const tease = f >= w(57, 26.62) && f < w(60, 27.70);
+  const section = f >= w(63, 28.78) ? "AUR NUMBER 12..." : f >= w(59, 26.36) ? "BOWLING" : f >= w(53, 23.42) ? "FINISHING" : "TOP ORDER";
+  const tease = f >= w(63, 28.78) && f < w(66, 30.00);
   return (
     <>
       <div style={{ position: "absolute", top: 320, left: 60, width: 900, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -287,8 +287,8 @@ const XIScene: React.FC = () => {
 /** The weakness reveal: dark, red, spin. */
 const Weak: React.FC = () => {
   const f = useCurrentFrame();
-  const spin = w(65, 30.48);
-  const doom = useK(w(70, 32.52), 8);
+  const spin = w(71, 33.66);
+  const doom = useK(w(76, 35.58), 8);
   return (
     <>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0.35), rgba(0,0,0,0.85))", opacity: useK(S.weak[0], 10) }} />
@@ -299,10 +299,10 @@ const Weak: React.FC = () => {
         <span style={{ ...HEAD, fontSize: 210, lineHeight: 1, color: RED, textShadow: `0 0 50px ${RED}, 0 8px 0 #000` }}>SPIN</span>
       </div>
       <div style={{ position: "absolute", top: 720, left: 60, width: 900, display: "flex", justifyContent: "center", gap: 60 }}>
-        {[[7, "KRUNAL", w(67, 31.28)], [11, "SUYASH", w(69, 31.82)]].map(([n, nm, at]) => (
+        {[[7, "KRUNAL", w(73, 34.50)], [11, "SUYASH", w(75, 34.98)]].map(([n, nm, at]) => (
           <div key={nm as string} data-el="card" data-kind="content" style={{ textAlign: "center", opacity: useK(at as number, 6), transform: `scale(${pop(f, at as number)})` }}>
             <Img src={staticFile(tile(n as number))} style={{ background: PHOTO_BG, objectPosition: "50% 0%", width: 280, height: 300, objectFit: "cover", borderRadius: 24, border: `5px solid ${RED}`,
-              filter: f >= w(70, 32.52) ? "grayscale(0.6) brightness(0.8)" : "none" }} />
+              filter: f >= w(76, 35.58) ? "grayscale(0.6) brightness(0.8)" : "none" }} />
             <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: WHITE, marginTop: 8 }}>SIRF {nm}</div>
           </div>
         ))}
@@ -320,9 +320,9 @@ const Weak: React.FC = () => {
 /** Countdown scorecard: three bars, then the overall number lands. */
 const Rating: React.FC = () => {
   const f = useCurrentFrame();
-  const hit = w(87, 39.82);
-  const rows: [string, number, number, string][] = [["BATTING", 10, w(78, 35.46), "cricket"], ["PACE", 9, w(80, 36.86), "zap"], ["SPIN", 6, w(82, 38.06), "cyclone"]];
-  const pre = useK(w(83, 38.56), 6);
+  const hit = w(95, 44.38);
+  const rows: [string, number, number, string][] = [["BATTING", 10, w(88, 40.30), "cricket"], ["PACE", 9, w(90, 41.82), "zap"], ["SPIN", 6, w(92, 43.24), "cyclone"]];
+  const pre = useK(w(93, 43.56), 6);
   const k9 = f >= hit ? interpolate(f, [hit, hit + 5, hit + 11], [2.2, 0.92, 1], clamp) : 0;
   return (
     <>
@@ -349,7 +349,7 @@ const Rating: React.FC = () => {
           filter: `drop-shadow(0 0 40px ${GOLD}) drop-shadow(0 6px 0 #3A050C)` }}>9</span>
         <span style={{ ...HEAD, fontSize: 130, color: WHITE }}>/10</span>
       </div>
-      <Big at={w(88, 40.38)} size={76} color={GOLD2} top={1190} emoji="trophy">HAT-TRICK LOADING</Big>
+      <Big at={w(99, 46.38)} size={76} color={GOLD2} top={1190} emoji="trophy">HAT-TRICK LOADING</Big>
       <div style={{ position: "absolute", top: 1300, left: 60, right: 120, textAlign: "center", fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 22, color: "rgba(255,255,255,0.7)", letterSpacing: 2, opacity: useK(hit, 8) }}>OUR RATING · OPINION</div>
     </>
   );
@@ -358,7 +358,7 @@ const Rating: React.FC = () => {
 const Cta: React.FC = () => {
   const f = useCurrentFrame();
   const q1 = useK(S.cta[0] - 7, 8);
-  const q2 = useK(w(99, 45.02), 8);
+  const q2 = useK(w(114, 52.14), 8);
   return (
     <>
       <Big at={S.cta[0] - 7} size={92} top={330} emoji="speech">AB AAP BATAO</Big>
@@ -366,7 +366,7 @@ const Cta: React.FC = () => {
         border: `4px solid ${GOLD}`, opacity: q1, transform: `translateY(${(1 - q1) * 30}px)` }}>
         <div style={{ ...HEAD, fontSize: 56, color: GOLD2, textAlign: "center" }}>NO. 3 PE KAUN?</div>
         <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center", marginTop: 16 }}>
-          {[[4, "PADIKKAL", "btn-a", w(95, 42.88)], [14, "VENKATESH IYER", "btn-b", w(97, 43.98)]].map(([n, nm, tag, at], i) => (
+          {[[4, "PADIKKAL", "btn-a", w(110, 50.24)], [14, "VENKATESH IYER", "btn-b", w(112, 51.22)]].map(([n, nm, tag, at], i) => (
             <React.Fragment key={nm as string}>
               {i === 1 ? <div style={{ ...HEAD, fontSize: 64, color: WHITE }}>YA</div> : null}
               <div style={{ textAlign: "center", transform: `scale(${pop(f, at as number)})` }}>
@@ -381,7 +381,7 @@ const Cta: React.FC = () => {
         border: `4px solid ${GOLD}`, opacity: q2, transform: `translateY(${(1 - q2) * 30}px)`, textAlign: "center" }}>
         <div style={{ ...HEAD, fontSize: 56, color: WHITE }}>9/10: <span style={{ color: GOLD2 }}>KAM YA ZYADA?</span></div>
       </div>
-      <div style={{ position: "absolute", top: 1170, left: 60, right: 120, display: "flex", justifyContent: "center", transform: `scale(${pop(f, w(105, 46.76))})`, opacity: useK(w(105, 46.76), 5) }}>
+      <div style={{ position: "absolute", top: 1170, left: 60, right: 120, display: "flex", justifyContent: "center", transform: `scale(${pop(f, w(120, 54.16))})`, opacity: useK(w(120, 54.16), 5) }}>
         <div data-el="pill" data-kind="content" style={{ padding: "16px 30px", borderRadius: 999, background: WHITE, fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 36, color: DARK, display: "flex", alignItems: "center", gap: 12 }}>
           COMMENT MEIN APNI PLAYING 11 LIKHO <Emoji name="write" size={46} />
         </div>
@@ -391,7 +391,7 @@ const Cta: React.FC = () => {
 };
 
 /** Caption bar: the current 4 spoken words, keywords in gold. */
-const KEY = /^(rcb|champion|bada|naam|kyun|jawaab|xii|2025|2026|title|ipl|wpl|pehli|chinnaswamy|zero|surprise|kohli|salt|padikkal|patidar|david|jitesh|krunal|romario|shepherd|bhuvi|hazlewood|rasikh|suyash|tom|curran|shahrukh|khan|spin|9|hat-trick|venkatesh|iyer|comment|xi|playing|11|lekin|sawaal|pagalpan|master|plan|kamzori|end|rukna|ghar|fail|khatam|batting|pace|10|6|overall|ek|bhi|top|order)/i;
+const KEY = /^(rcb|champion|bada|naam|kyun|jawaab|xii|2025|2026|title|ipl|wpl|pehli|chinnaswamy|zero|surprise|kohli|salt|padikkal|patidar|david|jitesh|krunal|romario|shepherd|bhuvi|hazlewood|rasikh|suyash|tom|curran|shahrukh|khan|spin|9|hat-trick|venkatesh|iyer|comment|xi|playing|11|lekin|sawaal|pagalpan|master|plan|kamzori|end|rukna|ghar|fail|khatam|batting|pace|10|6|overall|ek|bhi|top|order|socho|yaar|dekho|team|out|batao)/i;
 const Caption: React.FC = () => {
   const f = useCurrentFrame();
   const sec = f / 30;
@@ -430,17 +430,17 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
       <Hook />
       <Sfx at={0} name="impact" />
-      <Sfx at={w(6, 2.92)} name="boom" />
-      <Sfx at={w(12, 4.50)} name="pop" />
-      <Sfx at={w(13, 5.26)} name="pop" />
-      <Sfx at={w(16, 6.80)} name="glitch" />
+      <Sfx at={w(7, 3.70)} name="boom" />
+      <Sfx at={w(13, 5.14)} name="pop" />
+      <Sfx at={w(14, 5.96)} name="pop" />
+      <Sfx at={w(17, 6.84)} name="glitch" />
     </SceneBlock>
     <SceneBlock name="facts" from={S.facts[0]} to={S.facts[1]}>
       <Facts />
       <Sfx at={S.facts[0]} name="whoosh" />
-      <Sfx at={w(32, 12.46)} name="ding" />
-      <Sfx at={w(33, 12.86)} name="ding" />
-      <Sfx at={w(34, 14.30)} name="boom" />
+      <Sfx at={w(35, 12.96)} name="ding" />
+      <Sfx at={w(36, 14.42)} name="ding" />
+      <Sfx at={w(37, 15.78)} name="boom" />
     </SceneBlock>
     <SceneBlock name="home" from={S.home[0]} to={S.home[1]}>
       <Home />
@@ -449,27 +449,27 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <SceneBlock name="xi" from={S.xi[0]} to={S.xi[1]}>
       <XIScene />
       {XI.map((p) => <Sfx key={p.name} at={p.at} name="click" />)}
-      <Sfx at={w(60, 27.70)} name="boom" />
+      <Sfx at={w(66, 30.00)} name="boom" />
     </SceneBlock>
     <SceneBlock name="weak" from={S.weak[0]} to={S.weak[1]}>
       <Weak />
       <Sfx at={S.weak[0]} name="glitch" />
-      <Sfx at={w(65, 30.48)} name="impact" />
-      <Sfx at={w(70, 32.52)} name="glitch" />
+      <Sfx at={w(71, 33.66)} name="impact" />
+      <Sfx at={w(76, 35.58)} name="glitch" />
     </SceneBlock>
     <SceneBlock name="rating" from={S.rating[0]} to={S.rating[1]}>
       <Rating />
-      <Sfx at={w(78, 35.46)} name="click" />
-      <Sfx at={w(80, 36.86)} name="click" />
-      <Sfx at={w(82, 38.06)} name="click" />
-      <Sfx at={w(87, 39.82)} name="boom" />
-      <Sfx at={w(88, 40.38)} name="ding" />
+      <Sfx at={w(88, 40.30)} name="click" />
+      <Sfx at={w(90, 41.82)} name="click" />
+      <Sfx at={w(92, 43.24)} name="click" />
+      <Sfx at={w(95, 44.38)} name="boom" />
+      <Sfx at={w(99, 46.38)} name="ding" />
     </SceneBlock>
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
       <Cta />
       <Sfx at={S.cta[0]} name="pop" />
-      <Sfx at={w(99, 45.02)} name="pop" />
-      <Sfx at={w(105, 46.76)} name="ding" />
+      <Sfx at={w(114, 52.14)} name="pop" />
+      <Sfx at={w(120, 54.16)} name="ding" />
     </SceneBlock>
     <Caption />
   </ReelFrame>
