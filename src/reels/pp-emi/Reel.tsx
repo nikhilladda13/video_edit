@@ -22,15 +22,15 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.out(Easing.cubic);
 
 const S = {
-  hook: [0, w(11, 3.52)],
-  rbi: [w(11, 3.52), w(21, 7.15)],
-  trick: [w(21, 7.15), w(30, 10.18)],
-  example: [w(30, 10.18), w(44, 15.77)],
-  stretch: [w(44, 15.77), w(57, 21.22)],
-  extra: [w(57, 21.22), w(62, 23.91)],
-  fix: [w(62, 23.91), w(88, 32.35)],
-  share: [w(88, 32.35), w(102, 35.85)],
-  cta: [w(102, 35.85), Math.round((LAST + 0.3) * 30)],
+  hook: [0, w(11, 4.40)],
+  trick: [w(11, 4.40), w(20, 7.44)],
+  rbi: [w(20, 7.44), w(30, 10.98)],
+  example: [w(30, 10.98), w(44, 16.57)],
+  stretch: [w(44, 16.57), w(57, 22.02)],
+  extra: [w(57, 22.02), w(62, 24.71)],
+  fix: [w(62, 24.71), w(88, 33.15)],
+  share: [w(88, 33.15), w(102, 36.65)],
+  cta: [w(102, 36.65), Math.round((LAST + 0.3) * 30)],
   end: [Math.round((LAST + 0.3) * 30), END],
 } as const;
 const CH = 8;
@@ -202,41 +202,41 @@ const Visuals: React.FC = () => (
       <Frame s="hook" surface="ink" ch={1} label="EMI ALERT" />
       <Headline surface="ink" size={190} top={330} lines={[[{ t: "EMI", at: -12 }, { t: "same…", at: -12, accent: true }]]} />
       <EmiCard at={-4} top={560} tick={w(2, 1.19)} />
-      <Damage at={w(7, 2.5)} top={850} value={1000000} label="PHIR BHI ZYADA" />
+      <Damage at={w(7, 2.50)} top={850} value={1000000} label="PHIR BHI ZYADA" />
       <Sticker at={Math.round(3.56 * 30)} text="kaise? 👇" top={1200} left={330} rotate={-4} tone="lime" size={70} />
     </SceneBlock>
 
     {/* 2. RBI hike */}
     <SceneBlock name="rbi" from={S.rbi[0]} to={S.rbi[1]}>
-      <Frame s="rbi" surface="paper" ch={2} label="4 DECEMBER 2026" wipeFrom="ink" />
+      <Frame s="rbi" surface="paper" ch={3} label="4 DECEMBER 2026" wipeFrom="ink" />
       <Reveal from={S.rbi[0]}>
-        <Headline surface="paper" size={150} top={340} lines={[[{ t: "RBI ne", at: S.rbi[0] - 4 }, { t: "rate", at: w(17, 5.59), accent: true }], [{ t: "badhaya.", at: w(20, 6.54) }]]} />
-        <Repo at={S.rbi[0] + 4} up={w(18, 5.95)} top={720} />
+        <Headline surface="paper" size={150} top={340} lines={[[{ t: "RBI ne", at: S.rbi[0] - 4 }, { t: "rate", at: w(26, 9.43), accent: true }], [{ t: "badhaya.", at: w(29, 10.38) }]]} />
+        <Repo at={S.rbi[0] + 4} up={w(27, 9.79)} top={720} />
       </Reveal>
     </SceneBlock>
 
     {/* 3. the trick */}
     <SceneBlock name="trick" from={S.trick[0]} to={S.trick[1]}>
-      <Frame s="trick" surface="ink" ch={3} label="BANK KA TRICK" wipeFrom="paper" />
+      <Frame s="trick" surface="ink" ch={2} label="BANK KA TRICK" wipeFrom="ink" />
       <Reveal from={S.trick[0]}>
-        <Headline surface="ink" size={150} top={340} lines={[[{ t: "Bank ka", at: S.trick[0] - 4 }, { t: "trick", at: w(23, 7.64), accent: true }]]} />
-        <Lever at={w(23, 7.64)} top={600} label="EMI ↑" state="nahi" tone={PAPER} cross={w(24, 7.85)} />
-        <Lever at={w(26, 8.92)} top={820} label="Loan →" state="lamba" tone={ALERT} />
-        <Emoji name="bank" size={130} at={w(27, 9.13)} style={{ position: "absolute", left: 780, top: 1060 }} />
+        <Headline surface="ink" size={150} top={340} lines={[[{ t: "Bank ka", at: S.trick[0] - 4 }, { t: "trick", at: w(13, 4.89), accent: true }]]} />
+        <Lever at={w(13, 4.89)} top={600} label="EMI ↑" state="nahi" tone={PAPER} cross={w(14, 5.10)} />
+        <Lever at={w(16, 6.17)} top={820} label="Loan →" state="lamba" tone={ALERT} />
+        <Emoji name="bank" size={130} at={w(17, 6.38)} style={{ position: "absolute", left: 780, top: 1060 }} />
       </Reveal>
     </SceneBlock>
 
     {/* 4. example loan */}
     <SceneBlock name="example" from={S.example[0]} to={S.example[1]}>
-      <Frame s="example" surface="ink" ch={4} label="EXAMPLE" wipeFrom="ink" />
+      <Frame s="example" surface="ink" ch={4} label="EXAMPLE" wipeFrom="paper" />
       <Reveal from={S.example[0]}>
-        <Headline surface="ink" size={150} top={340} lines={[[{ t: "Ek", at: S.example[0] - 4 }, { t: "example", at: w(31, 10.51), accent: true }]]} />
-        <Card at={w(30, 10.18) + 2} surface="ink" top={560} dark>
+        <Headline surface="ink" size={150} top={340} lines={[[{ t: "Ek", at: S.example[0] - 4 }, { t: "example", at: w(31, 11.31), accent: true }]]} />
+        <Card at={w(30, 10.98) + 2} surface="ink" top={560} dark>
           <div style={{ padding: "14px 34px 22px" }}>
-            <Fact at={w(30, 10.18) + 4} label="Home loan" value="₹50,00,000" />
-            <Fact at={w(35, 11.68)} label="Tenure" value="20 saal" />
-            <Fact at={w(37, 12.54)} label="Rate" value="8%" />
-            <Fact at={w(39, 13.62)} label="EMI" value="₹41,822" hi />
+            <Fact at={w(30, 10.98) + 4} label="Home loan" value="₹50,00,000" />
+            <Fact at={w(35, 12.48)} label="Tenure" value="20 saal" />
+            <Fact at={w(37, 13.34)} label="Rate" value="8%" />
+            <Fact at={w(39, 14.42)} label="EMI" value="₹41,822" hi />
           </div>
         </Card>
       </Reveal>
@@ -246,27 +246,27 @@ const Visuals: React.FC = () => (
     <SceneBlock name="stretch" from={S.stretch[0]} to={S.stretch[1]}>
       <Frame s="stretch" surface="ink" ch={5} label="RATE 8% → 8.5%" wipeFrom="ink" />
       <Reveal from={S.stretch[0]}>
-        <Headline surface="ink" size={150} top={340} lines={[[{ t: "Rate", at: S.stretch[0] - 4 }, { t: "8.5%", at: w(46, 16.34), accent: true }]]} />
-        <Sticker at={w(48, 17.15)} text="EMI wahi ✓" top={560} left={80} rotate={-3} tone="lime" size={60} />
-        <Timeline at={w(50, 18.7)} grow={w(52, 19.4)} top={760} />
+        <Headline surface="ink" size={150} top={340} lines={[[{ t: "Rate", at: S.stretch[0] - 4 }, { t: "8.5%", at: w(46, 17.14), accent: true }]]} />
+        <Sticker at={w(48, 17.95)} text="EMI wahi ✓" top={560} left={80} rotate={-3} tone="lime" size={60} />
+        <Timeline at={w(50, 19.50)} grow={w(52, 20.20)} top={760} />
       </Reveal>
     </SceneBlock>
 
     {/* 6. +₹10.8 lakh */}
     <SceneBlock name="extra" from={S.extra[0]} to={S.extra[1]}>
       <Frame s="extra" surface="ink" ch={6} label="ASLI KEEMAT" wipeFrom="ink" />
-      <Headline surface="ink" size={150} top={340} lines={[[{ t: "Yaani", at: S.extra[0] }, { t: "extra", at: w(61, 23.15), accent: true }]]} />
-      <Damage at={w(59, 21.98)} top={620} value={1080000} label="EXTRA BYAAJ · APPROX" />
+      <Headline surface="ink" size={150} top={340} lines={[[{ t: "Yaani", at: S.extra[0] }, { t: "extra", at: w(61, 23.95), accent: true }]]} />
+      <Damage at={w(59, 22.78)} top={620} value={1080000} label="EXTRA BYAAJ · APPROX" />
     </SceneBlock>
 
     {/* 7. two fixes */}
     <SceneBlock name="fix" from={S.fix[0]} to={S.fix[1]}>
       <Frame s="fix" surface="paper" ch={7} label="AAJ HI KARO" wipeFrom="ink" />
       <Reveal from={S.fix[0]}>
-        <Headline surface="paper" size={150} top={340} lines={[[{ t: "Aaj hi", at: w(63, 24.08) }, { t: "karo", at: w(67, 24.84), accent: true }]]} />
-        <Fix at={w(65, 24.36)} top={580} n="1" emoji="mobile-phone" title="Remaining tenure check" sub="bank app → loan details" />
-        <Fix at={w(73, 26.93)} top={830} n="2" emoji="money-bag" title="Bonus = prepay" sub="saal mein 1 EMI extra" />
-        <Sticker at={w(84, 31.34)} text="bada farak" top={1100} left={520} rotate={-4} tone="ink" size={58} />
+        <Headline surface="paper" size={150} top={340} lines={[[{ t: "Aaj hi", at: w(63, 24.88) }, { t: "karo", at: w(67, 25.64), accent: true }]]} />
+        <Fix at={w(65, 25.16)} top={580} n="1" emoji="mobile-phone" title="Remaining tenure check" sub="bank app → loan details" />
+        <Fix at={w(73, 27.73)} top={830} n="2" emoji="money-bag" title="Bonus = prepay" sub="saal mein 1 EMI extra" />
+        <Sticker at={w(84, 32.14)} text="bada farak" top={1100} left={520} rotate={-4} tone="ink" size={58} />
       </Reveal>
     </SceneBlock>
 
@@ -274,17 +274,17 @@ const Visuals: React.FC = () => (
     <SceneBlock name="share" from={S.share[0]} to={S.share[1]}>
       <Frame s="share" surface="ink" ch={8} label="BHEJO" wipeFrom="paper" />
       <Reveal from={S.share[0]}>
-        <Headline surface="ink" size={130} top={340} lines={[[{ t: "Us dost", at: S.share[0] - 4 }, { t: "ko bhejo", at: w(91, 32.84), accent: true }]]} />
-        <ShareRow at={w(92, 33.14)} tapAt={w(100, 35.39)} />
-        <Emoji name="eyes" size={120} at={w(98, 34.93)} style={{ position: "absolute", left: 120, top: 1050 }} />
+        <Headline surface="ink" size={130} top={340} lines={[[{ t: "Us dost", at: S.share[0] - 4 }, { t: "ko bhejo", at: w(91, 33.64), accent: true }]]} />
+        <ShareRow at={w(92, 33.94)} tapAt={w(100, 36.19)} />
+        <Emoji name="eyes" size={120} at={w(98, 35.73)} style={{ position: "absolute", left: 120, top: 1050 }} />
       </Reveal>
     </SceneBlock>
 
     {/* 9. follow */}
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
       <Frame s="cta" surface="ink" ch={8} label="PAISA PLOT" wipeFrom="ink" />
-      <Headline surface="ink" size={130} top={340} lines={[[{ t: "Har kahani", at: S.cta[0] }], [{ t: "asli.", at: w(109, 37.69), accent: true }]]} />
-      <Ask at={S.cta[0] + 2} on={w(103, 36.13)} left={300} emoji="bell" word="Follow" sub="Paisa Plot" done="Following" />
+      <Headline surface="ink" size={130} top={340} lines={[[{ t: "Har kahani", at: S.cta[0] }], [{ t: "asli.", at: w(109, 38.49), accent: true }]]} />
+      <Ask at={S.cta[0] + 2} on={w(103, 36.93)} left={300} emoji="bell" word="Follow" sub="Paisa Plot" done="Following" />
       <div style={{ position: "absolute", top: 1220, left: 60, width: 900, textAlign: "center", fontFamily: MONO, fontWeight: 700, fontSize: 22, letterSpacing: 1, color: PAPER, opacity: 0.55 }}>
         Source: RBI policy, 4 Dec 2026 · example loan, figures approx.
       </div>
@@ -303,28 +303,28 @@ const Sounds: React.FC = () => (
     <Audio src={staticFile("music/plotbeat.wav")} loop volume={(f) => 0.14 * Math.min(1, f / 8) * Math.min(1, Math.max(0, (END - f) / 30))} />
     <Sfx at={0} name="ding" volume={0.4} />
     <Sfx at={w(2, 1.19)} name="click" volume={0.35} />
-    <Sfx at={w(7, 2.5)} name="impact" volume={0.55} />
+    <Sfx at={w(7, 2.50)} name="impact" volume={0.55} />
     <Sfx at={Math.round(3.56 * 30)} name="heartbeat" volume={0.5} />
     <Sfx at={S.rbi[0]} name="whoosh" />
-    <Sfx at={w(18, 5.95)} name="riser" volume={0.25} />
-    <Sfx at={w(18, 5.95) + 14} name="impact" volume={0.4} />
+    <Sfx at={w(27, 9.79)} name="riser" volume={0.25} />
+    <Sfx at={w(27, 9.79) + 14} name="impact" volume={0.4} />
     <Sfx at={S.trick[0]} name="whoosh" />
-    <Sfx at={w(24, 7.85)} name="glitch" volume={0.35} />
-    <Sfx at={w(26, 8.92)} name="pop" volume={0.35} />
+    <Sfx at={w(14, 5.10)} name="glitch" volume={0.35} />
+    <Sfx at={w(16, 6.17)} name="pop" volume={0.35} />
     <Sfx at={S.example[0]} name="whoosh" />
-    {[w(35, 11.68), w(37, 12.54), w(39, 13.62)].map((a, i) => <Sfx key={i} at={a} name="pop" volume={0.3} />)}
+    {[w(35, 12.48), w(37, 13.34), w(39, 14.42)].map((a, i) => <Sfx key={i} at={a} name="pop" volume={0.3} />)}
     <Sfx at={S.stretch[0]} name="whoosh" />
-    <Sfx at={w(48, 17.15)} name="ding" volume={0.35} />
-    <Sfx at={w(52, 19.4)} name="riser" volume={0.3} />
-    <Sfx at={w(56, 20.61)} name="impact" volume={0.45} />
-    <Sfx at={w(59, 21.98)} name="boom" volume={0.5} />
+    <Sfx at={w(48, 17.95)} name="ding" volume={0.35} />
+    <Sfx at={w(52, 20.20)} name="riser" volume={0.3} />
+    <Sfx at={w(56, 21.41)} name="impact" volume={0.45} />
+    <Sfx at={w(59, 22.78)} name="boom" volume={0.5} />
     <Sfx at={S.fix[0]} name="whoosh" />
-    <Sfx at={w(65, 24.36)} name="pop" volume={0.35} />
-    <Sfx at={w(73, 26.93)} name="pop" volume={0.35} />
+    <Sfx at={w(65, 25.16)} name="pop" volume={0.35} />
+    <Sfx at={w(73, 27.73)} name="pop" volume={0.35} />
     <Sfx at={S.share[0]} name="whoosh" />
-    <Sfx at={w(100, 35.39)} name="click" volume={0.45} />
+    <Sfx at={w(100, 36.19)} name="click" volume={0.45} />
     <Sfx at={S.cta[0]} name="whoosh" />
-    <Sfx at={w(103, 36.13)} name="click" volume={0.4} />
+    <Sfx at={w(103, 36.93)} name="click" volume={0.4} />
     <Sfx at={S.end[0]} name="impact" volume={0.4} />
   </>
 );
