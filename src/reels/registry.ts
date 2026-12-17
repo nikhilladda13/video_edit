@@ -25,6 +25,7 @@ import * as r_ipl27_xi_rcb from "./ipl27-xi-rcb/Reel";
 import * as r_pp_s1p3 from "./pp-s1p3/Reel";
 import * as r_pp_emi from "./pp-emi/Reel";
 import * as r_pp_lock from "./pp-lock/Reel";
+import * as r_ipl27_xi_mi from "./ipl27-xi-mi/Reel";
 // <new-reel-imports>
 
 export type ReelEntry = {
@@ -68,6 +69,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-s1p3", Component: r_pp_s1p3.Reel, durationInFrames: r_pp_s1p3.durationInFrames },
   { id: "pp-emi", Component: r_pp_emi.Reel, durationInFrames: r_pp_emi.durationInFrames },
   { id: "pp-lock", Component: r_pp_lock.Reel, durationInFrames: r_pp_lock.durationInFrames },
+  { id: "ipl27-xi-mi", Component: r_ipl27_xi_mi.Reel, durationInFrames: r_ipl27_xi_mi.durationInFrames },
   // <new-reel-entries>
 ];
 
