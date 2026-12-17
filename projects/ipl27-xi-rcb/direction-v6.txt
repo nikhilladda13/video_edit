@@ -1,0 +1,21 @@
+# IPL 2027 Rating series, Part 1: RCB (v6: calm storyteller tone, no shouting; "Top order" before Kohli). Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). XI given by the user.
+# Facts: Wikipedia 2026 IPL final + 2026 RCB season. Batting/Pace/Spin/overall scores are our opinion (labelled on screen).
+normal after=0.04  | [curious] Back-to-back champion RCB ने auction में... एक भी बड़ा नाम नहीं ख़रीदा। || Back-to-back champion RCB ne auction mein... ek bhi bada naam nahi khareeda.
+soft after=0.04    | [thoughtful] पागलपन? या मास्टर प्लान? || Pagalpan? Ya master plan?
+soft after=0.04    | [softly] End तक रुकना... क्योंकि एक कमज़ोरी है, जो हैट्रिक रोक सकती है। || End tak rukna... kyunki ek kamzori hai, jo hat-trick rok sakti hai.
+soft after=0.03    | [sighs] तीन फ़ाइनल हारे... || Teen final haare...
+normal after=0.04  | [warm] फिर twenty twenty-five, twenty twenty-six... लगातार दो टाइटल। || Phir 2025, 2026... lagaatar do title.
+normal after=0.04  | घर, Chinnaswamy. || Ghar, Chinnaswamy.
+normal after=0.03  | [confident] टॉप ऑर्डर, Kohli, Salt, Padikkal, और कैप्टन Patidar. फ़िनिशिंग, Tim David, Jitesh, Krunal, Shepherd. बॉलिंग, भुवी, Hazlewood, Rasikh... || Top order, Kohli, Salt, Padikkal, aur captain Patidar. Finishing, Tim David, Jitesh, Krunal, Shepherd. Bowling, Bhuvi, Hazlewood, Rasikh...
+soft after=0.03    | और नंबर बारह... || Aur number 12...
+normal after=0.05  | Suyash Sharma. || Suyash Sharma.
+soft after=0.03    | [serious] लेकिन... वो कमज़ोरी? || Lekin... wo kamzori?
+normal after=0.03  | स्पिन। || Spin.
+normal after=0.05  | [concerned] सिर्फ़ Krunal और Suyash. अगर एक भी फ़ेल... तो गेम ख़त्म। || Sirf Krunal aur Suyash. Agar ek bhi fail... toh game khatam.
+normal after=0.03  | Batting... दस। Pace... नौ। Spin... छह। || Batting... 10. Pace... 9. Spin... 6.
+soft after=0.03    | और ओवरऑल रेटिंग है... || Aur overall rating hai...
+normal after=0.04  | [confident] नौ! || 9!
+normal after=0.06  | [warm] हैट्रिक की पूरी तैयारी। || Hat-trick ki poori taiyaari.
+normal after=0.03  | [curious] नंबर तीन पे Padikkal, या Venkatesh Iyer? || Number 3 pe Padikkal, ya Venkatesh Iyer?
+normal after=0.03  | [playful] और नौ... कम है या ज़्यादा? || Aur 9... kam hai ya zyada?
+normal after=0.1   | कमेंट में अपनी playing eleven लिखो। || Comment mein apni Playing 11 likho.
