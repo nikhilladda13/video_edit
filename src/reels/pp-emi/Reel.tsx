@@ -197,12 +197,13 @@ const ShareRow: React.FC<{ at: number; tapAt: number }> = ({ at, tapAt }) => {
 
 const Visuals: React.FC = () => (
   <>
-    {/* 1. EMI same, +₹10 lakh */}
+    {/* 1. EMI same, +₹10 lakh, then a beat */}
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
       <Frame s="hook" surface="ink" ch={1} label="EMI ALERT" />
-      <EmiCard at={-4} top={260} tick={w(2, 1.19)} />
-      <Damage at={w(7, 2.5)} top={720} value={1000000} label="PHIR BHI ZYADA" />
-      <Emoji name="police-car-light" size={130} at={w(9, 2.89)} style={{ position: "absolute", left: 800, top: 1090 }} />
+      <Headline surface="ink" size={190} top={330} lines={[[{ t: "EMI", at: -12 }, { t: "same…", at: -12, accent: true }]]} />
+      <EmiCard at={-4} top={560} tick={w(2, 1.19)} />
+      <Damage at={w(7, 2.5)} top={850} value={1000000} label="PHIR BHI ZYADA" />
+      <Sticker at={Math.round(3.56 * 30)} text="kaise? 👇" top={1200} left={330} rotate={-4} tone="lime" size={70} />
     </SceneBlock>
 
     {/* 2. RBI hike */}
@@ -284,7 +285,7 @@ const Visuals: React.FC = () => (
       <Frame s="cta" surface="ink" ch={8} label="PAISA PLOT" wipeFrom="ink" />
       <Headline surface="ink" size={130} top={340} lines={[[{ t: "Har kahani", at: S.cta[0] }], [{ t: "asli.", at: w(109, 37.69), accent: true }]]} />
       <Ask at={S.cta[0] + 2} on={w(103, 36.13)} left={300} emoji="bell" word="Follow" sub="Paisa Plot" done="Following" />
-      <div style={{ position: "absolute", top: 1100, left: 60, width: 900, textAlign: "center", fontFamily: MONO, fontWeight: 700, fontSize: 22, letterSpacing: 1, color: PAPER, opacity: 0.55 }}>
+      <div style={{ position: "absolute", top: 1220, left: 60, width: 900, textAlign: "center", fontFamily: MONO, fontWeight: 700, fontSize: 22, letterSpacing: 1, color: PAPER, opacity: 0.55 }}>
         Source: RBI policy, 4 Dec 2026 · example loan, figures approx.
       </div>
     </SceneBlock>
@@ -303,6 +304,7 @@ const Sounds: React.FC = () => (
     <Sfx at={0} name="ding" volume={0.4} />
     <Sfx at={w(2, 1.19)} name="click" volume={0.35} />
     <Sfx at={w(7, 2.5)} name="impact" volume={0.55} />
+    <Sfx at={Math.round(3.56 * 30)} name="heartbeat" volume={0.5} />
     <Sfx at={S.rbi[0]} name="whoosh" />
     <Sfx at={w(18, 5.95)} name="riser" volume={0.25} />
     <Sfx at={w(18, 5.95) + 14} name="impact" volume={0.4} />
