@@ -31,36 +31,37 @@ const DARK = "#030B22";
 const PANEL = "rgba(3,11,34,0.6)";
 const SHADE = "#020818";
 const LOGO = "logos/mi.svg";
+const OD_LOGO = "brand/od-mark.png";
 const tile = (n: number) => `players/mi/${String(n).padStart(2, "0")}.png`;
 /** Studio backdrop behind the transparent official cut-outs (mumbaiindians.com). */
 const PHOTO_BG = "radial-gradient(circle at 50% 38%, #2F7BE0 0%, #0F4BA8 55%, #061C4A 100%)";
 
 const S = {
-  hook: [0, w(29, 11.02)],
-  facts: [w(29, 11.02), w(49, 19.44)],
-  home: [w(49, 19.44), w(51, 20.61)],
-  xi: [w(51, 20.61), w(77, 32.57)],
-  weak: [w(77, 32.57), w(91, 38.62)],
-  rating: [w(91, 38.62), w(111, 48.91)],
-  cta: [w(111, 48.91), durationInFrames],
+  hook: [0, w(29, 12.10)],
+  facts: [w(29, 12.10), w(49, 20.84)],
+  home: [w(49, 20.84), w(51, 21.98)],
+  xi: [w(51, 21.98), w(82, 36.09)],
+  weak: [w(82, 36.09), w(96, 43.18)],
+  rating: [w(96, 43.18), w(116, 53.66)],
+  cta: [w(116, 53.66), durationInFrames],
 } as const;
 
 // Probable XII (user's list). n = photo number, at = the word where the name is spoken.
 // #7 (SDNV Prasad) is held back as the "khaali jagah" and revealed in the weakness scene.
 type P = { name: string; role: string; n: number; at: number; o?: boolean; c?: boolean; wk?: boolean; imp?: boolean; hold?: boolean };
 const XI: P[] = [
-  { name: "Rohit Sharma", role: "BAT", n: 1, at: w(57, 22.63), c: true },
-  { name: "R. Rickelton", role: "WK", n: 2, at: w(58, 23.12), o: true, wk: true },
-  { name: "Naman Dhir", role: "ALL-ROUND", n: 3, at: w(59, 23.83) },
-  { name: "Suryakumar", role: "BAT", n: 4, at: w(62, 24.85) },
-  { name: "Will Jacks", role: "ALL-ROUND", n: 5, at: w(63, 25.32), o: true },
-  { name: "Tilak Varma", role: "BAT", n: 6, at: w(65, 26.21) },
-  { name: "SDNV Prasad", role: "BAT", n: 7, at: w(83, 35.27), hold: true },
-  { name: "M. Santner", role: "SPIN", n: 8, at: w(68, 27.59), o: true },
-  { name: "Arshdeep", role: "PACE", n: 9, at: w(69, 28.31) },
-  { name: "J. Bumrah", role: "PACE", n: 10, at: w(70, 28.91) },
-  { name: "M. Pathirana", role: "PACE · ₹28 CR", n: 11, at: w(75, 31.08), o: true },
-  { name: "Raghu Sharma", role: "SPIN", n: 12, at: w(70, 28.91) + 12, imp: true },
+  { name: "Rohit Sharma", role: "BAT", n: 1, at: w(57, 23.91), c: true },
+  { name: "R. Rickelton", role: "WK", n: 2, at: w(58, 24.51), o: true, wk: true },
+  { name: "Tilak Varma", role: "BAT", n: 6, at: w(59, 25.23) },
+  { name: "Suryakumar", role: "BAT", n: 4, at: w(61, 26.05) },
+  { name: "Will Jacks", role: "ALL-ROUND", n: 5, at: w(62, 26.77), o: true },
+  { name: "Naman Dhir", role: "ALL-ROUND", n: 3, at: w(64, 27.57) },
+  { name: "SDNV Prasad", role: "BAT", n: 7, at: w(88, 38.58), hold: true },
+  { name: "M. Santner", role: "SPIN", n: 8, at: w(68, 29.01), o: true },
+  { name: "Arshdeep", role: "PACE", n: 9, at: w(69, 29.64) },
+  { name: "J. Bumrah", role: "PACE", n: 10, at: w(70, 30.23) },
+  { name: "M. Pathirana", role: "PACE · ₹28 CR", n: 11, at: w(80, 34.57), o: true },
+  { name: "Raghu Sharma", role: "SPIN", n: 12, at: w(74, 31.98), imp: true },
 ];
 
 const useK = (at: number, len = 8) => {
@@ -89,12 +90,18 @@ const Header: React.FC = () => (
       <Img src={staticFile(LOGO)} style={{ width: 50, height: 50, objectFit: "contain" }} />
     </div>
     <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 26, color: GOLD, letterSpacing: 3 }}>IPL 2027 RATING · PART 2</div>
+    <div style={{ marginLeft: "auto", height: 72, width: 98, borderRadius: 16, overflow: "hidden", border: `2px solid ${GOLD}`, background: "#000", boxShadow: "0 6px 16px rgba(0,0,0,0.5)" }}>
+      <Img src={staticFile(OD_LOGO)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    </div>
   </div>
 );
 
 const Footer: React.FC = () => (
-  <div style={{ position: "absolute", left: 0, right: 0, bottom: 64, textAlign: "center", fontFamily: MONT, fontStyle: "italic", fontWeight: 600, fontSize: 26, color: "rgba(255,255,255,0.85)", letterSpacing: 1 }}>
-    @odds._.decoded
+  <div style={{ position: "absolute", left: 0, right: 0, bottom: 56, display: "flex", justifyContent: "center", alignItems: "center", gap: 12 }}>
+    <div style={{ height: 44, width: 60, borderRadius: 10, overflow: "hidden", border: `2px solid ${GOLD}`, background: "#000" }}>
+      <Img src={staticFile(OD_LOGO)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    </div>
+    <span style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 600, fontSize: 26, color: "rgba(255,255,255,0.85)", letterSpacing: 1 }}>@odds._.decoded</span>
   </div>
 );
 
@@ -174,9 +181,9 @@ const PlayerCard: React.FC<{ p: P; i: number; left: number; top: number; live: b
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const nine = 6;
-  const money = w(10, 3.93);
-  const loop1 = useK(w(12, 4.93), 7);
-  const loop2 = useK(w(17, 7.22), 8);
+  const money = w(10, 4.01);
+  const loop1 = useK(w(12, 5.44), 7);
+  const loop2 = useK(w(17, 8.35), 8);
   const choice = (at: number, emoji: string, label: string, tilt: number) => {
     const k = interpolate(f, [at, at + 5, at + 9], [0, 1.15, 1], clamp);
     return (
@@ -190,7 +197,7 @@ const Hook: React.FC = () => {
   const kn = useK(nine, 6);
   const km = useK(money, 6);
   // the two hook facts sit side by side until the choice cards arrive, then shrink up
-  const up = interpolate(f, [w(12, 4.93) - 4, w(12, 4.93) + 6], [0, 1], { ...clamp, easing: ease });
+  const up = interpolate(f, [w(12, 5.44) - 4, w(12, 5.44) + 6], [0, 1], { ...clamp, easing: ease });
   return (
     <>
       <Big at={-10} size={64} color={GOLD2} top={320}>PICHHLE SAAL...</Big>
@@ -209,9 +216,9 @@ const Hook: React.FC = () => {
         </div>
       </div>
       <div style={{ position: "absolute", top: 690, left: 60, width: 900, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: loop1 }}>
-        {choice(w(12, 4.93), "mindblown", "PAGALPAN?", -3)}
+        {choice(w(12, 5.44), "mindblown", "PAGALPAN?", -3)}
         <div style={{ ...HEAD, fontSize: 60, color: GOLD2 }}>YA</div>
-        {choice(w(14, 5.82), "fire", "PALTAN WAPSI?", 3)}
+        {choice(w(14, 6.72), "fire", "PALTAN WAPSI?", 3)}
       </div>
       <div style={{ position: "absolute", top: 960, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: loop2, transform: `translateY(${(1 - loop2) * 30}px)` }}>
         <div data-el="pill" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 16, padding: "18px 34px", borderRadius: 26, background: "#020818", border: `3px solid ${RED}`,
@@ -219,7 +226,7 @@ const Hook: React.FC = () => {
           <Emoji name="eyes" size={64} />
           <div>
             <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 40, color: WHITE, lineHeight: 1.05 }}>END TAK RUKNA...</div>
-            <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 30, color: "#FF8A9A", opacity: useK(w(20, 8.36), 6) }}>1 KHAALI JAGAH jo sab bigaad sakti hai</div>
+            <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 30, color: "#FF8A9A", opacity: useK(w(20, 9.63), 6) }}>1 KHAALI JAGAH jo sab bigaad sakti hai</div>
           </div>
         </div>
       </div>
@@ -229,17 +236,17 @@ const Hook: React.FC = () => {
 
 const Facts: React.FC = () => {
   const f = useCurrentFrame();
-  const drought = w(38, 15.10);
+  const drought = w(38, 16.48);
   const kd = useK(drought, 9);
-  const k26 = useK(w(43, 16.79), 9);
+  const k26 = useK(w(43, 18.23), 9);
   return (
     <>
       <Big at={S.facts[0]} size={86} color={GOLD2} top={320}>MI KA SAFAR</Big>
       <div style={{ position: "absolute", top: 450, left: 60, width: 900, display: "flex", justifyContent: "space-between" }}>
-        {["2013", "2015", "2017", "2019", "2020"].map((y, i) => <Chip key={y} at={w(29, 11.02) + i * 5} text={y} />)}
+        {["2013", "2015", "2017", "2019", "2020"].map((y, i) => <Chip key={y} at={w(29, 12.10) + i * 5} text={y} />)}
       </div>
       <div style={{ position: "absolute", top: 625, left: 60, right: 120, textAlign: "center", fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: GOLD2,
-        opacity: useK(w(29, 11.02) + 20, 8) }}>5 TROPHY · JOINT-MOST IN IPL</div>
+        opacity: useK(w(29, 12.10) + 20, 8) }}>5 TROPHY · JOINT-MOST IN IPL</div>
       <div style={{ position: "absolute", top: 720, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: kd, transform: `scale(${pop(f, drought)})` }}>
         <div data-el="card" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 22, padding: "22px 40px", borderRadius: 30, background: "rgba(3,11,34,0.8)", border: `4px solid ${RED}`, boxShadow: `0 0 40px ${RED}66` }}>
           <Emoji name="spiral-calendar" size={96} />
@@ -252,7 +259,7 @@ const Facts: React.FC = () => {
       <div style={{ position: "absolute", top: 960, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: k26, transform: `translateY(${(1 - k26) * 30}px)` }}>
         <div data-el="card" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 26, padding: "20px 36px", borderRadius: 26, background: PANEL, border: `3px solid ${GOLD}` }}>
           <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 36, color: GOLD2 }}>IPL 2026</div>
-          <div style={{ ...HEAD, fontSize: 70, color: WHITE, transform: `scale(${pop(f, w(47, 18.57))})` }}>{f >= w(47, 18.57) ? "4" : "?"}<span style={{ fontSize: 40, color: "rgba(255,255,255,0.7)" }}>/14 JEET</span></div>
+          <div style={{ ...HEAD, fontSize: 70, color: WHITE, transform: `scale(${pop(f, w(47, 19.83))})` }}>{f >= w(47, 19.83) ? "4" : "?"}<span style={{ fontSize: 40, color: "rgba(255,255,255,0.7)" }}>/14 JEET</span></div>
           <div style={{ padding: "6px 16px", borderRadius: 14, background: RED, fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 30, color: WHITE }}>9TH</div>
         </div>
       </div>
@@ -264,16 +271,16 @@ const Home: React.FC = () => (
   <>
     <div style={{ position: "absolute", top: 600, left: 0, right: 60, display: "flex", justifyContent: "center" }}><Emoji name="stadium" size={150} at={S.home[0]} /></div>
     <Big at={S.home[0]} size={46} color={GOLD2} top={790}>GHAR</Big>
-    <Big at={w(50, 19.82)} size={140} top={850}>WANKHEDE</Big>
+    <Big at={w(50, 21.20)} size={140} top={850}>WANKHEDE</Big>
   </>
 );
 
 const XIScene: React.FC = () => {
   const f = useCurrentFrame();
   const overseas = XI.filter((p) => p.o && f >= p.at).length;
-  const teaseAt = w(71, 29.59);
-  const pAt = w(75, 31.08);
-  const section = f >= pAt ? "PACE ATTACK" : f >= teaseAt ? "AUR ₹28 CRORE WALA..." : f >= w(66, 26.72) ? "BOWLING" : f >= w(61, 24.57) ? "MIDDLE ORDER" : "TOP ORDER";
+  const teaseAt = w(76, 32.94);
+  const pAt = w(80, 34.57);
+  const section = f >= pAt ? "PACE ATTACK" : f >= teaseAt ? "AUR ₹28 CRORE WALA..." : f >= w(66, 28.27) ? "BOWLING" : f >= w(60, 25.83) ? "MIDDLE ORDER" : "TOP ORDER";
   const tease = f >= teaseAt && f < pAt;
   const kp = useK(pAt, 6);
   const lastNamed = XI.filter((p) => f >= p.at).sort((a, b) => b.at - a.at)[0];
@@ -313,10 +320,10 @@ const XIScene: React.FC = () => {
 /** The weakness reveal: dark, red, the empty No. 7 slot. */
 const Weak: React.FC = () => {
   const f = useCurrentFrame();
-  const seven = w(81, 34.31);
-  const who = w(83, 35.27);
-  const unc = w(85, 36.13);
-  const doom = useK(w(86, 36.93), 8);
+  const seven = w(86, 37.99);
+  const who = w(88, 38.58);
+  const unc = w(90, 40.36);
+  const doom = useK(w(91, 41.14), 8);
   return (
     <>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0.35), rgba(0,0,0,0.85))", opacity: useK(S.weak[0], 10) }} />
@@ -347,9 +354,9 @@ const Weak: React.FC = () => {
 /** Countdown scorecard: three bars, then the overall number lands. */
 const Rating: React.FC = () => {
   const f = useCurrentFrame();
-  const hit = w(102, 45.88);
-  const rows: [string, number, number, string][] = [["BATTING", 9, w(95, 41.25), "cricket"], ["PACE", 10, w(97, 42.17), "zap"], ["FINISHING", 6, w(99, 43.73), "stopwatch"]];
-  const pre = useK(w(101, 44.70), 6);
+  const hit = w(107, 50.93);
+  const rows: [string, number, number, string][] = [["BATTING", 9, w(100, 46.17), "cricket"], ["PACE", 10, w(102, 47.38), "zap"], ["FINISHING", 6, w(104, 48.57), "stopwatch"]];
+  const pre = useK(w(106, 49.62), 6);
   const k8 = f >= hit ? interpolate(f, [hit, hit + 5, hit + 11], [2.2, 0.92, 1], clamp) : 0;
   return (
     <>
@@ -376,7 +383,7 @@ const Rating: React.FC = () => {
           filter: `drop-shadow(0 0 40px ${GOLD}) drop-shadow(0 6px 0 ${SHADE})` }}>8</span>
         <span style={{ ...HEAD, fontSize: 130, color: WHITE }}>/10</span>
       </div>
-      <Big at={w(106, 47.13)} size={76} color={GOLD2} top={1190} emoji="fire">PALTAN WAPAS!</Big>
+      <Big at={w(111, 52.14)} size={76} color={GOLD2} top={1190} emoji="fire">PALTAN WAPAS!</Big>
       <div style={{ position: "absolute", top: 1300, left: 60, right: 120, textAlign: "center", fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 22, color: "rgba(255,255,255,0.7)", letterSpacing: 2, opacity: useK(hit, 8) }}>OUR RATING · OPINION</div>
     </>
   );
@@ -385,8 +392,8 @@ const Rating: React.FC = () => {
 const Cta: React.FC = () => {
   const f = useCurrentFrame();
   const q1 = useK(S.cta[0] - 7, 8);
-  const ask = w(114, 49.93);
-  const pill = w(118, 51.20);
+  const ask = w(119, 54.60);
+  const pill = w(123, 55.77);
   return (
     <>
       <Big at={S.cta[0] - 7} size={92} top={330} emoji="speech">AB AAP BATAO</Big>
@@ -455,18 +462,18 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
       <Hook />
       <Sfx at={0} name="impact" />
-      <Sfx at={w(2, 1.27)} name="glitch" />
-      <Sfx at={w(10, 3.93)} name="boom" />
-      <Sfx at={w(12, 4.93)} name="pop" />
-      <Sfx at={w(14, 5.82)} name="pop" />
-      <Sfx at={w(17, 7.22)} name="glitch" />
+      <Sfx at={w(2, 1.20)} name="glitch" />
+      <Sfx at={w(10, 4.01)} name="boom" />
+      <Sfx at={w(12, 5.44)} name="pop" />
+      <Sfx at={w(14, 6.72)} name="pop" />
+      <Sfx at={w(17, 8.35)} name="glitch" />
     </SceneBlock>
     <SceneBlock name="facts" from={S.facts[0]} to={S.facts[1]}>
       <Facts />
       <Sfx at={S.facts[0]} name="whoosh" />
-      {[0, 1, 2, 3, 4].map((i) => <Sfx key={i} at={w(29, 11.02) + i * 5} name="ding" />)}
-      <Sfx at={w(38, 15.10)} name="impact" />
-      <Sfx at={w(47, 18.57)} name="click" />
+      {[0, 1, 2, 3, 4].map((i) => <Sfx key={i} at={w(29, 12.10) + i * 5} name="ding" />)}
+      <Sfx at={w(38, 16.48)} name="impact" />
+      <Sfx at={w(47, 19.83)} name="click" />
     </SceneBlock>
     <SceneBlock name="home" from={S.home[0]} to={S.home[1]}>
       <Home />
@@ -475,27 +482,27 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <SceneBlock name="xi" from={S.xi[0]} to={S.xi[1]}>
       <XIScene />
       {XI.filter((p) => !p.hold).map((p) => <Sfx key={p.name} at={p.at} name="click" />)}
-      <Sfx at={w(75, 31.08)} name="boom" />
+      <Sfx at={w(80, 34.57)} name="boom" />
     </SceneBlock>
     <SceneBlock name="weak" from={S.weak[0]} to={S.weak[1]}>
       <Weak />
       <Sfx at={S.weak[0]} name="glitch" />
-      <Sfx at={w(81, 34.31)} name="impact" />
-      <Sfx at={w(85, 36.13)} name="glitch" />
+      <Sfx at={w(86, 37.99)} name="impact" />
+      <Sfx at={w(90, 40.36)} name="glitch" />
     </SceneBlock>
     <SceneBlock name="rating" from={S.rating[0]} to={S.rating[1]}>
       <Rating />
-      <Sfx at={w(95, 41.25)} name="click" />
-      <Sfx at={w(97, 42.17)} name="click" />
-      <Sfx at={w(99, 43.73)} name="click" />
-      <Sfx at={w(102, 45.88)} name="boom" />
-      <Sfx at={w(106, 47.13)} name="ding" />
+      <Sfx at={w(100, 46.17)} name="click" />
+      <Sfx at={w(102, 47.38)} name="click" />
+      <Sfx at={w(104, 48.57)} name="click" />
+      <Sfx at={w(107, 50.93)} name="boom" />
+      <Sfx at={w(111, 52.14)} name="ding" />
     </SceneBlock>
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
       <Cta />
       <Sfx at={S.cta[0]} name="pop" />
-      <Sfx at={w(114, 49.93)} name="pop" />
-      <Sfx at={w(118, 51.20)} name="ding" />
+      <Sfx at={w(119, 54.60)} name="pop" />
+      <Sfx at={w(123, 55.77)} name="ding" />
     </SceneBlock>
     <Caption />
   </ReelFrame>

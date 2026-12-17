@@ -1,0 +1,21 @@
+# IPL 2027 Rating series, Part 2: MI (same tone as RCB v7: friend-telling-a-story, expressive, no shout tags). Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). XI given by the user.
+# Facts: projects/ipl27-xi-mi/script.md. Batting/Pace/Finishing/overall scores are our opinion (labelled on screen).
+hook after=0.04    | [intrigued] पिछले साल... नौवें नंबर पे! फिर भी... एक बॉलर पे अट्ठाईस करोड़! || Pichhle saal... 9th number pe! Phir bhi... ek bowler pe 28 crore!
+hook after=0.04    | [amused] पागलपन? या पलटन की वापसी? || Pagalpan? Ya Paltan ki wapsi?
+hook after=0.04    | [mischievously] End तक रुकना... एक जगह ख़ाली है, जो सब बिगाड़ सकती है। || End tak rukna... ek jagah khaali hai, jo sab bigaad sakti hai.
+hook after=0.04    | [proud] पाँच ट्रॉफ़ी। twenty thirteen से twenty twenty तक। || Paanch trophy. 2013 se 2020 tak.
+cliff after=0.03   | [sighs] लेकिन उसके बाद? छह साल... एक भी नहीं। और twenty twenty-six में, सिर्फ़ चार जीत। || Lekin uske baad? Chhe saal... ek bhi nahi. Aur 2026 mein, sirf 4 jeet.
+hook after=0.04    | [proud] घर, Wankhede. || Ghar, Wankhede.
+hook after=0.03    | [excited] अब देखो टीम! टॉप ऑर्डर, कैप्टन Rohit, Rickelton, Naman Dhir. फिर Surya, Will Jacks, Tilak. || Ab dekho team! Top order, captain Rohit, Rickelton, Naman Dhir. Phir Surya, Will Jacks, Tilak.
+hook after=0.03    | [excited] और बॉलिंग? Santner, Arshdeep, Bumrah... || Aur bowling? Santner, Arshdeep, Bumrah...
+cliff after=0.03   | [teasing] और अट्ठाईस करोड़ वाला... || Aur 28 crore wala...
+hook after=0.05    | [impressed] Matheesha Pathirana! || Matheesha Pathirana!
+cliff after=0.03   | [serious] लेकिन... वो ख़ाली जगह? || Lekin... wo khaali jagah?
+cliff after=0.03   | नंबर सात। || Number 7.
+hook after=0.05    | [worried] SDNV Prasad, uncapped. आख़िरी ओवर्स में फ़िनिशर कौन? || SDNV Prasad, uncapped. Aakhri overs mein finisher kaun?
+cliff after=0.03   | [thoughtful] तो, हमारी रेटिंग. Batting... नौ। Pace... दस। Finishing... छह। || Toh, humari rating. Batting... 9. Pace... 10. Finishing... 6.
+cliff after=0.03   | और ओवरऑल... || Aur overall...
+hook after=0.04    | [excited] आठ... आउट ऑफ़ टेन! || 8 out of 10!
+hook after=0.06    | [happy] पलटन वापस आ रही है! || Paltan wapas aa rahi hai!
+hook after=0.03    | [curious] अब तुम बताओ... नंबर सात पे कौन? || Ab tum batao... number 7 pe kaun?
+hook after=0.1     | [friendly] कमेंट में अपनी playing eleven लिखो! || Comment mein apni Playing 11 likho!

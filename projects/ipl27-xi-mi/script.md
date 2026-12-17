@@ -16,7 +16,7 @@ XI: the user's predicted XII. Photos: official mumbaiindians.com headshots (publ
 6. Ghar, Wankhede.
 
 **Playing XII (photo tiles fill in as names are spoken)**
-7. Ab dekho team! Top order, captain Rohit, Rickelton, Naman Dhir. Phir Surya, Will Jacks, Tilak.
+7. Ab dekho team! Top order, captain Rohit, Rickelton, Tilak. Phir Surya, Will Jacks, Naman Dhir.
 8. Aur bowling? Santner, Arshdeep, Bumrah... aur impact mein Raghu Sharma.
 9. Aur 28 crore wala...
 10. Matheesha Pathirana!

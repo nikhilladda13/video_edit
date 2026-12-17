@@ -10,7 +10,7 @@ MI playing 11 for IPL 2027: 9th in IPL 2026, then ₹28 crore on ONE bowler at t
 🏟️ Home ground: Wankhede Stadium, Mumbai
 
 🏏 MI probable playing XII 2027:
-Rohit Sharma (C), Ryan Rickelton (WK), Naman Dhir, Suryakumar Yadav, Will Jacks, Tilak Varma, SDNV Prasad, Mitchell Santner, Arshdeep Singh, Jasprit Bumrah, Matheesha Pathirana, Raghu Sharma (Impact)
+Rohit Sharma (C), Ryan Rickelton (WK), Tilak Varma, Suryakumar Yadav, Will Jacks, Naman Dhir, SDNV Prasad, Mitchell Santner, Arshdeep Singh, Jasprit Bumrah, Matheesha Pathirana, Raghu Sharma (Impact)
 
 ⚡ Pace attack: Bumrah + Arshdeep + ₹28 crore Pathirana
 📊 Our rating: Batting 9 · Pace 10 · Finishing 6 · Overall 8/10
