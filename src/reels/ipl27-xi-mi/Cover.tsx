@@ -1,0 +1,58 @@
+// Grid cover for ipl27-xi-mi (1080x1920; key content inside the centre 3:4 crop, y 240-1680).
+// Photos: official cut-outs from mumbaiindians.com.
+import React from "react";
+import { AbsoluteFill, Img, staticFile } from "remotion";
+import { loadFont as loadBarlowC } from "@remotion/google-fonts/BarlowCondensed";
+import { loadFont as loadKanit } from "@remotion/google-fonts/Kanit";
+
+const HEAD = loadBarlowC("italic", { weights: ["900"], subsets: ["latin"] }).fontFamily;
+const BODY = loadKanit("italic", { weights: ["800", "900"], subsets: ["latin"] }).fontFamily;
+const GOLD = "#D9B45A";
+const GOLD2 = "#FFE3A3";
+const RED = "#E0262E";
+const DARK = "#030B22";
+const gold = (size: number): React.CSSProperties => ({
+  fontFamily: HEAD, fontWeight: 900, fontStyle: "italic", fontSize: size, lineHeight: 0.92, textTransform: "uppercase",
+  background: `linear-gradient(180deg, #FFF4D6 0%, ${GOLD2} 45%, #D99A2B 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent",
+  filter: "drop-shadow(0 5px 0 #020818) drop-shadow(0 14px 30px rgba(0,0,0,0.6))",
+});
+
+export const CoverIpl27XiMi: React.FC = () => (
+  <AbsoluteFill style={{ background: `linear-gradient(180deg, ${DARK} 0%, #062A6E 38%, #0B4BB0 78%, #1360CF 100%)`, overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundImage: "repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 9px)" }} />
+    <Img src={staticFile("logos/mi.svg")} style={{ position: "absolute", left: 90, top: 520, width: 900, height: 900, objectFit: "contain", opacity: 0.07 }} />
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 40% at 50% 58%, rgba(255,210,120,0.22), transparent 70%)" }} />
+    {/* players */}
+    <Img src={staticFile("players/mi-full/rohit.png")} style={{ position: "absolute", left: -330, top: 700, width: 1000, height: 1075, objectFit: "contain", filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.6)) brightness(0.9)" }} />
+    <Img src={staticFile("players/mi-full/bumrah.png")} style={{ position: "absolute", left: 420, top: 700, width: 1000, height: 1075, objectFit: "contain", filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.6)) brightness(0.9)" }} />
+    <Img src={staticFile("players/mi-full/pathirana.png")} style={{ position: "absolute", left: 200, top: 780, width: 680, height: 731, objectFit: "contain", filter: "drop-shadow(0 24px 50px rgba(0,0,0,0.75))" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 66%, rgba(3,11,34,0.94) 84%)" }} />
+    {/* top tag */}
+    <div style={{ position: "absolute", top: 290, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "10px 28px", borderRadius: 999, background: "rgba(3,11,34,0.75)", border: `3px solid ${GOLD}` }}>
+        <Img src={staticFile("logos/mi.svg")} style={{ width: 54, height: 44, objectFit: "contain" }} />
+        <span style={{ fontFamily: BODY, fontStyle: "italic", fontWeight: 900, fontSize: 32, color: GOLD2, letterSpacing: 2 }}>IPL 2027 RATING · PART 2</span>
+      </div>
+    </div>
+    {/* headline */}
+    <div style={{ position: "absolute", top: 380, left: 0, right: 0, textAlign: "center" }}>
+      <div style={gold(150)}>MI KI XII</div>
+      <div style={{ fontFamily: BODY, fontStyle: "italic", fontWeight: 900, fontSize: 54, color: "#fff", marginTop: 14, textShadow: "0 6px 20px rgba(0,0,0,0.6)" }}>
+        #9 FINISH <span style={{ color: GOLD2 }}>→</span> ₹28 CR BOWLER?
+      </div>
+    </div>
+    {/* rating teaser */}
+    <div style={{ position: "absolute", top: 1290, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 24, padding: "18px 44px", borderRadius: 34, background: "rgba(3,11,34,0.88)", border: `5px solid ${GOLD}`, boxShadow: `0 0 60px ${GOLD}66` }}>
+        <div style={{ fontFamily: BODY, fontStyle: "italic", fontWeight: 900, fontSize: 40, color: "#fff", lineHeight: 1.05 }}>HUMARI<br />RATING</div>
+        <div style={gold(170)}>?/10</div>
+      </div>
+    </div>
+    <div style={{ position: "absolute", top: 1530, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 28px", borderRadius: 18, background: RED }}>
+        <Img src={staticFile("emoji/eyes.png")} style={{ width: 44, height: 44 }} />
+        <span style={{ fontFamily: BODY, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: "#fff" }}>1 KHAALI JAGAH jo sab bigaad sakti hai</span>
+      </div>
+    </div>
+  </AbsoluteFill>
+);
