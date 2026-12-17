@@ -2,6 +2,7 @@ import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
 import { CoverS1P1 } from "./paisaplot/Cover";
 import { NandiMood, NandiNet, NandiWhy, NANDI_MOOD_FRAMES, NANDI_NET_FRAMES, NANDI_WHY_FRAMES } from "./nandi/Nandi";
 import { CoverBbl16M3 } from "./reels/bbl16-m3/Cover";
+import { CoverIpl27XiRcb } from "./reels/ipl27-xi-rcb/Cover";
 import { CoverIpl27Pathirana } from "./reels/ipl27-pathirana/Cover";
 import { SquadPost } from "./reels/ipl27-squads/Squad";
 import { SquadPostV2 } from "./reels/ipl27-squads/SquadV2";
@@ -89,6 +90,7 @@ export const Root: React.FC = () => (
     </Folder>
     <Folder name="OD-Covers">
       <Composition id="odc-ipl27-pathirana" component={CoverIpl27Pathirana} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-ipl27-xi-rcb" component={CoverIpl27XiRcb} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-bbl16-m3" component={CoverBbl16M3} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
     </Folder>
     <Folder name="PaisaPlot-Covers">
