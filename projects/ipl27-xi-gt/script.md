@@ -10,7 +10,7 @@ Slots 6 (Shedge) and 7 (Tewatia) stay "?" until the weakness reveal.
 1. Pichhle season final tak pahunche... phir haar gaye.
 2. Aur auction mein? Sirf 3.8 crore kharch kiye! Dasso teams mein sabse kam!
 3. Overconfidence? Ya masterplan?
-4. End tak rukna... ek kamzori hai, jo sabko dikh rahi hai.
+4. End tak rukna... ek kamzori hai, jo sabko nahi dikh rahi hai.
 
 **Story**
 5. Pehle hi saal, 2022 mein... champion!
@@ -39,3 +39,6 @@ Slots 6 (Shedge) and 7 (Tewatia) stay "?" until the weakness reveal.
 - 2026: 2nd in league with 9 wins from 14, lost Qualifier 1 and the final to RCB; Gill 732 runs, Rabada 29 wickets (most for GT): Wikipedia "2026 Gujarat Titans season"; final vs RCB also Wikipedia "2027 Indian Premier League".
 - Auction 16 Dec 2026: GT bought 3 players for ₹3.80 crore in total (Nortje ₹3.2 Cr, Quraishi ₹30 L, Yash Rathod), the lowest spend of all 10 teams: Cricbuzz auction squads page and live blog (projects/ipl27-auction/research.md, squads-cricbuzz.txt).
 - XII, captain and roles: the page owner's list. Ratings and the "middle order" weakness are our opinion.
+
+## Voice edit
+Recorded 64.0 s; cut "Phir 2023 ka final... haar." and "Captain Gill ke 732 run... Rabada ke 29 wicket." from the take to land at 57.6 s.

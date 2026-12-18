@@ -1,0 +1,19 @@
+# IPL 2027 Rating series, Part 4: GT. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3), same as RCB. English words in Devanagari for pronunciation; emotion tags per line, no shouting.
+# Facts: projects/ipl27-xi-gt/script.md. Ratings and the weakness are our opinion (labelled on screen).
+cliff after=0.04   | [sad] पिछले सीज़न फ़ाइनल तक पहुँचे... फिर हार गए। || Pichhle season final tak pahunche... phir haar gaye.
+hook after=0.04    | [curious] और ऑक्शन में? [shocked] सिर्फ़ तीन पॉइंट आठ करोड़ ख़र्च किए! दसों टीमों में सबसे कम! || Aur auction mein? Sirf 3.8 crore kharch kiye! Dasso teams mein sabse kam!
+punch after=0.04   | [amused] ओवरकॉन्फ़िडेंस? या मास्टरप्लान? || Overconfidence? Ya masterplan?
+hook after=0.04    | [whispers] एंड तक रुकना... [mysterious] एक कमज़ोरी है, जो सबको नहीं दिख रही है। || End tak rukna... ek kamzori hai, jo sabko nahi dikh rahi hai.
+hook after=0.04    | [proud] पहले ही साल, दो हज़ार बाईस में... चैंपियन! || Pehle hi saal, 2022 mein... champion!
+cliff after=0.04   | [disappointed] फिर दो हज़ार तेईस का फ़ाइनल... हार। और दो हज़ार छब्बीस? चौदह में नौ जीत, फिर फ़ाइनल... [sad] और फिर हार, आरसीबी से। || Phir 2023 ka final... haar. Aur 2026? 14 mein 9 jeet, phir final... aur phir haar, RCB se.
+hook after=0.04    | [impressed] कैप्टन गिल के सात सौ बत्तीस रन... रबाडा के उनतीस विकेट। || Captain Gill ke 732 run... Rabada ke 29 wicket.
+hook after=0.04    | [proud] घर... नरेंद्र मोदी स्टेडियम! || Ghar... Narendra Modi Stadium!
+hook after=0.03    | [excited] अब देखो टीम! टॉप ऑर्डर: कैप्टन शुभमन गिल, साई सुदर्शन, जॉस बटलर! फिर ग्लेन फ़िलिप्स, वॉशिंगटन सुंदर। || Ab dekho team! Top order: captain Shubman Gill, Sai Sudharsan, Jos Buttler! Phir Glenn Phillips, Washington Sundar.
+hook after=0.03    | [excited] स्पिन: राशिद ख़ान, साई किशोर। पेस: रबाडा, सिराज... और इम्पैक्ट में, प्रसिद्ध कृष्णा! || Spin: Rashid Khan, Sai Kishore. Pace: Rabada, Siraj... aur impact mein Prasidh Krishna.
+cliff after=0.03   | [serious] लेकिन... वो कमज़ोरी? [dramatic] मिडिल ऑर्डर! || Lekin... wo kamzori? Middle order!
+hook after=0.05    | [worried] सूर्यांश शेडगे... और राहुल तेवतिया। टॉप तीन आउट, तो मैच कौन ख़त्म करेगा? || Suryansh Shedge... aur Rahul Tewatia. Top teen out, toh match kaun khatam karega?
+cliff after=0.03   | [thoughtful] तो... हमारी रेटिंग! टॉप ऑर्डर... दस! बॉलिंग... नौ! [sighs] मिडिल ऑर्डर... छह। || Toh, humari rating. Top order... 10. Bowling... 9. Middle order... 6.
+cliff after=0.03   | [suspenseful] और ओवरऑल... || Aur overall...
+punch after=0.04   | [excited] आठ... आउट ऑफ़ टेन! || 8 out of 10!
+hook after=0.03    | [curious] अब तुम बताओ... इस बार ट्रॉफ़ी जीटी की? || Ab tum batao... is baar trophy GT ki?
+hook after=0.1     | [friendly] कमेंट में अपनी प्लेइंग इलेवन लिखो! || Comment mein apni Playing 11 likho!
