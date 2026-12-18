@@ -1,6 +1,6 @@
 # Post: IPL 2027 Rating, Part 4: Gujarat Titans (@odds._.decoded)
 
-Video: out/ipl27-xi-gt.mp4 (58.2 s) · Cover: out/ipl27-xi-gt-cover.jpg
+Video: out/ipl27-xi-gt.mp4 (59.1 s) · Cover: out/ipl27-xi-gt-cover.jpg
 
 ## Caption
 GT playing 11 for IPL 2027 🔥 2 final haare… phir bhi auction mein sirf ₹3.8 crore? 😳 Overconfidence ya masterplan?

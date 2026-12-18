@@ -52,7 +52,10 @@ Hinglish, ~55 s spoken at the voice's pace (roughly 150–165 words), same beat 
    player is named out loud; a photo that appears must have its name spoken.
 4. **Weakness:** hold back 1–2 players in the grid as "?" and reveal them here.
 5. **Rating:** 3 category scores (e.g. Batting / Spin / Pace), then "aur overall..." pause, "X out of 10!"
-6. **Question + CTA:** one debate question, then exactly **"Comment mein apni Playing 11 likho!"**
+6. **Question + CTA:** one debate question, then the full comment line **"Comment mein apni Playing 11 zaroor likho!"**,
+   then the follow ask for the rest of the series: **"Aur baaki N teams ki rating ke liye... follow karo Odds Decoded!"**
+   (N = teams still to come). Both are spoken in full and both show on screen (white comment pill, gold follow pill
+   with the bell). The user flagged a reel that ended without the follow ask and felt the comment line was cut short.
 
 Show the script and the sources to the user and wait for a yes. Never record before approval.
 
@@ -66,7 +69,8 @@ Show the script and the sources to the user and wait for a yes. Never record bef
 - Emotion on every line with tags ([shocked], [curious], [whispers], [proud], [sad], [excited],
   [suspenseful]), high and low tones, pauses with "...". **No shouting**: the user rejected a take
   that shouted; energy comes from contrast and pauses, not volume.
-- If the take is over 60 s, trim lines from the audio (don't re-record and lose the emotion);
+- If the take is over 60 s, trim lines from the audio or speed it up a little (atempo up to 1.06; then divide every
+  hard-coded time by the same factor, e.g. a `TEMPO` constant inside `sec()`), rather than re-record and lose the emotion;
   see `references/build.md`. Then listen back with speech-to-text: every name spoken and correct.
 
 ## Step 4: Photos (official team site only)

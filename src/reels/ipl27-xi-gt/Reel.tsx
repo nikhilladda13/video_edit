@@ -14,7 +14,9 @@ import words from "../../../public/reels/ipl27-xi-gt/captions.words.json";
 export const t = timing(words);
 export const AUDIO = "reels/ipl27-xi-gt/vo.wav";
 export const durationInFrames = t.duration(1.2);
-const sec = (s: number) => Math.round(s * 30);
+/** Times are written on the original take; the final audio is that take sped up 1.06x. */
+const TEMPO = 1.06;
+const sec = (s: number) => Math.round((s / TEMPO) * 30);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.out(Easing.cubic);
 
@@ -228,7 +230,7 @@ const Hook: React.FC = () => {
         border: `4px solid ${GOLD}`, opacity: kc, transform: `translateY(${(1 - kc) * 40}px) scale(${1 - 0.2 * up})`, transformOrigin: "50% 0%" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 28, color: GOLD2, letterSpacing: 1 }}>AUCTION 2027 · GT NE KHARCHE</div>
-          <Emoji name="money-wings" size={60} at={auction} still />
+          <Emoji name="money-wings" size={60} still />
         </div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginTop: 4, opacity: kn, transform: `translateY(${(1 - kn) * 24}px)` }}>
           <span style={{ ...HEAD, fontSize: 132, color: GOLD, lineHeight: 1, textShadow: `0 0 34px ${GOLD}88` }}>₹3.8 CR</span>
@@ -403,7 +405,9 @@ const Cta: React.FC = () => {
   const f = useCurrentFrame();
   const q1 = useK(S.cta[0] - 7, 8);
   const ask = sec(54.65);
-  const pill = sec(55.49);
+  const pill = sec(55.54);
+  const baaki = sec(57.72);
+  const follow = sec(59.51);
   const opt = (at: number, tag: string, emoji: string, label: string) => (
     <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 30px", borderRadius: 22, background: f >= at ? "rgba(226,194,117,0.16)" : "rgba(255,255,255,0.05)",
       border: `4px solid ${f >= at ? GOLD : DIM}`, transform: `scale(${pop(f, at)})` }}>
@@ -429,12 +433,22 @@ const Cta: React.FC = () => {
           COMMENT MEIN APNI PLAYING 11 LIKHO <Emoji name="write" size={46} />
         </div>
       </div>
+      <div style={{ position: "absolute", top: 1130, left: 60, right: 120, display: "flex", justifyContent: "center", transform: `scale(${pop(f, follow)})`, opacity: useK(baaki, 6) }}>
+        <div data-el="pill" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 26px", borderRadius: 24, background: `linear-gradient(180deg, ${GOLD2}, ${GOLD})`,
+          boxShadow: f >= follow ? `0 0 ${36 + 18 * Math.sin(f / 4)}px ${GOLD}` : "none" }}>
+          <Emoji name="bell" size={56} />
+          <div style={{ textAlign: "left" }}>
+            <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 26, color: DARK, letterSpacing: 1 }}>BAAKI 6 TEAMS KI RATING</div>
+            <div style={{ ...HEAD, fontSize: 52, color: DARK, lineHeight: 1 }}>FOLLOW @ODDS._.DECODED</div>
+          </div>
+        </div>
+      </div>
     </>
   );
 };
 
 /** Caption bar: the current 3 spoken words, keywords in gold. */
-const KEY = /^(pichhle|season|final|haar|auction|3\.8|crore|kharch|dasso|sabse|kam|overconfidence|masterplan|end|rukna|kamzori|nahi|2022|champion|2026|14|9|jeet|rcb|ghar|narendra|modi|stadium|team|top|order|captain|shubman|gill|sai|sudharsan|jos|buttler|glenn|phillips|washington|sundar|spin|rashid|khan|kishore|pace|rabada|siraj|impact|prasidh|krishna|lekin|middle|suryansh|shedge|rahul|tewatia|teen|out|kaun|khatam|rating|10|bowling|6|overall|8|batao|trophy|gt|comment|playing|11|likho|dekho)/i;
+const KEY = /^(pichhle|season|final|haar|auction|3\.8|crore|kharch|dasso|sabse|kam|overconfidence|masterplan|end|rukna|kamzori|nahi|2022|champion|2026|14|9|jeet|rcb|ghar|narendra|modi|stadium|team|top|order|captain|shubman|gill|sai|sudharsan|jos|buttler|glenn|phillips|washington|sundar|spin|rashid|khan|kishore|pace|rabada|siraj|impact|prasidh|krishna|lekin|middle|suryansh|shedge|rahul|tewatia|teen|out|kaun|khatam|rating|10|bowling|6|overall|8|batao|trophy|gt|comment|playing|11|likho|dekho|zaroor|baaki|follow|odds|decoded)/i;
 const Caption: React.FC = () => {
   const f = useCurrentFrame();
   const s = f / 30;
@@ -515,7 +529,8 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
       <Cta />
       <Sfx at={S.cta[0]} name="pop" />
       <Sfx at={sec(54.65)} name="pop" />
-      <Sfx at={sec(55.49)} name="ding" />
+      <Sfx at={sec(55.54)} name="ding" />
+      <Sfx at={sec(59.51)} name="ding" />
     </SceneBlock>
     <Caption />
   </ReelFrame>

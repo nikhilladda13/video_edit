@@ -3,7 +3,7 @@
 ✈️ = overseas. (C) captain, (wk) keeper. Slot 12 = impact player.
 The note under each team is the owner's auction angle: check the numbers against a source before they go in a script.
 
-Done so far: Part 1 RCB, Part 2 MI, Part 3 CSK. Remaining: DC, KKR, LSG, RR, SRH, GT, PBKS.
+Done so far: Part 1 RCB, Part 2 MI, Part 3 CSK, Part 4 GT. Remaining: DC, KKR, LSG, RR, SRH, PBKS.
 
 ## DC (Delhi Capitals)
 1. KL Rahul (C) 2. Paul Walter ✈️ 3. Sameer Rizvi 4. Rishabh Pant (wk) 5. Tristan Stubbs ✈️ 6. David Miller ✈️ 7. Ashutosh Sharma 8. Axar Patel 9. Vipraj Nigam 10. Auqib Nabi 11. Sonny Baker ✈️ 12. Mukesh Kumar
