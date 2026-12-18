@@ -1,31 +1,39 @@
-# MI x POLLY: Kieron Pollard tribute (@odds._.decoded), DRAFT awaiting approval
-News hook: 18 Dec 2026, Pollard ended his playing career with MI-owned teams (Cricbuzz). Post today/tomorrow while fresh.
-Tone: pride + nostalgia (RCB-style, which got 7.6% likes), not criticism. Hook in the first second, intro under 5 s, follow line ~40 s, ending under 4 s.
-Voice: sn7mAnvZeuPFc6BMDLeX (eleven_v3), recorded to fit 60 s in one take (no cuts). Look: MI blue and gold, official MI photos, Odds Decoded logo.
+# MI x POLLY v2: nostalgia tribute (@odds._.decoded), DRAFT awaiting approval
+News hook: 18 Dec 2026, Pollard ended his playing career with MI-owned teams (Cricbuzz 141337).
+Device: "Yaad hai?" montage of fan moments, each 4-5 s with its own visual. Pride + nostalgia tone. Under 60 s, one take.
+Voice: sn7mAnvZeuPFc6BMDLeX (eleven_v3), soft/emotional at the start and end, hype in the montage.
 
-## Spoken script (~55 s)
-HOOK: Solah saal. Ek hi jersey. Aur aaj... Polly ne blue and gold utaar di.
-2010: 2010 ka auction. CSK, KKR, RCB aur MI... chaaron ne max boli lagayi. Phir silent tie-breaker... aur MI jeeta.
-2013: 2013 ka final, Chennai ke khilaf. MI 52 pe 4. Tab Polly aaya: 32 balls, 60 not out. MI ka pehla IPL title.
-NUMBERS: MI ke liye 189 match. 3,412 run. 223 chhakke. Aur paanch IPL trophy.
-LOYALTY: 2022 mein IPL chhod diya... kyunki MI ke khilaf khelna manzoor nahi tha.
-TWIST: Is saal Joburg Super Kings ne kharida bhi... par Polly ne mana kar diya. Kyunki MI ne bulaya: head coach, IPL 2027.
-FOLLOW: IPL ki aisi kahaniyan roz... follow karo Odds Decoded.
-END: Player Polly ko alvida... Coach Polly, welcome back. Comment mein likho: Polly ka best moment kaunsa?
+## Spoken script (~58 s)
+HOOK: Solah saal... ek hi jersey. Aur aaj... Polly ne alvida keh diya.
+ORIGIN: Trinidad ka ek ladka... jise maa ne akele paala. Ghar mein paise gin ke aate the.
+2010: Phir 2010 ka auction. Chaar teamein, sabki max boli. Silent tie-breaker... aur MI jeeta.
+YAAD HAI 1: Yaad hai? 2013, Wankhede: saat balls mein chhe chhakke.
+YAAD HAI 2: 2013 ka final: MI 52 pe 4... Polly 60 not out. Pehli trophy.
+YAAD HAI 3: 2015: aakhri over, 12 run bachane the... pehli hi ball pe Yusuf Pathan out.
+YAAD HAI 4: 2021: CSK ne 218 banaye... Polly: 34 balls, 87 not out. Match MI ka.
+NUMBERS: MI ke liye 189 match. 223 chhakke. Paanch trophy.
+LOYALTY: 2022 mein IPL chhoda... kyunki MI ke khilaf khelna manzoor nahi tha.
+TWIST: Aur is saal? Super Kings ne kharida... par Polly ne mana kar diya. MI ne bulaya: head coach.
+QUOTE: Polly ke shabd: "Blue and gold... hamesha ghar rahega."
+CTA: Follow karo, aur comment mein likho: Polly ka best moment kaunsa?
 
-## On screen
-Hook: Pollard photo, "16 SAAL · 1 JERSEY", blue-gold jersey fading.
-2010: four team logos (CSK, KKR, RCB, MI) each with "MAX BID", three fade, MI glows "SILENT TIE-BREAKER WON".
-2013: final scorecard 52/4, then counter 60* (32), trophy pop "TITLE #1".
-Numbers: 189 · 3,412 · 223 sixes counters; 5 trophy chips 2013 2015 2017 2019 2020.
-Loyalty: "2022: IPL retire · MI ke khilaf nahi khelna".
-Twist: Joburg Super Kings card struck through, "MI HEAD COACH · IPL 2027" stamp.
-Follow: Odds Decoded logo + "FOLLOW" pill. End: "THANK YOU POLLY" + comment pill.
+## On screen (each visual tied to its line)
+Hook: Pollard photo, "16 SAAL · 1 JERSEY". Origin: sepia tint, "TRINIDAD · SINGLE MOTHER".
+2010: CSK/KKR/RCB/MI logos all "MAX BID", three fade, MI glows "SILENT TIE-BREAKER".
+Yaad hai cards (polaroid style, year stamp): "6 SIXES IN 7 BALLS vs SRH"; "52/4 → 60* (32) · TITLE #1"; "12 TO DEFEND · PATHAN OUT BALL 1"; "219 CHASE · 87* (34)".
+Numbers: 189 · 223 · 5 trophy chips. Loyalty card. Twist: Super Kings card struck, "MI HEAD COACH 2027" stamp.
+Quote card in his words. End: "THANK YOU POLLY" + comment pill + follow.
 
 ## Facts and sources (opened)
-- Ended playing career with MI-owned teams after MI Emirates lost the ILT20 Eliminator; "sixteen years"; first played for MI in 2010; 5 IPL titles 2013/15/17/19/20; 2 Champions League; bought by Super Kings' Johannesburg franchise after Cape Town release, backed out after being appointed MI head coach for IPL 2027: Cricbuzz 141337 (18 Dec 2026).
-- 2010 auction: CSK, KKR, MI, RCB all bid the maximum ($750,000); MI won a silent tie-breaker: Wikipedia "Kieron Pollard" (cites Times of India).
-- 2013 final vs Chennai: MI 52/4, Pollard 60* off 32, MI's first title: Wikipedia "Kieron Pollard" (2013 section).
-- IPL career (all for MI): 189 matches, 3,412 runs, SR 147.33, 223 sixes, 69 wickets: Cricbuzz profile 657.
-- Retired from IPL in Nov 2022; did not want to play against MI: Wikipedia "Kieron Pollard" (2023 section, cited).
-- MI head coach for IPL 2027 (announced Oct 2026): Wikipedia (cites Times of India) and Cricbuzz 141337.
+- Ended playing career with MI-owned teams; "sixteen years"; first wore blue and gold in 2010; 5 IPL titles; bought by Super Kings' Johannesburg franchise, backed out after MI head coach appointment for IPL 2027; quote "The blue and gold will always be home": Cricbuzz 141337 (18 Dec 2026).
+- Raised in a poor home by his single mother; quote "We only have X of money": Wikipedia "Kieron Pollard" (Early life).
+- 2010 auction: CSK, KKR, MI, RCB all bid max; MI won silent tie-breaker: Wikipedia "Kieron Pollard"; Wikipedia "Mumbai Indians".
+- 2013 vs SRH at Wankhede: 66* off 27, 6 sixes in 7 balls, with Rohit: Wikipedia "Kieron Pollard" (2013).
+- 2013 final vs Chennai: MI 52/4, Pollard 60* off 32, first title: Wikipedia "Kieron Pollard" (2013).
+- 2015 vs KKR: 12 needed off the final over, Pollard dismissed Yusuf Pathan first ball, MI won: Wikipedia "Kieron Pollard" (2015).
+- 1 May 2021, Delhi: CSK 218/4, MI 219/6, Pollard 87* (34), MI won by 4 wkts, Pollard MoM: Wikipedia "2021 Indian Premier League" (Match 27).
+- IPL career for MI: 189 matches, 223 sixes: Cricbuzz profile 657.
+- Retired from IPL Nov 2022, did not want to play against MI: Wikipedia "Kieron Pollard".
+## More moments found (not used, to stay under 60 s)
+2009 CLT20 54 off 18 vs NSW (got him noticed); 2010 semi vs RCB 33* (13) + 3 wkts; 2019 vs KXIP 83 off 31 with 10 sixes;
+2019 final 41* (25); first MI player to 150 matches (2020); 6 sixes in an over (2021, for WI); June 2026 passed Gayle as T20's all-time leading run scorer (MI New York).
