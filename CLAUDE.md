@@ -68,3 +68,4 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 - Paisa Plot format (user's choice, after @learnnfinance): explain trending money/market news. Shock number in the first second, then "kyun?" and 3 numbered reasons with one picture each, a bonus question, then "comment: khareedo ya ruko?" and follow at 7 PM. Our own words and visuals, never a copy of another creator's reel.
 - `docs/paisa-plot-niche.md` was my wrong guess; the format above replaces it.
 - `docs/paisa-plot-playbook.md` (competitor study, Dec 2026) is the current plan: NEWS lane + BUSINESS-MONEY lane, hook and ending rules.
+- `.claude/skills/ig-*` (from Jakeschincariol/instagram-agent-skill, MIT, offline): /ig-reel (hook scoring + beat timing), /ig-caption (first-125-character check), /ig-viral (outlier ranking), /ig-audit, /ig-plan, /ig-profile, /ig-human. Use them as extra checks. Their hook scorer is tuned for English, so treat scores on Hinglish lines as rough.
