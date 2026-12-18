@@ -67,3 +67,4 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 - Paisa Plot keeps its own template (`src/paisaplot/Plot.tsx`, as in `src/reels/pp-goldsilver`). The user chose this over the neon look.
 - Paisa Plot format (user's choice, after @learnnfinance): explain trending money/market news. Shock number in the first second, then "kyun?" and 3 numbered reasons with one picture each, a bonus question, then "comment: khareedo ya ruko?" and follow at 7 PM. Our own words and visuals, never a copy of another creator's reel.
 - `docs/paisa-plot-niche.md` was my wrong guess; the format above replaces it.
+- `docs/paisa-plot-playbook.md` (competitor study, Dec 2026) is the current plan: NEWS lane + BUSINESS-MONEY lane, hook and ending rules.
