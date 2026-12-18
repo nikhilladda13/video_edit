@@ -1,0 +1,15 @@
+# Paisa Plot: ₹1 crore math (beats of the reference reel, our own numbers and words). Sources in script.md.
+hook after=0.05    | [excited] एक करोड़... सुन के ही लगता है, मेरे बस का नहीं? || ₹1 crore… sun ke hi lagta hai, mere bas ka nahi?
+punch after=0.1    | [mischievously] रुको। सिर्फ़ छह कस्टमर रोज़। || Ruko. Sirf 6 customer roz.
+normal after=0.06  | [sighs] सब बोलेंगे, करोड़ बहुत बड़ा नंबर है। || Sab bolenge, crore bahut bada number hai.
+normal after=0.06  | [confident] ठीक है, डर साइड में रखो... बस डिवीज़न करो। || Theek hai, darr side mein rakho… bas division karo.
+normal after=0.06  | [storytelling] मान लो तुम्हारा एक प्रोडक्ट है, एक हज़ार रुपये का। एक करोड़ के लिए कितने कस्टमर? || Maan lo tumhara ek product hai, ₹1,000 ka. ₹1 crore ke liye kitne customer?
+punch after=0.08   | [excited] सिर्फ़ दस हज़ार! || Sirf 10,000!
+normal after=0.06  | [curious] इंडिया में एक सौ चालीस करोड़ से ज़्यादा लोग हैं। दस हज़ार मतलब... हर एक दशमलव चार लाख लोगों में, सिर्फ़ एक। || India mein 140 crore se zyada log hain. 10,000 matlab… har 1.4 lakh logon mein, sirf ek.
+normal after=0.06  | [storytelling] एक साल में मुश्किल? तो पाँच साल में बाँटो। दो हज़ार साल के। एक सौ सड़सठ महीने के। || Ek saal mein mushkil? Toh 5 saal mein baanto. 2,000 saal ke. 167 mahine ke.
+punch after=0.08   | [excited] और रोज़... सिर्फ़ छह! || Aur roz… sirf 6!
+normal after=0.06  | [curious] रोज़ छह लोगों को, एक हज़ार की काम की चीज़ बेचना... सच में इम्पॉसिबल है? || Roz 6 logon ko, ₹1,000 ki kaam ki cheez bechna… sach mein impossible hai?
+normal after=0.06  | [serious] एक सच भी सुनो: ये एक करोड़ बिक्री है, पूरी कमाई नहीं। खर्चा निकलेगा। पर छह कस्टमर रोज़ से, एक असली बिज़नेस खड़ा हो जाता है। || Ek sach bhi suno: ye ₹1 crore bikri hai, poori kamai nahi. Kharcha niklega. Par 6 customer roz se, ek asli business khada ho jaata hai.
+normal after=0.06  | [serious] प्रॉब्लम पैसा नहीं है। हमें कभी सिखाया ही नहीं: ऐसी चीज़ बनाओ जो किसी की प्रॉब्लम सॉल्व करे, लोगों तक पहुँचो, और बेचना सीखो। || Problem paisa nahi hai. Humein kabhi sikhaya hi nahi: aisi cheez banao jo kisi ki problem solve kare, logon tak pahuncho, aur bechna seekho.
+punch after=0.08   | [curious] तुम्हारा एक हज़ार वाला प्रोडक्ट क्या होगा? कमेंट में लिखो। || Tumhara ₹1,000 wala product kya hoga? Comment mein likho.
+normal after=0.0   | [friendly] फ़ॉलो करो, पैसा प्लॉट... हर रोज़ शाम सात बजे, पैसे का असली मैथ। || Follow karo, Paisa Plot… har roz shaam 7 baje, paise ka asli math.
