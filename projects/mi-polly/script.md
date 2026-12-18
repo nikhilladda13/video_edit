@@ -37,3 +37,21 @@ Quote card in his words. End: "THANK YOU POLLY" + comment pill + follow.
 ## More moments found (not used, to stay under 60 s)
 2009 CLT20 54 off 18 vs NSW (got him noticed); 2010 semi vs RCB 33* (13) + 3 wkts; 2019 vs KXIP 83 off 31 with 10 sixes;
 2019 final 41* (25); first MI player to 150 matches (2020); 6 sixes in an over (2021, for WI); June 2026 passed Gayle as T20's all-time leading run scorer (MI New York).
+
+## FINAL (v3, recorded): full nostalgia cut, ~109 s
+User asked to "include everything", so the reel runs 109 s (over the usual 60 s). Spoken text: projects/mi-polly/direction.txt (one take, voice sn7mAnvZeuPFc6BMDLeX, atempo 1.1).
+Added moments and sources:
+- 2009 CLT20 54 off 18: Wikipedia "Kieron Pollard".
+- 2010 semi vs RCB 33 (13) + 3 wickets incl. Kohli: mumbaiindians.com "13 years of Kieron Pollard: 13 of his best performances for MI"; Wikipedia.
+- 2013 vs SRH, "62 to win in four overs, the Wankhede had lost its voice", 66 off 27: same MI article.
+- 2013 vs CSK boundary catch to dismiss Dhoni in the final over: same MI article.
+- 2019 first game as stand-in captain, chasing 198, 83 off 31 with 10 sixes: same MI article.
+- 2020 first MI cricketer to play 150 IPL matches: mumbaiindians.com/history.
+- 69 IPL wickets: Cricbuzz profile 657; MI article ("3,412 runs, 69 wickets").
+- 2022 batting coach; June 2026 century for MI New York passing Gayle as T20's leading run-scorer: Wikipedia "Kieron Pollard".
+- Joburg Super Kings buy, backed out after MI head-coach appointment for IPL 2027; quote: Cricbuzz 141337.
+
+## Photo credits
+- mumbaiindians.com: farewell graphic photo (news, Dec 2026), "13 years" article photos (boundary catch, 2021, 2020 celebration), history page (Pollard joins MI 2010, 2013/2015/2020 title photos, 150th match, MI New York 2026).
+- Cricbuzz: farewell article photo (coach kit), player headshot (c226283).
+- Wikimedia Commons: "Kieron Pollard.jpg" (public domain), "Kieron Pollard and Chris Gayle.jpg" (CC BY-SA 2.0).
