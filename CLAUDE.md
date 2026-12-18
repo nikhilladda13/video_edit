@@ -60,3 +60,8 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 - If Remotion's browser fails to start, set `BROWSER_EXECUTABLE` (macOS: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`). The render and check scripts already retry with it.
 - Sprite sheets are 5 columns x 4 rows = 20 poses (names in `src/avatars/sheets.ts`, `POSE_NAMES`).
 - The sprite avatars are intentionally basic: you write the pose list by hand. Do not build an automatic pose engine unless asked.
+
+## Scripts and style (user's standing instruction)
+
+- Every new reel script uses `docs/hook-guide.txt` (hook templates + Hook Broadening method) and the story loop in `docs/story-loop.md`.
+- New reels use the neon story-loop look described in `docs/story-loop.md`, in the page's own colours.
