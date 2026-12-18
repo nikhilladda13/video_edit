@@ -1,0 +1,14 @@
+# Paisa Plot: gold/silver crash explainer (format of the user's reference, our own words). Sources in script.md.
+hook after=0.05    | [shocked] चाँदी, अपने रिकॉर्ड से साठ परसेंट से ज़्यादा गिर चुकी है! || Chaandi, apne record se 60% se zyada gir chuki hai!
+hook after=0.08    | [serious] और सोना भी... तीस परसेंट से ज़्यादा नीचे। || Aur sona bhi… 30% se zyada neeche.
+punch after=0.1    | [curious] पर ऐसा हुआ क्यों? और अब खरीदें... या रुकें? || Par aisa hua kyun? Aur ab khareedein… ya rukein?
+normal after=0.08  | [mischievously] इसका सबसे बड़ा खेल... अमेरिका में चल रहा है। || Iska sabse bada khel… America mein chal raha hai.
+normal after=0.06  | [storytelling] पहला कारण: महंगाई। ईरान वॉर से तेल महंगा हुआ, और दुनिया में महंगाई का डर बढ़ा। || Pehla kaaran: mehngai. Iran war se tel mehnga hua, aur duniya mein mehngai ka darr badha.
+normal after=0.06  | [storytelling] दूसरा कारण: यू एस फ़ेडरल रिज़र्व। महंगाई रोकने के लिए फ़ेड ने इंटरेस्ट रेट बढ़ाया... और दिसंबर में फिर बढ़ाया। || Doosra kaaran: US Federal Reserve. Mehngai rokne ke liye Fed ne interest rate badhaya… aur December mein phir badhaya.
+normal after=0.06  | [curious] अब जब बैंक और बॉन्ड पे अच्छा इंटरेस्ट मिल रहा हो... तो बिना इंटरेस्ट वाले सोने चाँदी में पैसा क्यों लगाओगे? || Ab jab bank aur bond pe accha interest mil raha ho… toh bina interest wale sone-chaandi mein paisa kyun lagaoge?
+punch after=0.08   | [serious] डिमांड गिरी... दाम गिरे। || Demand giri… daam gire.
+normal after=0.06  | [storytelling] तीसरा कारण: मज़बूत डॉलर। डॉलर मज़बूत होता है, तो बाकी देशों के लिए सोना चाँदी खरीदना महंगा हो जाता है। || Teesra kaaran: mazboot dollar. Dollar mazboot hota hai, toh baaki deshon ke liye sona-chaandi khareedna mehnga ho jaata hai.
+normal after=0.06  | [curious] पर चाँदी, सोने से ज़्यादा क्यों गिरी? क्योंकि चाँदी सिर्फ़ इन्वेस्टमेंट नहीं... सोलर पैनल, इलेक्ट्रॉनिक्स और ई वी में भी लगती है। || Par chaandi, sone se zyada kyun giri? Kyunki chaandi sirf investment nahi… solar panel, electronics aur EV mein bhi lagti hai.
+normal after=0.08  | [serious] और इस साल, सोलर में चाँदी की डिमांड उन्नीस परसेंट तक गिरने की उम्मीद है। || Aur is saal, solar mein chaandi ki demand 19% tak girne ki ummeed hai.
+punch after=0.08   | [curious] तो सबसे बड़ा सवाल: ये खरीदने का मौका है... या अभी और गिरावट बाकी है? कमेंट में बताओ। || Toh sabse bada sawaal: ye khareedne ka mauka hai… ya abhi aur girawat baaki hai? Comment mein batao.
+normal after=0.0   | [friendly] ऐसे ही आसान मनी अपडेट्स के लिए, फ़ॉलो करो... हर रोज़ शाम सात बजे। || Aise hi aasaan money updates ke liye, follow karo… har roz shaam 7 baje.
