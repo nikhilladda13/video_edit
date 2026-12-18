@@ -65,3 +65,4 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 
 - Every new reel script uses `docs/hook-guide.txt` (hook templates + Hook Broadening method) and the story loop in `docs/story-loop.md`.
 - New reels use the neon story-loop look described in `docs/story-loop.md`, in the page's own colours.
+- Paisa Plot topics must fit `docs/paisa-plot-niche.md`.
