@@ -27,6 +27,7 @@ import * as r_pp_emi from "./pp-emi/Reel";
 import * as r_pp_lock from "./pp-lock/Reel";
 import * as r_ipl27_xi_mi from "./ipl27-xi-mi/Reel";
 import * as r_ipl27_xi_csk from "./ipl27-xi-csk/Reel";
+import * as r_ind_sl_odi3 from "./ind-sl-odi3/Reel";
 // <new-reel-imports>
 
 export type ReelEntry = {
@@ -72,6 +73,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-lock", Component: r_pp_lock.Reel, durationInFrames: r_pp_lock.durationInFrames },
   { id: "ipl27-xi-mi", Component: r_ipl27_xi_mi.Reel, durationInFrames: r_ipl27_xi_mi.durationInFrames },
   { id: "ipl27-xi-csk", Component: r_ipl27_xi_csk.Reel, durationInFrames: r_ipl27_xi_csk.durationInFrames },
+  { id: "ind-sl-odi3", Component: r_ind_sl_odi3.Reel, durationInFrames: r_ind_sl_odi3.durationInFrames },
   // <new-reel-entries>
 ];
 
