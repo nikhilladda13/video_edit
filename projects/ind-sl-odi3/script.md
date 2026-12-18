@@ -1,4 +1,4 @@
-# IND vs SL 3rd ODI: series decider preview v2 (@odds._.decoded), DRAFT awaiting approval
+# IND vs SL 3rd ODI: series decider preview v3 (final: projects/ind-sl-odi3/direction.txt, one take, every visual spoken) (@odds._.decoded), DRAFT awaiting approval
 Match: Sat 19 Dec 2026, 2:00 PM IST, Narendra Modi Stadium, Ahmedabad. Series 1-1. Post 18 Dec evening.
 Voice: sn7mAnvZeuPFc6BMDLeX (eleven_v3). Template: IND vs SL ODI look + Odds Decoded logo + player photos.
 Structure: open loop (history) -> stakes -> 3 hidden numbers -> toss stat -> loop closed (India's real weakness) -> call -> CTA.

@@ -28,15 +28,15 @@ const IND: Team = { logo: "emoji/flag-in.png", name: "INDIA", c1: "#1B4F9E", c2:
 const SL: Team = { logo: "emoji/flag-lk.png", name: "SRI LANKA", c1: "#0B2A6B", c2: "#FFBE29" };
 
 const S = {
-  hook: [0, w(35, 10.23)],
-  stakes: [w(35, 10.23), w(58, 17.57)],
-  n1: [w(58, 17.57), w(78, 24.76)],
-  n2: [w(78, 24.76), w(97, 32.41)],
-  n3: [w(97, 32.41), w(114, 38.2)],
-  reveal: [w(114, 38.2), w(135, 47.08)],
-  hope: [w(135, 47.08), w(145, 51.42)],
-  call: [w(145, 51.42), w(152, 54.45)],
-  cta: [w(152, 54.45), durationInFrames],
+  hook: [0, w(12, 5.26)],
+  stakes: [w(12, 5.26), w(31, 12.62)],
+  n1: [w(31, 12.62), w(48, 19.86)],
+  n2: [w(48, 19.86), w(62, 27.36)],
+  n3: [w(62, 27.36), w(77, 34.46)],
+  reveal: [w(77, 34.46), w(97, 43.99)],
+  hope: [w(97, 43.99), w(111, 51.18)],
+  call: [w(111, 51.18), w(118, 54.64)],
+  cta: [w(118, 54.64), durationInFrames],
 } as const;
 
 const useK = (at: number, len = 8) => {
@@ -226,28 +226,22 @@ const NumTag: React.FC<{ at: number; n: string; title: string; color?: string }>
 
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const zero = w(13, 3.59);
-  const stamp = w(30, 8.66);
+  const zero = w(7, 3.22);
   const kz = useK(zero, 8);
   return (
     <>
-      <Label at={-10}>IND vs SL · 3RD ODI · DECIDER</Label>
-      <T at={-10} size={112} color={GOLD} style={{ position: "absolute", left: 90, top: 280, letterSpacing: -3, transform: `scale(${interpolate(f, [0, 6, 10], [1.15, 0.98, 1], clamp)})`, transformOrigin: "0 50%" }}>PEHLI BAAR?</T>
-      <Head id="players/kmendis.png" team={SL} at={-8} size={420} left={330} top={450} />
-      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, width: 870, top: 920, boxSizing: "border-box", padding: "20px 28px", borderRadius: 26, display: "flex", alignItems: "center", gap: 26,
+      <Label at={-10}>IND vs SL · ODI SERIES</Label>
+      <T at={-10} size={96} color={GOLD} style={{ position: "absolute", left: 90, top: 290, letterSpacing: -2, transform: `scale(${interpolate(f, [0, 6, 10], [1.15, 0.98, 1], clamp)})`, transformOrigin: "0 50%" }}>SRI LANKA</T>
+      <T at={w(1, 1.29)} size={60} style={{ position: "absolute", left: 90, top: 395 }}>INDIA MEIN...</T>
+      <Head id="players/kmendis.png" team={SL} at={-8} size={400} left={340} top={500} />
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, width: 870, top: 960, boxSizing: "border-box", padding: "20px 28px", borderRadius: 26, display: "flex", alignItems: "center", gap: 26,
         background: "rgba(255,255,255,0.10)", border: `3px solid ${kz > 0.5 ? GOLD : "rgba(255,255,255,0.1)"}`, opacity: 0.25 + 0.75 * kz }}>
         <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 170, color: GOLD, lineHeight: 0.9, letterSpacing: -6, transform: `scale(${pop(f, zero)})` }}>0</div>
-        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: WHITE, lineHeight: 1.15 }}>
-          SRI LANKA KI BILATERAL<br />SERIES JEET INDIA MEIN
-          <div style={{ fontSize: 24, color: "rgba(255,255,255,0.7)", marginTop: 6 }}>KISI BHI FORMAT MEIN · AAJ TAK</div>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 36, color: WHITE, lineHeight: 1.15 }}>
+          BILATERAL SERIES<br />JEETI · AAJ TAK
+          <div style={{ fontSize: 24, color: "rgba(255,255,255,0.7)", marginTop: 6 }}>KISI BHI FORMAT MEIN</div>
         </div>
       </div>
-      {f >= stamp ? (
-        <div style={{ position: "absolute", left: 90, width: 870, top: 1210, display: "flex", justifyContent: "center" }}>
-          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 46, color: WHITE, background: RED, padding: "14px 34px", borderRadius: 18, boxShadow: "0 12px 30px rgba(0,0,0,0.4)",
-            transform: `rotate(-3deg) scale(${interpolate(f, [stamp, stamp + 5, stamp + 9], [1.8, 0.94, 1], clamp)})` }}>KAL 1 JEET = ITIHAAS</div>
-        </div>
-      ) : null}
     </>
   );
 };
@@ -255,35 +249,38 @@ const Hook: React.FC = () => {
 const Stakes: React.FC = () => {
   const a = S.stakes[0];
   const f = useCurrentFrame();
-  const kw = w(45, 13.88);
+  const pb = w(16, 7.83);
+  const kw = w(22, 9.29);
   const k = useK(kw, 10);
   return (
     <>
       <Label at={a - 4}>SERIES DECIDER</Label>
-      <div style={{ position: "absolute", left: 90, width: 870, top: 300, display: "flex", alignItems: "center", justifyContent: "center", gap: 40 }}>
-        <Img src={staticFile("emoji/flag-in.png")} style={{ width: 150, height: 150 }} />
-        <T at={w(36, 11.01)} size={210} style={{ letterSpacing: -6 }}>1–1</T>
-        <Img src={staticFile("emoji/flag-lk.png")} style={{ width: 150, height: 150 }} />
+      <div style={{ position: "absolute", left: 90, width: 870, top: 290, display: "flex", alignItems: "center", justifyContent: "center", gap: 40 }}>
+        <Img src={staticFile("emoji/flag-in.png")} style={{ width: 130, height: 130 }} />
+        <T at={w(13, 5.77)} size={180} style={{ letterSpacing: -6 }}>1–1</T>
+        <Img src={staticFile("emoji/flag-lk.png")} style={{ width: 130, height: 130 }} />
       </div>
-      <Pill at={w(38, 11.9)} top={560} text={<><Emoji name="stadium" size={40} /> AHMEDABAD · 19 DEC · 2 PM</>} />
-      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 140, width: 770, top: 760, height: 380, boxSizing: "border-box", borderRadius: 30, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14,
+      <Pill at={w(15, 7.03)} top={510} text={<><Emoji name="stadium" size={40} /> KAL FINAL · AHMEDABAD · 2 PM</>} />
+      <div data-el="title" data-kind="content" style={{ position: "absolute", left: 90, width: 870, top: 620, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 120, color: f >= pb ? GOLD : DIM, letterSpacing: -3, lineHeight: 1,
+        transform: `rotate(-2deg) scale(${pop(f, pb)})` }}>PEHLI BAAR?</div>
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 140, width: 770, top: 810, height: 340, boxSizing: "border-box", borderRadius: 30, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12,
         background: "rgba(4,13,32,0.75)", border: `4px dashed ${k > 0.5 ? RED : DIM}`, opacity: 0.2 + 0.8 * k, transform: `scale(${0.9 + 0.1 * k})` }}>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: RED, lineHeight: 1, transform: `rotate(${Math.sin(f / 5) * 4}deg)` }}>?</div>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 48, color: WHITE }}>INDIA KI 1 KAMZORI</div>
-        <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 28, color: "#FF8A9A", opacity: useK(w(52, 15.98), 8) }}>REVEAL · VIDEO KE END MEIN</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, color: RED, lineHeight: 1, transform: `rotate(${Math.sin(f / 5) * 4}deg)` }}>?</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 46, color: WHITE }}>INDIA KI 1 KAMZORI</div>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30, color: "#FF8A9A", opacity: useK(w(28, 11.43), 6) }}>END TAK RUKNA 👀</div>
       </div>
     </>
   );
 };
 
-/** Vizag collapse: wickets-in-hand line falling through four scoreboard stops. */
+/** Vizag collapse: wickets-in-hand line falling through the scoreboard stops. */
 const Collapse: React.FC = () => {
   const f = useCurrentFrame();
   const stops = [
-    { s: "276/2", left: 8, at: w(67, 20.43), note: "39TH OVER" },
-    { s: "302/3", left: 7, at: w(70, 21.89), note: "44TH OVER" },
-    { s: "323/6", left: 4, at: w(74, 22.81) - 8, note: "" },
-    { s: "340", left: 0, at: w(74, 22.81), note: "ALL OUT" },
+    { s: "276/2", left: 8, at: w(33, 13.75), note: "39TH OVER" },
+    { s: "302/3", left: 7, at: w(33, 13.75) + 14, note: "44TH OVER" },
+    { s: "323/6", left: 4, at: w(37, 15.54) - 8, note: "" },
+    { s: "340", left: 0, at: w(37, 15.54), note: "ALL OUT" },
   ];
   const X = (i: number) => 90 + i * 228;
   const Y = (left: number) => 70 + (8 - left) * 30;
@@ -314,56 +311,42 @@ const N1: React.FC = () => {
   const a = S.n1[0];
   return (
     <>
-      <NumTag at={a - 2} n="1" title="COLLAPSE" color={RED} />
+      <NumTag at={a - 2} n="1" title="VIZAG COLLAPSE" color={RED} />
       <div style={{ position: "absolute", left: 90, width: 870, top: 430, display: "flex", alignItems: "baseline", justifyContent: "center", gap: 24 }}>
-        <T at={w(60, 18.17)} size={150} color={RED} style={{ letterSpacing: -5 }}>4 WKTS</T>
-        <T at={w(62, 19.07)} size={90}>· 1 RUN</T>
+        <T at={w(42, 17.46)} size={150} color={RED} style={{ letterSpacing: -5 }}>4 WKTS</T>
+        <T at={w(45, 18.74)} size={90}>· 1 RUN</T>
       </div>
       <Collapse />
-      <Pill at={w(76, 24.03) - 4} top={1260} bg={RED} color={WHITE} text={<>276/2 SE 340 ALL OUT</>} />
+      <Pill at={w(41, 17.13)} top={1260} bg={RED} color={WHITE} text={<>AAKHRI 4 WICKET · SIRF 1 RUN</>} />
     </>
-  );
-};
-
-const Bar: React.FC<{ at: number; v: number; max: number; label: string; sub: string; top: number; color: string }> = ({ at, v, max, label, sub, top, color }) => {
-  const k = useK(at, 16);
-  return (
-    <div style={{ position: "absolute", left: 90, width: 870, top }}>
-      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 26, color: WHITE, marginBottom: 8, opacity: 0.3 + 0.7 * k }}>{label}</div>
-      <div style={{ height: 78, borderRadius: 16, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
-        <div style={{ width: `${(v / max) * 100 * k}%`, height: "100%", background: `linear-gradient(90deg, ${color}99, ${color})`, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 18, boxSizing: "border-box" }}>
-          <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 50, color: NAVY, opacity: k }}>{Math.round(v * k)}</span>
-        </div>
-      </div>
-      <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 22, color: "rgba(255,255,255,0.7)", marginTop: 6, opacity: k }}>{sub}</div>
-    </div>
   );
 };
 
 const N2: React.FC = () => {
   const a = S.n2[0];
   const f = useCurrentFrame();
-  const tons = w(95, 31.11);
+  const v = useCount(w(52, 21.76), w(52, 21.76) + 18, 243);
+  const on = f >= w(52, 21.76);
+  const ch = w(55, 23.61);
+  const kc = useK(ch, 10);
   return (
     <>
-      <NumTag at={a - 2} n="2" title="CHASE MACHINE" color={GOLD} />
-      <Bar at={a + 10} v={430} max={440} label="VS ENGLAND · RAWALPINDI · 2026" sub="SRI LANKA KA SABSE BADA CHASE" top={430} color={GOLD} />
-      <Bar at={w(84, 26.81)} v={341} max={440} label="VS INDIA · VIZAG · 1ST ODI" sub="47 BALLS PEHLE" top={640} color={GOLD} />
-      <Head id="players/rathnayake.png" team={SL} at={w(89, 27.96)} size={300} left={90} top={900} />
-      <div style={{ position: "absolute", left: 430, top: 930 }}>
-        <T at={w(89, 27.96)} size={30} color={GOLD} weight={800}>PAVAN RATHNAYAKE</T>
-        <T at={w(91, 28.91)} size={26} weight={700} color="rgba(255,255,255,0.8)" style={{ marginTop: 6 }}>340+ KE CHASE MEIN</T>
-        <div style={{ display: "flex", gap: 12, marginTop: 18 }}>
-          {[0, 1, 2, 3, 4].map((i) => {
-            const at = tons + i * 3;
-            const lit = i < 4 && f >= at;
-            return (
-              <div key={i} style={{ width: 82, height: 82, borderRadius: 18, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 30,
-                background: lit ? GOLD : "rgba(255,255,255,0.08)", color: lit ? NAVY : DIM, border: `3px solid ${lit ? GOLD : DIM}`, transform: `scale(${lit ? pop(f, at) : 1})` }}>{i < 4 ? "100" : "–"}</div>
-            );
-          })}
-        </div>
-        <T at={tons + 14} size={34} weight={900} style={{ marginTop: 14 }}>5 CHASE · 4 CENTURIES</T>
+      <NumTag at={a - 2} n="2" title="SL KI PARTNERSHIP" color={GOLD} />
+      <Head id="players/kmendis.png" team={SL} at={w(49, 20.31)} size={280} left={110} top={440} />
+      <Head id="players/rathnayake.png" team={SL} at={w(51, 21.02)} size={280} left={660} top={440} />
+      <div style={{ position: "absolute", left: 90, width: 870, top: 450, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 80, color: GOLD, paddingTop: 90 }}>+</div>
+      <div style={{ position: "absolute", left: 90, width: 870, top: 740, display: "flex", justifyContent: "space-between", fontFamily: FONT, fontWeight: 800, fontSize: 30, color: WHITE }}>
+        <span style={{ width: 400, textAlign: "center", opacity: useK(w(49, 20.31), 6) }}>KUSAL MENDIS · 123</span>
+        <span style={{ width: 400, textAlign: "center", opacity: useK(w(51, 21.02), 6) }}>RATHNAYAKE · 119</span>
+      </div>
+      <div style={{ position: "absolute", left: 90, width: 870, top: 800, textAlign: "center" }}>
+        <div data-el="title" data-kind="content" style={{ fontFamily: FONT, fontWeight: 900, fontSize: 190, color: on ? GOLD : DIM, letterSpacing: -6, lineHeight: 1 }}>{on ? Math.round(v) : "??"}</div>
+        <T at={w(54, 22.81)} size={40} style={{ marginTop: 6 }}>RUN KI PARTNERSHIP</T>
+      </div>
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, width: 870, top: 1100, boxSizing: "border-box", padding: "16px 24px", borderRadius: 22, display: "flex", alignItems: "center", justifyContent: "center", gap: 20,
+        background: "rgba(255,255,255,0.10)", border: `3px solid ${kc > 0.5 ? GOLD : "rgba(255,255,255,0.1)"}`, opacity: 0.25 + 0.75 * kc }}>
+        <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 56, color: WHITE }}>341 CHASE</span>
+        <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 40, color: GOLD, opacity: useK(w(58, 25.48), 6) }}>· 47 BALLS PEHLE ✓</span>
       </div>
     </>
   );
@@ -372,21 +355,24 @@ const N2: React.FC = () => {
 const N3: React.FC = () => {
   const a = S.n3[0];
   const f = useCurrentFrame();
-  const v = useCount(w(110, 37.13) - 10, w(110, 37.13) + 6, 301, 140);
-  const started = f >= w(105, 34.98);
+  const hit = w(76, 32.81);
+  const v = useCount(w(73, 31.89), hit + 4, 142);
+  const started = f >= w(73, 31.89);
   return (
     <>
       <NumTag at={a - 2} n="3" title="FIGHT-BACK" color={ACC} />
-      <Pill at={w(101, 33.77)} top={420} bg={GREEN} color={WHITE} text={<>BENGALURU: INDIA WON BY 96 ✓</>} />
-      <div style={{ position: "absolute", left: 90, width: 870, top: 560, display: "flex", alignItems: "baseline", justifyContent: "center", gap: 20 }}>
-        <T at={w(105, 34.98)} size={64} color="rgba(255,255,255,0.75)">140/6</T>
-        <T at={w(105, 34.98)} size={64} color={GOLD}>→</T>
-        <div data-el="title" data-kind="content" style={{ fontFamily: FONT, fontWeight: 900, fontSize: 170, color: started ? GOLD : DIM, letterSpacing: -6, lineHeight: 1 }}>{started ? Math.round(v) : "??"}</div>
+      <Pill at={w(63, 28.01)} top={420} text={<>BENGALURU · 2ND ODI</>} />
+      <div style={{ position: "absolute", left: 90, width: 870, top: 540, textAlign: "center" }}>
+        <T at={w(65, 28.52)} size={110} color={RED}>140/6</T>
       </div>
-      <Head id="players/wellalage.png" team={SL} at={w(110, 37.13) - 6} size={260} left={170} top={820} />
-      <Head id="players/hasaranga.png" team={SL} at={w(110, 37.13) - 2} size={260} left={620} top={820} />
-      <T at={w(110, 37.13)} size={44} style={{ position: "absolute", left: 90, width: 870, top: 1120, textAlign: "center" }}>WELLALAGE + HASARANGA</T>
-      <Pill at={w(110, 37.13) + 4} top={1200} bg={GOLD} text={<>142 RUNS · SIRF 80 BALLS</>} />
+      <Head id="players/wellalage.png" team={SL} at={w(70, 30.34)} size={250} left={170} top={740} />
+      <Head id="players/hasaranga.png" team={SL} at={w(72, 31.05)} size={250} left={660} top={740} />
+      <div style={{ position: "absolute", left: 90, width: 870, top: 790, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 70, color: GOLD, paddingTop: 50 }}>+</div>
+      <T at={w(70, 30.34)} size={36} style={{ position: "absolute", left: 90, width: 870, top: 1010, textAlign: "center" }}>WELLALAGE + HASARANGA</T>
+      <div style={{ position: "absolute", left: 90, width: 870, top: 1070, display: "flex", alignItems: "baseline", justifyContent: "center", gap: 20 }}>
+        <div data-el="title" data-kind="content" style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: started ? GOLD : DIM, letterSpacing: -5, lineHeight: 1, transform: `scale(${pop(f, hit)})` }}>{started ? Math.round(v) : "??"}</div>
+        <T at={w(73, 31.89)} size={48}>RUNS · 80 BALLS</T>
+      </div>
     </>
   );
 };
@@ -394,20 +380,20 @@ const N3: React.FC = () => {
 const Reveal: React.FC = () => {
   const a = S.reveal[0];
   const f = useCurrentFrame();
-  const sp = w(119, 39.85);
-  const rank = w(126, 44.27);
-  const avgAt = w(125, 42.61) - 8;
+  const sp = w(80, 35.92);
+  const rank = w(91, 41.49) - 6;
+  const avgAt = w(90, 39.73) - 6;
   const avg = useCount(avgAt, avgAt + 16, 41.98, 20);
   return (
     <>
-      <Label at={a - 4}>WOH KAMZORI</Label>
+      <Label at={a - 4}>WOH KAMZORI...</Label>
       <div style={{ position: "absolute", left: 90, width: 870, top: 290, textAlign: "center" }}>
-        <div data-el="title" data-kind="content" style={{ fontFamily: FONT, fontWeight: 900, fontSize: 120, color: f >= sp ? RED : DIM, letterSpacing: -3, lineHeight: 1, transform: `scale(${pop(f, sp)})` }}>
-          <Emoji name="cyclone" size={100} /> SPIN
+        <div data-el="title" data-kind="content" style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, color: f >= sp ? RED : DIM, letterSpacing: -3, lineHeight: 1, transform: `scale(${pop(f, sp)})` }}>
+          <Emoji name="cyclone" size={110} /> SPIN
         </div>
       </div>
-      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, width: 870, top: 470, boxSizing: "border-box", padding: "22px 28px", borderRadius: 26, background: "rgba(255,255,255,0.10)", border: `3px solid ${RED}`, opacity: useK(w(120, 40.66), 8) }}>
-        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 24, color: ACC, letterSpacing: 2 }}>INDIA SPINNERS · BOWLING AVERAGE · CT 2025 SE</div>
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, width: 870, top: 480, boxSizing: "border-box", padding: "22px 28px 26px", borderRadius: 26, background: "rgba(255,255,255,0.10)", border: `3px solid ${RED}`, opacity: useK(w(81, 36.69), 8) }}>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 24, color: ACC, letterSpacing: 2 }}>INDIA SPINNERS · AVERAGE · CHAMPIONS TROPHY 2025 SE</div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 22, marginTop: 6 }}>
           <div data-el="title" data-kind="content" style={{ fontFamily: FONT, fontWeight: 900, fontSize: 170, color: f >= avgAt ? RED : DIM, letterSpacing: -6, lineHeight: 1, transform: `scale(${pop(f, avgAt + 16)})`, transformOrigin: "0 50%" }}>
             {f >= avgAt ? avg.toFixed(2) : "??"}
@@ -415,7 +401,7 @@ const Reveal: React.FC = () => {
           <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 26, color: "rgba(255,255,255,0.75)", lineHeight: 1.2 }}>RUNS<br />PER WICKET</div>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 90, width: 870, top: 800 }}>
+      <div style={{ position: "absolute", left: 90, width: 870, top: 820 }}>
         <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 24, color: WHITE, letterSpacing: 1, marginBottom: 12, opacity: useK(rank, 8) }}>12 FULL MEMBERS · BEST → WORST</div>
         <div style={{ display: "flex", gap: 8 }}>
           {Array.from({ length: 12 }).map((_, i) => {
@@ -430,39 +416,39 @@ const Reveal: React.FC = () => {
             );
           })}
         </div>
-        <T at={w(129, 45.01)} size={46} color={RED} style={{ marginTop: 20, textAlign: "center" }}>11TH OF 12 · SIRF ZIMBABWE PEECHHE</T>
+        <T at={w(95, 42.85)} size={46} color={RED} style={{ marginTop: 20, textAlign: "center" }}>ZIMBABWE KO CHHOD KE<br />SABSE BURA</T>
       </div>
-      <Pill at={w(133, 46.16)} top={1180} bg={WHITE} text={<>VIZAG: 16 OVERS · 0 WICKET</>} />
     </>
   );
 };
 
 const Hope: React.FC = () => {
   const a = S.hope[0];
+  const bm = w(105, 47.81);
   return (
     <>
       <Label at={a - 4}>INDIA KI UMMEED</Label>
-      <Head id="players/rohit.png" team={IND} at={a - 2} size={440} left={90} top={320} badge={false} />
-      <div style={{ position: "absolute", left: 570, top: 360 }}>
-        <T at={a} size={34} color={ACC} weight={800}>ROHIT SHARMA</T>
-        <Big at={w(142, 49.33)} to={116} top={60} left={0} size={150} />
-        <Big at={w(144, 50.27)} to={179} top={220} left={0} size={150} color={ACC} />
+      <Head id="players/rohit.png" team={IND} at={w(100, 44.93)} size={400} left={90} top={320} badge={false} />
+      <div style={{ position: "absolute", left: 540, top: 340 }}>
+        <T at={w(100, 44.93)} size={34} color={ACC} weight={800}>ROHIT SHARMA</T>
+        <Big at={w(101, 45.24)} to={116} top={60} left={0} size={150} />
+        <Big at={w(103, 46.29)} to={179} top={220} left={0} size={150} color={ACC} />
       </div>
-      <div style={{ position: "absolute", left: 90, width: 870, top: 830, display: "flex", alignItems: "center", gap: 24 }}>
-        <Head id="players/JB.png" team={IND} at={a + 18} size={180} left={0} top={0} badge={false} />
-        <div style={{ marginLeft: 200 }}>
-          <T at={a + 18} size={30} color={ACC} weight={800}>BUMRAH · BENGALURU</T>
-          <T at={a + 18} size={72}>8.4-37-2</T>
+      <div style={{ position: "absolute", left: 90, width: 870, top: 800, display: "flex", alignItems: "center", gap: 24 }}>
+        <Head id="players/JB.png" team={IND} at={bm} size={240} left={0} top={0} badge={false} />
+        <div style={{ marginLeft: 260 }}>
+          <T at={bm} size={34} color={ACC} weight={800}>JASPRIT BUMRAH</T>
+          <T at={w(106, 48.45)} size={84}>8.4 OVERS</T>
+          <T at={w(109, 50.2)} size={56} color={GREEN}>SIRF 37 RUN</T>
         </div>
       </div>
-      <Record at={w(143, 50.07)} top={1110} text="2 MATCH · 2 CENTURY" emoji="fire" />
     </>
   );
 };
 
 const Call: React.FC = () => {
   const a = S.call[0];
-  const k = useK(w(148, 52.41) - 4, 18);
+  const k = useK(w(114, 52.39) - 4, 18);
   const pct = 65 * k;
   return (
     <>
@@ -477,10 +463,10 @@ const Call: React.FC = () => {
           <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 80, color: WHITE }}>{Math.round(pct)}%</span>
         </div>
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 30 }}>
-          <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: NAVY, opacity: useK(w(151, 53.55) - 4, 8) }}>35%</span>
+          <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: NAVY, opacity: useK(w(117, 53.66) - 4, 8) }}>35%</span>
         </div>
       </div>
-      <T at={w(148, 52.41)} size={26} weight={700} color="rgba(255,255,255,0.7)" style={{ position: "absolute", left: 90, width: 870, top: 850, textAlign: "center" }}>OUR OPINION · NOT A GUARANTEE</T>
+      <T at={w(114, 52.39)} size={26} weight={700} color="rgba(255,255,255,0.7)" style={{ position: "absolute", left: 90, width: 870, top: 850, textAlign: "center" }}>OUR OPINION · NOT A GUARANTEE</T>
     </>
   );
 };
@@ -503,10 +489,10 @@ const Cta: React.FC = () => {
       <Label at={a - 4}>AB AAP BATAO</Label>
       <T at={a} size={96} style={{ position: "absolute", left: 90, top: 300, lineHeight: 1.05 }}>SERIES KAUN<br />JEETEGA?</T>
       <div style={{ position: "absolute", left: 90, width: 870, top: 560, display: "flex", justifyContent: "space-between" }}>
-        {btn(w(159, 56.04), "emoji/flag-in.png", "INDIA", -3)}
-        {btn(w(161, 56.56), "emoji/flag-lk.png", "SRI LANKA", 3)}
+        {btn(w(123, 56.34), "emoji/flag-in.png", "INDIA", -3)}
+        {btn(w(125, 57.02), "emoji/flag-lk.png", "SRI LANKA", 3)}
       </div>
-      <Pill at={w(156, 55.39)} top={880} text={<>COMMENT KARO <Emoji name="point-down" size={44} /></>} />
+      <Pill at={w(121, 55.68)} top={880} text={<>COMMENT KARO <Emoji name="point-down" size={44} /></>} />
     </>
   );
 };
@@ -550,54 +536,56 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     </div>
     <Footer />
     <MusicBed src="music/tension.wav" volume={0.16} total={durationInFrames} />
-    <LoopChip from={w(52, 15.98)} to={S.reveal[0]} />
+    <LoopChip from={w(28, 11.43)} to={S.reveal[0]} />
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
       <Hook />
       <Sfx at={0} name="impact" />
-      <Sfx at={w(13, 3.59)} name="boom" />
-      <Sfx at={w(30, 8.66)} name="impact" />
+      <Sfx at={w(7, 3.22)} name="boom" />
     </SceneBlock>
     <SceneBlock name="stakes" from={S.stakes[0]} to={S.stakes[1]}>
       <Stakes />
       <Sfx at={S.stakes[0]} name="whoosh" />
-      <Sfx at={w(45, 13.88)} name="glitch" />
+      <Sfx at={w(16, 7.83)} name="impact" />
+      <Sfx at={w(22, 9.29)} name="glitch" />
     </SceneBlock>
     <SceneBlock name="n1" from={S.n1[0]} to={S.n1[1]}>
       <N1 />
       <Sfx at={S.n1[0]} name="whoosh" />
-      <Sfx at={w(60, 18.17)} name="impact" />
-      <Sfx at={w(74, 22.81)} name="boom" />
+      <Sfx at={w(37, 15.54)} name="boom" />
+      <Sfx at={w(42, 17.46)} name="impact" />
     </SceneBlock>
     <SceneBlock name="n2" from={S.n2[0]} to={S.n2[1]}>
       <N2 />
       <Sfx at={S.n2[0]} name="whoosh" />
-      <Sfx at={w(95, 31.11)} name="ding" />
+      <Sfx at={w(52, 21.76)} name="impact" />
+      <Sfx at={w(58, 25.48)} name="ding" />
     </SceneBlock>
     <SceneBlock name="n3" from={S.n3[0]} to={S.n3[1]}>
       <N3 />
       <Sfx at={S.n3[0]} name="whoosh" />
-      <Sfx at={w(110, 37.13)} name="impact" />
+      <Sfx at={w(76, 32.81)} name="impact" />
     </SceneBlock>
     <SceneBlock name="reveal" from={S.reveal[0]} to={S.reveal[1]}>
       <Reveal />
       <Sfx at={S.reveal[0]} name="rise" />
-      <Sfx at={w(119, 39.85)} name="boom" />
-      <Sfx at={w(126, 44.27)} name="click" />
+      <Sfx at={w(80, 35.92)} name="boom" />
+      <Sfx at={w(91, 41.49)} name="click" />
     </SceneBlock>
     <SceneBlock name="hope" from={S.hope[0]} to={S.hope[1]}>
       <Hope />
       <Sfx at={S.hope[0]} name="whoosh" />
-      <Sfx at={w(144, 50.27)} name="impact" />
+      <Sfx at={w(103, 46.29)} name="impact" />
+      <Sfx at={w(105, 47.81)} name="click" />
     </SceneBlock>
     <SceneBlock name="call" from={S.call[0]} to={S.call[1]}>
       <Call />
       <Sfx at={S.call[0]} name="rise" />
-      <Sfx at={w(148, 52.41)} name="ding" />
+      <Sfx at={w(114, 52.39)} name="ding" />
     </SceneBlock>
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
       <Cta />
       <Sfx at={S.cta[0]} name="whoosh" />
-      <Sfx at={w(159, 56.04)} name="pop" />
+      <Sfx at={w(123, 56.34)} name="pop" />
     </SceneBlock>
     <Caption />
   </ReelFrame>

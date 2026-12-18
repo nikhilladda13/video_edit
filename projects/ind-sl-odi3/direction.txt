@@ -1,20 +1,17 @@
-# IND vs SL 3rd ODI decider preview v2. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). English words in Devanagari; emotion tags, no shouting.
-# Facts: projects/ind-sl-odi3/script.md. 65-35 is our opinion (labelled on screen).
-hook after=0.04    | [mysterious] कल श्रीलंका वो कर सकता है... [dramatic] जो आज तक कभी नहीं हुआ। || Kal Sri Lanka woh kar sakta hai... jo aaj tak kabhi nahi hua.
-hook after=0.04    | [serious] इंडिया में एक भी बायलेटरल सीरीज़... किसी भी फ़ॉर्मेट में... श्रीलंका ने आज तक नहीं जीती। [dramatic] कल एक जीत... और इतिहास। || India mein ek bhi bilateral series... kisi bhi format mein... Sri Lanka ne aaj tak nahi jeeti. Kal ek jeet... aur itihaas.
-hook after=0.04    | [intense] सीरीज़ एक-एक। कल अहमदाबाद में डिसाइडर। [sad] वही मैदान... जहाँ दो हज़ार तेईस का वर्ल्ड कप फ़ाइनल हारे थे। || Series 1-1. Kal Ahmedabad mein decider. Wahi maidan... jahan 2023 ka World Cup final haare the.
-hook after=0.05    | [whispers] और इंडिया की एक कमज़ोरी उन्हें ये मौका दे रही है। [mysterious] वीडियो के एंड में बताता हूँ। || Aur India ki ek kamzori unhe ye mauka de rahi hai. Video ke end mein batata hoon.
-punch after=0.04   | [serious] पहला नंबर: चार विकेट... एक रन। || Pehla number: 4 wicket... 1 run.
-cliff after=0.04   | [shocked] वाइज़ैग में इंडिया दो सौ छिहत्तर पे सिर्फ़ दो डाउन था... [disappointed] और तीन सौ चालीस पे ऑल आउट। आख़िरी चार विकेट, सिर्फ़ एक रन में। || Vizag mein India 276 pe sirf 2 down tha... aur 340 pe all out. Aakhri chaar wicket, sirf ek run mein.
-punch after=0.04   | [impressed] दूसरा: श्रीलंका चेज़ करने वाली मशीन बन चुकी है। || Doosra: Sri Lanka chase karne wali machine ban chuki hai.
-hook after=0.04    | [excited] दो महीने पहले इंग्लैंड के ख़िलाफ़ चार सौ तीस चेज़! वाइज़ैग में तीन सौ इकतालीस, सैंतालीस बॉल्स पहले! || Do mahine pehle England ke khilaf 430 chase! Vizag mein 341, 47 balls pehle!
-hook after=0.04    | [impressed] और पवन रत्नायके: तीन सौ चालीस प्लस के पाँच चेज़... चार सेंचुरीज़! || Aur Pavan Rathnayake: 340-plus ke paanch chase... chaar centuries!
-punch after=0.04   | [serious] तीसरा: बेंगलुरु में इंडिया जीता... [worried] पर श्रीलंका एक सौ चालीस पे छह डाउन से तीन सौ एक तक पहुँच गया। || Teesra: Bengaluru mein India jeeta... par Sri Lanka 140 pe 6 down se 301 tak pahunch gaya.
-hook after=0.04    | [impressed] वेल्लालगे और हसरंगा: अस्सी बॉल्स में एक सौ बयालीस! || Wellalage aur Hasaranga: 80 balls mein 142!
-hook after=0.04    | [curious] और टॉस? दो हज़ार तेईस से इंडिया में डे-नाइट वनडे: सत्तर में से अड़तीस बार चेज़िंग टीम जीती। || Aur toss? 2023 se India mein day-night ODI: 70 mein se 38 baar chasing team jeeti.
-cliff after=0.04   | [suspenseful] अब वो कमज़ोरी... [dramatic] इंडिया के स्पिनर्स! || Ab woh kamzori... India ke spinners!
-hook after=0.04    | [serious] दो हज़ार पच्चीस चैंपियंस ट्रॉफ़ी से एवरेज इकतालीस पॉइंट नौ आठ। फ़ुल मेंबर्स में ज़िम्बाब्वे को छोड़ के सबसे बुरा। || 2025 Champions Trophy se average 41.98. Full Members mein Zimbabwe ko chhod ke sabse bura.
-cliff after=0.05   | [disappointed] वाइज़ैग में सोलह ओवर्स... एक भी विकेट नहीं। || Vizag mein 16 overs... ek bhi wicket nahi.
-hook after=0.04    | [hopeful] इंडिया की उम्मीद? रोहित शर्मा: दो मैच, एक सौ सोलह और एक सौ उन्यासी! [confident] और बुमराह: बेंगलुरु में आठ पॉइंट चार ओवर्स, सिर्फ़ सैंतीस रन। || India ki ummeed? Rohit Sharma: do match, 116 aur 179! Aur Bumrah: Bengaluru mein 8.4 overs, sirf 37 run.
-hook after=0.04    | [confident] हमारी कॉल: इंडिया पैंसठ, श्रीलंका पैंतीस। [excited] अगर रोहित तीस ओवर्स टिके... सीरीज़ इंडिया की! || Humari call: India 65, Sri Lanka 35. Agar Rohit 30 overs tike... series India ki!
-hook after=0.1     | [curious] आपका क्या कहना है? [friendly] कमेंट में लिखो: इंडिया या श्रीलंका। कल का वर्डिक्ट भी यहीं! || Aapka kya kehna hai? Comment mein likho: INDIA ya SRI LANKA. Kal ka verdict bhi yahin!
+# IND vs SL 3rd ODI decider preview v3: written to fit 60 s in ONE take (no cuts). Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3).
+# Every visual is spoken. English words in Devanagari. Pauses via "..." and after=. Facts: projects/ind-sl-odi3/script.md.
+hook after=0.3     | [whispers] श्रीलंका... इंडिया में... आज तक एक भी बायलेटरल सीरीज़ नहीं जीता। || Sri Lanka... India mein... aaj tak ek bhi bilateral series nahi jeeta.
+punch after=0.35   | [serious] सीरीज़ एक-एक... कल फ़ाइनल। [dramatic] पहली बार? || Series 1-1... kal final. Pehli baar?
+cliff after=0.35   | [mysterious] और इंडिया की एक कमज़ोरी... ये मौका दे रही है। [whispers] एंड तक रुकना। || Aur India ki ek kamzori... ye mauka de rahi hai. End tak rukna.
+hook after=0.15    | [serious] पहला: वाइज़ैग। दो सौ छिहत्तर पे दो विकेट... [shocked] तीन सौ चालीस पे ऑल आउट! || Pehla: Vizag. 276 pe 2 wicket... 340 pe all out!
+cliff after=0.35   | [disappointed] आख़िरी चार विकेट... सिर्फ़ एक रन में। || Aakhri chaar wicket... sirf ek run mein.
+hook after=0.15    | [impressed] दूसरा: मेंडिस और रत्नायके... दो सौ तैंतालीस की पार्टनरशिप! || Doosra: Mendis aur Rathnayake... 243 ki partnership!
+cliff after=0.35   | [shocked] तीन सौ इकतालीस का चेज़... सैंतालीस बॉल्स पहले ख़त्म। || 341 ka chase... 47 balls pehle khatam.
+hook after=0.15    | [worried] तीसरा: बेंगलुरु में एक सौ चालीस पे छह विकेट... || Teesra: Bengaluru mein 140 pe 6 wicket...
+cliff after=0.35   | [impressed] फिर वेल्लालगे और हसरंगा: अस्सी बॉल्स में एक सौ बयालीस! || Phir Wellalage aur Hasaranga: 80 balls mein 142!
+punch after=0.3    | [suspenseful] अब वो कमज़ोरी... [dramatic] स्पिन! || Ab woh kamzori... spin!
+cliff after=0.35   | [serious] चैंपियंस ट्रॉफ़ी के बाद इंडिया के स्पिनर्स का एवरेज... इकतालीस पॉइंट नौ आठ। [disappointed] ज़िम्बाब्वे को छोड़ के... सबसे बुरा। || Champions Trophy ke baad India ke spinners ka average... 41.98. Zimbabwe ko chhod ke... sabse bura.
+hook after=0.2     | [hopeful] इंडिया की उम्मीद? रोहित: एक सौ सोलह... [excited] और एक सौ उन्यासी! || India ki ummeed? Rohit: 116... aur 179!
+hook after=0.3     | [confident] और बुमराह: आठ पॉइंट चार ओवर्स... सिर्फ़ सैंतीस रन। || Aur Bumrah: 8.4 overs... sirf 37 run.
+hook after=0.3     | [confident] हमारी कॉल: इंडिया पैंसठ... श्रीलंका पैंतीस। || Humari call: India 65... Sri Lanka 35.
+hook after=0.1     | [curious] सीरीज़ कौन जीतेगा? [friendly] कमेंट करो: इंडिया या श्रीलंका! || Series kaun jeetega? Comment karo: INDIA ya SRI LANKA!
