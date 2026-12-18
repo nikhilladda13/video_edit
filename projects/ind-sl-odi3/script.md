@@ -16,7 +16,7 @@ TOSS: Aur toss? 2023 se India mein day-night ODI: 70 mein se 38 baar chasing tea
 REVEAL: Ab woh kamzori: India ke spinners. 2025 Champions Trophy se average 41.98. Full Members mein Zimbabwe ko chhod ke sabse bura.
 Vizag mein 16 overs, ek bhi wicket nahi.
 HOPE: India ki ummeed? Rohit Sharma: do match, 116 aur 179. Aur Bumrah: Bengaluru mein 8.4 overs, sirf 37 run.
-CALL (opinion): Humari call: India 55, Sri Lanka 45. Agar Rohit 30 overs tike... series India ki.
+CALL (opinion): Humari call: India 65, Sri Lanka 35. Agar Rohit 30 overs tike... series India ki.
 CTA: Aapka kya kehna hai? Comment mein likho: INDIA ya SRI LANKA. Kal ka verdict bhi yahin.
 
 ## On screen
@@ -28,7 +28,7 @@ Open-loop chip "1 KAMZORI · END MEIN" pinned top-right until the reveal.
 Toss card: 38/70 pie "CHASING WINS".
 Reveal: spinner average 41.98 bar chart vs other teams label "WORST BAR ZIMBABWE"; "16 OVERS · 0 WKTS".
 Hope: Rohit photo 116 + 179; Bumrah 8.4-37-2.
-Call: 55/45 bar labelled "OUR OPINION". CTA comment pill.
+Call: 65/35 bar labelled "OUR OPINION". CTA comment pill.
 
 ## Facts and sources (opened)
 - SL one win from first bilateral series in India in any format; SL chased 341 with 47 balls left: Cricbuzz 141296 and 141292.
@@ -40,4 +40,4 @@ Call: 55/45 bar labelled "OUR OPINION". CTA comment pill.
 - Spinners 16 overs 0 wkts in Vizag: our analysis notes (Jadeja 6-0-37-0, Kuldeep 10-1-79-0); Cricbuzz 141296 confirms Kuldeep wicketless.
 - Decider 19 Dec, 2 PM IST, Narendra Modi Stadium: Cricbuzz 151635. 2023 WC final there, Australia won: Wikipedia.
 ## Opinion
-- 55-45 and "if Rohit bats 30 overs": our opinion, labelled.
+- 65-35 (user-set) and "if Rohit bats 30 overs": our opinion, labelled.
