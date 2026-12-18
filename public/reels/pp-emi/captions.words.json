@@ -1,1 +1,592 @@
-[{"word": "Tumhari", "start": 0.2, "end": 0.74}, {"word": "EMI", "start": 0.793, "end": 1.14}, {"word": "wahi", "start": 1.193, "end": 1.38}, {"word": "hai…", "start": 1.46, "end": 1.88}, {"word": "phir", "start": 1.948, "end": 2.048}, {"word": "bhi", "start": 2.088, "end": 2.208}, {"word": "tum", "start": 2.248, "end": 2.448}, {"word": "das", "start": 2.501, "end": 2.608}, {"word": "lakh", "start": 2.688, "end": 2.848}, {"word": "zyada", "start": 2.888, "end": 3.168}, {"word": "doge.", "start": 3.248, "end": 3.515}, {"word": "Bank", "start": 4.404, "end": 4.65}, {"word": "ne", "start": 4.69, "end": 4.81}, {"word": "EMI", "start": 4.89, "end": 5.05}, {"word": "nahi", "start": 5.103, "end": 5.37}, {"word": "badhayi…", "start": 5.37, "end": 6.167}, {"word": "loan", "start": 6.167, "end": 6.34}, {"word": "lamba", "start": 6.38, "end": 6.66}, {"word": "kar", "start": 6.687, "end": 6.767}, {"word": "diya.", "start": 6.82, "end": 7.23}, {"word": "4", "start": 7.355, "end": 7.435}, {"word": "December", "start": 7.435, "end": 8.11}, {"word": "ko,", "start": 8.11, "end": 8.35}, {"word": "RBI", "start": 8.403, "end": 8.67}, {"word": "ne", "start": 8.723, "end": 9.07}, {"word": "repo", "start": 9.11, "end": 9.39}, {"word": "rate", "start": 9.43, "end": 9.71}, {"word": "aadha", "start": 9.79, "end": 10.07}, {"word": "percent", "start": 10.11, "end": 10.35}, {"word": "badhaya.", "start": 10.377, "end": 10.78}, {"word": "Pachaas", "start": 10.982, "end": 11.23}, {"word": "lakh", "start": 11.31, "end": 11.47}, {"word": "ka", "start": 11.51, "end": 11.63}, {"word": "home", "start": 11.67, "end": 11.87}, {"word": "loan,", "start": 11.91, "end": 12.4}, {"word": "bees", "start": 12.48, "end": 12.64}, {"word": "saal,", "start": 12.76, "end": 13.3}, {"word": "aath", "start": 13.34, "end": 13.46}, {"word": "percent.", "start": 13.54, "end": 14.39}, {"word": "EMI,", "start": 14.417, "end": 14.497}, {"word": "iktalees", "start": 14.55, "end": 15.4}, {"word": "hazaar", "start": 15.453, "end": 15.72}, {"word": "aath", "start": 15.84, "end": 16.04}, {"word": "sau.", "start": 16.12, "end": 16.36}, {"word": "Rate", "start": 16.567, "end": 16.74}, {"word": "hua", "start": 16.78, "end": 17.14}, {"word": "saadhe", "start": 17.14, "end": 17.58}, {"word": "aath.", "start": 17.58, "end": 17.95}, {"word": "EMI", "start": 17.95, "end": 18.39}, {"word": "wahi…", "start": 18.47, "end": 19.35}, {"word": "par", "start": 19.5, "end": 19.58}, {"word": "loan,", "start": 19.647, "end": 20.2}, {"word": "do", "start": 20.2, "end": 20.407}, {"word": "saal", "start": 20.527, "end": 20.807}, {"word": "do", "start": 20.887, "end": 21.047}, {"word": "mahine", "start": 21.1, "end": 21.367}, {"word": "lamba!", "start": 21.407, "end": 21.847}, {"word": "Yaani", "start": 22.017, "end": 22.277}, {"word": "kareeb", "start": 22.357, "end": 22.677}, {"word": "das", "start": 22.784, "end": 22.997}, {"word": "lakh…", "start": 23.117, "end": 23.907}, {"word": "extra.", "start": 23.95, "end": 24.538}, {"word": "Toh", "start": 24.707, "end": 24.797}, {"word": "aaj", "start": 24.877, "end": 25.037}, {"word": "hi", "start": 25.057, "end": 25.137}, {"word": "bank", "start": 25.157, "end": 25.437}, {"word": "app", "start": 25.477, "end": 25.597}, {"word": "kholo,", "start": 25.637, "end": 26.237}, {"word": "aur", "start": 26.29, "end": 26.397}, {"word": "remaining", "start": 26.437, "end": 26.757}, {"word": "tenure", "start": 26.777, "end": 27.037}, {"word": "check", "start": 27.117, "end": 27.277}, {"word": "karo.", "start": 27.33, "end": 27.597}, {"word": "Bonus", "start": 27.729, "end": 27.893}, {"word": "aaye,", "start": 27.893, "end": 28.057}, {"word": "toh", "start": 28.137, "end": 28.647}, {"word": "thoda", "start": 28.647, "end": 28.887}, {"word": "prepay", "start": 28.887, "end": 29.247}, {"word": "karo.", "start": 29.3, "end": 29.487}, {"word": "Saal", "start": 29.487, "end": 30.257}, {"word": "mein", "start": 30.257, "end": 30.497}, {"word": "ek", "start": 30.577, "end": 30.897}, {"word": "EMI", "start": 30.924, "end": 31.137}, {"word": "extra…", "start": 31.164, "end": 32.137}, {"word": "bada", "start": 32.137, "end": 32.177}, {"word": "farak", "start": 32.177, "end": 32.377}, {"word": "daalti", "start": 32.417, "end": 32.697}, {"word": "hai.", "start": 32.737, "end": 32.937}, {"word": "Us", "start": 33.147, "end": 33.223}, {"word": "dost", "start": 33.223, "end": 33.503}, {"word": "ko", "start": 33.543, "end": 33.623}, {"word": "bhejo,", "start": 33.643, "end": 33.903}, {"word": "jiska", "start": 33.943, "end": 34.223}, {"word": "home", "start": 34.263, "end": 34.383}, {"word": "loan", "start": 34.423, "end": 34.543}, {"word": "chal", "start": 34.623, "end": 34.783}, {"word": "raha", "start": 34.81, "end": 34.903}, {"word": "hai…", "start": 34.923, "end": 35.607}, {"word": "use", "start": 35.726, "end": 35.833}, {"word": "pata", "start": 35.913, "end": 36.153}, {"word": "bhi", "start": 36.193, "end": 36.313}, {"word": "nahi.", "start": 36.34, "end": 36.553}, {"word": "Follow", "start": 36.653, "end": 36.903}, {"word": "karo,", "start": 36.93, "end": 37.313}, {"word": "Paisa", "start": 37.353, "end": 37.553}, {"word": "Plot", "start": 37.593, "end": 37.873}, {"word": "pe", "start": 37.893, "end": 37.973}, {"word": "har", "start": 38.006, "end": 38.113}, {"word": "kahani", "start": 38.166, "end": 38.433}, {"word": "asli", "start": 38.486, "end": 38.753}, {"word": "hai.", "start": 38.793, "end": 38.913}]
+[
+  {
+    "word": "Tumhari",
+    "start": 0.192,
+    "end": 0.68
+  },
+  {
+    "word": "EMI",
+    "start": 0.707,
+    "end": 1.0
+  },
+  {
+    "word": "wahi",
+    "start": 1.053,
+    "end": 1.24
+  },
+  {
+    "word": "hai…",
+    "start": 1.28,
+    "end": 1.6
+  },
+  {
+    "word": "phir",
+    "start": 1.73,
+    "end": 1.82
+  },
+  {
+    "word": "bhi",
+    "start": 1.86,
+    "end": 1.98
+  },
+  {
+    "word": "tum…",
+    "start": 2.02,
+    "end": 2.93
+  },
+  {
+    "word": "das",
+    "start": 2.983,
+    "end": 3.09
+  },
+  {
+    "word": "lakh",
+    "start": 3.17,
+    "end": 3.41
+  },
+  {
+    "word": "rupaye",
+    "start": 3.45,
+    "end": 3.73
+  },
+  {
+    "word": "zyada",
+    "start": 3.77,
+    "end": 4.05
+  },
+  {
+    "word": "doge.",
+    "start": 4.09,
+    "end": 4.45
+  },
+  {
+    "word": "Kaise?",
+    "start": 4.71,
+    "end": 5.16
+  },
+  {
+    "word": "Bank",
+    "start": 5.274,
+    "end": 5.52
+  },
+  {
+    "word": "ne",
+    "start": 5.56,
+    "end": 5.68
+  },
+  {
+    "word": "EMI",
+    "start": 5.72,
+    "end": 5.92
+  },
+  {
+    "word": "nahi",
+    "start": 5.973,
+    "end": 6.24
+  },
+  {
+    "word": "badhayi…",
+    "start": 6.24,
+    "end": 7.25
+  },
+  {
+    "word": "loan",
+    "start": 7.25,
+    "end": 7.42
+  },
+  {
+    "word": "lamba",
+    "start": 7.5,
+    "end": 7.74
+  },
+  {
+    "word": "kar",
+    "start": 7.793,
+    "end": 7.9
+  },
+  {
+    "word": "diya.",
+    "start": 7.98,
+    "end": 8.18
+  },
+  {
+    "word": "4",
+    "start": 8.18,
+    "end": 8.26
+  },
+  {
+    "word": "December",
+    "start": 8.38,
+    "end": 9.1
+  },
+  {
+    "word": "ko,",
+    "start": 9.1,
+    "end": 9.26
+  },
+  {
+    "word": "RBI",
+    "start": 9.34,
+    "end": 9.58
+  },
+  {
+    "word": "ne",
+    "start": 9.633,
+    "end": 9.9
+  },
+  {
+    "word": "repo",
+    "start": 9.94,
+    "end": 10.22
+  },
+  {
+    "word": "rate",
+    "start": 10.26,
+    "end": 10.54
+  },
+  {
+    "word": "aadha",
+    "start": 10.593,
+    "end": 10.78
+  },
+  {
+    "word": "percent",
+    "start": 10.833,
+    "end": 11.1
+  },
+  {
+    "word": "badhaya.",
+    "start": 11.127,
+    "end": 11.57
+  },
+  {
+    "word": "Pachaas",
+    "start": 11.703,
+    "end": 12.03
+  },
+  {
+    "word": "lakh",
+    "start": 12.11,
+    "end": 12.27
+  },
+  {
+    "word": "ka",
+    "start": 12.31,
+    "end": 12.43
+  },
+  {
+    "word": "home",
+    "start": 12.47,
+    "end": 12.67
+  },
+  {
+    "word": "loan,",
+    "start": 12.71,
+    "end": 13.23
+  },
+  {
+    "word": "bees",
+    "start": 13.27,
+    "end": 13.47
+  },
+  {
+    "word": "saal,",
+    "start": 13.55,
+    "end": 14.11
+  },
+  {
+    "word": "aath",
+    "start": 14.19,
+    "end": 14.39
+  },
+  {
+    "word": "percent.",
+    "start": 14.43,
+    "end": 15.42
+  },
+  {
+    "word": "EMI,",
+    "start": 15.447,
+    "end": 15.527
+  },
+  {
+    "word": "iktalees",
+    "start": 15.553,
+    "end": 16.7
+  },
+  {
+    "word": "hazaar",
+    "start": 16.753,
+    "end": 17.06
+  },
+  {
+    "word": "aath",
+    "start": 17.12,
+    "end": 17.2
+  },
+  {
+    "word": "sau.",
+    "start": 17.26,
+    "end": 17.5
+  },
+  {
+    "word": "Rate",
+    "start": 17.7,
+    "end": 17.88
+  },
+  {
+    "word": "hua",
+    "start": 17.92,
+    "end": 18.04
+  },
+  {
+    "word": "saadhe",
+    "start": 18.04,
+    "end": 18.52
+  },
+  {
+    "word": "aath.",
+    "start": 18.52,
+    "end": 19.05
+  },
+  {
+    "word": "EMI",
+    "start": 19.19,
+    "end": 19.59
+  },
+  {
+    "word": "wahi…",
+    "start": 19.643,
+    "end": 20.392
+  },
+  {
+    "word": "par",
+    "start": 20.812,
+    "end": 20.892
+  },
+  {
+    "word": "loan,",
+    "start": 20.905,
+    "end": 21.465
+  },
+  {
+    "word": "do",
+    "start": 21.585,
+    "end": 21.785
+  },
+  {
+    "word": "saal",
+    "start": 21.865,
+    "end": 22.105
+  },
+  {
+    "word": "do",
+    "start": 22.185,
+    "end": 22.345
+  },
+  {
+    "word": "mahine",
+    "start": 22.372,
+    "end": 22.585
+  },
+  {
+    "word": "lamba!",
+    "start": 22.625,
+    "end": 22.985
+  },
+  {
+    "word": "Yaani",
+    "start": 23.19,
+    "end": 23.443
+  },
+  {
+    "word": "kareeb",
+    "start": 23.523,
+    "end": 23.843
+  },
+  {
+    "word": "das",
+    "start": 24.003,
+    "end": 24.323
+  },
+  {
+    "word": "lakh…",
+    "start": 24.523,
+    "end": 25.703
+  },
+  {
+    "word": "extra.",
+    "start": 25.736,
+    "end": 26.563
+  },
+  {
+    "word": "Toh",
+    "start": 26.719,
+    "end": 26.799
+  },
+  {
+    "word": "aaj",
+    "start": 26.823,
+    "end": 26.983
+  },
+  {
+    "word": "hi",
+    "start": 27.003,
+    "end": 27.083
+  },
+  {
+    "word": "bank",
+    "start": 27.103,
+    "end": 27.303
+  },
+  {
+    "word": "app",
+    "start": 27.343,
+    "end": 27.463
+  },
+  {
+    "word": "kholo,",
+    "start": 27.503,
+    "end": 28.023
+  },
+  {
+    "word": "aur",
+    "start": 28.05,
+    "end": 28.13
+  },
+  {
+    "word": "remaining",
+    "start": 28.143,
+    "end": 28.463
+  },
+  {
+    "word": "tenure",
+    "start": 28.483,
+    "end": 28.743
+  },
+  {
+    "word": "check",
+    "start": 28.783,
+    "end": 28.903
+  },
+  {
+    "word": "karo.",
+    "start": 28.956,
+    "end": 29.223
+  },
+  {
+    "word": "Bonus",
+    "start": 29.355,
+    "end": 29.479
+  },
+  {
+    "word": "aaye,",
+    "start": 29.479,
+    "end": 29.603
+  },
+  {
+    "word": "toh",
+    "start": 29.71,
+    "end": 30.403
+  },
+  {
+    "word": "thoda",
+    "start": 30.403,
+    "end": 30.683
+  },
+  {
+    "word": "prepay",
+    "start": 30.683,
+    "end": 31.043
+  },
+  {
+    "word": "karo.",
+    "start": 31.096,
+    "end": 31.673
+  },
+  {
+    "word": "Saal",
+    "start": 31.78,
+    "end": 32.033
+  },
+  {
+    "word": "mein",
+    "start": 32.033,
+    "end": 32.233
+  },
+  {
+    "word": "ek",
+    "start": 32.313,
+    "end": 32.633
+  },
+  {
+    "word": "EMI",
+    "start": 32.66,
+    "end": 32.873
+  },
+  {
+    "word": "extra…",
+    "start": 32.926,
+    "end": 34.073
+  },
+  {
+    "word": "bada",
+    "start": 34.073,
+    "end": 34.093
+  },
+  {
+    "word": "farak",
+    "start": 34.093,
+    "end": 34.353
+  },
+  {
+    "word": "daalti",
+    "start": 34.393,
+    "end": 34.713
+  },
+  {
+    "word": "hai.",
+    "start": 34.733,
+    "end": 34.833
+  },
+  {
+    "word": "Us",
+    "start": 35.026,
+    "end": 35.106
+  },
+  {
+    "word": "dost",
+    "start": 35.133,
+    "end": 35.373
+  },
+  {
+    "word": "ko",
+    "start": 35.413,
+    "end": 35.533
+  },
+  {
+    "word": "bhejo,",
+    "start": 35.573,
+    "end": 35.853
+  },
+  {
+    "word": "jiska",
+    "start": 35.893,
+    "end": 36.173
+  },
+  {
+    "word": "home",
+    "start": 36.213,
+    "end": 36.413
+  },
+  {
+    "word": "loan",
+    "start": 36.453,
+    "end": 36.573
+  },
+  {
+    "word": "chal",
+    "start": 36.653,
+    "end": 36.813
+  },
+  {
+    "word": "raha",
+    "start": 36.866,
+    "end": 37.013
+  },
+  {
+    "word": "hai…",
+    "start": 37.033,
+    "end": 37.373
+  },
+  {
+    "word": "use",
+    "start": 37.793,
+    "end": 38.393
+  },
+  {
+    "word": "pata",
+    "start": 38.433,
+    "end": 38.593
+  },
+  {
+    "word": "bhi",
+    "start": 38.633,
+    "end": 38.753
+  },
+  {
+    "word": "nahi.",
+    "start": 38.78,
+    "end": 39.043
+  },
+  {
+    "word": "Follow",
+    "start": 39.173,
+    "end": 39.423
+  },
+  {
+    "word": "karo…",
+    "start": 39.45,
+    "end": 39.983
+  },
+  {
+    "word": "har",
+    "start": 40.036,
+    "end": 40.143
+  },
+  {
+    "word": "roz",
+    "start": 40.183,
+    "end": 40.383
+  },
+  {
+    "word": "shaam",
+    "start": 40.423,
+    "end": 40.623
+  },
+  {
+    "word": "7",
+    "start": 40.863,
+    "end": 40.975
+  },
+  {
+    "word": "baje,",
+    "start": 40.975,
+    "end": 41.533
+  },
+  {
+    "word": "Paisa",
+    "start": 41.573,
+    "end": 41.853
+  },
+  {
+    "word": "Plot",
+    "start": 41.893,
+    "end": 42.173
+  },
+  {
+    "word": "pe",
+    "start": 42.213,
+    "end": 42.413
+  },
+  {
+    "word": "ek",
+    "start": 42.466,
+    "end": 42.573
+  },
+  {
+    "word": "nayi",
+    "start": 42.573,
+    "end": 42.68
+  },
+  {
+    "word": "asli",
+    "start": 42.68,
+    "end": 43.213
+  },
+  {
+    "word": "kahani.",
+    "start": 43.266,
+    "end": 43.693
+  }
+]

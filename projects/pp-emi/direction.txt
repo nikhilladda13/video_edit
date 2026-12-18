@@ -1,11 +1,14 @@
 # Paisa Plot: "EMI wahi, loan lamba" (RBI repo hike 4 Dec 2026). Example: ₹50L, 20y, 8% -> 8.5%, same EMI ₹41,822 -> +26 months, ~₹10.8L extra.
-hook after=0.08    | [shocked] तुम्हारी ई एम आई वही है... [serious] फिर भी तुम दस लाख ज़्यादा दोगे। || Tumhari EMI wahi hai… phir bhi tum das lakh zyada doge.
-normal after=0.06  | [storytelling] चार दिसंबर को, आर बी आई ने रेपो रेट आधा परसेंट बढ़ाया। || 4 December ko, RBI ne repo rate aadha percent badhaya.
+# v2: hook split so "das lakh rupaye zyada" is clear, "Kaise?" spoken, follow line names the daily 7 PM post.
+hook after=0.06    | [shocked] तुम्हारी ई एम आई वही है... || Tumhari EMI wahi hai…
+hook after=0.1     | [serious] फिर भी तुम... दस लाख रुपये ज़्यादा दोगे। || phir bhi tum… das lakh rupaye zyada doge.
+punch after=0.12   | [curious] कैसे? || Kaise?
 punch after=0.08   | [mischievously] बैंक ने ई एम आई नहीं बढ़ाई... [serious] लोन लंबा कर दिया। || Bank ne EMI nahi badhayi… loan lamba kar diya.
+normal after=0.06  | [storytelling] चार दिसंबर को, आर बी आई ने रेपो रेट आधा परसेंट बढ़ाया। || 4 December ko, RBI ne repo rate aadha percent badhaya.
 normal after=0.06  | [storytelling] पचास लाख का होम लोन, बीस साल, आठ परसेंट। ई एम आई, इकतालीस हज़ार आठ सौ। || Pachaas lakh ka home loan, bees saal, aath percent. EMI, iktalees hazaar aath sau.
 normal after=0.06  | [curious] रेट हुआ साढ़े आठ। ई एम आई वही... [shocked] पर लोन, दो साल दो महीने लंबा! || Rate hua saadhe aath. EMI wahi… par loan, do saal do mahine lamba!
 punch after=0.1    | [serious] यानी करीब दस लाख... एक्स्ट्रा। || Yaani kareeb das lakh… extra.
 normal after=0.06  | [friendly] तो आज ही बैंक ऐप खोलो, और रिमेनिंग टेन्योर चेक करो। || Toh aaj hi bank app kholo, aur remaining tenure check karo.
 normal after=0.06  | [thoughtful] बोनस आए, तो थोड़ा प्रीपे करो। साल में एक ई एम आई एक्स्ट्रा... बड़ा फ़र्क़ डालती है। || Bonus aaye, toh thoda prepay karo. Saal mein ek EMI extra… bada farak daalti hai.
 soft after=0.06    | [warm] उस दोस्त को भेजो, जिसका होम लोन चल रहा है... [laughs] उसे पता भी नहीं। || Us dost ko bhejo, jiska home loan chal raha hai… use pata bhi nahi.
-normal after=0.0   | [friendly] फ़ॉलो करो, पैसा प्लॉट पे हर कहानी असली है। || Follow karo, Paisa Plot pe har kahani asli hai.
+normal after=0.0   | [friendly] फ़ॉलो करो... हर रोज़ शाम सात बजे, पैसा प्लॉट पे एक नई असली कहानी। || Follow karo… har roz shaam 7 baje, Paisa Plot pe ek nayi asli kahani.

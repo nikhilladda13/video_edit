@@ -253,13 +253,13 @@ export const VHS: React.FC<{ from: number; to: number; label: string; labelAt: n
 };
 
 /** Final card: next episode + logo + tagline. */
-export const NextUp: React.FC<{ at: number; ep: string; line: string }> = ({ at, ep, line }) => {
+export const NextUp: React.FC<{ at: number; ep: string; line: string; when?: string }> = ({ at, ep, line, when = "ROZ · 7 PM" }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const k = interpolate(f, [at, at + 8], [0, 1], { ...clamp, easing: ease });
   return (
     <div data-el="endcard" data-kind="content" style={{ position: "absolute", top: 420, left: 60, width: 900, color: PAPER, opacity: k, transform: `translateY(${(1 - k) * 40}px)` }}>
-      <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 4, color: LIME }}>KAL · 8 PM</div>
+      <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 4, color: LIME }}>{when}</div>
       <div style={{ fontFamily: DISPLAY, fontSize: 300, lineHeight: 0.95, marginTop: 10 }}>{ep}</div>
       <div style={{ fontFamily: DISPLAY, fontSize: 84, lineHeight: 1.05, marginTop: 16, textTransform: "uppercase" }}>{line}</div>
       <div style={{ height: 4, background: PAPER, opacity: 0.25, margin: "60px 0 40px" }} />
