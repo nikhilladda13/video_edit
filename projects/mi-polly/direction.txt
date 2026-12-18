@@ -1,29 +1,29 @@
 # MI x POLLY: nostalgia tribute (RCB v7 style: friend-telling-a-story; emotional, no shouting). Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3).
 # Facts: Cricbuzz 141337 (18 Dec 2026); Wikipedia "Kieron Pollard"; Wikipedia "2021 IPL" M27; mumbaiindians.com "13 years of Kieron Pollard" + MI history page; Cricbuzz profile 657.
 hook after=0.05    | [emotional] सोलह साल... एक ही जर्सी। || Solah saal... ek hi jersey.
-hook after=0.05    | [sad] और आज... पोली ने प्लेयर के तौर पे अलविदा कह दिया। || Aur aaj... Polly ne player ke taur pe alvida keh diya.
+hook after=0.05    | [sad] और आज... Polly ने प्लेयर के तौर पे अलविदा कह दिया। || Aur aaj... Polly ne player ke taur pe alvida keh diya.
 hook after=0.05    | [mysterious] पर एंड तक रुकना... आख़िर में एक ट्विस्ट है। || Par end tak rukna... aakhir mein ek twist hai.
 cliff after=0.04   | [softly] ट्रिनिडाड का एक लड़का... जिसे माँ ने अकेले पाला। घर में पैसे गिन के आते थे। || Trinidad ka ek ladka... jise maa ne akele paala. Ghar mein paise gin ke aate the.
 hook after=0.04    | [intrigued] फिर दो हज़ार नौ, चैंपियंस लीग। अठारह गेंद, चौवन रन। दुनिया की नज़र पड़ी। || Phir 2009, Champions League. 18 ball, 54 run. Duniya ki nazar padi.
 hook after=0.04    | [excited] और दो हज़ार दस का ऑक्शन! चार टीमें, सबकी मैक्सिमम बोली... साइलेंट टाई-ब्रेकर... और जीता, मुंबई! || Aur 2010 ka auction! Chaar teamein, sabki maximum boli... silent tie-breaker... aur jeeta, Mumbai!
 hook after=0.04    | [impressed] पहले ही सीज़न का सेमीफ़ाइनल: तेरह गेंद पे तैंतीस रन... और तीन विकेट, कोहली समेत। || Pehle hi season ka semifinal: 13 ball pe 33 run... aur 3 wicket, Kohli samet.
 cliff after=0.04   | [nostalgic] अब याद करो दो हज़ार तेरह। वानखेड़े चुप था... चार ओवर में बासठ चाहिए थे। || Ab yaad karo 2013. Wankhede chup tha... 4 over mein 62 chahiye the.
-hook after=0.04    | [excited] पोली: सत्ताईस गेंद, छियासठ नॉट आउट! || Polly: 27 ball, 66 not out!
+hook after=0.04    | [excited] Polly! सत्ताईस गेंद, छियासठ नॉट आउट! || Polly! 27 ball, 66 not out!
 hook after=0.04    | [amazed] उसी साल, चेन्नई के खिलाफ़... बाउंड्री पे धोनी का कैच! || Usi saal, Chennai ke khilaf... boundary pe Dhoni ka catch!
 cliff after=0.04   | [serious] और फ़ाइनल: बावन पे चार विकेट... || Aur final: 52 pe 4 wicket...
-hook after=0.05    | [proud] पोली, बत्तीस गेंद, साठ नॉट आउट। पहली ट्रॉफ़ी! || Polly, 32 ball, 60 not out. Pehli trophy!
+hook after=0.05    | [proud] Polly, बत्तीस गेंद, साठ नॉट आउट। पहली ट्रॉफ़ी! || Polly, 32 ball, 60 not out. Pehli trophy!
 cliff after=0.04   | [tense] दो हज़ार पंद्रह: आख़िरी ओवर, बारह रन बचाने थे... || 2015: aakhri over, 12 run bachaane the...
 hook after=0.04    | [excited] पहली ही गेंद पे, यूसुफ़ पठान आउट! और उस साल... दूसरी ट्रॉफ़ी! || Pehli hi ball pe, Yusuf Pathan out! Aur us saal... doosri trophy!
 hook after=0.04    | [excited] दो हज़ार उन्नीस: कप्तानी का पहला मैच, एक सौ अट्ठानबे का चेज़... इकतीस गेंद, तिरासी रन, दस छक्के! || 2019: captaincy ka pehla match, 198 ka chase... 31 ball, 83 run, 10 chhakke!
 hook after=0.04    | [proud] दो हज़ार बीस: मुंबई के लिए डेढ़ सौ मैच खेलने वाला पहला खिलाड़ी... और पाँचवीं ट्रॉफ़ी। || 2020: Mumbai ke liye 150 match khelne wala pehla khiladi... aur paanchvi trophy.
-hook after=0.04    | [excited] और दो हज़ार इक्कीस! चेन्नई ने दो सौ अठारह बनाए... पोली: चौंतीस गेंद, सत्तासी नॉट आउट! || Aur 2021! Chennai ne 218 banaye... Polly: 34 ball, 87 not out!
+hook after=0.04    | [excited] और दो हज़ार इक्कीस! चेन्नई ने दो सौ अठारह बनाए... Polly! चौंतीस गेंद, सत्तासी नॉट आउट! || Aur 2021! Chennai ne 218 banaye... Polly! 34 ball, 87 not out!
 hook after=0.04    | [proud] कुल मिलाकर: एक सौ नवासी मैच, दो सौ तेईस छक्के, उनहत्तर विकेट... और पाँच आईपीएल ट्रॉफ़ी। || Kul milakar: 189 match, 223 chhakke, 69 wicket... aur 5 IPL trophy.
 cliff after=0.05   | [softly] फिर दो हज़ार बाईस... आईपीएल छोड़ दिया। क्योंकि मुंबई के खिलाफ़ खेलना... मंज़ूर नहीं था। || Phir 2022... IPL chhod diya. Kyunki Mumbai ke khilaf khelna... manzoor nahi tha.
 hook after=0.04    | [warmly] बैटिंग कोच बने... और एमआई की बाकी टीमों के लिए खेलते रहे। || Batting coach bane... aur MI ki baaki teamon ke liye khelte rahe.
 hook after=0.04    | [impressed] इसी साल, एमआई न्यूयॉर्क के लिए सेंचुरी... और गेल को पीछे छोड़कर, टी-ट्वेंटी के सबसे ज़्यादा रन! || Isi saal, MI New York ke liye century... aur Gayle ko peeche chhodkar, T20 ke sabse zyada run!
 cliff after=0.04   | [mysterious] और अब वो ट्विस्ट... जोबर्ग सुपर किंग्स ने उन्हें ख़रीद लिया था! || Aur ab wo twist... Joburg Super Kings ne unhe khareed liya tha!
-cliff after=0.04   | [softly] पर पोली ने मना कर दिया... क्योंकि मुंबई ने बुलाया। || Par Polly ne mana kar diya... kyunki Mumbai ne bulaaya.
-hook after=0.05    | [proud] आईपीएल दो हज़ार सत्ताईस... हेड कोच, कायरन पोलार्ड! || IPL 2027... head coach, Kieron Pollard!
+cliff after=0.04   | [softly] पर Polly ने मना कर दिया... क्योंकि मुंबई ने बुलाया। || Par Polly ne mana kar diya... kyunki Mumbai ne bulaaya.
+hook after=0.05    | [proud] आईपीएल दो हज़ार सत्ताईस... हेड कोच, Kieron Pollard! || IPL 2027... head coach, Kieron Pollard!
 cliff after=0.05   | [emotional] उनके शब्द: "ब्लू एंड गोल्ड... हमेशा मेरा घर रहेगा।" || Unke shabd: "Blue and gold... hamesha mera ghar rahega."
-hook after=0.06    | [softly] थैंक यू, पोली। || Thank you, Polly.
-hook after=0.1     | [friendly] फ़ॉलो करो, और कमेंट में बताओ... पोली का तुम्हारा फ़ेवरेट मोमेंट कौन सा? || Follow karo, aur comment mein batao... Polly ka tumhara favourite moment kaunsa?
+hook after=0.06    | [softly] थैंक यू, Polly। || Thank you, Polly.
+hook after=0.1     | [friendly] फ़ॉलो करो, और कमेंट में बताओ... Polly का तुम्हारा फ़ेवरेट मोमेंट कौन सा? || Follow karo, aur comment mein batao... Polly ka tumhara favourite moment kaunsa?

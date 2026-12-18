@@ -55,3 +55,8 @@ Added moments and sources:
 - mumbaiindians.com: farewell graphic photo (news, Dec 2026), "13 years" article photos (boundary catch, 2021, 2020 celebration), history page (Pollard joins MI 2010, 2013/2015/2020 title photos, 150th match, MI New York 2026).
 - Cricbuzz: farewell article photo (coach kit), player headshot (c226283).
 - Wikimedia Commons: "Kieron Pollard.jpg" (public domain), "Kieron Pollard and Chris Gayle.jpg" (CC BY-SA 2.0).
+
+## v4 fixes (user feedback)
+- "Polly" written in English letters in direction.txt so the voice says it the English way; "Polly:" lines changed to "Polly!" (the colon made the voice swallow the name).
+- All headshots replaced with MI-jersey photos; several scenes are now 2-3 photo collages.
+- New photos (mumbaiindians.com articles: head-coach announcement, "match made in heaven", 2022 retirement, "end of an era", 700 T20s, nets gallery): helmet close-up, waving goodbye, with Hardik, smiling coach-kit shot, trophy cabinet, interview in MI shirt.

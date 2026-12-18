@@ -113,8 +113,8 @@ const T: React.FC<{ at: number; size: number; top: number; color?: string; child
   const f = useCurrentFrame();
   const k = useK(at, 6);
   return (
-    <div style={{ position: "absolute", top, left, right, textAlign: align, opacity: k, transform: `scale(${f >= at ? pop(f, at) : 0.9})` }}>
-      <div data-el="title" data-kind="content" style={{ fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.05, color, letterSpacing: -0.5, textShadow: "0 6px 0 #020817, 0 10px 30px rgba(0,0,0,0.6)" }}>{children}</div>
+    <div style={{ position: "absolute", top, left, right, textAlign: align, opacity: k }}>
+      <div data-el="title" data-kind="content" style={{ display: "inline-block", transform: `scale(${f >= at ? pop(f, at) : 0.9})`, fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.05, color, letterSpacing: -0.5, textShadow: "0 6px 0 #020817, 0 10px 30px rgba(0,0,0,0.6)" }}>{children}</div>
     </div>
   );
 };
@@ -164,12 +164,14 @@ const Hook: React.FC = () => {
   const out = interpolate(f, [w(5, 2.0), w(5, 2.0) + 6], [1, 0.35], clamp);
   return (
     <>
-      <Photo src="farewell.jpg" at={-12} top={360} width={800} height={720} tilt={-2} pos="50% 20%" />
+      <Photo src="farewell.jpg" at={-12} top={340} width={600} height={520} tilt={-2} pos="50% 20%" left={210} />
+      <Photo src="trophy2013.jpg" at={w(5, 2.0)} top={910} width={400} height={220} tilt={-5} pos="50% 40%" left={84} />
+      <Photo src="catch.jpg" at={w(9, 3.12)} top={930} width={400} height={220} tilt={4} pos="50% 50%" left={510} />
       <div style={{ position: "absolute", top: 236, left: 60, right: 120, textAlign: "center", opacity: out, zIndex: 5 }}>
         <T at={0} size={84} top={0} left={0} right={0}>16 SAAL · <span style={{ color: GOLD }}>1 JERSEY</span></T>
       </div>
-      <Pill at={w(13, 4.07)} top={1150} bg={RED} color={WHITE} size={44}>ALVIDA, POLLY <Emoji name="heart" size={46} /></Pill>
-      <Pill at={w(20, 6.49)} top={1260} bg={GOLD} color={NAVY} size={36}><Emoji name="eyes" size={44} /> END MEIN TWIST</Pill>
+      <Pill at={w(13, 4.07)} top={1205} bg={RED} color={WHITE} size={44}>ALVIDA, POLLY <Emoji name="heart" size={46} /></Pill>
+      <Pill at={w(20, 6.49)} top={1310} bg={GOLD} color={NAVY} size={36}><Emoji name="eyes" size={44} /> END MEIN TWIST</Pill>
     </>
   );
 };
@@ -224,13 +226,11 @@ const Auction: React.FC = () => {
 const Semi: React.FC = () => (
   <>
     <Year at={S.semi[0]} y="2010 SEMI-FINAL" />
-    <div style={{ position: "absolute", top: 360, left: 0, right: 60, display: "flex", justifyContent: "center" }}>
-      <Img data-el="head" data-kind="content" src={staticFile(P("head.png"))} style={{ width: 500, height: 500, objectFit: "contain", filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.6))" }} />
-    </div>
-    <div style={{ position: "absolute", top: 860, left: 60, right: 120, height: 6, background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }} />
-    <Score at={w(72, 26.31)} top={880} runs={33} balls={13} notOut />
-    <T at={w(78, 28.13)} size={64} top={1090}>+ <span style={{ color: GOLD }}>3 WICKETS</span></T>
-    <Pill at={w(80, 28.93)} top={1200} bg={RED} color={WHITE} size={40}>KOHLI BHI OUT</Pill>
+    <Photo src="helmet.jpg" at={S.semi[0]} top={360} width={430} height={540} tilt={-3} pos="50% 25%" left={84} />
+    <Photo src="join2010.jpg" at={S.semi[0] + 8} top={420} width={370} height={420} tilt={3} pos="40% 40%" left={550} />
+    <Score at={w(72, 26.31)} top={975} runs={33} balls={13} notOut />
+    <T at={w(78, 28.13)} size={64} top={1170}>+ <span style={{ color: GOLD }}>3 WICKETS</span></T>
+    <Pill at={w(80, 28.93)} top={1265} bg={RED} color={WHITE} size={40}>KOHLI BHI OUT</Pill>
   </>
 );
 
@@ -278,7 +278,7 @@ const Y15: React.FC = () => {
     <>
       <Year at={S.y15[0]} y="2015" />
       <div style={{ opacity: f < flip ? 1 : 0 }}>
-        <T at={w(126, 46.88)} size={60} top={420}>AAKHRI OVER</T>
+        <T at={S.y15[0] + 2} size={60} top={420}>AAKHRI OVER</T>
         <T at={w(128, 47.98)} size={170} top={520} color={GOLD}>12</T>
         <T at={w(128, 47.98)} size={48} top={720}>RUN BACHAANE THE</T>
         <Pill at={w(136, 50.16)} top={880} bg={RED} color={WHITE} size={42}>BALL 1 · YUSUF PATHAN OUT!</Pill>
@@ -297,12 +297,10 @@ const Y19: React.FC = () => {
     <>
       <Year at={S.y19[0]} y="2019" />
       <Pill at={w(145, 54.48)} top={370} bg={GOLD} color={NAVY} size={36}><Emoji name="crown" size={42} /> CAPTAINCY KA PEHLA MATCH</Pill>
-      <T at={w(149, 55.86)} size={56} top={470}>CHASE: <span style={{ color: GOLD }}>198</span></T>
-      <div style={{ position: "absolute", top: 540, left: 0, right: 60, display: "flex", justifyContent: "center" }}>
-        <Img data-el="head" data-kind="content" src={staticFile(P("head.png"))} style={{ width: 400, height: 400, objectFit: "contain", filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.6))" }} />
-      </div>
-      <Score at={w(152, 57.46)} top={930} runs={83} balls={31} />
-      <T at={w(156, 58.84)} size={70} top={1140}><Emoji name="fire" size={64} /> {Math.round(sixes)} CHHAKKE</T>
+      <Photo src="celebrate.jpg" at={S.y19[0]} top={480} width={400} height={440} tilt={-3} pos="50% 20%" left={84} />
+      <Photo src="hardik.jpg" at={S.y19[0] + 8} top={500} width={400} height={420} tilt={3} pos="65% 20%" left={515} />
+      <Score at={w(152, 57.46)} top={985} runs={83} balls={31} />
+      <T at={w(149, 55.86)} size={50} top={1180}>CHASE <span style={{ color: GOLD }}>198</span> · <Emoji name="fire" size={50} /> {Math.round(sixes)} CHHAKKE</T>
     </>
   );
 };
@@ -359,8 +357,8 @@ const Nums: React.FC = () => {
         <Box at={w(187, 72.49)} v={s} l="CHHAKKE" />
         <Box at={w(189, 73.66)} v={wk} l="WICKET" />
       </div>
-      <Trophies at={w(192, 74.85)} n={5} lit={5} top={760} size={110} />
-      <T at={w(192, 74.85)} size={58} top={910} color={GOLD}>5 IPL TROPHY</T>
+      <Photo src="trophies.jpg" at={w(191, 74.68)} top={680} width={780} height={400} tilt={-1} pos="50% 50%" />
+      <T at={w(192, 74.85)} size={58} top={1150} color={GOLD}><Emoji name="trophy" size={56} /> 5 IPL TROPHY</T>
     </>
   );
 };
@@ -368,18 +366,19 @@ const Nums: React.FC = () => {
 const Loyal: React.FC = () => (
   <>
     <Year at={S.loyal[0]} y="2022" />
-    <Photo src="celebrate.jpg" at={S.loyal[0]} top={370} width={600} height={660} tilt={2} pos="50% 20%" sepia />
-    <Pill at={w(197, 77.54)} top={1080} bg="rgba(255,255,255,0.15)" color={WHITE} size={38}>IPL CHHOD DIYA</Pill>
-    <T at={w(205, 80.85)} size={54} top={1180}>MI KE KHILAF? <span style={{ color: RED }}>MANZOOR NAHI</span></T>
+    <Photo src="wave.jpg" at={S.loyal[0]} top={370} width={720} height={620} tilt={2} pos="40% 25%" />
+    <Pill at={w(197, 77.54)} top={1095} bg="rgba(255,255,255,0.15)" color={WHITE} size={38}>IPL CHHOD DIYA</Pill>
+    <T at={w(205, 80.85)} size={46} top={1195}>MI KE KHILAF? <span style={{ color: RED }}>MANZOOR NAHI</span></T>
   </>
 );
 
 const Coach: React.FC = () => (
   <>
-    <Photo src="coach.jpg" at={S.coach[0]} top={340} width={640} height={640} tilt={-2} pos="50% 15%" caption="Batting coach" />
-    <div style={{ position: "absolute", top: 1100, left: 60, right: 120, display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
+    <Photo src="coach.jpg" at={S.coach[0]} top={350} width={400} height={560} tilt={-3} pos="50% 15%" left={84} caption="Batting coach" />
+    <Photo src="hardik.jpg" at={S.coach[0] + 6} top={400} width={400} height={500} tilt={3} pos="40% 20%" left={515} />
+    <div style={{ position: "absolute", top: 1080, left: 60, right: 120, display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
       {["MI EMIRATES", "MI NEW YORK", "MI CAPE TOWN"].map((x, i) => {
-        const k = interpolate(useCurrentFrame(), [w(212, 82.88) + i * 5, w(212, 82.88) + i * 5 + 6], [0, 1], clamp);
+        const k = interpolate(useCurrentFrame(), [S.coach[0] + 10 + i * 6, S.coach[0] + 16 + i * 6], [0, 1], clamp);
         return <div key={x} style={{ opacity: k, fontFamily: FONT, fontWeight: 900, fontSize: 30, color: NAVY, background: WHITE, borderRadius: 999, padding: "10px 22px" }}>{x}</div>;
       })}
     </div>
@@ -421,7 +420,7 @@ const HeadCoach: React.FC = () => {
   const at = w(262, 98.05);
   return (
     <>
-      <Photo src="farewell.jpg" at={S.hc[0]} top={330} width={760} height={720} tilt={-2} pos="50% 20%" />
+      <Photo src="smile.jpg" at={S.hc[0]} top={330} width={680} height={740} tilt={-2} pos="50% 20%" />
       <div style={{ position: "absolute", top: 1135, left: 60, right: 120, display: "flex", justifyContent: "center", transform: `scale(${pop(f, at)}) rotate(-5deg)`, opacity: useK(at, 5) }}>
         <div data-el="stamp" style={{ fontFamily: FONT, fontWeight: 900, fontSize: 56, color: GOLD, border: `8px solid ${GOLD}`, borderRadius: 16, padding: "10px 30px", background: "rgba(6,26,63,0.85)", textAlign: "center" }}>
           MI HEAD COACH
@@ -434,10 +433,8 @@ const HeadCoach: React.FC = () => {
 
 const Quote: React.FC = () => (
   <>
-    <div style={{ position: "absolute", top: 380, left: 0, right: 60, display: "flex", justifyContent: "center", opacity: useK(S.quote[0], 10) }}>
-      <Img data-el="head" data-kind="content" src={staticFile(P("head.png"))} style={{ width: 380, height: 380, objectFit: "contain", filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.6))" }} />
-    </div>
-    <div style={{ position: "absolute", top: 780, left: 90, right: 150, padding: "40px 40px", borderRadius: 30, background: "rgba(255,255,255,0.08)", border: `3px solid ${GOLD}`, textAlign: "center", opacity: useK(w(268, 100.4), 8) }}>
+    <Photo src="interview.jpg" at={S.quote[0]} top={330} width={640} height={420} tilt={-2} pos="50% 25%" />
+    <div style={{ position: "absolute", top: 830, left: 90, right: 150, padding: "40px 40px", borderRadius: 30, background: "rgba(255,255,255,0.08)", border: `3px solid ${GOLD}`, textAlign: "center", opacity: useK(w(268, 100.4), 8) }}>
       <div data-el="quote" data-kind="content" style={{ fontFamily: "Georgia, serif", fontStyle: "italic", fontSize: 64, color: WHITE, lineHeight: 1.15 }}>
         “The blue and gold will always be <span style={{ color: GOLD }}>home</span>.”
       </div>
@@ -448,10 +445,12 @@ const Quote: React.FC = () => (
 
 const End: React.FC = () => (
   <>
-    <Photo src="trophy2013.jpg" at={S.end[0]} top={330} width={800} height={460} tilt={-2} pos="50% 40%" />
-    <T at={w(275, 103.37)} size={92} top={850}>THANK YOU, <span style={{ color: GOLD }}>POLLY</span> <Emoji name="heart" size={84} /></T>
-    <Pill at={w(278, 104.15)} top={1070} bg={GOLD} color={NAVY} size={40}>FOLLOW @odds._.decoded</Pill>
-    <Pill at={w(281, 104.86)} top={1180} size={36}><Emoji name="speech-balloon" size={44} /> TUMHARA BEST POLLY MOMENT?</Pill>
+    <Photo src="trophy2013.jpg" at={S.end[0]} top={340} width={410} height={240} tilt={-4} pos="50% 40%" left={84} />
+    <Photo src="trophy2015.jpg" at={S.end[0] + 5} top={355} width={410} height={240} tilt={4} pos="50% 50%" left={510} />
+    <Photo src="trophy2020.jpg" at={S.end[0] + 10} top={650} width={520} height={290} tilt={-1} pos="50% 50%" left={260} />
+    <T at={w(275, 103.37)} size={72} top={1010}>THANK YOU, <span style={{ color: GOLD }}>POLLY</span> <Emoji name="heart" size={68} /></T>
+    <Pill at={w(278, 104.15)} top={1195} bg={GOLD} color={NAVY} size={40}>FOLLOW @odds._.decoded</Pill>
+    <Pill at={w(281, 104.86)} top={1295} size={36}><Emoji name="speech-balloon" size={44} /> TUMHARA BEST POLLY MOMENT?</Pill>
   </>
 );
 
