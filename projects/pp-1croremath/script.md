@@ -1,29 +1,35 @@
-# Paisa Plot: ₹1 crore saal ka math (business-money lane)
+# Paisa Plot: ₹1 crore ka math (v2, after studying the reference reel)
 
-User asked for the same idea as the_business_unboxed_official's "1 crore… sirf 11 customers roz" (27.6K likes).
-Same premise (big yearly goal → tiny daily customer count); our own numbers, words and visuals.
-Target: ~45 s, ~125 words.
+Reference: the_business_unboxed_official reel https://www.instagram.com/reel/DgZI8p3RDx7/ (27.6K likes, 82 s, video sent by user).
+Their beats: ₹1 crore easy or difficult? -> "log bolenge bahut bada" -> emotions side, simple math -> ₹500 product -> 20,000 customers
+-> India 140 crore, 20,000 = 0.0014% -> 5 saal mein baanto: 4,000/saal, 333/mahina, 11/din -> "impossible? nahi na"
+-> asli problem: school ne build/sell nahi sikhaya -> 3 skills: build, grow audience, sell -> comment "1 Crore", follow warna DM nahi aayega.
+Ours: same beat structure, our own numbers (₹1,000 product -> 6 a day), own words, Paisa Plot template, an honest twist (bikri vs kamai), under 60 s.
 
-## Script (Hinglish)
-HOOK (0-3 s): "₹1 crore saal ka kamana… aur customer sirf 3 roz? Math sunoge toh dimaag hil jaayega."
-SETUP: "₹1 crore saal ka matlab roz ka lagbhag ₹27,400 profit. Ab teen raste dekho."
+## Script (Hinglish), ~55 s
+HOOK (0-3 s): "₹1 crore… sun ke hi lagta hai 'mere bas ka nahi'? Ruko. Sirf 6 customer roz."
+OBJECTION: "Sab bolenge, crore bahut bada number hai. Theek hai, dar side mein rakho. Bas division karo."
+MATH 1: "Maan lo tumhara ek product hai, ₹1,000 ka. ₹1 crore ke liye kitne customer? Sirf 10,000."
+SCALE: "India mein 140 crore se zyada log hain. 10,000 matlab har 1.4 lakh logon mein sirf ek."
+MATH 2: "Ek saal mein mushkil? Toh 5 saal mein baanto. 2,000 saal ke. 167 mahine ke. Aur roz… sirf 6."
+CHALLENGE: "Roz 6 logon ko ₹1,000 ki kaam ki cheez bechna — sach mein impossible hai?"
+TWIST: "Ek sach bhi suno: ye ₹1 crore bikri hai, poori kamai nahi. Kharcha nikalega. Par 6 customer roz se ek asli business khada ho jaata hai."
+REAL PROBLEM: "Problem paisa nahi hai. Humein kabhi sikhaya hi nahi: cheez banao jo kisi ki problem solve kare, log tak pahuncho, aur bechna seekho."
+ASK: "Tumhara ₹1,000 wala product kya hoga? Comment mein likho."
+CTA: "Follow karo — Paisa Plot, roz shaam 7 baje paise ka asli math."
 
-1. RASTA 1: "Har customer pe ₹100 profit — jaise chai, momos ya chhota snack. Toh roz 274 customer. Saal ke 365 din, bina chhutti."
-2. RASTA 2: "Har customer pe ₹1,000 profit — jaise salon, coaching ya repair. Toh roz 28 customer."
-3. RASTA 3: "Har customer pe ₹10,000 profit — jaise wedding shoot, interior design ya software project. Toh bas 3 customer roz."
-
-TWIST: "Mushkil customer dhoondhna nahi hai. Mushkil hai aisa kaam banana jiske liye koi ₹10,000 khushi se de. Ameer log customers nahi, value badhate hain."
-ASK: "Tumhara rasta kaunsa? Comment: 1, 2 ya 3."
-SHARE: "Us dost ko bhejo jo bolta hai 'business mein bahut customer chahiye'."
-CTA: "Follow karo — Paisa Plot, roz shaam 7 baje."
-
-## On-screen
-- Hook: "₹1,00,00,000 / saal" slams in → divides to "₹27,400 / din" → locked card "sirf ? customer".
-- Each rasta: a staircase step climbing (₹100 → ₹1,000 → ₹10,000 profit per customer) while a crowd of people icons shrinks (274 → 28 → 3) with a counter.
-- Twist: scale tips from "zyada customer" to "zyada value".
-- Ask: chips 1 / 2 / 3.
-- Footer during rastas: "profit (kamai minus kharcha), example numbers".
+## On-screen (Paisa Plot template)
+- Hook: "₹1,00,00,000" slams, sticker "mere bas ka nahi?" crossed out, then "6 / din" reveal tease.
+- Objection: crowd of 4 people with "bahut bada!" bubbles; a calculator pops in with ÷.
+- Math 1: box "₹1,000" × people icons ? = ₹1 Cr; counter fills to 10,000.
+- Scale: dotted India map, "140 crore+", magnifier finds one dot: "1 in 1.4 lakh".
+- Math 2: road with 5 milestones (2,000 each) -> calendar 12 tiles "167" -> one day: 6 person icons light up.
+- Challenge: shop counter ticking 0 -> 6, stamp "IMPOSSIBLE?" then "NAHI."
+- Twist: two stacks: "bikri ₹1 Cr" big, "kamai = bikri − kharcha" smaller, label "honest math".
+- Real problem: 3 cards Build -> Reach -> Sell (our icons: toolbox, megaphone, cart).
+- Ask: comment box "mera product: ____".
 
 ## Sources
-- Arithmetic only: ₹1,00,00,000 / 365 = ₹27,397 a day (said as "lagbhag ₹27,400"); / ₹100 = 274; / ₹1,000 = 27.4 → 28; / ₹10,000 = 2.7 → 3 (rounded up).
-- Profit per customer values are illustrative examples, labelled on screen; no claim about any real business's margin.
+- Math: ₹1,00,00,000 / ₹1,000 = 10,000; / 5 = 2,000 a year; / 12 = 166.7 -> 167 a month; 2,000 / 365 = 5.5 -> "6 roz" (rounded up).
+- India population: UN World Population Prospects, 1.46 billion in 2025 (ThePrint: https://theprint.in/india/indias-population-touches-1-46-billion-fertility-drops-below-replacement-rate-un-report/2652737/). 146 crore / 10,000 = 1 in 1.46 lakh -> said as "har 1.4 lakh mein ek" (conservative).
+- ₹1,000 product is an example, said as "maan lo".
