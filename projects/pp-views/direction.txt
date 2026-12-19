@@ -1,0 +1,15 @@
+# Paisa Plot: 10 lakh views ke kitne paise? (approved script). Sources in script.md. Money figures are estimates.
+hook after=0.05    | [excited] दस लाख व्यूज़ के कितने पैसे? || 10 lakh views ke kitne paise?
+punch after=0.06   | [curious] यूट्यूब वीडियो पे... डेढ़ लाख तक। शॉर्ट्स पे... तीस हज़ार तक। || YouTube video pe… ₹1.5 lakh tak. Shorts pe… ₹30 hazaar tak.
+punch after=0.1    | [mischievously] और इंस्टाग्राम पे? व्यूज़ के सीधे पैसे... लगभग ज़ीरो! || Aur Instagram pe? Views ke seedhe paise… lagbhag zero!
+normal after=0.06  | [curious] फिर इंस्टाग्राम वाले कमाते कैसे हैं? मैथ देखो। || Phir Instagram wale kamaate kaise hain? Math dekho.
+normal after=0.06  | [storytelling] यूट्यूब पैसे तब देता है, जब हज़ार सब्सक्राइबर हों... और साल में चार हज़ार घंटे वॉच टाइम, या नब्बे दिन में एक करोड़ शॉर्ट्स व्यूज़। || YouTube paise tab deta hai, jab 1,000 subscribers ho… aur saal mein 4,000 ghante watch time, ya 90 din mein 1 crore Shorts views.
+normal after=0.06  | [confident] इंडिया में हर हज़ार व्यूज़ पे, क्रिएटर को पच्चीस से एक सौ पचास रुपये। फ़ाइनेंस वाले सबसे ऊपर, म्यूज़िक और गेमिंग नीचे। || India mein har 1,000 views pe, creator ko ₹25 se ₹150. Finance wale sabse upar, music aur gaming neeche.
+punch after=0.08   | [surprised] शॉर्ट्स पे? सिर्फ़ पाँच से तीस! || Shorts pe? Sirf ₹5 se ₹30!
+normal after=0.06  | [storytelling] रोहित का फ़ाइनेंस वीडियो: दस लाख व्यूज़... लगभग एक लाख रुपये। उसके दोस्त का शॉर्ट: दस लाख व्यूज़... पाँच से तीस हज़ार। || Rohit ka finance video: 10 lakh views… lagbhag ₹1 lakh. Uske dost ka Short: 10 lakh views… ₹5 se ₹30 hazaar.
+normal after=0.06  | [curious] अब प्रिया। प्रिया इंस्टाग्राम पे है। रिपोर्ट्स कहती हैं, इंडिया में रील व्यूज़ के सीधे पैसे मिलना मुश्किल है। || Ab Priya. Priya Instagram pe hai. Reports kehti hain, India mein reel views ke seedhe paise milna mushkil hai.
+punch after=0.08   | [excited] पर बीस हज़ार फ़ॉलोअर्स पे... एक ब्रैंड रील के, आठ हज़ार से पचास हज़ार! || Par 20 hazaar followers pe… ek brand reel ke, ₹8,000 se ₹50,000!
+punch after=0.1    | [excited] महीने में चार डील... तीस हज़ार से दो लाख। बिना दस लाख व्यूज़ के! || Mahine mein 4 deal… ₹30 hazaar se ₹2 lakh. Bina 10 lakh views ke!
+normal after=0.06  | [serious] व्यूज़ पैसा नहीं देते। सही ऑडियंस पैसा देती है। || Views paisa nahi dete. Sahi audience paisa deti hai.
+punch after=0.06   | [curious] कमेंट करो: तुम यूट्यूब पे हो, या इंस्टाग्राम पे? सेव करो... || Comment karo: tum YouTube pe ho, ya Instagram pe? Save karo…
+normal after=0.0   | [friendly] और रोज़ शाम सात बजे, पैसे का असली मैथ... फ़ॉलो करो, पैसा प्लॉट! || Aur roz shaam 7 baje, paise ka asli math… follow karo, Paisa Plot!
