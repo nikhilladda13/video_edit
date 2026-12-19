@@ -13,7 +13,7 @@ import { CoverIpl27Pathirana } from "./reels/ipl27-pathirana/Cover";
 import { SquadPost } from "./reels/ipl27-squads/Squad";
 import { SquadPostV2 } from "./reels/ipl27-squads/SquadV2";
 import { RefBranded } from "./reels/ipl27-squads/RefBranded";
-import { CoverCroreLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime } from "./paisaplot/PageKit";
+import { CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime } from "./paisaplot/PageKit";
 import React from "react";
 import { Composition, Folder } from "remotion";
 import { FPS, HEIGHT, WIDTH } from "./layout";
@@ -107,6 +107,7 @@ export const Root: React.FC = () => (
     </Folder>
     <Folder name="PaisaPlot-Covers">
       <Composition id="cover-pp-1croremath" component={CoverCroreLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="cover-pp-views" component={CoverViewsLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-lock" component={CoverLockLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-emi" component={CoverEmiLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-goldsilver" component={CoverGoldSilverLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />

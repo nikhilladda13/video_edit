@@ -1,0 +1,807 @@
+[
+ {
+  "word": "10",
+  "start": 0.12,
+  "end": 0.393
+ },
+ {
+  "word": "lakh",
+  "start": 0.393,
+  "end": 0.544
+ },
+ {
+  "word": "views",
+  "start": 0.544,
+  "end": 0.884
+ },
+ {
+  "word": "ke",
+  "start": 0.884,
+  "end": 0.978
+ },
+ {
+  "word": "kitne",
+  "start": 0.978,
+  "end": 1.224
+ },
+ {
+  "word": "paise?",
+  "start": 1.261,
+  "end": 1.714
+ },
+ {
+  "word": "YouTube",
+  "start": 1.893,
+  "end": 2.214
+ },
+ {
+  "word": "video",
+  "start": 2.252,
+  "end": 2.516
+ },
+ {
+  "word": "pe…",
+  "start": 2.592,
+  "end": 3.459
+ },
+ {
+  "word": "₹1.5",
+  "start": 3.5,
+  "end": 3.736
+ },
+ {
+  "word": "lakh",
+  "start": 3.736,
+  "end": 3.8560000000000003
+ },
+ {
+  "word": "tak.",
+  "start": 3.938,
+  "end": 4.214
+ },
+ {
+  "word": "Shorts",
+  "start": 4.478,
+  "end": 4.978
+ },
+ {
+  "word": "pe…",
+  "start": 5.092,
+  "end": 5.431
+ },
+ {
+  "word": "₹30",
+  "start": 5.59,
+  "end": 5.912
+ },
+ {
+  "word": "hazaar",
+  "start": 5.912,
+  "end": 6.327
+ },
+ {
+  "word": "tak.",
+  "start": 6.391,
+  "end": 6.667
+ },
+ {
+  "word": "Aur",
+  "start": 6.847,
+  "end": 6.893
+ },
+ {
+  "word": "Instagram",
+  "start": 6.893,
+  "end": 7.384
+ },
+ {
+  "word": "pe?",
+  "start": 7.422,
+  "end": 7.837
+ },
+ {
+  "word": "Views",
+  "start": 7.99,
+  "end": 8.308
+ },
+ {
+  "word": "ke",
+  "start": 8.308,
+  "end": 8.459
+ },
+ {
+  "word": "seedhe",
+  "start": 8.497,
+  "end": 8.761
+ },
+ {
+  "word": "paise…",
+  "start": 8.837,
+  "end": 9.365
+ },
+ {
+  "word": "lagbhag",
+  "start": 9.561,
+  "end": 10.29
+ },
+ {
+  "word": "zero!",
+  "start": 10.516,
+  "end": 11.044
+ },
+ {
+  "word": "Phir",
+  "start": 11.233,
+  "end": 11.353
+ },
+ {
+  "word": "Instagram",
+  "start": 11.356,
+  "end": 11.846
+ },
+ {
+  "word": "wale",
+  "start": 11.884,
+  "end": 12.073
+ },
+ {
+  "word": "kamaate",
+  "start": 12.098,
+  "end": 12.375
+ },
+ {
+  "word": "kaise",
+  "start": 12.45,
+  "end": 12.714
+ },
+ {
+  "word": "hain?",
+  "start": 12.733,
+  "end": 13.073
+ },
+ {
+  "word": "Math",
+  "start": 13.073,
+  "end": 13.422
+ },
+ {
+  "word": "dekho.",
+  "start": 13.459,
+  "end": 13.799
+ },
+ {
+  "word": "YouTube",
+  "start": 13.925,
+  "end": 14.233
+ },
+ {
+  "word": "paise",
+  "start": 14.271,
+  "end": 14.535
+ },
+ {
+  "word": "tab",
+  "start": 14.585,
+  "end": 14.705
+ },
+ {
+  "word": "deta",
+  "start": 14.761,
+  "end": 14.988
+ },
+ {
+  "word": "hai,",
+  "start": 15.025,
+  "end": 15.145
+ },
+ {
+  "word": "jab",
+  "start": 15.189,
+  "end": 15.309
+ },
+ {
+  "word": "1,000",
+  "start": 15.34,
+  "end": 15.642
+ },
+ {
+  "word": "subscribers",
+  "start": 15.642,
+  "end": 16.018
+ },
+ {
+  "word": "ho…",
+  "start": 16.018,
+  "end": 16.138
+ },
+ {
+  "word": "aur",
+  "start": 16.575,
+  "end": 16.695
+ },
+ {
+  "word": "saal",
+  "start": 16.752,
+  "end": 16.903
+ },
+ {
+  "word": "mein",
+  "start": 16.941,
+  "end": 17.061
+ },
+ {
+  "word": "4,000",
+  "start": 17.17,
+  "end": 17.733
+ },
+ {
+  "word": "ghante",
+  "start": 17.733,
+  "end": 17.959
+ },
+ {
+  "word": "watch",
+  "start": 17.997,
+  "end": 18.186
+ },
+ {
+  "word": "time,",
+  "start": 18.224,
+  "end": 18.695
+ },
+ {
+  "word": "ya",
+  "start": 18.695,
+  "end": 18.903
+ },
+ {
+  "word": "90",
+  "start": 18.98,
+  "end": 19.242
+ },
+ {
+  "word": "din",
+  "start": 19.242,
+  "end": 19.362000000000002
+ },
+ {
+  "word": "mein",
+  "start": 19.431,
+  "end": 19.73
+ },
+ {
+  "word": "1",
+  "start": 19.73,
+  "end": 20.16
+ },
+ {
+  "word": "crore",
+  "start": 20.16,
+  "end": 20.412
+ },
+ {
+  "word": "Shorts",
+  "start": 20.488,
+  "end": 20.714
+ },
+ {
+  "word": "views.",
+  "start": 20.714,
+  "end": 21.367
+ },
+ {
+  "word": "India",
+  "start": 21.367,
+  "end": 21.601
+ },
+ {
+  "word": "mein",
+  "start": 21.639,
+  "end": 21.759
+ },
+ {
+  "word": "har",
+  "start": 21.777,
+  "end": 21.897000000000002
+ },
+ {
+  "word": "1,000",
+  "start": 21.9,
+  "end": 22.162
+ },
+ {
+  "word": "views",
+  "start": 22.162,
+  "end": 22.563
+ },
+ {
+  "word": "pe,",
+  "start": 22.563,
+  "end": 22.959
+ },
+ {
+  "word": "creator",
+  "start": 22.997,
+  "end": 23.3
+ },
+ {
+  "word": "ko",
+  "start": 23.3,
+  "end": 23.49
+ },
+ {
+  "word": "₹25",
+  "start": 23.49,
+  "end": 23.88
+ },
+ {
+  "word": "se",
+  "start": 23.88,
+  "end": 24.14
+ },
+ {
+  "word": "₹150.",
+  "start": 24.14,
+  "end": 25.478
+ },
+ {
+  "word": "Shorts",
+  "start": 25.478,
+  "end": 25.648
+ },
+ {
+  "word": "pe?",
+  "start": 25.724,
+  "end": 26.176
+ },
+ {
+  "word": "Sirf",
+  "start": 26.214,
+  "end": 26.478
+ },
+ {
+  "word": "₹5",
+  "start": 26.52,
+  "end": 26.742
+ },
+ {
+  "word": "se",
+  "start": 26.742,
+  "end": 26.862000000000002
+ },
+ {
+  "word": "₹30!",
+  "start": 26.89,
+  "end": 27.459
+ },
+ {
+  "word": "Rohit",
+  "start": 27.459,
+  "end": 27.579
+ },
+ {
+  "word": "ka",
+  "start": 27.61,
+  "end": 27.705
+ },
+ {
+  "word": "finance",
+  "start": 27.705,
+  "end": 28.101
+ },
+ {
+  "word": "video:",
+  "start": 28.139,
+  "end": 28.771
+ },
+ {
+  "word": "10",
+  "start": 28.85,
+  "end": 29.073
+ },
+ {
+  "word": "lakh",
+  "start": 29.073,
+  "end": 29.299
+ },
+ {
+  "word": "views…",
+  "start": 29.299,
+  "end": 30.175
+ },
+ {
+  "word": "lagbhag",
+  "start": 30.175,
+  "end": 30.46
+ },
+ {
+  "word": "₹1",
+  "start": 30.46,
+  "end": 30.776
+ },
+ {
+  "word": "lakh.",
+  "start": 30.776,
+  "end": 31.2
+ },
+ {
+  "word": "Priya",
+  "start": 31.34,
+  "end": 31.62
+ },
+ {
+  "word": "Instagram",
+  "start": 31.68,
+  "end": 32.016
+ },
+ {
+  "word": "pe",
+  "start": 32.092,
+  "end": 32.205
+ },
+ {
+  "word": "hai.",
+  "start": 32.205,
+  "end": 32.554
+ },
+ {
+  "word": "Reports",
+  "start": 32.592,
+  "end": 33.082
+ },
+ {
+  "word": "kehti",
+  "start": 33.12,
+  "end": 33.308
+ },
+ {
+  "word": "hain,",
+  "start": 33.346,
+  "end": 33.61
+ },
+ {
+  "word": "India",
+  "start": 33.648,
+  "end": 33.912
+ },
+ {
+  "word": "mein",
+  "start": 33.95,
+  "end": 34.07
+ },
+ {
+  "word": "reel",
+  "start": 34.101,
+  "end": 34.29
+ },
+ {
+  "word": "views",
+  "start": 34.29,
+  "end": 34.573
+ },
+ {
+  "word": "ke",
+  "start": 34.573,
+  "end": 34.693
+ },
+ {
+  "word": "seedhe",
+  "start": 34.705,
+  "end": 34.969
+ },
+ {
+  "word": "paise",
+  "start": 35.007,
+  "end": 35.233
+ },
+ {
+  "word": "milna",
+  "start": 35.252,
+  "end": 35.497
+ },
+ {
+  "word": "mushkil",
+  "start": 35.535,
+  "end": 35.799
+ },
+ {
+  "word": "hai.",
+  "start": 35.837,
+  "end": 36.101
+ },
+ {
+  "word": "Par",
+  "start": 36.289,
+  "end": 36.38
+ },
+ {
+  "word": "20",
+  "start": 36.38,
+  "end": 36.736
+ },
+ {
+  "word": "hazaar",
+  "start": 36.736,
+  "end": 36.988
+ },
+ {
+  "word": "followers",
+  "start": 37.063,
+  "end": 37.516
+ },
+ {
+  "word": "pe…",
+  "start": 37.592,
+  "end": 38.12
+ },
+ {
+  "word": "ek",
+  "start": 38.195,
+  "end": 38.346
+ },
+ {
+  "word": "brand",
+  "start": 38.384,
+  "end": 38.648
+ },
+ {
+  "word": "reel",
+  "start": 38.686,
+  "end": 38.806
+ },
+ {
+  "word": "ke,",
+  "start": 38.875,
+  "end": 39.299
+ },
+ {
+  "word": "₹8,000",
+  "start": 39.41,
+  "end": 39.865
+ },
+ {
+  "word": "se",
+  "start": 39.865,
+  "end": 39.985
+ },
+ {
+  "word": "₹50,000!",
+  "start": 40.02,
+  "end": 41.004
+ },
+ {
+  "word": "Mahine",
+  "start": 41.004,
+  "end": 41.242
+ },
+ {
+  "word": "mein",
+  "start": 41.28,
+  "end": 41.4
+ },
+ {
+  "word": "4",
+  "start": 41.47,
+  "end": 41.878
+ },
+ {
+  "word": "deal…",
+  "start": 41.878,
+  "end": 42.412
+ },
+ {
+  "word": "₹30",
+  "start": 42.45,
+  "end": 42.639
+ },
+ {
+  "word": "hazaar",
+  "start": 42.639,
+  "end": 42.865
+ },
+ {
+  "word": "se",
+  "start": 42.903,
+  "end": 43.092
+ },
+ {
+  "word": "₹2",
+  "start": 43.13,
+  "end": 43.404
+ },
+ {
+  "word": "lakh.",
+  "start": 43.404,
+  "end": 43.62
+ },
+ {
+  "word": "Bina",
+  "start": 43.808,
+  "end": 44.148
+ },
+ {
+  "word": "10",
+  "start": 44.22,
+  "end": 44.45
+ },
+ {
+  "word": "lakh",
+  "start": 44.45,
+  "end": 44.601
+ },
+ {
+  "word": "views",
+  "start": 44.601,
+  "end": 44.959
+ },
+ {
+  "word": "ke!",
+  "start": 44.959,
+  "end": 45.195
+ },
+ {
+  "word": "Views",
+  "start": 45.367,
+  "end": 45.795
+ },
+ {
+  "word": "paisa",
+  "start": 45.852,
+  "end": 46.652
+ },
+ {
+  "word": "nahi",
+  "start": 46.678,
+  "end": 46.805
+ },
+ {
+  "word": "dete.",
+  "start": 46.843,
+  "end": 47.338
+ },
+ {
+  "word": "Sahi",
+  "start": 47.414,
+  "end": 47.643
+ },
+ {
+  "word": "audience",
+  "start": 47.719,
+  "end": 48.176
+ },
+ {
+  "word": "paisa",
+  "start": 48.329,
+  "end": 48.71
+ },
+ {
+  "word": "deti",
+  "start": 48.748,
+  "end": 49.014
+ },
+ {
+  "word": "hai.",
+  "start": 49.052,
+  "end": 49.233
+ },
+ {
+  "word": "Comment",
+  "start": 49.343,
+  "end": 49.494
+ },
+ {
+  "word": "karo:",
+  "start": 49.72,
+  "end": 49.84
+ },
+ {
+  "word": "tum",
+  "start": 49.871,
+  "end": 50.201
+ },
+ {
+  "word": "YouTube",
+  "start": 50.314,
+  "end": 50.729
+ },
+ {
+  "word": "pe",
+  "start": 50.767,
+  "end": 50.861
+ },
+ {
+  "word": "ho,",
+  "start": 50.861,
+  "end": 51.107
+ },
+ {
+  "word": "ya",
+  "start": 51.211,
+  "end": 51.475
+ },
+ {
+  "word": "Instagram",
+  "start": 51.512,
+  "end": 51.927
+ },
+ {
+  "word": "pe?",
+  "start": 52.003,
+  "end": 52.371
+ },
+ {
+  "word": "Save",
+  "start": 52.529,
+  "end": 52.786
+ },
+ {
+  "word": "karo…",
+  "start": 52.786,
+  "end": 53.088
+ },
+ {
+  "word": "Aur",
+  "start": 53.274,
+  "end": 53.361
+ },
+ {
+  "word": "roz",
+  "start": 53.361,
+  "end": 53.588
+ },
+ {
+  "word": "shaam",
+  "start": 53.626,
+  "end": 53.814
+ },
+ {
+  "word": "7",
+  "start": 53.889,
+  "end": 54.18
+ },
+ {
+  "word": "baje,",
+  "start": 54.18,
+  "end": 54.626
+ },
+ {
+  "word": "paise",
+  "start": 54.663,
+  "end": 54.927
+ },
+ {
+  "word": "ka",
+  "start": 54.965,
+  "end": 55.085
+ },
+ {
+  "word": "asli",
+  "start": 55.104,
+  "end": 55.229
+ },
+ {
+  "word": "math…",
+  "start": 55.305,
+  "end": 56.078
+ },
+ {
+  "word": "follow",
+  "start": 56.097,
+  "end": 56.456
+ },
+ {
+  "word": "karo,",
+  "start": 56.506,
+  "end": 56.88
+ },
+ {
+  "word": "Paisa",
+  "start": 56.918,
+  "end": 57.258
+ },
+ {
+  "word": "Plot!",
+  "start": 57.484,
+  "end": 57.984
+ }
+]
