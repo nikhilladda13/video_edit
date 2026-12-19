@@ -188,16 +188,21 @@ const PlayerCard: React.FC<{ p: P; i: number; left: number; top: number; live: b
 
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const lost = sec(2.11);
-  const auction = sec(2.95);
-  const num = sec(4.39);
-  const least = sec(6.52);
-  const loop1 = useK(sec(8.32), 7);
+  // Hook v2 (number first). Times are real seconds of the new take.
+  const at = (s: number) => Math.round(s * 30);
+  const auction = -6;
+  const num = -4;
+  const least = at(2.54);
+  const fin = at(4.84);
+  const finWord = at(6.48);
+  const loop1 = useK(at(7.63), 7);
   const loop2 = useK(sec(10.59), 8);
   const kc = useK(auction, 8);
   const kn = useK(num, 6);
   const kl = useK(least, 10);
-  const up = interpolate(f, [sec(8.32) - 4, sec(8.32) + 6], [0, 1], { ...clamp, easing: ease });
+  const up = interpolate(f, [at(7.63) - 4, at(7.63) + 6], [0, 1], { ...clamp, easing: ease });
+  const kfw = useK(finWord, 5);
+  const kf = interpolate(f, [fin, fin + 8, at(7.45), at(7.63)], [0, 1, 1, 0], clamp);
   const choice = (at: number, emoji: string, label: string, tilt: number) => {
     const k = interpolate(f, [at, at + 5, at + 9], [0, 1.15, 1], clamp);
     return (
@@ -222,14 +227,7 @@ const Hook: React.FC = () => {
   };
   return (
     <>
-      {/* beat 1: final reached, final lost */}
-      <div style={{ position: "absolute", top: 470, left: 0, right: 60, display: "flex", justifyContent: "center", opacity: interpolate(f, [auction - 2, auction + 4], [1, 0], clamp),
-        filter: f >= lost ? "grayscale(0.85) brightness(0.8)" : "none" }}>
-        <Emoji name="trophy" size={170} at={0} />
-      </div>
-      <Big at={-10} size={92} color={GOLD} top={690} out={auction - 2}>PICHHLE SEASON FINAL...</Big>
-      <Big at={lost} size={124} color={RED} top={800} out={auction - 2}>PHIR HAAR GAYE</Big>
-      {/* beat 2: the auction, only 3.8 crore */}
+      {/* beat 1 (frame 0): the auction, only 3.8 crore */}
       <div data-el="card" data-kind="content" style={{ position: "absolute", top: 330, left: 60, width: 900, boxSizing: "border-box", borderRadius: 30, padding: "22px 22px", background: PANEL,
         border: `4px solid ${GOLD}`, opacity: kc, transform: `translateY(${(1 - kc) * 40}px) scale(${1 - 0.2 * up})`, transformOrigin: "50% 0%" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -244,12 +242,24 @@ const Hook: React.FC = () => {
           {bar("DC", 36.8, least, false)}
           {bar("GT", 3.8, least + 8, true)}
         </div>
-        <div style={{ marginTop: 10, textAlign: "center", fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: "#FF8A9A", opacity: useK(sec(7.40), 6) }}>10 TEAMS MEIN SABSE KAM!</div>
+        <div style={{ marginTop: 10, textAlign: "center", fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: "#FF8A9A", opacity: useK(at(3.65), 6) }}>10 TEAMS MEIN SABSE KAM!</div>
       </div>
+      {/* beat 2: and this team played last season's final */}
+      {f >= fin && f < at(7.63) ? (
+        <div data-el="card" data-kind="content" style={{ position: "absolute", top: 830, left: 60, width: 900, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 26, padding: "22px 30px", borderRadius: 30,
+          background: PANEL, border: `4px solid ${GOLD}`, boxShadow: `0 0 40px ${GOLD}55`, opacity: kf, transform: `translateY(${(1 - kf) * 40}px)` }}>
+          <Emoji name="trophy" size={130} />
+          <div>
+            <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: GOLD2, letterSpacing: 1 }}>AUR YEH TEAM...</div>
+            <div style={{ ...HEAD, fontSize: 64, color: WHITE, lineHeight: 1.05, whiteSpace: "nowrap" }}>PICHHLE SEASON</div>
+            <div style={{ ...HEAD, fontSize: 64, color: GOLD, lineHeight: 1.05, whiteSpace: "nowrap", opacity: kfw, transform: `translateX(${(1 - kfw) * -40}px)` }}>FINAL KHELI!</div>
+          </div>
+        </div>
+      ) : null}
       <div style={{ position: "absolute", top: 820, left: 60, width: 900, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: loop1 }}>
-        {choice(sec(8.32), "crown", "OVERCONFIDENCE?", -3)}
+        {choice(at(7.63), "crown", "OVERCONFIDENCE?", -3)}
         <div style={{ ...HEAD, fontSize: 56, color: GOLD2 }}>YA</div>
-        {choice(sec(9.52), "target", "MASTERPLAN?", 3)}
+        {choice(at(8.87), "target", "MASTERPLAN?", 3)}
       </div>
       <div style={{ position: "absolute", top: 1090, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: loop2, transform: `translateY(${(1 - loop2) * 30}px)` }}>
         <div data-el="pill" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 16, padding: "18px 34px", borderRadius: 26, background: SHADE, border: `3px solid ${RED}`,
@@ -276,11 +286,10 @@ const Facts: React.FC = () => {
       <Big at={S.facts[0]} size={86} color={GOLD} top={320}>GT KA SAFAR</Big>
       <div style={{ position: "absolute", top: 450, left: 60, width: 900, display: "flex", justifyContent: "center", gap: 40 }}>
         <Chip at={sec(15.91)} text="2022" label="CHAMPS" />
-        <Chip at={sec(16.2)} text="2023" label="FINAL" lost />
         <Chip at={loss} text="2026" label="FINAL" lost />
       </div>
       <div style={{ position: "absolute", top: 625, left: 60, right: 120, textAlign: "center", fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: GOLD2,
-        opacity: useK(sec(16.0), 8) }}>PEHLE HI SAAL CHAMPION · PHIR 2 FINAL HAARE</div>
+        opacity: useK(sec(16.0), 8) }}>PEHLE HI SAAL CHAMPION!</div>
       <div style={{ position: "absolute", top: 720, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: k26, transform: `translateY(${(1 - k26) * 30}px)` }}>
         <div data-el="card" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 26, padding: "20px 36px", borderRadius: 26, background: PANEL, border: `3px solid ${GOLD}` }}>
           <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 36, color: GOLD2 }}>IPL 2026</div>

@@ -5,80 +5,75 @@
  "fps": 30.0,
  "cues": [
   {
-   "frame": 0,
-   "time": 0.0,
-   "sound": "hit",
-   "why": "reel opens"
-  },
-  {
-   "frame": 61,
-   "time": 2.033,
-   "sound": "hit",
-   "why": "headline 'PHIR HAAR GAYE'"
-  },
-  {
-   "frame": 84,
-   "time": 2.8,
-   "sound": "pop",
-   "note": "A5",
-   "why": "image appears (60x60)"
-  },
-  {
-   "frame": 125,
-   "time": 4.167,
+   "frame": 2,
+   "time": 0.067,
    "sound": "hit",
    "why": "headline '₹3.8 CR'"
   },
   {
-   "frame": 187,
-   "time": 6.233,
+   "frame": 78,
+   "time": 2.6,
+   "sound": "tick",
+   "note": "A6",
+   "why": "'₹ 36.8 CR' appears"
+  },
+  {
+   "frame": 86,
+   "time": 2.867,
    "sound": "tick",
    "note": "C7",
-   "why": "'₹ 36.8 CR' appears"
+   "why": "'₹ 3.8 CR' appears"
+  },
+  {
+   "frame": 111,
+   "time": 3.7,
+   "sound": "tick",
+   "note": "D7",
+   "why": "'10 TEAMS MEIN SABSE KAM!' appears"
+  },
+  {
+   "frame": 148,
+   "time": 4.933,
+   "sound": "pop",
+   "note": "E6",
+   "why": "image appears (142x142)"
   },
   {
    "frame": 195,
    "time": 6.5,
    "sound": "tick",
-   "note": "D7",
-   "why": "'₹ 3.8 CR' appears"
+   "note": "G7",
+   "why": "'FINAL KHELI!' appears"
   },
   {
-   "frame": 210,
-   "time": 7.0,
-   "sound": "tick",
-   "note": "E7",
-   "why": "'10 TEAMS MEIN SABSE KAM!' appears"
-  },
-  {
-   "frame": 232,
-   "time": 7.733,
+   "frame": 226,
+   "time": 7.533,
    "sound": "swish",
    "why": "starts moving"
   },
   {
-   "frame": 236,
-   "time": 7.867,
+   "frame": 230,
+   "time": 7.667,
    "sound": "pop",
-   "note": "G6",
+   "note": "A6",
    "why": "image appears (21x21)"
   },
   {
-   "frame": 245,
-   "time": 8.167,
+   "frame": 239,
+   "time": 7.967,
    "sound": "thud",
    "why": "lands"
   },
   {
-   "frame": 270,
-   "time": 9.0,
+   "frame": 267,
+   "time": 8.9,
    "sound": "pop",
-   "note": "A6",
-   "why": "image appears (23x23)"
+   "note": "C7",
+   "why": "image appears (22x22)"
   },
   {
-   "frame": 279,
-   "time": 9.3,
+   "frame": 276,
+   "time": 9.2,
    "sound": "thud",
    "why": "lands"
   },
@@ -86,14 +81,14 @@
    "frame": 301,
    "time": 10.033,
    "sound": "pop",
-   "note": "C7",
+   "note": "D7",
    "why": "image appears (70x70)"
   },
   {
    "frame": 332,
    "time": 11.067,
    "sound": "tick",
-   "note": "D8",
+   "note": "A6",
    "why": "'1 KAMZORI jo sabko nahi ' appears"
   },
   {

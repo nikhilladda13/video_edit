@@ -1,123 +1,133 @@
 [
  {
-  "word": "Pichhle",
-  "start": 0.208,
-  "end": 0.443
+  "word": "Sirf",
+  "start": 0.064,
+  "end": 0.243
  },
  {
-  "word": "season",
-  "start": 0.481,
-  "end": 0.745
+  "word": "₹3.8",
+  "start": 0.282,
+  "end": 0.981
  },
  {
-  "word": "final",
-  "start": 0.821,
-  "end": 1.198
+  "word": "crore!",
+  "start": 1.019,
+  "end": 1.388
  },
  {
-  "word": "tak",
-  "start": 1.248,
-  "end": 1.349
- },
- {
-  "word": "pahunche...",
-  "start": 1.399,
-  "end": 1.915
- },
- {
-  "word": "phir",
-  "start": 1.991,
-  "end": 2.142
- },
- {
-  "word": "haar",
-  "start": 2.179,
-  "end": 2.594
- },
- {
-  "word": "gaye.",
-  "start": 2.594,
-  "end": 2.783
- },
- {
-  "word": "Aur",
-  "start": 2.783,
-  "end": 2.863
+  "word": "Poore",
+  "start": 1.515,
+  "end": 1.757
  },
  {
   "word": "auction",
-  "start": 2.946,
-  "end": 3.361
+  "start": 1.796,
+  "end": 2.068
  },
  {
-  "word": "mein?",
-  "start": 3.399,
-  "end": 3.689
+  "word": "mein...",
+  "start": 2.107,
+  "end": 2.485
  },
  {
-  "word": "Sirf",
-  "start": 3.814,
-  "end": 4.088
- },
- {
-  "word": "3.8",
-  "start": 4.142,
-  "end": 4.842
- },
- {
-  "word": "crore",
-  "start": 4.842,
-  "end": 5.258
- },
- {
-  "word": "kharch",
-  "start": 5.295,
-  "end": 6.041
- },
- {
-  "word": "kiye!",
-  "start": 6.05,
-  "end": 6.154
- },
- {
-  "word": "Dasso",
-  "start": 6.154,
-  "end": 6.456
+  "word": "dasso",
+  "start": 2.537,
+  "end": 2.718
  },
  {
   "word": "teams",
-  "start": 6.493,
-  "end": 6.758
+  "start": 2.796,
+  "end": 3.03
  },
  {
   "word": "mein",
-  "start": 6.795,
-  "end": 6.908
+  "start": 3.068,
+  "end": 3.184
  },
  {
   "word": "sabse",
-  "start": 6.984,
-  "end": 7.286
+  "start": 3.262,
+  "end": 3.573
  },
  {
-  "word": "kam!",
-  "start": 7.361,
-  "end": 7.663
+  "word": "kam",
+  "start": 3.65,
+  "end": 3.806
+ },
+ {
+  "word": "kharch!",
+  "start": 3.845,
+  "end": 4.194
+ },
+ {
+  "word": "Aur",
+  "start": 4.32,
+  "end": 4.372
+ },
+ {
+  "word": "yeh",
+  "start": 4.45,
+  "end": 4.605
+ },
+ {
+  "word": "woh",
+  "start": 4.644,
+  "end": 4.76
+ },
+ {
+  "word": "team",
+  "start": 4.838,
+  "end": 5.071
+ },
+ {
+  "word": "hai...",
+  "start": 5.11,
+  "end": 5.466
+ },
+ {
+  "word": "jo",
+  "start": 5.469,
+  "end": 5.663
+ },
+ {
+  "word": "pichhle",
+  "start": 5.741,
+  "end": 6.051
+ },
+ {
+  "word": "season",
+  "start": 6.129,
+  "end": 6.44
+ },
+ {
+  "word": "final",
+  "start": 6.479,
+  "end": 6.828
+ },
+ {
+  "word": "kheli",
+  "start": 6.867,
+  "end": 7.139
+ },
+ {
+  "word": "thi!",
+  "start": 7.217,
+  "end": 7.45
  },
  {
   "word": "Overconfidence?",
-  "start": 7.852,
-  "end": 8.692
+  "start": 7.634,
+  "end": 8.302
  },
  {
   "word": "Ya",
-  "start": 8.739,
-  "end": 8.908
+  "start": 8.437,
+  "end": 8.749
  },
  {
   "word": "masterplan?",
-  "start": 8.984,
-  "end": 9.814
+  "start": 8.865,
+  "end": 9.604
  },
  {
   "word": "End",
