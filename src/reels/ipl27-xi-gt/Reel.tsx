@@ -5,7 +5,11 @@ import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
-import { MusicBed, Sfx } from "../../motion";
+import { MusicBed, Sfx as ManualSfx, SoundTrack } from "../../motion";
+// Sound design: true = the generated track from `npm run sound -- ipl27-xi-gt` (every motion scored);
+// false = the hand-placed effects below.
+const AUTO_SFX = true;
+const Sfx: typeof ManualSfx = (p) => (AUTO_SFX ? null : <ManualSfx {...p} />);
 import { loadFont as loadBarlowC } from "@remotion/google-fonts/BarlowCondensed";
 import { loadFont as loadKanit } from "@remotion/google-fonts/Kanit";
 import { timing } from "../../timing";
@@ -458,7 +462,7 @@ const Caption: React.FC = () => {
   const s0 = Math.floor(cur / 3) * 3;
   const chunk = words.slice(s0, s0 + 3);
   return (
-    <div style={{ position: "absolute", top: 1440, left: 60, right: 120, display: "flex", justifyContent: "center", gap: 10, whiteSpace: "nowrap", zIndex: 50 }}>
+    <div data-kind="caption" style={{ position: "absolute", top: 1440, left: 60, right: 120, display: "flex", justifyContent: "center", gap: 10, whiteSpace: "nowrap", zIndex: 50 }}>
       {chunk.map((x, i) => {
         const on = s0 + i === cur;
         const said = s0 + i <= cur;
@@ -483,6 +487,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <Header />
     <Footer />
     <MusicBed src="music/anthem-rcb.wav" volume={0.19} total={durationInFrames} />
+    {AUTO_SFX ? <SoundTrack id="ipl27-xi-gt" volume={0.9} /> : null}
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
       <Hook />
       <Sfx at={0} name="impact" />

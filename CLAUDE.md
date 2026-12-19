@@ -28,6 +28,7 @@ projects/<id>/        (stop here!)       vo.wav     captions.words.json  src/ree
 | Voice (own recording) | `npm run voice -- <id> --provider own --file <path>` |
 | List voices | `npm run voice -- --list edge --filter hi-IN` / `--list kokoro` |
 | Caption sync + mouth data | `npm run sync -- <id> --lang en` (or `hi`, `auto`) |
+| Sound design (auto SFX on every motion) | `npm run sound -- <id>` (see `.claude/skills/sound-design/SKILL.md`) |
 | Self-check (frames + contact sheet) | `npm run check -- <id>` |
 | Render | `npm run render -- <id>` -> `out/<id>.mp4` |
 | Demo (no keys) | `npm run demo` |

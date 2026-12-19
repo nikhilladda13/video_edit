@@ -90,6 +90,9 @@ the scene map `S`, and the hook/facts/weak/rating/CTA text. Keep the header with
 "IPL 2027 RATING · PART N" and the **Odds Decoded logo in header and footer**, the music bed
 `music/anthem-rcb.wav`, Apple emojis from `public/emoji/` only. Under 60 s.
 
+Sound: run the `sound-design` skill (`npm run sound -- <id>`) and play `<SoundTrack id="<id>" />`
+instead of hand-placed effects, like the GT reel (`AUTO_SFX = true`).
+
 Then: `npm run -s typecheck`, `npm run -s check -- <id>`, and LOOK at the contact sheet: every name
 card matches its spoken moment, held slots show "?", ratings land on the spoken numbers, nothing
 overlaps or is cut off. Fix and re-check, then render. Details in `references/build.md`.

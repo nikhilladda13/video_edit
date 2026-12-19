@@ -1,0 +1,414 @@
+{
+ "reel": "ipl27-xi-gt",
+ "key": "A-minor",
+ "music_bed": "music/anthem-rcb.wav",
+ "fps": 30.0,
+ "cues": [
+  {
+   "frame": 0,
+   "time": 0.0,
+   "sound": "hit",
+   "why": "reel opens"
+  },
+  {
+   "frame": 61,
+   "time": 2.033,
+   "sound": "hit",
+   "why": "headline 'PHIR HAAR GAYE'"
+  },
+  {
+   "frame": 84,
+   "time": 2.8,
+   "sound": "pop",
+   "note": "A5",
+   "why": "image appears (60x60)"
+  },
+  {
+   "frame": 125,
+   "time": 4.167,
+   "sound": "hit",
+   "why": "headline '₹3.8 CR'"
+  },
+  {
+   "frame": 187,
+   "time": 6.233,
+   "sound": "tick",
+   "note": "C7",
+   "why": "'₹ 36.8 CR' appears"
+  },
+  {
+   "frame": 195,
+   "time": 6.5,
+   "sound": "tick",
+   "note": "D7",
+   "why": "'₹ 3.8 CR' appears"
+  },
+  {
+   "frame": 210,
+   "time": 7.0,
+   "sound": "tick",
+   "note": "E7",
+   "why": "'10 TEAMS MEIN SABSE KAM!' appears"
+  },
+  {
+   "frame": 232,
+   "time": 7.733,
+   "sound": "swish",
+   "why": "starts moving"
+  },
+  {
+   "frame": 236,
+   "time": 7.867,
+   "sound": "pop",
+   "note": "G6",
+   "why": "image appears (21x21)"
+  },
+  {
+   "frame": 245,
+   "time": 8.167,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 270,
+   "time": 9.0,
+   "sound": "pop",
+   "note": "A6",
+   "why": "image appears (23x23)"
+  },
+  {
+   "frame": 279,
+   "time": 9.3,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 301,
+   "time": 10.033,
+   "sound": "pop",
+   "note": "C7",
+   "why": "image appears (70x70)"
+  },
+  {
+   "frame": 332,
+   "time": 11.067,
+   "sound": "tick",
+   "note": "D8",
+   "why": "'1 KAMZORI jo sabko nahi ' appears"
+  },
+  {
+   "frame": 396,
+   "time": 13.2,
+   "sound": "whoosh",
+   "why": "new scene: facts"
+  },
+  {
+   "frame": 451,
+   "time": 15.033,
+   "sound": "pop",
+   "note": "A5",
+   "why": "image appears (26x26)"
+  },
+  {
+   "frame": 454,
+   "time": 15.133,
+   "sound": "tick",
+   "note": "C7",
+   "why": "'PEHLE HI SAAL CHAMPION ·' appears"
+  },
+  {
+   "frame": 459,
+   "time": 15.3,
+   "sound": "pop",
+   "note": "D6",
+   "why": "image appears (26x26)"
+  },
+  {
+   "frame": 469,
+   "time": 15.633,
+   "sound": "tick",
+   "note": "E7",
+   "why": "'?' appears"
+  },
+  {
+   "frame": 519,
+   "time": 17.3,
+   "sound": "swish",
+   "why": "starts moving"
+  },
+  {
+   "frame": 545,
+   "time": 18.167,
+   "sound": "tick",
+   "note": "G7",
+   "why": "'FINAL' appears"
+  },
+  {
+   "frame": 576,
+   "time": 19.2,
+   "sound": "pop",
+   "note": "A6",
+   "why": "image appears (115x115)"
+  },
+  {
+   "frame": 614,
+   "time": 20.467,
+   "sound": "whoosh",
+   "why": "new scene: home"
+  },
+  {
+   "frame": 630,
+   "time": 21.0,
+   "sound": "hit",
+   "why": "headline 'NARENDRA MODI'"
+  },
+  {
+   "frame": 652,
+   "time": 21.733,
+   "sound": "hit",
+   "why": "headline 'STADIUM'"
+  },
+  {
+   "frame": 672,
+   "time": 22.4,
+   "sound": "whoosh",
+   "why": "new scene: xi"
+  },
+  {
+   "frame": 733,
+   "time": 24.433,
+   "sound": "pop",
+   "note": "A5",
+   "why": "image appears (221x199)"
+  },
+  {
+   "frame": 756,
+   "time": 25.2,
+   "sound": "pop",
+   "note": "C6",
+   "why": "image appears (221x199)"
+  },
+  {
+   "frame": 783,
+   "time": 26.1,
+   "sound": "pop",
+   "note": "D6",
+   "why": "image appears (221x199)"
+  },
+  {
+   "frame": 806,
+   "time": 26.867,
+   "sound": "tick",
+   "note": "E7",
+   "why": "text changes"
+  },
+  {
+   "frame": 813,
+   "time": 27.1,
+   "sound": "pop",
+   "note": "G6",
+   "why": "image appears (221x199)"
+  },
+  {
+   "frame": 836,
+   "time": 27.867,
+   "sound": "pop",
+   "note": "A6",
+   "why": "image appears (221x199)"
+  },
+  {
+   "frame": 873,
+   "time": 29.1,
+   "sound": "tick",
+   "note": "C8",
+   "why": "text changes"
+  },
+  {
+   "frame": 887,
+   "time": 29.567,
+   "sound": "pop",
+   "note": "D7",
+   "why": "image appears (221x199)"
+  },
+  {
+   "frame": 910,
+   "time": 30.333,
+   "sound": "pop",
+   "note": "A5",
+   "why": "image appears (221x199)"
+  },
+  {
+   "frame": 934,
+   "time": 31.133,
+   "sound": "tick",
+   "note": "C7",
+   "why": "text changes"
+  },
+  {
+   "frame": 953,
+   "time": 31.767,
+   "sound": "pop",
+   "note": "D6",
+   "why": "image appears (221x199)"
+  },
+  {
+   "frame": 969,
+   "time": 32.3,
+   "sound": "pop",
+   "note": "E6",
+   "why": "image appears (221x199)"
+  },
+  {
+   "frame": 990,
+   "time": 33.0,
+   "sound": "tick",
+   "note": "G7",
+   "why": "text changes"
+  },
+  {
+   "frame": 1022,
+   "time": 34.067,
+   "sound": "pop",
+   "note": "A6",
+   "why": "image appears (221x199)"
+  },
+  {
+   "frame": 1050,
+   "time": 35.0,
+   "sound": "whoosh",
+   "why": "new scene: weak"
+  },
+  {
+   "frame": 1098,
+   "time": 36.6,
+   "sound": "hit",
+   "why": "headline 'MIDDLE ORDER'"
+  },
+  {
+   "frame": 1129,
+   "time": 37.633,
+   "sound": "pop",
+   "note": "A5",
+   "why": "image appears (333x357)"
+  },
+  {
+   "frame": 1164,
+   "time": 38.8,
+   "sound": "pop",
+   "note": "C6",
+   "why": "image appears (333x357)"
+  },
+  {
+   "frame": 1193,
+   "time": 39.767,
+   "sound": "pop",
+   "note": "D6",
+   "why": "image appears (58x58)"
+  },
+  {
+   "frame": 1257,
+   "time": 41.9,
+   "sound": "whoosh",
+   "why": "new scene: rating"
+  },
+  {
+   "frame": 1318,
+   "time": 43.933,
+   "sound": "pop",
+   "note": "A5",
+   "why": "image appears (54x54)"
+  },
+  {
+   "frame": 1325,
+   "time": 44.167,
+   "sound": "tick",
+   "note": "C7",
+   "why": "'10' appears"
+  },
+  {
+   "frame": 1355,
+   "time": 45.167,
+   "sound": "pop",
+   "note": "D6",
+   "why": "image appears (54x54)"
+  },
+  {
+   "frame": 1362,
+   "time": 45.4,
+   "sound": "tick",
+   "note": "E7",
+   "why": "'9' appears"
+  },
+  {
+   "frame": 1396,
+   "time": 46.533,
+   "sound": "pop",
+   "note": "G6",
+   "why": "image appears (54x54)"
+  },
+  {
+   "frame": 1403,
+   "time": 46.767,
+   "sound": "tick",
+   "note": "A7",
+   "why": "'6' appears"
+  },
+  {
+   "frame": 1429,
+   "time": 47.633,
+   "sound": "tick",
+   "note": "C8",
+   "why": "'OVERALL...' appears"
+  },
+  {
+   "frame": 1451,
+   "time": 48.367,
+   "sound": "hit",
+   "why": "big number '8'"
+  },
+  {
+   "frame": 1451,
+   "time": 48.367,
+   "sound": "shimmer",
+   "note": "D7",
+   "why": "big number '8'"
+  },
+  {
+   "frame": 1493,
+   "time": 49.767,
+   "sound": "whoosh",
+   "why": "new scene: cta"
+  },
+  {
+   "frame": 1547,
+   "time": 51.567,
+   "sound": "swish",
+   "why": "starts moving"
+  },
+  {
+   "frame": 1555,
+   "time": 51.833,
+   "sound": "swish",
+   "why": "starts moving"
+  },
+  {
+   "frame": 1573,
+   "time": 52.433,
+   "sound": "hit",
+   "why": "headline 'COMMENT MEIN APNI PLAYIN'"
+  },
+  {
+   "frame": 1635,
+   "time": 54.5,
+   "sound": "pop",
+   "note": "A5",
+   "why": "image appears (58x58)"
+  },
+  {
+   "frame": 1684,
+   "time": 56.133,
+   "sound": "swish",
+   "why": "starts moving"
+  }
+ ]
+}
