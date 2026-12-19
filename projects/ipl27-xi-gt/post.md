@@ -3,7 +3,7 @@
 Video: out/ipl27-xi-gt.mp4 (59.1 s) · Cover: out/ipl27-xi-gt-cover.jpg
 
 ## Caption
-Sirf ₹3.8 crore! 😳 IPL 2027 auction mein sabse kam kharch, woh bhi pichhle season ki finalist GT ne. Overconfidence ya masterplan?
+Sirf ₹3.8 crore! 😳 Auction mein sabse kam kharch, woh bhi pichhle saal ki finalist GT ne. Overconfidence ya masterplan?
 
 🏆 Gujarat Titans: IPL champions 2022 in their very first season, runners-up 2023 and 2026
 📈 IPL 2026: 9 wins from 14, final lost to RCB
