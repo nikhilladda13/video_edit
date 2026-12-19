@@ -6,5 +6,5 @@ export { Kinetic, type KWord } from "./Kinetic";
 export { Phone, type ChatItem } from "./Phone";
 export { CompareBars, StatSlam, Pill, type BarRow } from "./Stats";
 export { BigCaptions } from "./Captions";
-export { Sfx, MusicBed, type SfxName } from "./Sfx";
+export { Sfx, MusicBed, SoundTrack, type SfxName } from "./Sfx";
 export { CommentCta } from "./Cta";

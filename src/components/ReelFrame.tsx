@@ -1,8 +1,9 @@
 import React from "react";
-import { AbsoluteFill, Audio, staticFile } from "remotion";
+import { AbsoluteFill, Audio, getInputProps, staticFile } from "remotion";
 import type { Brand } from "../brand";
 import { BrandProvider, useBrand } from "../brand-context";
 import { LayoutProbe } from "./probe";
+import { CueProbe } from "./cueProbe";
 import { SafeZones } from "./SafeZones";
 
 export type AvatarStyle = "flat" | "illustrated" | "pixel" | "none";
@@ -19,12 +20,14 @@ export type ReelProps = {
 
 const Inner: React.FC<{ audio?: string; debugSafeZones?: boolean; probe?: boolean; children: React.ReactNode }> = ({ audio, debugSafeZones, probe, children }) => {
   const b = useBrand();
+  const cue = Boolean((getInputProps() as { cueProbe?: boolean }).cueProbe);
   return (
-    <AbsoluteFill style={{ backgroundColor: b.colors.bg }}>
+    <AbsoluteFill data-reel-root style={{ backgroundColor: b.colors.bg }}>
       {audio ? <Audio src={staticFile(audio)} /> : null}
       {children}
       {debugSafeZones ? <SafeZones /> : null}
       {probe ? <LayoutProbe /> : null}
+      {cue ? <CueProbe /> : null}
     </AbsoluteFill>
   );
 };

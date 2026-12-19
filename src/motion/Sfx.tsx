@@ -25,3 +25,8 @@ export const MusicBed: React.FC<{ src: string; volume?: number; total: number }>
     }}
   />
 );
+
+/** The generated sound-design track from `npm run sound -- <id>` (public/reels/<id>/sfx.wav). */
+export const SoundTrack: React.FC<{ id: string; volume?: number }> = ({ id, volume = 0.8 }) => (
+  <Audio src={staticFile(`reels/${id}/sfx.wav`)} volume={volume} />
+);
