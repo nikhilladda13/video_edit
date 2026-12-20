@@ -23,6 +23,18 @@ chai business, tea stall business, chai tapri income, tea stall profit India, ch
 
 Numbers: Raju's math is an estimate (Business Today, May 2025: ₹5 cost, ₹15 price). Yewle figures: owner's statement reported by IBTimes.
 
+## Short caption (user asked, 20 Dec)
+₹15 ki chai... aur mahine ka ₹90,000? 🤯 Tumhari salary se zyada?
+
+300 cup roz × ₹10 bachat = ₹90,000 mahina. Par poora sach kuch aur hai 👀
+
+👇 Tumhare area ki tapri roz kitna kamaati hogi? Number likho
+🔔 Roz shaam 7 baje paise ka asli math: @the.paisa.plot
+
+chai business, tea stall income, business ideas India
+
+#chaibusiness #businessideas #smallbusiness #paisa #moneytips
+
 ## Pinned comment
 Tumhare area ki tapri roz kitna kamaati hogi? Number likho 👇 (aur chai kitne ki hai?)
 
