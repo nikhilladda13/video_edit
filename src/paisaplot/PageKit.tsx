@@ -182,3 +182,7 @@ export const CoverCroreLime: React.FC = () => (
 export const CoverViewsLime: React.FC = () => (
   <SeriesCover kicker="creator ka math" count="10 LAKH" title={["10 lakh", "views =", "₹ kitne?"]} hook={["YouTube ₹1.5 lakh…", "Instagram lagbhag zero?"]} chips={["YouTube", "Instagram"]} pill="asli math" />
 );
+
+export const CoverChaiLime: React.FC = () => (
+  <SeriesCover kicker="tapri ka math" count="₹15" title={["₹15 ki chai.", "₹90,000", "mahina?"]} hook={["tumhari salary se zyada?", "par poora sach kuch aur hai…"]} chips={["tapri", "job"]} pill="asli math" />
+);

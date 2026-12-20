@@ -34,6 +34,7 @@ import * as r_pp_1croremath from "./pp-1croremath/Reel";
 import * as r_pp_views from "./pp-views/Reel";
 import * as r_ipl27_xi_gt from "./ipl27-xi-gt/Reel";
 import * as r_od_vaibhav15 from "./od-vaibhav15/Reel";
+import * as r_pp_chai from "./pp-chai/Reel";
 // <new-reel-imports>
 
 export type ReelEntry = {
@@ -86,6 +87,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-views", Component: r_pp_views.Reel, durationInFrames: r_pp_views.durationInFrames },
   { id: "ipl27-xi-gt", Component: r_ipl27_xi_gt.Reel, durationInFrames: r_ipl27_xi_gt.durationInFrames },
   { id: "od-vaibhav15", Component: r_od_vaibhav15.Reel, durationInFrames: r_od_vaibhav15.durationInFrames },
+  { id: "pp-chai", Component: r_pp_chai.Reel, durationInFrames: r_pp_chai.durationInFrames },
   // <new-reel-entries>
 ];
 

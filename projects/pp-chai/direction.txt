@@ -1,0 +1,14 @@
+# Paisa Plot: chai ki tapri ka math (approved 20 Dec). Voice FZkK3TvQ0pjyDmT8fzIW. Sources in script.md. Raju's math is an estimate.
+hook after=0.05    | [excited] पंद्रह रुपये की चाय... [surprised] और महीने का नब्बे हज़ार? || 15 rupaye ki chai... aur mahine ka ₹90,000?
+punch after=0.06   | [mischievously] तुम्हारी सैलरी से ज़्यादा? मैथ देखो। || Tumhari salary se zyada? Math dekho.
+normal after=0.05  | [storytelling] ये है राजू। स्टेशन के बाहर चाय की टपरी। || Ye hai Raju. Station ke bahar chai ki tapri.
+normal after=0.05  | [confident] एक कप का खर्चा सिर्फ़ पाँच रुपये। बिकता है पंद्रह में। हर कप पे दस रुपये बचत। || Ek cup ka kharcha sirf ₹5. Bikta hai ₹15 mein. Har cup pe ₹10 bachat.
+punch after=0.06   | [excited] राजू रोज़ तीन सौ कप बेचता है। मतलब रोज़ तीन हज़ार... महीने का नब्बे हज़ार! || Raju roz 300 cup bechta hai. Matlab roz ₹3,000... mahine ka ₹90,000!
+punch after=0.08   | [mischievously] आठ लाख का पैकेज? महीने के सिर्फ़ सड़सठ हज़ार। || 8 lakh ka package? Mahine ke sirf ₹67,000.
+cliff after=0.06   | [serious] पर रुको... ये पूरा सच नहीं है। किराया, गैस, हेल्पर की सैलरी। और गली में पाँच और टपरी। || Par ruko... ye poora sach nahi hai. Kiraya, gas, helper ki salary. Aur gali mein 5 aur tapri.
+punch after=0.06   | [sad] ऐसी जगह कमाई गिर के पंद्रह हज़ार तक आ जाती है। || Aisi jagah kamai gir ke ₹15,000 tak aa jaati hai.
+normal after=0.05  | [curious] तो असली पैसा कहाँ है? पुणे का येवले टी हाउस। रोज़ तीन से चार हज़ार कप। || Toh asli paisa kahan hai? Pune ka Yewle Tea House. Roz 3,000 se 4,000 cup.
+punch after=0.06   | [amazed] रिपोर्ट्स कहती हैं... महीने का बारह लाख! || Reports kehte hain... mahine ka ₹12 lakh!
+normal after=0.05  | [thoughtful] चाय वही। कप वही। फ़र्क सिर्फ़ लोकेशन और ब्रांड का। || Chai wahi. Cup wahi. Farak sirf location aur brand ka.
+normal after=0.04  | [playful] तुम क्या चुनोगे? कमेंट करो: टपरी या जॉब! || Tum kya chunoge? Comment karo: TAPRI ya JOB!
+normal after=0.0   | [warm] फ़ैमिली ग्रुप में भेजो। रोज़ शाम सात बजे पैसे का असली मैथ... फ़ॉलो करो पैसा प्लॉट! || Family group mein bhejo. Roz shaam 7 baje paise ka asli math... follow karo Paisa Plot!

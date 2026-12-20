@@ -1,0 +1,499 @@
+{
+ "reel": "pp-chai",
+ "key": "A-minor",
+ "music_bed": "music/plotbeat.wav",
+ "fps": 30.0,
+ "cues": [
+  {
+   "frame": 2,
+   "time": 0.067,
+   "sound": "hit",
+   "why": "big number '₹15 ki chai'"
+  },
+  {
+   "frame": 2,
+   "time": 0.067,
+   "sound": "shimmer",
+   "note": "A5",
+   "why": "big number '₹15 ki chai'"
+  },
+  {
+   "frame": 75,
+   "time": 2.5,
+   "sound": "hit",
+   "why": "big number '₹90,000?'"
+  },
+  {
+   "frame": 75,
+   "time": 2.5,
+   "sound": "shimmer",
+   "note": "C6",
+   "why": "big number '₹90,000?'"
+  },
+  {
+   "frame": 91,
+   "time": 3.033,
+   "sound": "pop",
+   "note": "D6",
+   "why": "icon / logo appears"
+  },
+  {
+   "frame": 100,
+   "time": 3.333,
+   "sound": "hit",
+   "why": "headline 'MERI SALARY SE ZYADA?'"
+  },
+  {
+   "frame": 151,
+   "time": 5.033,
+   "sound": "hit",
+   "why": "headline 'MATH DEKHO 👇'"
+  },
+  {
+   "frame": 169,
+   "time": 5.633,
+   "sound": "whoosh",
+   "why": "new scene: tapri"
+  },
+  {
+   "frame": 172,
+   "time": 5.733,
+   "sound": "hit",
+   "why": "headline 'YE HAI RAJU ☕'"
+  },
+  {
+   "frame": 182,
+   "time": 6.067,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 197,
+   "time": 6.567,
+   "sound": "hit",
+   "why": "headline 'STATION KE BAHAR'"
+  },
+  {
+   "frame": 252,
+   "time": 8.4,
+   "sound": "tick",
+   "note": "A6",
+   "why": "'→' appears"
+  },
+  {
+   "frame": 257,
+   "time": 8.567,
+   "sound": "tick",
+   "note": "C7",
+   "why": "'ESTIMATE' appears"
+  },
+  {
+   "frame": 280,
+   "time": 9.333,
+   "sound": "tick",
+   "note": "D7",
+   "why": "'₹5' appears"
+  },
+  {
+   "frame": 317,
+   "time": 10.567,
+   "sound": "tick",
+   "note": "E7",
+   "why": "'₹15' appears"
+  },
+  {
+   "frame": 359,
+   "time": 11.967,
+   "sound": "tick",
+   "note": "G7",
+   "why": "'+₹10' appears"
+  },
+  {
+   "frame": 401,
+   "time": 13.367,
+   "sound": "whoosh",
+   "why": "new scene: math"
+  },
+  {
+   "frame": 404,
+   "time": 13.467,
+   "sound": "pop",
+   "note": "A5",
+   "why": "icon / logo appears"
+  },
+  {
+   "frame": 483,
+   "time": 16.1,
+   "sound": "hit",
+   "why": "headline '₹3,000 / DIN'"
+  },
+  {
+   "frame": 488,
+   "time": 16.267,
+   "sound": "tick",
+   "note": "C7",
+   "why": "'ESTIMATE' appears"
+  },
+  {
+   "frame": 538,
+   "time": 17.933,
+   "sound": "hit",
+   "why": "big number '₹90,000'"
+  },
+  {
+   "frame": 538,
+   "time": 17.933,
+   "sound": "shimmer",
+   "note": "D6",
+   "why": "big number '₹90,000'"
+  },
+  {
+   "frame": 569,
+   "time": 18.967,
+   "sound": "whoosh",
+   "why": "new scene: vs"
+  },
+  {
+   "frame": 569,
+   "time": 18.967,
+   "sound": "sub",
+   "why": "big entrance"
+  },
+  {
+   "frame": 581,
+   "time": 19.367,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 588,
+   "time": 19.6,
+   "sound": "hit",
+   "why": "headline 'package?'"
+  },
+  {
+   "frame": 591,
+   "time": 19.7,
+   "sound": "hit",
+   "why": "headline 'package?'"
+  },
+  {
+   "frame": 609,
+   "time": 20.3,
+   "sound": "pop",
+   "note": "A5",
+   "why": "icon / logo appears"
+  },
+  {
+   "frame": 645,
+   "time": 21.5,
+   "sound": "pop",
+   "note": "C6",
+   "why": "icon / logo appears"
+  },
+  {
+   "frame": 655,
+   "time": 21.833,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 660,
+   "time": 22.0,
+   "sound": "whoosh",
+   "why": "new scene: twist"
+  },
+  {
+   "frame": 663,
+   "time": 22.1,
+   "sound": "hit",
+   "why": "headline 'Par ruko...'"
+  },
+  {
+   "frame": 690,
+   "time": 23.0,
+   "sound": "pop",
+   "note": "A5",
+   "why": "icon / logo appears"
+  },
+  {
+   "frame": 699,
+   "time": 23.3,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 726,
+   "time": 24.2,
+   "sound": "hit",
+   "why": "headline 'KIRAYA'"
+  },
+  {
+   "frame": 746,
+   "time": 24.867,
+   "sound": "hit",
+   "why": "headline 'GAS'"
+  },
+  {
+   "frame": 758,
+   "time": 25.267,
+   "sound": "hit",
+   "why": "headline 'HELPER'"
+  },
+  {
+   "frame": 815,
+   "time": 27.167,
+   "sound": "hit",
+   "why": "headline '+5 AUR TAPRI'"
+  },
+  {
+   "frame": 822,
+   "time": 27.4,
+   "sound": "pop",
+   "note": "C6",
+   "why": "icon / logo appears"
+  },
+  {
+   "frame": 825,
+   "time": 27.5,
+   "sound": "pop",
+   "note": "D6",
+   "why": "icon / logo appears"
+  },
+  {
+   "frame": 828,
+   "time": 27.6,
+   "sound": "pop",
+   "note": "E6",
+   "why": "icon / logo appears"
+  },
+  {
+   "frame": 831,
+   "time": 27.7,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 834,
+   "time": 27.8,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 837,
+   "time": 27.9,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 892,
+   "time": 29.733,
+   "sound": "swish",
+   "why": "starts moving"
+  },
+  {
+   "frame": 942,
+   "time": 31.4,
+   "sound": "whoosh",
+   "why": "new scene: yewle"
+  },
+  {
+   "frame": 945,
+   "time": 31.5,
+   "sound": "hit",
+   "why": "headline 'Asli paisa'"
+  },
+  {
+   "frame": 961,
+   "time": 32.033,
+   "sound": "hit",
+   "why": "headline 'kahan?'"
+  },
+  {
+   "frame": 964,
+   "time": 32.133,
+   "sound": "hit",
+   "why": "headline 'kahan?'"
+  },
+  {
+   "frame": 977,
+   "time": 32.567,
+   "sound": "hit",
+   "why": "headline '📍 PUNE · YEWLE TEA HOUS'"
+  },
+  {
+   "frame": 986,
+   "time": 32.867,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 1030,
+   "time": 34.333,
+   "sound": "hit",
+   "why": "big number '3,000–4,000'"
+  },
+  {
+   "frame": 1030,
+   "time": 34.333,
+   "sound": "shimmer",
+   "note": "A5",
+   "why": "big number '3,000–4,000'"
+  },
+  {
+   "frame": 1158,
+   "time": 38.6,
+   "sound": "hit",
+   "why": "big number '₹12 LAKH'"
+  },
+  {
+   "frame": 1158,
+   "time": 38.6,
+   "sound": "shimmer",
+   "note": "C6",
+   "why": "big number '₹12 LAKH'"
+  },
+  {
+   "frame": 1182,
+   "time": 39.4,
+   "sound": "whoosh",
+   "why": "new scene: lesson"
+  },
+  {
+   "frame": 1182,
+   "time": 39.4,
+   "sound": "sub",
+   "why": "big entrance"
+  },
+  {
+   "frame": 1214,
+   "time": 40.467,
+   "sound": "tick",
+   "note": "A6",
+   "why": "'CUP WAHI' appears"
+  },
+  {
+   "frame": 1254,
+   "time": 41.8,
+   "sound": "hit",
+   "why": "headline '📍 LOCATION'"
+  },
+  {
+   "frame": 1280,
+   "time": 42.667,
+   "sound": "hit",
+   "why": "headline '👑 BRAND'"
+  },
+  {
+   "frame": 1298,
+   "time": 43.267,
+   "sound": "whoosh",
+   "why": "new scene: ask"
+  },
+  {
+   "frame": 1298,
+   "time": 43.267,
+   "sound": "sub",
+   "why": "big entrance"
+  },
+  {
+   "frame": 1309,
+   "time": 43.633,
+   "sound": "hit",
+   "why": "headline 'chunoge?'"
+  },
+  {
+   "frame": 1312,
+   "time": 43.733,
+   "sound": "hit",
+   "why": "headline 'chunoge?'"
+  },
+  {
+   "frame": 1331,
+   "time": 44.367,
+   "sound": "pop",
+   "note": "A5",
+   "why": "image appears (32x32)"
+  },
+  {
+   "frame": 1340,
+   "time": 44.667,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 1358,
+   "time": 45.267,
+   "sound": "pop",
+   "note": "C6",
+   "why": "image appears (32x32)"
+  },
+  {
+   "frame": 1381,
+   "time": 46.033,
+   "sound": "pop",
+   "note": "D6",
+   "why": "image appears (32x32)"
+  },
+  {
+   "frame": 1392,
+   "time": 46.4,
+   "sound": "whoosh",
+   "why": "new scene: cta"
+  },
+  {
+   "frame": 1395,
+   "time": 46.5,
+   "sound": "hit",
+   "why": "headline 'FAMILY GROUP MEIN BHEJO '"
+  },
+  {
+   "frame": 1406,
+   "time": 46.867,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 1435,
+   "time": 47.833,
+   "sound": "hit",
+   "why": "headline 'Roz shaam'"
+  },
+  {
+   "frame": 1438,
+   "time": 47.933,
+   "sound": "hit",
+   "why": "headline 'Roz shaam'"
+  },
+  {
+   "frame": 1457,
+   "time": 48.567,
+   "sound": "hit",
+   "why": "headline '7 baje.'"
+  },
+  {
+   "frame": 1460,
+   "time": 48.667,
+   "sound": "hit",
+   "why": "headline '7 baje.'"
+  },
+  {
+   "frame": 1505,
+   "time": 50.167,
+   "sound": "swish",
+   "why": "starts moving"
+  },
+  {
+   "frame": 1555,
+   "time": 51.833,
+   "sound": "whoosh",
+   "why": "new scene: end"
+  },
+  {
+   "frame": 1555,
+   "time": 51.833,
+   "sound": "sub",
+   "why": "big entrance"
+  }
+ ]
+}
