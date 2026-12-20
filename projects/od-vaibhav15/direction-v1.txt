@@ -1,0 +1,15 @@
+# Odds Decoded: Vaibhav Sooryavanshi age ladder. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3), same as RCB. English in Devanagari; emotion per line, no shouting.
+hook after=0.05    | [curious] जब तुम पंद्रह साल के थे... क्या कर रहे थे? || Jab tum 15 saal ke the... kya kar rahe the?
+punch after=0.10   | [amazed] ये लड़का... इंडिया के लिए खेल रहा है। || Ye ladka... India ke liye khel raha hai.
+hook after=0.04    | [storytelling] बारह साल: रणजी डेब्यू। || 12 saal: Ranji debut.
+hook after=0.04    | [impressed] तेरह साल: आईपीएल कॉन्ट्रैक्ट। सबसे कम उम्र में। || 13 saal: IPL contract. Sabse kam umar mein.
+hook after=0.04    | [excited] चौदह साल: आईपीएल में पैंतीस बॉल में सेंचुरी! हिस्ट्री में दूसरी सबसे तेज़... और किसी इंडियन की सबसे तेज़! || 14 saal: IPL mein 35 ball mein century! History mein doosri sabse tez... aur kisi Indian ki sabse tez!
+hook after=0.04    | [proud] पंद्रह साल: अंडर नाइनटीन वर्ल्ड कप फ़ाइनल, इंग्लैंड के ख़िलाफ़ अस्सी बॉल में एक सौ पचहत्तर... इंडिया चैंपियन! || 15 saal: U19 World Cup final, England ke khilaf 80 ball mein 175... India champion!
+hook after=0.04    | [proud] फिर इंडिया के लिए खेलने वाला सबसे छोटा प्लेयर। और एशियन गेम्स गोल्ड! || Phir India ke liye khelne wala sabse chhota player. Aur Asian Games gold!
+cliff after=0.06   | [whispers] और पिछले महीने... [shocked] तिरेपन बॉल में दो सौ चार! अट्ठाईस छक्के! || Aur pichhle mahine... 53 ball mein 204! 28 chhakke!
+hook after=0.04    | [amazed] किसी भी सीनियर इनिंग्स में सबसे ज़्यादा। लिस्ट ए की सबसे तेज़ डबल सेंचुरी। || Kisi bhi senior innings mein sabse zyada. List A ki sabse tez double century.
+cliff after=0.06   | [thoughtful] पर इंडिया के लिए? दस टी ट्वेंटी... दो सौ पंचानवे रन... [sad] एक भी सेंचुरी नहीं। || Par India ke liye? 10 T20I... 295 run... ek bhi century nahi.
+punch after=0.08   | [mysterious] क्या असली वैभव... अभी आना बाकी है? || Kya asli Vaibhav... abhi aana baaki hai?
+hook after=0.04    | [excited] बाईस दिसंबर, राजकोट, श्रीलंका। पहली टी ट्वेंटी सेंचुरी आएगी? || 22 December, Rajkot, Sri Lanka. Pehli T20I century aayegi?
+hook after=0.04    | [playful] कमेंट में लिखो: हाँ या अभी नहीं! उस दोस्त को भेजो जो पंद्रह साल में सिर्फ़ गेम खेलता था... || Comment mein likho: HAAN ya ABHI NAHI! Us dost ko bhejo jo 15 saal mein sirf game khelta tha...
+hook after=0.0     | [warm] और ऐसे ही आँकड़ों के लिए फ़ॉलो करो ऑड्स डिकोडेड! || Aur aise hi aankdon ke liye follow karo Odds Decoded!

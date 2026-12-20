@@ -1,8 +1,6 @@
-// Reel "od-vaibhav15" (@odds._.decoded): "Jab tum 15 saal ke the..." Vaibhav Sooryavanshi, age by age,
-// posted the evening before the IND vs SL T20I series (22 Dec 2026, Rajkot).
-// Facts and sources: projects/od-vaibhav15/script.md. Every photo matches its event (user's rule):
-// RR = Rajasthan Royals official site, U19 = Cricket Australia (ICC final), India/India A/Asian Games = news photos.
-// Ranji (age 12): no Bihar-jersey photo was found, so that beat is a text card with no photo.
+// Reel "od-vaibhav15" v6 (@odds._.decoded): mystery format. Records 1-6 stack one by one on ONE page with no face
+// and no name (user, 20 Dec); line 7 reveals the photo and "Bihar ka Boss Baby... Vaibhav Sooryavanshi"; then the
+// India T20I twist, the 22 Dec IND vs SL 1st T20I at Rajkot, comment HAAN/NAHI, follow. Sources: projects/od-vaibhav15/script-v6.txt.
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { oddsDecodedBlue } from "../../presets";
@@ -35,12 +33,9 @@ const SHADE = "#020812";
 const OD_LOGO = "brand/od-mark.png";
 const ph = (n: string) => `players/vaibhav/${n}`;
 
-// Beats (seconds on the final 1.06x take; numbers pinned to the voice).
-const B = {
-  hook: [0, 4.53], r12: [4.53, 6.5], r13: [6.5, 9.5], r14: [9.5, 16.0],
-  u19: [16.0, 22.9], ind: [22.9, 25.8], ag: [25.8, 27.3], k204: [27.3, 37.45],
-  re: [37.45, 44.65], cta: [44.65, 99],
-} as const;
+
+// Beats (seconds on the 1.06x take; word starts from captions.words.json).
+const B = { hook: [0, 3.2], list: [3.2, 26.95], reveal: [26.95, 29.9], twist: [29.9, 33.4], end: [33.4, 99] } as const;
 const S = Object.fromEntries(Object.entries(B).map(([k, [a, b]]) => [k, [at(a), Math.min(at(b), durationInFrames)]])) as Record<keyof typeof B, [number, number]>;
 
 const useK = (from: number, len = 8) => {
@@ -119,206 +114,170 @@ const Pill: React.FC<{ from: number; top: number; bg?: string; color?: string; s
   );
 };
 
-/** Event photo in a framed card, slow push-in (Ken Burns) and a flash on entry. */
-const Photo: React.FC<{ src: string; from: number; to: number; pos?: string; tag: string; top?: number; h?: number; gray?: boolean; zoom?: [number, number] }> = ({ src, from, to, pos = "50% 40%", tag, top = 330, h = 600, gray, zoom = [1.04, 1.16] }) => {
-  const f = useCurrentFrame();
-  const k = useK(from - 4, 6);
-  const z = interpolate(f, [from, to], zoom, clamp);
-  if (f > to + 1) return null;
-  const flash = interpolate(f, [from, from + 3, from + 9], [0, 0.7, 0], clamp);
-  return (
-    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, width: 900, top, height: h, borderRadius: 28, overflow: "hidden", border: `4px solid ${GOLD}`,
-      boxShadow: "0 20px 50px rgba(0,0,0,0.55)", opacity: k, transform: `translateY(${(1 - k) * 40}px) rotate(${(1 - k) * -2}deg)` }}>
-      <AbsoluteFill style={{ overflow: "hidden" }}>
-        <Img data-fx="zoom" src={staticFile(ph(src))} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${z})`, filter: gray ? "grayscale(0.85) contrast(1.1)" : "none" }} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 60%, rgba(2,8,18,0.75) 100%)" }} />
-      <AbsoluteFill style={{ background: WHITE, opacity: flash }} />
-      <div style={{ position: "absolute", left: 18, bottom: 16, padding: "6px 16px", borderRadius: 12, background: PANEL, border: `2px solid ${GOLD}`,
-        fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 24, color: GOLD2, letterSpacing: 1 }}>{tag}</div>
-    </div>
-  );
-};
-
-/** The thing that carries the reel: the age ladder 12 → 13 → 14 → 15 on the right edge of the card. */
-const AgeBadge: React.FC = () => {
-  const f = useCurrentFrame();
-  const ages: [number, number][] = [[12, S.r12[0]], [13, S.r13[0]], [14, S.r14[0]], [15, S.u19[0]]];
-  const k = useK(S.r12[0] - 6, 8);
-  if (f < S.r12[0] - 6 || f > S.ag[1]) return null;
-  const cur = [...ages].reverse().find(([, s]) => f >= s) ?? ages[0];
-  return (
-    <div style={{ position: "absolute", top: 945, left: 60, right: 120, display: "flex", justifyContent: "center", gap: 18, opacity: k }}>
-      {ages.map(([a, s]) => {
-        const on = a === cur[0];
-        const done = f >= s;
-        return (
-          <div key={a} style={{ width: 150, height: 120, borderRadius: 22, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-            background: on ? `linear-gradient(180deg, ${GOLD2}, ${GOLD})` : done ? "rgba(255,201,60,0.18)" : "rgba(255,255,255,0.05)",
-            border: `3px solid ${on ? GOLD2 : done ? GOLD : "rgba(255,255,255,0.12)"}`, transform: `scale(${on ? pop(f, s) * 1.06 : 1})`,
-            boxShadow: on ? `0 0 36px ${GOLD}99` : "none" }}>
-            <div style={{ ...HEAD, fontSize: 70, lineHeight: 1, color: on ? DARK : done ? GOLD2 : "rgba(255,255,255,0.3)" }}>{a}</div>
-            <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 20, color: on ? DARK : "rgba(255,255,255,0.55)", letterSpacing: 2 }}>SAAL</div>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
 
 /* ------------------------------------------------------------------ scenes */
 
-const Hook: React.FC = () => {
+/** Black silhouette with a pulsing "?" : the face stays hidden until the reveal. */
+const Mystery: React.FC<{ top: number; size: number }> = ({ top, size }) => {
   const f = useCurrentFrame();
-  const ladka = at(2.66);
-  const india = at(3.42);
+  const pulse = 1 + Math.sin(f / 6) * 0.04;
   return (
-    <>
-      <Photo src="indiaA-raise.jpg" from={-8} to={S.hook[1]} pos="52% 30%" tag="VAIBHAV SOORYAVANSHI" h={620} />
-      <Big from={-4} size={88} top={980}>JAB TUM 15 SAAL KE THE...</Big>
-      <div style={{ opacity: interpolate(f, [ladka, ladka + 6], [0, 1], clamp) }}>
-        <Big from={ladka} size={64} top={1200} color={GOLD}>YE LADKA...</Big>
-      </div>
-      <Pill from={india} top={1295} bg={GOLD} size={40}>INDIA KE LIYE KHEL RAHA HAI <Emoji name="flag-in" size={44} still /></Pill>
-    </>
-  );
-};
-
-const Ranji: React.FC = () => {
-  const k = useK(S.r12[0], 8);
-  return (
-    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, width: 900, top: 330, height: 600, borderRadius: 28, overflow: "hidden", border: `4px solid ${GOLD}`,
-      background: "linear-gradient(160deg, #1B2B57 0%, #0A1533 100%)", opacity: k, transform: `translateY(${(1 - k) * 40}px)`,
-      display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14 }}>
-      <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: GOLD2, letterSpacing: 4 }}>JANUARY 2024 · PATNA</div>
-      <div style={{ ...HEAD, fontSize: 150, color: WHITE, lineHeight: 1 }}>RANJI TROPHY</div>
-      <div style={{ ...HEAD, fontSize: 80, color: GOLD, lineHeight: 1 }}>DEBUT · BIHAR</div>
-      <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 30, color: "rgba(255,255,255,0.8)" }}>vs MUMBAI · 12 SAAL 284 DIN</div>
+    <div data-el="card" data-kind="content" style={{ position: "absolute", top, left: 540 - size / 2 - 30, width: size, height: size, borderRadius: "50%", overflow: "hidden",
+      background: "radial-gradient(circle at 50% 35%, #1D3A7A 0%, #0A1638 70%)", border: `5px solid ${GOLD}`, boxShadow: `0 0 ${30 + 14 * Math.sin(f / 5)}px ${GOLD}88`, transform: `scale(${pulse})` }}>
+      <svg viewBox="0 0 100 100" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
+        <circle cx="50" cy="40" r="17" fill="#000" />
+        <path d="M18 100 C18 70 32 60 50 60 C68 60 82 70 82 100 Z" fill="#000" />
+      </svg>
+      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", ...HEAD, fontSize: size * 0.42, color: GOLD, paddingTop: size * 0.04,
+        textShadow: `0 6px 0 ${SHADE}` }}>?</div>
     </div>
   );
 };
 
-const RR13: React.FC = () => {
+const Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const k = useK(S.r13[0], 8);
+  const hil = at(1.56);
   return (
     <>
-      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, width: 900, top: 330, height: 600, borderRadius: 28, overflow: "hidden", border: `4px solid ${PINK}`,
-        background: `radial-gradient(circle at 50% 40%, #3A2B7A 0%, #1B1446 60%, #0B0A22 100%)`, opacity: k, transform: `translateY(${(1 - k) * 40}px)` }}>
-        <Img data-fx="zoom" src={staticFile(ph("rr-head.png"))} style={{ position: "absolute", left: 250, bottom: -10, height: 590, transform: `scale(${interpolate(f, [S.r13[0], S.r13[1]], [1, 1.08], clamp)})`, transformOrigin: "50% 100%" }} />
-        <div style={{ position: "absolute", left: 24, top: 24, ...HEAD, fontSize: 54, color: WHITE }}>RAJASTHAN<br />ROYALS</div>
-        <div style={{ position: "absolute", left: 24, bottom: 20, padding: "6px 16px", borderRadius: 12, background: PINK, fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 24, color: WHITE }}>NOV 2024 · IPL CONTRACT</div>
+      <Mystery top={360} size={420} />
+      <Big from={-4} size={100} top={860} color={GOLD}>15 SAAL KA LADKA...</Big>
+      <div style={{ opacity: interpolate(f, [hil, hil + 5], [0, 1], clamp) }}>
+        <Big from={hil} size={72} top={1010} emoji="mindblown">RECORDS SUNKE HIL JAOGE</Big>
       </div>
-      <Pill from={at(8.64)} top={1110} bg={GOLD} size={42}>SABSE KAM UMAR MEIN <Emoji name="mindblown" size={46} still /></Pill>
     </>
   );
 };
 
-const IPL14: React.FC = () => (
-  <>
-    <Photo src="ipl-bat.jpg" from={S.r14[0]} to={at(12.4)} pos="52% 35%" tag="IPL 2025 · vs GT" />
-    <Photo src="ipl-cele.jpg" from={at(12.4)} to={S.r14[1]} pos="50% 30%" tag="IPL 2025 · 101 (38)" />
-    <Big from={at(10.98)} size={110} top={1090} color={GOLD} emoji="fire">35 BALL 100</Big>
-    <Pill from={at(12.41)} top={1235} size={34}>#2 IPL HISTORY MEIN <span style={{ opacity: 0.6 }}>·</span> <span>#1 INDIAN</span></Pill>
-  </>
-);
-
-const U19: React.FC = () => (
-  <>
-    <Photo src="u19.jpg" from={S.u19[0]} to={S.u19[1]} pos="78% 30%" tag="U19 WORLD CUP FINAL · vs ENG" zoom={[1.0, 1.1]} />
-    <Big from={at(20.59)} size={120} top={1090} color={GOLD}>175 <span style={{ fontSize: 70 }}>(80)</span></Big>
-    <Pill from={at(21.74)} top={1240} bg={GOLD} size={40}>INDIA CHAMPION <Emoji name="trophy" size={44} still /></Pill>
-  </>
-);
-
-const India: React.FC = () => (
-  <>
-    <Photo src="india.jpg" from={S.ind[0]} to={S.ind[1]} pos="45% 30%" tag="TEAM INDIA · T20I" />
-    <Big from={at(24.59)} size={78} top={1100}>SABSE CHHOTA INDIA PLAYER</Big>
-  </>
-);
-
-const Asiad: React.FC = () => (
-  <>
-    <Photo src="asiad.jpg" from={S.ag[0]} to={S.ag[1]} pos="62% 40%" tag="ASIAN GAMES 2026" />
-    <Pill from={at(26.4)} top={1110} bg={GOLD} size={46}><Emoji name="trophy" size={50} still /> GOLD MEDAL</Pill>
-  </>
-);
-
-const Big204: React.FC = () => {
+/** Records 1-6 on one page, one by one, as the voice says them. */
+const ROWS: { from: number; age: string; main: string; sub: string; subAt: number; emoji: string; hot?: boolean }[] = [
+  { from: 3.24, age: "12", main: "RANJI DEBUT", sub: "BIHAR", subAt: 4.16, emoji: "cricket" },
+  { from: 5.13, age: "13", main: "IPL CONTRACT", sub: "SABSE KAM UMAR", subAt: 6.0, emoji: "money-bag" },
+  { from: 7.92, age: "14", main: "35 BALL IPL 100", sub: "#1 INDIAN", subAt: 10.76, emoji: "fire" },
+  { from: 12.49, age: "15", main: "U19 WC FINAL: 175", sub: "INDIA CHAMPION", subAt: 15.88, emoji: "trophy" },
+  { from: 17.17, age: "15", main: "SABSE CHHOTA INDIA PLAYER", sub: "ASIAN GAMES GOLD", subAt: 19.33, emoji: "flag-in" },
+  { from: 20.93, age: "NOV", main: "204 (53) · 28 CHHAKKE", sub: "WORLD RECORD", subAt: 25.75, emoji: "rocket", hot: true },
+];
+const List: React.FC = () => {
   const f = useCurrentFrame();
-  const n = Math.round(interpolate(f, [at(28.62), at(29.95)], [0, 204], { ...clamp, easing: ease }));
-  const shake = f >= at(29.72) && f < at(29.72) + 10 ? Math.sin(f * 3) * 5 : 0;
+  const cur = [...ROWS].reverse().findIndex((r) => f >= at(r.from));
+  const curIdx = cur < 0 ? -1 : ROWS.length - 1 - cur;
   return (
     <>
-      <Photo src="indiaA-bat.jpg" from={S.k204[0]} to={at(32.1)} pos="45% 35%" tag="INDIA A vs UAE · 24 NOV" />
-      <Photo src="indiaA-raise.jpg" from={at(32.1)} to={S.k204[1]} pos="52% 30%" tag="204 (53) · DOHA" />
-      <Pill from={S.k204[0]} top={960} bg={RED} color={WHITE} size={34}>PICHHLE MAHINE...</Pill>
-      <div data-fx="shake" style={{ transform: `translateX(${shake}px)` }}>
-        <Big from={at(28.62)} size={136} top={1050} color={GOLD}>{n} <span style={{ fontSize: 66 }}>(53)</span></Big>
-      </div>
-      <Pill from={at(31.0)} top={1225} size={38}>28 CHHAKKE <Emoji name="fire" size={42} still /> SABSE ZYADA</Pill>
-      <Pill from={at(34.77)} top={1310} bg={GOLD} size={32}>LIST A KI SABSE TEZ 200 <Emoji name="rocket" size={36} still /></Pill>
+      <Mystery top={318} size={170} />
+      <div style={{ position: "absolute", top: 352, left: 640, right: 120, ...HEAD, fontSize: 40, lineHeight: 1.05, color: GOLD2 }}>15 SAAL<br />KA LADKA</div>
+      <div style={{ position: "absolute", top: 352, left: 60, width: 280, ...HEAD, fontSize: 40, lineHeight: 1.05, color: WHITE, textAlign: "right" }}>KAUN<br />HAI YE?</div>
+      {ROWS.map((r, i) => {
+        const st = at(r.from);
+        const k = interpolate(f, [st, st + 7], [0, 1], { ...clamp, easing: ease });
+        if (f < st - 1) return null;
+        const on = i === curIdx;
+        const subOn = f >= at(r.subAt);
+        const top = 520 + i * 150;
+        const accent = r.hot ? RED : GOLD;
+        return (
+          <div key={i} data-el="card" data-kind="content" style={{ position: "absolute", top, left: 60, width: 900, height: 132, boxSizing: "border-box", borderRadius: 24,
+            display: "flex", alignItems: "center", gap: 18, padding: "0 20px",
+            background: on ? (r.hot ? "rgba(255,59,78,0.22)" : "rgba(255,201,60,0.16)") : PANEL, border: `4px solid ${on ? accent : "rgba(255,201,60,0.35)"}`,
+            boxShadow: on ? `0 0 30px ${accent}77` : "none", opacity: k * (on ? 1 : 0.82),
+            transform: `translateX(${(1 - k) * -120}px) scale(${on ? pop(f, st) : 0.97})` }}>
+            <div style={{ width: 112, height: 96, flex: "0 0 auto", borderRadius: 18, background: `linear-gradient(180deg, ${GOLD2}, ${GOLD})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ ...HEAD, fontSize: r.age.length > 2 ? 44 : 58, lineHeight: 1, color: DARK }}>{r.age}</div>
+              <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 16, color: DARK, letterSpacing: 2 }}>{r.age.length > 2 ? "2026" : "SAAL"}</div>
+            </div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ ...HEAD, fontSize: r.main.length > 20 ? 46 : 56, lineHeight: 1.02, color: WHITE, whiteSpace: "nowrap" }}>{r.main}</div>
+              <div data-fx="pop" style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 26, letterSpacing: 1, color: r.hot ? "#FFC2C8" : GOLD2,
+                opacity: subOn ? 1 : 0, transform: `scale(${subOn ? pop(f, at(r.subAt)) : 1})`, transformOrigin: "0 50%" }}>{r.sub}</div>
+            </div>
+            <Emoji name={r.emoji} size={70} from={st + 3} still={!on} />
+          </div>
+        );
+      })}
     </>
   );
 };
 
-const ReHook: React.FC = () => {
+/** Line 7: white flash, his photo, nickname, then the name. */
+const Reveal: React.FC = () => {
+  const f = useCurrentFrame();
+  const boss = at(27.85);
+  const name = at(28.67);
+  const flash = interpolate(f, [boss - 2, boss + 1, boss + 10], [0, 1, 0], clamp);
+  const k = interpolate(f, [boss - 1, boss + 6], [0, 1], { ...clamp, easing: ease });
+  const z = interpolate(f, [boss, S.reveal[1]], [1.12, 1.0], clamp);
+  return (
+    <>
+      {f < boss - 1 ? <Mystery top={420} size={420} /> : null}
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, width: 900, top: 330, height: 700, borderRadius: 28, overflow: "hidden", border: `5px solid ${GOLD}`,
+        boxShadow: `0 0 50px ${GOLD}66`, opacity: k }}>
+        <Img data-fx="zoom" src={staticFile(ph("indiaA-raise.jpg"))} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "52% 28%", transform: `scale(${z})` }} />
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 55%, rgba(2,8,18,0.8) 100%)" }} />
+      </div>
+      <Big from={at(27.04)} size={64} top={1060} color={WHITE} emoji="crown">BIHAR KA BOSS BABY</Big>
+      <Big from={name} size={92} top={1170} color={GOLD}>VAIBHAV SOORYAVANSHI</Big>
+      <AbsoluteFill style={{ background: WHITE, opacity: flash, pointerEvents: "none" }} />
+    </>
+  );
+};
+
+const Twist: React.FC = () => {
   const f = useCurrentFrame();
   const cell = (from: number, big: string, small: string, red?: boolean) => {
     const k = useK(from, 6);
     return (
-      <div data-el="card" data-kind="content" style={{ width: 270, height: 200, borderRadius: 24, background: red ? "rgba(255,59,78,0.18)" : PANEL, border: `4px solid ${red ? RED : GOLD}`,
+      <div data-el="card" data-kind="content" style={{ width: 380, height: 210, borderRadius: 24, background: red ? "rgba(255,59,78,0.18)" : PANEL, border: `4px solid ${red ? RED : GOLD}`,
         display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", opacity: k, transform: `scale(${pop(f, from)})` }}>
-        <div style={{ ...HEAD, fontSize: 96, lineHeight: 1, color: red ? RED : WHITE }}>{big}</div>
-        <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 26, color: red ? "#FFC2C8" : GOLD2 }}>{small}</div>
+        <div style={{ ...HEAD, fontSize: 110, lineHeight: 1, color: red ? RED : WHITE }}>{big}</div>
+        <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 30, color: red ? "#FFC2C8" : GOLD2 }}>{small}</div>
       </div>
     );
   };
+  const z = interpolate(f, [S.twist[0], S.twist[1]], [1.04, 1.14], clamp);
   return (
     <>
-      <Photo src="india.jpg" from={S.re[0]} to={S.re[1]} pos="45% 30%" tag="INDIA · T20I RECORD" gray h={460} />
-      <Big from={S.re[0]} size={70} top={810}>PAR INDIA KE LIYE?</Big>
-      <div style={{ position: "absolute", top: 920, left: 60, right: 120, display: "flex", justifyContent: "center", gap: 18 }}>
-        {cell(at(38.62), "10", "T20I")}
-        {cell(at(39.59), "295", "RUN")}
-        {cell(at(41.23), "0", "CENTURY", true)}
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, width: 900, top: 330, height: 470, borderRadius: 28, overflow: "hidden", border: `4px solid ${GOLD}` }}>
+        <Img data-fx="zoom" src={staticFile(ph("india.jpg"))} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "45% 30%", transform: `scale(${z})`, filter: "grayscale(0.85) contrast(1.1)" }} />
+        <div style={{ position: "absolute", left: 18, bottom: 16, padding: "6px 16px", borderRadius: 12, background: PANEL, border: `2px solid ${GOLD}`,
+          fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 24, color: GOLD2 }}>TEAM INDIA · T20I</div>
       </div>
-      <Big from={at(42.35)} size={64} top={1160} color={GOLD} emoji="think">ASLI VAIBHAV ABHI BAAKI?</Big>
+      <Big from={S.twist[0]} size={80} top={830}>PAR INDIA KE LIYE?</Big>
+      <div style={{ position: "absolute", top: 960, left: 60, right: 120, display: "flex", justifyContent: "center", gap: 24 }}>
+        {cell(at(31.26), "10", "T20I")}
+        {cell(at(32.15), "0", "CENTURY", true)}
+      </div>
     </>
   );
 };
 
-const Cta: React.FC = () => {
+const End: React.FC = () => {
   const f = useCurrentFrame();
-  const k = useK(S.cta[0], 8);
+  const k = useK(S.end[0], 8);
   const opt = (from: number, tag: string, label: string, emoji: string) => (
-    <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 26px", borderRadius: 22, background: f >= from ? "rgba(255,201,60,0.16)" : "rgba(255,255,255,0.05)",
+    <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 30px", borderRadius: 22, background: f >= from ? "rgba(255,201,60,0.16)" : "rgba(255,255,255,0.05)",
       border: `4px solid ${f >= from ? GOLD : "rgba(255,255,255,0.18)"}`, transform: `scale(${pop(f, from)})` }}>
-      <Emoji name={tag} size={42} still />
-      <span style={{ ...HEAD, fontSize: 56, color: WHITE, whiteSpace: "nowrap" }}>{label}</span>
-      <Emoji name={emoji} size={50} />
+      <Emoji name={tag} size={44} still />
+      <span style={{ ...HEAD, fontSize: 62, color: WHITE, whiteSpace: "nowrap" }}>{label}</span>
+      <Emoji name={emoji} size={52} />
     </div>
   );
   return (
     <>
       <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, width: 900, top: 330, boxSizing: "border-box", borderRadius: 26, padding: "26px", background: PANEL,
         border: `4px solid ${GOLD}`, opacity: k, transform: `translateY(${(1 - k) * 30}px)`, textAlign: "center" }}>
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 18 }}>
-          <Emoji name="flag-in" size={64} still /><span style={{ ...HEAD, fontSize: 64, color: WHITE }}>vs</span><Emoji name="flag-lk" size={64} still />
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 22 }}>
+          <Emoji name="flag-in" size={80} from={at(34.72)} still /><span style={{ ...HEAD, fontSize: 70, color: WHITE }}>vs</span><Emoji name="flag-lk" size={80} from={at(35.31)} still />
         </div>
-        <div style={{ ...HEAD, fontSize: 84, color: GOLD, lineHeight: 1.05 }}>22 DEC · RAJKOT</div>
-        <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 32, color: GOLD2 }}>1st T20I · 7 PM</div>
+        <div style={{ ...HEAD, fontSize: 96, color: GOLD, lineHeight: 1.05 }}>22 DEC · RAJKOT</div>
+        <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: GOLD2, opacity: useK(at(36.06), 5) }}>PEHLA T20I · SHAAM 7 BAJE</div>
       </div>
-      <Big from={at(47.25)} size={88} top={700} emoji="target">PEHLI T20I 100?</Big>
-      <div style={{ position: "absolute", top: 840, left: 60, right: 120, display: "flex", justifyContent: "center", gap: 22 }}>
-        {opt(at(49.92), "btn-a", "HAAN", "fire")}
-        {opt(at(50.64), "btn-b", "ABHI NAHI", "cross")}
+      <Big from={at(37.1)} size={84} top={740} emoji="target">PEHLI CENTURY YAHAN?</Big>
+      <div style={{ position: "absolute", top: 880, left: 60, right: 120, display: "flex", justifyContent: "center", gap: 26, opacity: useK(at(37.6), 6) }}>
+        {opt(at(39.35), "btn-a", "HAAN", "fire")}
+        {opt(at(39.84), "btn-b", "NAHI", "cross")}
       </div>
-      <Pill from={at(51.43)} top={1000} size={30}>US DOST KO BHEJO JO SIRF GAME KHELTA THA <Emoji name="laugh" size={34} still /></Pill>
-      <div style={{ position: "absolute", top: 1100, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: useK(at(54.24), 6), transform: `scale(${pop(f, at(55.47))})` }}>
+      <div style={{ position: "absolute", top: 1060, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: useK(at(40.23), 6), transform: `scale(${pop(f, at(40.85))})` }}>
         <div data-el="pill" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 26px", borderRadius: 24, background: `linear-gradient(180deg, ${GOLD2}, ${GOLD})`,
-          boxShadow: f >= at(55.47) ? `0 0 ${36 + 18 * Math.sin(f / 4)}px ${GOLD}` : "none" }}>
+          boxShadow: f >= at(40.85) ? `0 0 ${36 + 18 * Math.sin(f / 4)}px ${GOLD}` : "none" }}>
           <Emoji name="bell" size={56} />
           <div style={{ textAlign: "left" }}>
             <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 24, color: DARK, letterSpacing: 1 }}>CRICKET KE ASLI AANKDE</div>
@@ -331,7 +290,7 @@ const Cta: React.FC = () => {
 };
 
 /** Caption bar: the current 3 spoken words, numbers and key words in gold. */
-const KEY = /^(15|12|13|14|ranji|ipl|35|century|history|tez|u19|world|cup|final|80|175|india|champion|chhota|asian|games|gold|53|204|28|chhakke|zyada|double|10|t20i|295|nahi|vaibhav|22|rajkot|haan|abhi|follow|odds|decoded)/i;
+const KEY = /^(15|12|13|14|ranji|ipl|35|century|tez|u19|world|cup|final|175|india|champion|chhota|asian|games|gold|53|204|28|chhakke|record|boss|baby|vaibhav|sooryavanshi|10|t20i|nahi|22|december|rajkot|sri|lanka|haan|follow|odds|decoded)/i;
 const Caption: React.FC = () => {
   const f = useCurrentFrame();
   const s = f / 30;
@@ -361,9 +320,10 @@ const Caption: React.FC = () => {
   );
 };
 
+
 const Credit: React.FC = () => (
   <div style={{ position: "absolute", left: 60, right: 120, bottom: 150, textAlign: "center", fontFamily: MONT, fontWeight: 600, fontSize: 16, color: "rgba(255,255,255,0.5)" }}>
-    Photos: Rajasthan Royals · ICC/Cricket Australia · Outlook · Gulf News · Onmanorama · CricTracker
+    Photos: Onmanorama · Gulf News
   </div>
 );
 
@@ -376,16 +336,10 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <MusicBed src="music/anthem-rcb.wav" volume={0.18} total={durationInFrames} />
     <SoundTrack id="od-vaibhav15" volume={0.9} />
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}><Hook /></SceneBlock>
-    <SceneBlock name="r12" from={S.r12[0]} to={S.r12[1]}><Ranji /></SceneBlock>
-    <SceneBlock name="r13" from={S.r13[0]} to={S.r13[1]}><RR13 /></SceneBlock>
-    <SceneBlock name="r14" from={S.r14[0]} to={S.r14[1]}><IPL14 /></SceneBlock>
-    <SceneBlock name="u19" from={S.u19[0]} to={S.u19[1]}><U19 /></SceneBlock>
-    <SceneBlock name="ind" from={S.ind[0]} to={S.ind[1]}><India /></SceneBlock>
-    <SceneBlock name="ag" from={S.ag[0]} to={S.ag[1]}><Asiad /></SceneBlock>
-    <AgeBadge />
-    <SceneBlock name="k204" from={S.k204[0]} to={S.k204[1]}><Big204 /></SceneBlock>
-    <SceneBlock name="re" from={S.re[0]} to={S.re[1]}><ReHook /></SceneBlock>
-    <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}><Cta /></SceneBlock>
+    <SceneBlock name="list" from={S.list[0]} to={S.list[1]}><List /></SceneBlock>
+    <SceneBlock name="reveal" from={S.reveal[0]} to={S.reveal[1]}><Reveal /></SceneBlock>
+    <SceneBlock name="twist" from={S.twist[0]} to={S.twist[1]}><Twist /></SceneBlock>
+    <SceneBlock name="end" from={S.end[0]} to={S.end[1]}><End /></SceneBlock>
     <Caption />
   </ReelFrame>
 );

@@ -8,286 +8,259 @@
    "frame": 2,
    "time": 0.067,
    "sound": "hit",
-   "why": "big number 'JAB TUM 15 SAAL KE THE..'"
+   "why": "headline '?'"
   },
   {
-   "frame": 2,
-   "time": 0.067,
-   "sound": "shimmer",
-   "note": "A5",
-   "why": "big number 'JAB TUM 15 SAAL KE THE..'"
-  },
-  {
-   "frame": 83,
-   "time": 2.767,
-   "sound": "tick",
-   "note": "C7",
-   "why": "'YE LADKA...' appears"
-  },
-  {
-   "frame": 104,
-   "time": 3.467,
-   "sound": "hit",
-   "why": "headline 'INDIA KE LIYE KHEL RAHA '"
-  },
-  {
-   "frame": 131,
-   "time": 4.367,
-   "sound": "tick",
-   "note": "D7",
-   "why": "'12' appears"
-  },
-  {
-   "frame": 136,
-   "time": 4.533,
-   "sound": "whoosh",
-   "why": "new scene: r12"
-  },
-  {
-   "frame": 195,
-   "time": 6.5,
-   "sound": "whoosh",
-   "why": "new scene: r13"
-  },
-  {
-   "frame": 260,
-   "time": 8.667,
-   "sound": "hit",
-   "why": "headline 'SABSE KAM UMAR MEIN'"
-  },
-  {
-   "frame": 285,
-   "time": 9.5,
-   "sound": "whoosh",
-   "why": "new scene: r14"
-  },
-  {
-   "frame": 285,
-   "time": 9.5,
-   "sound": "sub",
-   "why": "big entrance"
-  },
-  {
-   "frame": 330,
-   "time": 11.0,
-   "sound": "hit",
-   "why": "headline '35 BALL 100'"
-  },
-  {
-   "frame": 334,
-   "time": 11.133,
+   "frame": 50,
+   "time": 1.667,
    "sound": "pop",
    "note": "A5",
-   "why": "image appears (26x26)"
+   "why": "image appears (16x16)"
   },
   {
-   "frame": 373,
-   "time": 12.433,
-   "sound": "thump",
-   "why": "image appears (942x637)"
-  },
-  {
-   "frame": 480,
-   "time": 16.0,
+   "frame": 96,
+   "time": 3.2,
    "sound": "whoosh",
-   "why": "new scene: u19"
+   "why": "new scene: list"
   },
   {
-   "frame": 480,
-   "time": 16.0,
-   "sound": "sub",
-   "why": "big entrance"
-  },
-  {
-   "frame": 619,
-   "time": 20.633,
-   "sound": "hit",
-   "why": "headline '175'"
-  },
-  {
-   "frame": 653,
-   "time": 21.767,
-   "sound": "hit",
-   "why": "headline 'INDIA CHAMPION'"
-  },
-  {
-   "frame": 687,
-   "time": 22.9,
-   "sound": "whoosh",
-   "why": "new scene: ind"
-  },
-  {
-   "frame": 687,
-   "time": 22.9,
-   "sound": "sub",
-   "why": "big entrance"
-  },
-  {
-   "frame": 739,
-   "time": 24.633,
-   "sound": "tick",
-   "note": "A6",
-   "why": "'SABSE CHHOTA INDIA PLAYE' appears"
-  },
-  {
-   "frame": 774,
-   "time": 25.8,
-   "sound": "whoosh",
-   "why": "new scene: ag"
-  },
-  {
-   "frame": 774,
-   "time": 25.8,
-   "sound": "sub",
-   "why": "big entrance"
-  },
-  {
-   "frame": 793,
-   "time": 26.433,
-   "sound": "hit",
-   "why": "headline 'GOLD MEDAL'"
-  },
-  {
-   "frame": 819,
-   "time": 27.3,
-   "sound": "whoosh",
-   "why": "new scene: k204"
-  },
-  {
-   "frame": 819,
-   "time": 27.3,
-   "sound": "sub",
-   "why": "big entrance"
-  },
-  {
-   "frame": 860,
-   "time": 28.667,
-   "sound": "hit",
-   "why": "headline '(53)'"
-  },
-  {
-   "frame": 891,
-   "time": 29.7,
-   "sound": "thud",
-   "why": "lands"
-  },
-  {
-   "frame": 903,
-   "time": 30.1,
-   "sound": "thud",
-   "why": "lands"
-  },
-  {
-   "frame": 931,
-   "time": 31.033,
-   "sound": "hit",
-   "why": "headline '28 CHHAKKE SABSE ZYADA'"
-  },
-  {
-   "frame": 964,
-   "time": 32.133,
-   "sound": "thump",
-   "why": "image appears (942x636)"
-  },
-  {
-   "frame": 1044,
-   "time": 34.8,
-   "sound": "pop",
-   "note": "A5",
-   "why": "image appears (44x44)"
-  },
-  {
-   "frame": 1124,
-   "time": 37.467,
-   "sound": "whoosh",
-   "why": "new scene: re"
-  },
-  {
-   "frame": 1124,
-   "time": 37.467,
-   "sound": "sub",
-   "why": "big entrance"
-  },
-  {
-   "frame": 1160,
-   "time": 38.667,
-   "sound": "hit",
-   "why": "headline '10'"
-  },
-  {
-   "frame": 1189,
-   "time": 39.633,
-   "sound": "hit",
-   "why": "headline '295'"
-  },
-  {
-   "frame": 1238,
-   "time": 41.267,
-   "sound": "hit",
-   "why": "headline '0'"
-  },
-  {
-   "frame": 1272,
-   "time": 42.4,
-   "sound": "tick",
-   "note": "A6",
-   "why": "'ASLI VAIBHAV ABHI BAAKI?' appears"
-  },
-  {
-   "frame": 1276,
-   "time": 42.533,
-   "sound": "pop",
-   "note": "C6",
-   "why": "image appears (15x15)"
-  },
-  {
-   "frame": 1340,
-   "time": 44.667,
-   "sound": "whoosh",
-   "why": "new scene: cta"
-  },
-  {
-   "frame": 1419,
-   "time": 47.3,
-   "sound": "hit",
-   "why": "headline 'PEHLI T20I 100?'"
-  },
-  {
-   "frame": 1423,
-   "time": 47.433,
+   "frame": 101,
+   "time": 3.367,
    "sound": "pop",
    "note": "A5",
    "why": "image appears (20x20)"
   },
   {
-   "frame": 1498,
-   "time": 49.933,
-   "sound": "swish",
-   "why": "starts moving"
+   "frame": 125,
+   "time": 4.167,
+   "sound": "tick",
+   "note": "C7",
+   "why": "'BIHAR' appears"
   },
   {
-   "frame": 1519,
-   "time": 50.633,
-   "sound": "swish",
-   "why": "starts moving"
+   "frame": 154,
+   "time": 5.133,
+   "sound": "tick",
+   "note": "D7",
+   "why": "'IPL CONTRACT' appears"
   },
   {
-   "frame": 1544,
-   "time": 51.467,
+   "frame": 158,
+   "time": 5.267,
+   "sound": "pop",
+   "note": "E6",
+   "why": "image appears (20x20)"
+  },
+  {
+   "frame": 180,
+   "time": 6.0,
+   "sound": "tick",
+   "note": "G7",
+   "why": "'SABSE KAM UMAR' appears"
+  },
+  {
+   "frame": 238,
+   "time": 7.933,
+   "sound": "tick",
+   "note": "A7",
+   "why": "'35 BALL IPL 100' appears"
+  },
+  {
+   "frame": 242,
+   "time": 8.067,
+   "sound": "pop",
+   "note": "C7",
+   "why": "image appears (20x20)"
+  },
+  {
+   "frame": 323,
+   "time": 10.767,
+   "sound": "tick",
+   "note": "D8",
+   "why": "'#1 INDIAN' appears"
+  },
+  {
+   "frame": 375,
+   "time": 12.5,
+   "sound": "tick",
+   "note": "A6",
+   "why": "'U19 WC FINAL: 175' appears"
+  },
+  {
+   "frame": 379,
+   "time": 12.633,
    "sound": "pop",
    "note": "C6",
-   "why": "image appears (44x44)"
+   "why": "image appears (20x20)"
   },
   {
-   "frame": 1628,
-   "time": 54.267,
+   "frame": 476,
+   "time": 15.867,
+   "sound": "tick",
+   "note": "D7",
+   "why": "'INDIA CHAMPION' appears"
+  },
+  {
+   "frame": 515,
+   "time": 17.167,
+   "sound": "tick",
+   "note": "E7",
+   "why": "'SABSE CHHOTA INDIA PLAYE' appears"
+  },
+  {
+   "frame": 519,
+   "time": 17.3,
    "sound": "pop",
-   "note": "D6",
-   "why": "image appears (61x61)"
+   "note": "G6",
+   "why": "image appears (20x20)"
   },
   {
-   "frame": 1664,
-   "time": 55.467,
+   "frame": 580,
+   "time": 19.333,
+   "sound": "tick",
+   "note": "A7",
+   "why": "'ASIAN GAMES GOLD' appears"
+  },
+  {
+   "frame": 628,
+   "time": 20.933,
+   "sound": "tick",
+   "note": "C8",
+   "why": "'204 (53) · 28 CHHAKKE' appears"
+  },
+  {
+   "frame": 632,
+   "time": 21.067,
+   "sound": "pop",
+   "note": "D7",
+   "why": "image appears (19x19)"
+  },
+  {
+   "frame": 773,
+   "time": 25.767,
+   "sound": "tick",
+   "note": "A6",
+   "why": "'WORLD RECORD' appears"
+  },
+  {
+   "frame": 809,
+   "time": 26.967,
+   "sound": "whoosh",
+   "why": "new scene: reveal"
+  },
+  {
+   "frame": 812,
+   "time": 27.067,
+   "sound": "tick",
+   "note": "A6",
+   "why": "'BIHAR KA BOSS BABY' appears"
+  },
+  {
+   "frame": 816,
+   "time": 27.2,
+   "sound": "pop",
+   "note": "C6",
+   "why": "image appears (15x15)"
+  },
+  {
+   "frame": 835,
+   "time": 27.833,
+   "sound": "thump",
+   "why": "image appears (997x773)"
+  },
+  {
+   "frame": 861,
+   "time": 28.7,
+   "sound": "hit",
+   "why": "headline 'VAIBHAV SOORYAVANSHI'"
+  },
+  {
+   "frame": 897,
+   "time": 29.9,
+   "sound": "whoosh",
+   "why": "new scene: twist"
+  },
+  {
+   "frame": 939,
+   "time": 31.3,
+   "sound": "hit",
+   "why": "headline '10'"
+  },
+  {
+   "frame": 966,
+   "time": 32.2,
+   "sound": "hit",
+   "why": "headline '0'"
+  },
+  {
+   "frame": 1002,
+   "time": 33.4,
+   "sound": "whoosh",
+   "why": "new scene: end"
+  },
+  {
+   "frame": 1043,
+   "time": 34.767,
+   "sound": "pop",
+   "note": "A5",
+   "why": "image appears (21x21)"
+  },
+  {
+   "frame": 1060,
+   "time": 35.333,
+   "sound": "pop",
+   "note": "C6",
+   "why": "image appears (21x21)"
+  },
+  {
+   "frame": 1083,
+   "time": 36.1,
+   "sound": "tick",
+   "note": "D7",
+   "why": "'PEHLA T20I · SHAAM 7 BAJ' appears"
+  },
+  {
+   "frame": 1114,
+   "time": 37.133,
+   "sound": "hit",
+   "why": "headline 'PEHLI CENTURY YAHAN?'"
+  },
+  {
+   "frame": 1118,
+   "time": 37.267,
+   "sound": "pop",
+   "note": "E6",
+   "why": "image appears (19x18)"
+  },
+  {
+   "frame": 1129,
+   "time": 37.633,
+   "sound": "pop",
+   "note": "G6",
+   "why": "image appears (56x56)"
+  },
+  {
+   "frame": 1181,
+   "time": 39.367,
+   "sound": "swish",
+   "why": "starts moving"
+  },
+  {
+   "frame": 1195,
+   "time": 39.833,
+   "sound": "swish",
+   "why": "starts moving"
+  },
+  {
+   "frame": 1208,
+   "time": 40.267,
+   "sound": "pop",
+   "note": "A6",
+   "why": "image appears (62x62)"
+  },
+  {
+   "frame": 1226,
+   "time": 40.867,
    "sound": "swish",
    "why": "starts moving"
   }
