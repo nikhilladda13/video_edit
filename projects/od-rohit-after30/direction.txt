@@ -1,0 +1,17 @@
+# Odds Decoded: Rohit "30 ke baad" (approved by user: "karo"). Voice sn7mAnvZeuPFc6BMDLeX, eleven_v3. English in Devanagari, emotion tags, no shouting.
+hook after=0.03    | [confident] विराट कोहली ने तीस साल की उम्र से पहले... बासठ इंटरनेशनल सेंचुरी मारे। || Virat Kohli ne 30 saal ki umar se pehle... 62 international century maare.
+punch after=0.03   | [surprised] रोहित शर्मा ने? [whispers] सिर्फ़ तेरह। || Rohit Sharma ne? Sirf 13.
+hook after=0.04    | [mysterious] लेकिन एंड तक रुकना... क्योंकि ये कहानी उल्टी चलती है। || Lekin end tak rukna... kyunki yeh kahani ulti chalti hai.
+cliff after=0.03   | [thoughtful] दो हज़ार सात में डेब्यू। पहली सेंचुरी? तीन साल बाद। || 2007 mein debut. Pehli century? Teen saal baad.
+cliff after=0.03   | [sad] छह साल में... सिर्फ़ दो सेंचुरी। || Chhe saal mein... sirf do century.
+hook after=0.03    | [building up] फिर रोहित तीस का हुआ... और तीस के बाद? [excited] इकतालीस सेंचुरी! || Phir Rohit 30 ka hua... aur 30 ke baad? 41 century!
+punch after=0.03   | [curious] और विराट के तीस के बाद? छब्बीस। || Aur Virat ke 30 ke baad? 26.
+punch after=0.04   | [amused] हाँ... तीस के बाद रोहित, विराट से आगे है। || Haan... 30 ke baad Rohit, Virat se aage hai.
+hook after=0.03    | [impressed] सिर्फ़ वनडे में तीन डबल सेंचुरी। दुनिया में किसी और के पास तीन नहीं। || Sirf ODI mein teen double century. Duniya mein kisi aur ke paas teen nahi.
+hook after=0.03    | [proud] एक ही वर्ल्ड कप, दो हज़ार उन्नीस... पाँच सेंचुरी। आज तक कोई नहीं कर पाया। || Ek hi World Cup, 2019... paanch century. Aaj tak koi nahi kar paaya.
+cliff after=0.03   | [curious] और पैंतीस के बाद? तेरह सेंचुरी। [warm] उतने ही... जितने पूरे बीसवें दशक में थे। || Aur 35 ke baad? 13 century. Utne hi... jitne poore 20s mein the.
+hook after=0.03    | [excited] और अब उनतालीस की उम्र में? इस साल चार वनडे सेंचुरी। || Aur ab 39 ki umar mein? Is saal chaar ODI century.
+punch after=0.03   | [proud] इसी श्रीलंका सीरीज़ में... एक सौ सोलह, और एक सौ उन्यासी! || Isi Sri Lanka series mein... 116 aur 179!
+cliff after=0.04   | [warm] लोग कहते हैं, उम्र के साथ खिलाड़ी धीमा हो जाता है। [smiles] रोहित के साथ... उल्टा हुआ। || Log kehte hain, umar ke saath khiladi dheema ho jaata hai. Rohit ke saath... ulta hua.
+hook after=0.03    | [curious] दो हज़ार सत्ताईस वर्ल्ड कप तक ज़्यादा सेंचुरी कौन मारेगा: रोहित या विराट? कमेंट में लिखो! || 2027 World Cup tak zyada century kaun maarega: Rohit ya Virat? Comment mein likho!
+hook after=0.1     | [friendly] ऐसे ही क्रिकेट के असली आँकड़ों के लिए, फ़ॉलो करो ऑड्स डिकोडेड! || Aise hi cricket ke asli aankdon ke liye, follow karo Odds Decoded!
