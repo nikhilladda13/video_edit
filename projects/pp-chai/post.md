@@ -28,7 +28,7 @@ Numbers: Raju's math is an estimate (Business Today, May 2025: ₹5 cost, ₹15 
 
 300 cup roz × ₹10 bachat = ₹90,000 mahina. Par poora sach kuch aur hai 👀
 
-👇 Tumhare area ki tapri roz kitna kamaati hogi? Number likho
+👇 Tumhare area ki tapri roz kitna kamaati hogi? Comment mein number likho
 🔔 Roz shaam 7 baje paise ka asli math: @the.paisa.plot
 
 chai business, tea stall income, business ideas India
