@@ -590,123 +590,133 @@
     "end": 43.213
   },
   {
-    "word": "Tum",
-    "start": 43.335,
-    "end": 43.423
+    "word": "Ab",
+    "start": 43.66,
+    "end": 43.74
   },
   {
-    "word": "kya",
-    "start": 43.463,
-    "end": 43.583
+    "word": "batao...",
+    "start": 43.803,
+    "end": 44.396
   },
   {
-    "word": "chunoge?",
-    "start": 43.623,
-    "end": 44.293
+    "word": "tumhare",
+    "start": 44.436,
+    "end": 44.665
+  },
+  {
+    "word": "area",
+    "start": 44.665,
+    "end": 44.796
+  },
+  {
+    "word": "ki",
+    "start": 45.096,
+    "end": 45.196
+  },
+  {
+    "word": "tapri",
+    "start": 45.236,
+    "end": 45.596
+  },
+  {
+    "word": "roz",
+    "start": 45.636,
+    "end": 45.916
+  },
+  {
+    "word": "kitna",
+    "start": 45.956,
+    "end": 46.276
+  },
+  {
+    "word": "kamaati",
+    "start": 46.316,
+    "end": 46.556
+  },
+  {
+    "word": "hogi?",
+    "start": 46.596,
+    "end": 46.956
   },
   {
     "word": "Comment",
-    "start": 44.346,
-    "end": 44.613
-  },
-  {
-    "word": "karo:",
-    "start": 44.666,
-    "end": 45.153
-  },
-  {
-    "word": "TAPRI",
-    "start": 45.233,
-    "end": 45.553
-  },
-  {
-    "word": "ya",
-    "start": 45.673,
-    "end": 45.873
-  },
-  {
-    "word": "JOB!",
-    "start": 45.993,
-    "end": 46.433
-  },
-  {
-    "word": "Family",
-    "start": 46.513,
-    "end": 46.843
-  },
-  {
-    "word": "group",
-    "start": 46.883,
-    "end": 47.083
+    "start": 47.176,
+    "end": 47.328
   },
   {
     "word": "mein",
-    "start": 47.103,
-    "end": 47.183
+    "start": 47.348,
+    "end": 47.448
   },
   {
-    "word": "bhejo.",
-    "start": 47.203,
-    "end": 47.803
+    "word": "number",
+    "start": 47.488,
+    "end": 47.688
+  },
+  {
+    "word": "likho!",
+    "start": 47.728,
+    "end": 48.248
   },
   {
     "word": "Roz",
-    "start": 47.843,
-    "end": 48.083
+    "start": 48.368,
+    "end": 48.578
   },
   {
     "word": "shaam",
-    "start": 48.103,
-    "end": 48.283
+    "start": 48.638,
+    "end": 48.858
   },
   {
     "word": "7",
-    "start": 48.576,
-    "end": 48.613
+    "start": 49.151,
+    "end": 49.22
   },
   {
     "word": "baje",
-    "start": 48.613,
-    "end": 48.763
+    "start": 49.22,
+    "end": 49.498
   },
   {
     "word": "paise",
-    "start": 48.843,
-    "end": 49.083
+    "start": 49.578,
+    "end": 49.898
   },
   {
     "word": "ka",
-    "start": 49.123,
-    "end": 49.243
+    "start": 49.938,
+    "end": 50.138
   },
   {
     "word": "asli",
-    "start": 49.296,
-    "end": 49.563
+    "start": 50.191,
+    "end": 50.458
   },
   {
     "word": "math...",
-    "start": 49.643,
-    "end": 50.123
+    "start": 50.498,
+    "end": 51.138
   },
   {
     "word": "follow",
-    "start": 50.183,
-    "end": 50.503
+    "start": 51.178,
+    "end": 51.498
   },
   {
     "word": "karo",
-    "start": 50.556,
-    "end": 50.743
+    "start": 51.538,
+    "end": 51.698
   },
   {
     "word": "Paisa",
-    "start": 50.783,
-    "end": 50.983
+    "start": 51.738,
+    "end": 51.938
   },
   {
     "word": "Plot!",
-    "start": 51.023,
-    "end": 51.543
+    "start": 51.978,
+    "end": 52.548
   }
 ]

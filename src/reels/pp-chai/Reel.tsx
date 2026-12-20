@@ -16,7 +16,7 @@ import words from "../../../public/reels/pp-chai/captions.words.json";
 export const t = timing(words);
 export const AUDIO = "reels/pp-chai/vo.wav";
 const LAST = words[words.length - 1].end;
-const END = Math.round((LAST + 1.5) * 30);
+const END = Math.round((LAST + 1.2) * 30);
 export const durationInFrames = END;
 /** Seconds of a spoken word (from voice.words.json) to frames. */
 const s = (sec: number) => Math.round(sec * 30);
@@ -31,9 +31,8 @@ const S = {
   twist: [s(22.0), s(31.4)],
   yewle: [s(31.4), s(39.4)],
   lesson: [s(39.4), s(43.25)],
-  ask: [s(43.25), s(46.4)],
-  cta: [s(46.4), Math.round((LAST + 0.3) * 30)],
-  end: [Math.round((LAST + 0.3) * 30), END],
+  ask: [s(43.3), s(48.3)],
+  cta: [s(48.3), END],
 } as const;
 const CH = 9;
 const KEYS = /^(₹?15|rupaye|chai|₹90,000|salary|zyada|math|raju|tapri|₹5|₹10|bachat|300|cup|₹3,000|8|lakh|package|₹67,000|ruko|sach|kiraya|gas|helper|5|₹15,000|asli|paisa|pune|yewle|3,000|4,000|₹12|location|brand|tapri|job|family|7|baje|follow|plot)/i;
@@ -176,6 +175,41 @@ const Melt: React.FC<{ at: number; hits: number[]; land: number; top: number }> 
   );
 };
 
+/** "₹ ??? / DIN" card with spinning digits: the viewer's guess. */
+const Guess: React.FC<{ at: number; top: number }> = ({ at, top }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const d = (i: number) => (i === 0 ? "123456789"[Math.floor((f - at) / 3) % 9] : "0123456789"[Math.floor((f - at) / 2 + i * 3) % 10]);
+  return (
+    <div data-el="number" data-kind="content" style={{ position: "absolute", left: 140, top, width: 800, display: "flex", justifyContent: "center", transform: `scale(${pop(f, at)}) rotate(-2deg)` }}>
+      <div style={{ background: LIME, border: `7px dashed ${INK}`, borderRadius: 26, padding: "8px 34px 14px", textAlign: "center", boxShadow: `12px 12px 0 ${INK}` }}>
+        <div style={{ fontFamily: DISPLAY, fontSize: 150, lineHeight: 1, color: INK, whiteSpace: "nowrap" }}>₹{d(0)},{d(1)}{d(2)}{d(3)} ?</div>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 2, color: INK }}>ROZ KI KAMAI · TUMHARA GUESS</div>
+      </div>
+    </div>
+  );
+};
+
+/** Comment box with typing: "Meri gali ki tapri: ₹". */
+const TypeBox: React.FC<{ at: number; top: number }> = ({ at, top }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const txt = "Meri gali ki tapri: ₹";
+  const n = Math.round(interpolate(f, [at + 4, at + 30], [0, txt.length], clamp));
+  return (
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 60, top, width: 900, boxSizing: "border-box", background: "#FFFFFF", border: `6px solid ${INK}`, borderRadius: 30, boxShadow: `10px 10px 0 ${LIME}`, padding: "20px 28px", transform: `scale(${pop(f, at)})` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+        <Img src={staticFile("emoji/speech-balloon.png")} style={{ width: 60, height: 60 }} />
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 28, letterSpacing: 2, color: INK, opacity: 0.6 }}>COMMENT MEIN NUMBER LIKHO</div>
+      </div>
+      <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 48, color: INK, marginTop: 10, minHeight: 60 }}>
+        {txt.slice(0, n)}
+        <span style={{ opacity: Math.floor(f / 8) % 2 ? 1 : 0, color: ALERT }}>|</span>
+      </div>
+    </div>
+  );
+};
+
 /** Comment box with TAPRI / JOB buttons. */
 const Choice: React.FC<{ at: number; a: number; b: number; top: number }> = ({ at, a, b, top }) => {
   const f = useCurrentFrame();
@@ -305,39 +339,32 @@ const Visuals: React.FC = () => (
       </Reveal>
     </SceneBlock>
 
-    {/* 8. Ask */}
+    {/* 8. Twist question: your area's tapri, how much a day? */}
     <SceneBlock name="ask" from={S.ask[0]} to={S.ask[1]}>
       <Frame s="ask" surface="paper" ch={8} label="TUMHARI BAARI" wipeFrom="paper" />
       <Reveal from={S.ask[0]}>
-        <RoomBG from={S.ask[0]} />
-        <Headline surface="paper" size={110} top={340} lines={[[{ t: "Tum kya", at: s(43.34) }, { t: "chunoge?", at: s(43.62), accent: true }]]} />
-        <Choice at={s(44.35)} a={s(45.23)} b={s(45.99)} top={560} />
-        <Person {...RAJU} x={230} feet={1400} h={380} pose="hold" mouth="grin" at={S.ask[0] + 4} />
-        <Person {...AMAN} x={850} feet={1400} h={380} pose="think" mouth="smile" at={S.ask[0] + 6} flip />
+        <StreetBG from={S.ask[0]} />
+        <Headline surface="paper" size={84} top={340} lines={[[{ t: "Ab batao...", at: s(43.66) }], [{ t: "tumhare area ki", at: s(44.44) }, { t: "tapri?", at: s(45.24), accent: true }]]} />
+        <Guess at={s(45.64)} top={640} />
+        <TypeBox at={s(47.18)} top={930} />
+        <Person {...RAJU} x={850} feet={1400} h={360} pose="think" mouth="o" at={S.ask[0] + 4} flip />
       </Reveal>
     </SceneBlock>
 
-    {/* 9. Share + follow */}
+    {/* 9. Follow */}
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
       <Frame s="cta" surface="ink" ch={9} label="PAISA PLOT" wipeFrom="paper" />
-      <Sticker at={s(46.51)} text="FAMILY GROUP MEIN BHEJO 📤" top={340} left={90} rotate={-3} tone="lime" size={50} />
-      <Headline surface="ink" size={96} top={480} lines={[[{ t: "Roz shaam", at: s(47.84) }, { t: "7 baje.", at: s(48.58), accent: true }]]} />
-      <Ask at={s(48.0)} on={s(50.18)} left={330} emoji="bell" word="Follow" sub="Paisa Plot" done="Following" />
+      <Headline surface="ink" size={110} top={360} lines={[[{ t: "Roz shaam", at: s(48.37) }, { t: "7 baje.", at: s(49.15), accent: true }], [{ t: "paise ka asli math", at: s(49.58) }]]} />
+      <Ask at={s(49.8)} on={s(51.18)} left={330} emoji="bell" word="Follow" sub="Paisa Plot" done="Following" />
       <Person {...RAJU} x={190} feet={1400} h={380} pose="wave" mouth="grin" at={S.cta[0] + 4} />
       <div style={{ position: "absolute", top: 1240, left: 260, width: 720, textAlign: "center", fontFamily: MONO, fontWeight: 700, fontSize: 21, letterSpacing: 1, color: PAPER, opacity: 0.55 }}>
         Estimates: Business Today (May 2025) · Yewle: IBTimes report
       </div>
     </SceneBlock>
-
-    {/* 10. End */}
-    <SceneBlock name="end" from={S.end[0]} to={S.end[1]}>
-      <AbsoluteFill style={{ background: INK }} />
-      <NextUp at={S.end[0]} ep="PAISA PLOT" line="Kal shaam 7 baje: agla asli math." />
-    </SceneBlock>
   </>
 );
 
-const ChipUntilEnd: React.FC = () => (useCurrentFrame() >= S.end[0] ? null : <Chip words={words} keys={KEYS} top={1430} />);
+const ChipUntilEnd: React.FC = () => (useCurrentFrame() >= Math.round((LAST + 0.4) * 30) ? null : <Chip words={words} keys={KEYS} top={1430} />);
 
 export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>

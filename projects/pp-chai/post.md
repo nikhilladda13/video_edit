@@ -1,6 +1,6 @@
 # Post: chai ki tapri ka math (@the.paisa.plot)
 
-Video: out/pp-chai.mp4 (53 s) · Cover: out/pp-chai-cover-lime.jpg
+Video: out/pp-chai.mp4 (54 s, new ending) · Cover: out/pp-chai-cover-lime.jpg
 When: 7 PM (not within a few hours of another Paisa Plot reel)
 
 ## Caption
@@ -14,8 +14,7 @@ Par poora sach? Kiraya, gas, helper aur gali mein 5 aur tapri... kamai gir ke �
 Aur Pune ka Yewle Tea House? Roz 3,000-4,000 cup, reports ke hisaab se ₹12 lakh mahina.
 Chai wahi, cup wahi. Farak sirf location aur brand ka.
 
-👇 Comment karo: TAPRI ya JOB?
-📤 Family group mein bhejo
+👇 Tumhare area ki tapri roz kitna kamaati hogi? Comment mein number likho
 🔔 Roz shaam 7 baje paise ka asli math: follow @the.paisa.plot
 
 chai business, tea stall business, chai tapri income, tea stall profit India, chaiwala income, Yewle Tea House, small business ideas India, business ideas 2027, side income, salary vs business, paisa kaise kamaye, business math
@@ -25,7 +24,7 @@ chai business, tea stall business, chai tapri income, tea stall profit India, ch
 Numbers: Raju's math is an estimate (Business Today, May 2025: ₹5 cost, ₹15 price). Yewle figures: owner's statement reported by IBTimes.
 
 ## Pinned comment
-Tum kya chunoge: TAPRI ☕ ya JOB 💼? Aur tumhare area mein chai kitne ki hai? 👇
+Tumhare area ki tapri roz kitna kamaati hogi? Number likho 👇 (aur chai kitne ki hai?)
 
 ## Sources
 See script.md (Business Today visual story, IBTimes on Yewle Tea House).

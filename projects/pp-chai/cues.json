@@ -360,17 +360,11 @@
    "why": "new scene: lesson"
   },
   {
-   "frame": 1182,
-   "time": 39.4,
-   "sound": "sub",
-   "why": "big entrance"
-  },
-  {
-   "frame": 1214,
-   "time": 40.467,
-   "sound": "tick",
-   "note": "A6",
-   "why": "'CUP WAHI' appears"
+   "frame": 1185,
+   "time": 39.5,
+   "sound": "pop",
+   "note": "A5",
+   "why": "icon / logo appears"
   },
   {
    "frame": 1254,
@@ -391,109 +385,132 @@
    "why": "new scene: ask"
   },
   {
-   "frame": 1298,
-   "time": 43.267,
-   "sound": "sub",
-   "why": "big entrance"
-  },
-  {
-   "frame": 1309,
-   "time": 43.633,
-   "sound": "hit",
-   "why": "headline 'chunoge?'"
-  },
-  {
-   "frame": 1312,
-   "time": 43.733,
-   "sound": "hit",
-   "why": "headline 'chunoge?'"
-  },
-  {
-   "frame": 1331,
-   "time": 44.367,
+   "frame": 1302,
+   "time": 43.4,
    "sound": "pop",
    "note": "A5",
-   "why": "image appears (32x32)"
+   "why": "icon / logo appears"
   },
   {
-   "frame": 1340,
-   "time": 44.667,
+   "frame": 1310,
+   "time": 43.667,
+   "sound": "hit",
+   "why": "headline 'Ab batao...'"
+  },
+  {
+   "frame": 1333,
+   "time": 44.433,
+   "sound": "tick",
+   "note": "C7",
+   "why": "'tumhare area ki' appears"
+  },
+  {
+   "frame": 1336,
+   "time": 44.533,
+   "sound": "hit",
+   "why": "headline 'tumhare area ki'"
+  },
+  {
+   "frame": 1357,
+   "time": 45.233,
+   "sound": "tick",
+   "note": "D7",
+   "why": "'tapri?' appears"
+  },
+  {
+   "frame": 1360,
+   "time": 45.333,
+   "sound": "hit",
+   "why": "headline 'tapri?'"
+  },
+  {
+   "frame": 1369,
+   "time": 45.633,
+   "sound": "pop",
+   "note": "E6",
+   "why": "icon / logo appears"
+  },
+  {
+   "frame": 1378,
+   "time": 45.933,
    "sound": "thud",
    "why": "lands"
   },
   {
-   "frame": 1358,
-   "time": 45.267,
+   "frame": 1415,
+   "time": 47.167,
    "sound": "pop",
-   "note": "C6",
-   "why": "image appears (32x32)"
+   "note": "G6",
+   "why": "image appears (30x30)"
   },
   {
-   "frame": 1381,
-   "time": 46.033,
-   "sound": "pop",
-   "note": "D6",
-   "why": "image appears (32x32)"
+   "frame": 1424,
+   "time": 47.467,
+   "sound": "thud",
+   "why": "lands"
   },
   {
-   "frame": 1392,
-   "time": 46.4,
+   "frame": 1432,
+   "time": 47.733,
+   "sound": "tick",
+   "note": "A7",
+   "why": "'|' appears"
+  },
+  {
+   "frame": 1448,
+   "time": 48.267,
    "sound": "whoosh",
    "why": "new scene: cta"
   },
   {
-   "frame": 1395,
-   "time": 46.5,
-   "sound": "hit",
-   "why": "headline 'FAMILY GROUP MEIN BHEJO '"
-  },
-  {
-   "frame": 1406,
-   "time": 46.867,
+   "frame": 1463,
+   "time": 48.767,
    "sound": "thud",
    "why": "lands"
   },
   {
-   "frame": 1435,
-   "time": 47.833,
-   "sound": "hit",
-   "why": "headline 'Roz shaam'"
-  },
-  {
-   "frame": 1438,
-   "time": 47.933,
-   "sound": "hit",
-   "why": "headline 'Roz shaam'"
-  },
-  {
-   "frame": 1457,
-   "time": 48.567,
+   "frame": 1475,
+   "time": 49.167,
    "sound": "hit",
    "why": "headline '7 baje.'"
   },
   {
-   "frame": 1460,
-   "time": 48.667,
+   "frame": 1478,
+   "time": 49.267,
    "sound": "hit",
-   "why": "headline '7 baje.'"
+   "why": "big number '7 baje.'"
   },
   {
-   "frame": 1505,
-   "time": 50.167,
+   "frame": 1478,
+   "time": 49.267,
+   "sound": "shimmer",
+   "note": "A5",
+   "why": "big number '7 baje.'"
+  },
+  {
+   "frame": 1487,
+   "time": 49.567,
+   "sound": "hit",
+   "why": "headline 'paise ka asli math'"
+  },
+  {
+   "frame": 1490,
+   "time": 49.667,
+   "sound": "hit",
+   "why": "headline 'paise ka asli math'"
+  },
+  {
+   "frame": 1494,
+   "time": 49.8,
+   "sound": "pop",
+   "note": "C6",
+   "why": "image appears (120x120)"
+  },
+  {
+   "frame": 1535,
+   "time": 51.167,
    "sound": "swish",
    "why": "starts moving"
-  },
-  {
-   "frame": 1555,
-   "time": 51.833,
-   "sound": "whoosh",
-   "why": "new scene: end"
-  },
-  {
-   "frame": 1555,
-   "time": 51.833,
-   "sound": "sub",
-   "why": "big entrance"
   }
  ]
 }
