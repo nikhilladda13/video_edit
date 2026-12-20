@@ -1,0 +1,18 @@
+Sachin ne India ke liye pehla match 16 saal mein khela tha.
+Is ladke ne 15 saal mein.
+Aur ye toh sirf shuruaat hai.
+Iske records ko kaat ke dekho... kahani aur ajeeb ho jaati hai.
+Sirf ek innings mein 28 chhakke. Duniya mein aaj tak kisi ne nahi maare.
+Sirf 28 ball mein century. List A mein itni tez kabhi kisi ki nahi aayi.
+Sirf 35 ball mein IPL century. Kisi bhi Indian se tez.
+Pehla first-class match? 12 saal mein. Sachin ka tha 15 mein.
+Ab bhi nahi pehchana? Vaibhav Sooryavanshi. Umar: sirf 15.
+Har jagah ye kisi legend se aage nikal chuka hai.
+Par India ke liye? 10 T20I, ek bhi century nahi.
+22 December, Rajkot. Sawaal ye hai... asli Vaibhav aayega?
+Comment karo HAAN ya NAHI. Follow karo Odds Decoded.
+
+# Structure copied from the user's Kohli "slice" reference: legend comparison -> "slice the records" -> each slice beats a legend -> chase question.
+# Name held back until line 9 (user's suspense rule).
+# Sources (opened 20 Dec 2026): en.wikipedia.org/wiki/Vaibhav_Sooryavanshi (15y 99d India debut; 28 sixes most in a senior men's innings; fastest List A 100 in 28 balls;
+#   IPL 100 in 35 balls, fastest by an Indian; first-class debut 12y 284d; 10 T20I, 0 hundreds); en.wikipedia.org/wiki/Sachin_Tendulkar (Test debut 16y 205d; first-class debut 15y 232d)
