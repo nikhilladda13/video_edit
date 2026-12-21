@@ -15,7 +15,7 @@ const out = outArg || `out/${id}.mp4`;
 fs.mkdirSync(path.dirname(path.join(root, out)), { recursive: true });
 
 const run = (browser) =>
-  spawnSync("npx", ["remotion", "render", id, out, "--crf=18", "--concurrency=1", ...(browser ? [`--browser-executable=${browser}`] : [])], { cwd: root, stdio: "inherit" });
+  spawnSync("npx", ["remotion", "render", id, out, "--crf=18", "--concurrency=1", "--gl=angle", ...(browser ? [`--browser-executable=${browser}`] : [])], { cwd: root, stdio: "inherit" });
 
 let r = run(browserFlag());
 if (r.status !== 0 && !browserFlag() && fallbackBrowser()) {
