@@ -31,7 +31,7 @@ fs.mkdirSync(dir, { recursive: true });
 let browserExecutable = browserFlag() || undefined;
 const open = async () => {
   await ensureBrowser({ browserExecutable });
-  return openBrowser("chrome", { browserExecutable });
+  return openBrowser("chrome", { browserExecutable, chromiumOptions: { gl: "angle" } });
 };
 let browser;
 try { browser = await open(); } catch (e) {

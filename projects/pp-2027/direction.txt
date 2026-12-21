@@ -1,0 +1,18 @@
+# Paisa Plot: 365 din ka ₹1 challenge (approved 21 Dec, style: coins / data physicalization). Voice FZkK3TvQ0pjyDmT8fzIW. Pure math, no outside facts.
+hook after=0.05    | [excited] रोज़ सिर्फ़ एक रुपया... [amazed] और दो हज़ार सत्ताईस में छियासठ हज़ार सात सौ पंचानवे! || Roz sirf ₹1... aur 2027 mein ₹66,795!
+punch after=0.05   | [serious] पर अक्सर लोग बीच में छोड़ देते हैं। || Par aksar log beech mein chhod dete hain.
+punch after=0.06   | [mischievously] क्यों? मैथ देखो... जुगाड़ एंड में है। || Kyun? Math dekho... jugaad end mein hai.
+normal after=0.05  | [storytelling] ये है प्रिया का गुल्लक। नियम एक: रोज़ एक रुपया बढ़ाओ। || Ye hai Priya ka gullak. Niyam ek: roz ₹1 badhao.
+normal after=0.05  | [confident] पहले दिन एक रुपया। दूसरे दिन दो। तीसरे दिन तीन। || Pehle din ₹1. Doosre din ₹2. Teesre din ₹3.
+punch after=0.06   | [excited] तीन सौ पैंसठवें दिन, तीन सौ पैंसठ। टोटल... छियासठ हज़ार सात सौ पंचानवे! || 365ve din ₹365. Total... ₹66,795!
+normal after=0.05  | [warm] फ़ॉलो कर लो, एक जनवरी को याद दिला देंगे। || Follow kar lo, 1 January ko yaad dila denge.
+normal after=0.05  | [relaxed] पूरे जनवरी में सिर्फ़ चार सौ छियानवे। पता भी नहीं चलता। || Poore January mein sirf ₹496. Pata bhi nahi chalta.
+cliff after=0.06   | [surprised] पर दिसंबर आते ही... एक महीने में दस हज़ार आठ सौ पचास! || Par December aate hi... ek mahine mein ₹10,850!
+punch after=0.06   | [sad] शादी, पार्टी, न्यू ईयर... यहीं चैलेंज टूट जाता है। || Shaadi, party, New Year... yahin challenge toot jaata hai.
+normal after=0.05  | [curious] जुगाड़? एक से तीन सौ पैंसठ तक का चार्ट बनाओ। || Jugaad? 1 se 365 tak ka chart banao.
+normal after=0.05  | [confident] रोज़ जेब के हिसाब से कोई भी नंबर काटो। तंगी में पाँच, सैलरी वाले दिन तीन सौ पैंसठ। || Roz jeb ke hisaab se koi bhi number kaato. Tangi mein ₹5, salary wale din ₹365.
+punch after=0.06   | [satisfied] सारे नंबर कटे, तो टोटल वही... छियासठ हज़ार सात सौ पंचानवे। || Saare number kate, toh total wahi... ₹66,795.
+normal after=0.05  | [curious] तुम कौन सा करोगे? ए: सीधा एक से तीन सौ पैंसठ... या बी: चार्ट वाला? || Tum kaunsa karoge? A: seedha 1 se 365... ya B: chart wala?
+normal after=0.05  | [playful] कमेंट करो, और कंजूस दोस्त को भेजो। || Comment karo, aur kanjoos dost ko bhejo.
+normal after=0.05  | [confident] रोज़ शाम सात बजे पैसे का असली मैथ। फ़ॉलो करो पैसा प्लॉट। || Roz shaam 7 baje paise ka asli math. Follow karo Paisa Plot.
+normal after=0.05  | [excited] और सेव करो, एक जनवरी दो हज़ार सत्ताईस से शुरू! || Aur save karo, 1 January 2027 se shuru!
