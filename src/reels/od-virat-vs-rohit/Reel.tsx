@@ -24,9 +24,12 @@ const pop = (f: number, at: number) => interpolate(f, [at, at + 7], [0, 1], { ..
 
 // ---------- clips with punch-in zoom ----------
 const CLIPS: [string, number, number][] = [
-  ["h_r", 0, 1.9], ["h_v", 1.9, 3.27], ["h_both", 3.27, 7.19],
-  ["r1", 7.19, 14.22], ["r2", 14.22, 20.37], ["r3", 20.37, 24.14], ["r4a", 24.14, 27.94], ["r4b", 27.94, 30.92],
-  ["r5r", 30.92, 35.05], ["r5v", 35.05, 36.1],
+  ["h1", 0, 1.9], ["h2", 1.9, 3.27], ["h3", 3.27, 5.27], ["h4", 5.27, 7.02],
+  ["a1", 7.02, 11.0], ["a2", 11.0, 13.3], ["a3", 13.3, 14.67],
+  ["b1", 14.67, 18.4], ["b2", 18.4, 19.95], ["b3", 19.95, 21.72],
+  ["c1", 21.72, 24.9], ["c2", 24.9, 27.1],
+  ["d1", 27.1, 30.9], ["d2", 30.9, 32.9], ["d3", 32.9, 34.42],
+  ["e1", 34.42, 39.45], ["e2", 39.45, 40.5],
 ];
 const Clip: React.FC<{ src: string; len: number; y?: string }> = ({ src, len, y = "50%" }) => {
   const f = useCurrentFrame();
@@ -39,7 +42,7 @@ const Clips: React.FC = () => (
       <Sequence key={s} from={F(a)} durationInFrames={F(b) - F(a)}><Clip src={s} len={F(b) - F(a)} /></Sequence>
     ))}
     {/* end: split screen */}
-    <Sequence from={F(36.1)} durationInFrames={END - F(36.1)}>
+    <Sequence from={F(40.5)} durationInFrames={END - F(40.5)}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 960, overflow: "hidden" }}><OffthreadVideo src={staticFile("reels/od-virat-vs-rohit/clips/endv.mp4")} muted style={{ width: 1080, height: 1920, marginTop: -420, objectFit: "cover" }} /></div>
       <div style={{ position: "absolute", left: 0, top: 960, width: 1080, height: 960, overflow: "hidden" }}><OffthreadVideo src={staticFile("reels/od-virat-vs-rohit/clips/endr.mp4")} muted style={{ width: 1080, height: 1920, marginTop: -300, objectFit: "cover" }} /></div>
       <div style={{ position: "absolute", left: 0, top: 952, width: 1080, height: 16, background: GOLD }} />
@@ -54,7 +57,7 @@ const Sweeps: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <>
-      {[...CLIPS.slice(1).map((c) => c[1]), 36.1].map((t) => {
+      {[...CLIPS.slice(1).map((c) => c[1]), 40.5].map((t) => {
         const a = F(t); if (f < a - 1 || f > a + 7) return null;
         const x = interpolate(f, [a - 1, a + 7], [-400, 1300]);
         return <div key={t} style={{ position: "absolute", top: -200, left: x, width: 90, height: 2400, background: GOLD, opacity: 0.55, transform: "rotate(18deg)" }} />;
@@ -64,10 +67,10 @@ const Sweeps: React.FC = () => {
 };
 
 // ---------- score + rounds ----------
-const SCORE: [number, number, number][] = [[0, 0, 0], [12.72, 1, 0], [18.48, 1, 1], [23.6, 2, 1], [29.39, 3, 1], [35.3, 3, 2]];
+const SCORE: [number, number, number][] = [[0, 0, 0], [13.32, 1, 0], [19.98, 1, 1], [26.0, 2, 1], [32.89, 3, 1], [40.0, 3, 2]];
 const Scoreboard: React.FC = () => {
   const f = useCurrentFrame();
-  if (f < F(7.19) || f >= F(36.1)) return null;
+  if (f < F(7.02) || f >= F(40.5)) return null;
   const cur = [...SCORE].reverse().find((s) => f >= F(s[0]))!;
   const k = F(cur[0]);
   const bump = cur[0] > 0 ? interpolate(f, [k, k + 4, k + 10], [1, 1.25, 1], clamp) : 1;
@@ -108,14 +111,29 @@ const Row: React.FC<{ name: string; c: string; v: number; at: number; win?: numb
     </div>
   );
 };
-const Round: React.FC<{ n: number; title: string; from: number; to: number; first: [string, string, number, number]; second: [string, string, number, number]; winAt: number; winFirst: boolean; note?: string; noteAt?: number }> = ({ n, title, from, to, first, second, winAt, winFirst, note, noteAt }) => (
+const Round: React.FC<{ n: number; title: string; from: number; to: number; intro: number; first: [string, string, number, number]; second: [string, string, number, number]; winAt: number; winFirst: boolean; note?: string; noteAt?: number }> = ({ n, title, from, to, intro, first, second, winAt, winFirst, note, noteAt }) => (
   <SceneBlock name={`r${n}`} from={F(from)} to={F(to)}>
-    <RoundTag n={n} title={title} at={F(from)} />
+    <Intro n={n} title={title} from={F(from)} to={F(intro)} />
+    <RoundTag n={n} title={title} at={F(intro)} />
     <Row name={first[0]} c={first[1]} v={first[2]} at={F(first[3])} win={winFirst ? F(winAt) : undefined} top={880} />
     <Row name={second[0]} c={second[1]} v={second[2]} at={F(second[3])} win={!winFirst ? F(winAt) : undefined} top={1070} />
     {note && <Note text={note} at={F(noteAt!)} />}
   </SceneBlock>
 );
+/** Round card that fills the pause before each round. */
+const Intro: React.FC<{ n: number; title: string; from: number; to: number }> = ({ n, title, from, to }) => {
+  const f = useCurrentFrame();
+  if (f >= to + 2) return null;
+  const k = pop(f, from), out = interpolate(f, [to - 3, to + 2], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.55 * out})`, alignItems: "center", justifyContent: "center", opacity: out }}>
+      <div data-el="headline" data-kind="content" style={{ textAlign: "center", transform: `scale(${k})`, marginTop: -160 }}>
+        <div style={{ fontFamily: HEAD, fontSize: 64, color: INK, background: GOLD, display: "inline-block", padding: "0 26px" }}>ROUND {n}</div>
+        <div style={{ fontFamily: HEAD, fontSize: 130, color: WHITE, lineHeight: 1.05, textShadow: "0 8px 30px #000", maxWidth: 740 }}>{title}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
 const Note: React.FC<{ text: string; at: number }> = ({ text, at }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
@@ -126,7 +144,7 @@ const Visuals: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <>
-      <SceneBlock name="hook" from={0} to={F(7.19)}>
+      <SceneBlock name="hook" from={0} to={F(7.02)}>
         <div data-el="headline" data-kind="content" style={{ position: "absolute", top: 300, left: 90, width: 740 }}>
           {f < F(1.9) && <div style={{ fontFamily: HEAD, fontSize: 150, lineHeight: 0.95, color: WHITE, textShadow: "0 8px 30px #000" }}>ROHIT<br /><span style={{ color: RO }}>6 🏆</span></div>}
           {f >= F(1.9) && f < F(3.27) && <div style={{ fontFamily: HEAD, fontSize: 150, lineHeight: 0.95, color: WHITE, textShadow: "0 8px 30px #000" }}>VIRAT<br /><span style={{ color: VR }}>2 🏆</span></div>}
@@ -134,20 +152,20 @@ const Visuals: React.FC = () => {
         </div>
         {f >= F(5.44) && <div data-el="card" data-kind="content" style={{ position: "absolute", top: 640, left: 90, transform: `scale(${pop(f, F(5.44))})`, background: GOLD, color: INK, fontFamily: HEAD, fontSize: 60, padding: "4px 24px" }}>5 ROUND · SIRF DATA</div>}
       </SceneBlock>
-      <Round n={1} title="RUNS" from={7.19} to={14.22} first={["VIRAT", VR, 9346, 9.08]} second={["ROHIT", RO, 7331, 11.0]} winAt={12.72} winFirst />
-      <Round n={2} title="CHHAKKE" from={14.22} to={20.37} first={["ROHIT", RO, 324, 16.05]} second={["VIRAT", VR, 317, 17.41]} winAt={18.48} winFirst note="HITMAN 🔥" noteAt={18.48} />
-      <Round n={3} title="CENTURY" from={20.37} to={24.14} first={["VIRAT", VR, 9, 22.6]} second={["ROHIT", RO, 2, 22.95]} winAt={23.6} winFirst />
-      <Round n={4} title="DEATH OVERS SR" from={24.14} to={30.92} first={["VIRAT", VR, 188, 26.96]} second={["ROHIT", RO, 181, 28.46]} winAt={29.39} winFirst />
-      <Round n={5} title="TROPHY 🏆" from={30.92} to={36.1} first={["ROHIT", RO, 6, 34.33]} second={["VIRAT", VR, 2, 35.05]} winAt={35.3} winFirst note="SABSE BADA ROUND" noteAt={31.91} />
-      <SceneBlock name="end" from={F(36.1)} to={END}>
+      <Round n={1} title="RUNS" from={7.02} to={14.67} intro={7.79} first={["VIRAT", VR, 9346, 9.68]} second={["ROHIT", RO, 7331, 11.6]} winAt={13.32} winFirst />
+      <Round n={2} title="CHHAKKE" from={14.67} to={21.72} intro={15.72} first={["ROHIT", RO, 324, 17.55]} second={["VIRAT", VR, 317, 18.91]} winAt={19.98} winFirst note="HITMAN 🔥" noteAt={19.98} />
+      <Round n={3} title="CENTURY" from={21.72} to={27.1} intro={22.77} first={["VIRAT", VR, 9, 24.29]} second={["ROHIT", RO, 2, 25.33]} winAt={26.0} winFirst />
+      <Round n={4} title="DEATH OVERS SR" from={27.1} to={34.42} intro={27.64} first={["VIRAT", VR, 188, 30.46]} second={["ROHIT", RO, 181, 31.96]} winAt={32.89} winFirst />
+      <Round n={5} title="TROPHY 🏆" from={34.42} to={40.5} intro={35.32} first={["ROHIT", RO, 6, 38.73]} second={["VIRAT", VR, 2, 39.45]} winAt={40.0} winFirst note="SABSE BADA ROUND" noteAt={36.3} />
+      <SceneBlock name="end" from={F(40.5)} to={END}>
         <div data-el="headline" data-kind="content" style={{ position: "absolute", top: 836, left: 90, width: 740, textAlign: "center" }}>
-          <span style={{ display: "inline-block", background: INK, border: `5px solid ${GOLD}`, padding: "8px 28px", fontFamily: HEAD, fontSize: 70, color: WHITE, transform: `scale(${pop(f, F(36.1))})` }}>
-            {f < F(38.83) ? <>STATS <span style={{ color: VR }}>VIRAT</span> · 🏆 <span style={{ color: RO }}>ROHIT</span></> : <>ASLI <span style={{ color: GOLD }}>KING</span> KAUN?</>}
+          <span style={{ display: "inline-block", background: INK, border: `5px solid ${GOLD}`, padding: "8px 28px", fontFamily: HEAD, fontSize: 70, color: WHITE, transform: `scale(${pop(f, F(40.5))})` }}>
+            {f < F(44.03) ? <>STATS <span style={{ color: VR }}>VIRAT</span> · 🏆 <span style={{ color: RO }}>ROHIT</span></> : <>ASLI <span style={{ color: GOLD }}>KING</span> KAUN?</>}
           </span>
         </div>
-        {f >= F(40.26) && <div data-el="card" data-kind="content" style={{ position: "absolute", top: 300, left: 90, transform: `scale(${pop(f, F(40.26))})`, background: VR, color: WHITE, fontFamily: HEAD, fontSize: 70, padding: "6px 30px", borderRadius: 14 }}>💬 VIRAT</div>}
-        {f >= F(41.6) && <div data-el="card" data-kind="content" style={{ position: "absolute", top: 1130, left: 90, transform: `scale(${pop(f, F(41.6))})`, background: RO, color: WHITE, fontFamily: HEAD, fontSize: 70, padding: "6px 30px", borderRadius: 14 }}>💬 ROHIT</div>}
-        {f >= F(42.4) && <div data-el="card" data-kind="content" style={{ position: "absolute", top: 1010, left: 90, width: 740, textAlign: "center" }}><span style={{ display: "inline-block", background: GOLD, color: INK, fontFamily: HEAD, fontSize: 50, padding: "4px 26px", transform: `scale(${pop(f, F(42.4))})` }}>FOLLOW @odds._.decoded</span></div>}
+        {f >= F(46.22) && <div data-el="card" data-kind="content" style={{ position: "absolute", top: 300, left: 90, transform: `scale(${pop(f, F(46.22))})`, background: VR, color: WHITE, fontFamily: HEAD, fontSize: 70, padding: "6px 30px", borderRadius: 14 }}>💬 VIRAT</div>}
+        {f >= F(46.94) && <div data-el="card" data-kind="content" style={{ position: "absolute", top: 1130, left: 90, transform: `scale(${pop(f, F(46.94))})`, background: RO, color: WHITE, fontFamily: HEAD, fontSize: 70, padding: "6px 30px", borderRadius: 14 }}>💬 ROHIT</div>}
+        {f >= F(47.72) && <div data-el="card" data-kind="content" style={{ position: "absolute", top: 1010, left: 90, width: 740, textAlign: "center" }}><span style={{ display: "inline-block", background: GOLD, color: INK, fontFamily: HEAD, fontSize: 50, padding: "4px 26px", transform: `scale(${pop(f, F(47.72))})` }}>FOLLOW @odds._.decoded</span></div>}
       </SceneBlock>
     </>
   );
@@ -176,7 +194,7 @@ const Caption: React.FC = () => {
 };
 const Credit: React.FC = () => (
   <>
-    <div style={{ position: "absolute", top: 1470, left: 60, width: 900, textAlign: "center", fontFamily: BODY, fontSize: 15, color: "rgba(255,255,255,0.55)", letterSpacing: 1 }}>DATA: CRICSHEET (IPL 2008-2026) · CLIPS: IPL, MUMBAI INDIANS, RCB</div>
+    <div style={{ position: "absolute", top: 1470, left: 60, width: 900, textAlign: "center", fontFamily: BODY, fontSize: 15, color: "rgba(255,255,255,0.55)", letterSpacing: 1 }}>DATA: CRICSHEET (IPL 2008-2026) · CLIPS: IPL (X)</div>
     <div style={{ position: "absolute", top: 1494, left: 60, width: 900, textAlign: "center", fontFamily: BODY, fontSize: 15, color: "rgba(255,255,255,0.55)" }}>@odds._.decoded</div>
   </>
 );
@@ -185,14 +203,14 @@ const Sounds: React.FC = () => (
   <>
     <MusicBed src="music/sport-verdict.wav" volume={0.12} total={END} />
     {CLIPS.slice(1).map((c) => <Sfx key={c[1]} at={F(c[1])} name="whoosh" volume={0.4} />)}
-    <Sfx at={F(36.1)} name="whoosh" volume={0.4} />
+    <Sfx at={F(40.5)} name="whoosh" volume={0.4} />
     <Sfx at={0} name="impact" volume={0.5} />
-    {[9.08, 11.0, 16.05, 17.41, 22.6, 22.95, 26.96, 28.46, 34.33, 35.05].map((t) => <Sfx key={t} at={F(t)} name="tick" volume={0.3} />)}
-    {[12.72, 18.48, 23.6, 29.39, 35.3].map((t) => <Sfx key={t} at={F(t)} name="impact" volume={0.5} />)}
-    <Sfx at={F(31.91)} name="riser" volume={0.35} />
-    <Sfx at={F(40.26)} name="pop" volume={0.4} />
-    <Sfx at={F(41.6)} name="pop" volume={0.4} />
-    <Sfx at={F(42.4)} name="ding" volume={0.4} />
+    {[9.68, 11.6, 17.55, 18.91, 24.29, 25.33, 30.46, 31.96, 38.73, 39.45].map((t) => <Sfx key={t} at={F(t)} name="tick" volume={0.3} />)}
+    {[13.32, 19.98, 26.0, 32.89, 40.0, 7.02, 14.67, 21.72, 27.1, 34.42].map((t) => <Sfx key={t} at={F(t)} name="impact" volume={0.5} />)}
+    <Sfx at={F(36.3)} name="riser" volume={0.35} />
+    <Sfx at={F(46.22)} name="pop" volume={0.4} />
+    <Sfx at={F(46.94)} name="pop" volume={0.4} />
+    <Sfx at={F(47.72)} name="ding" volume={0.4} />
   </>
 );
 
