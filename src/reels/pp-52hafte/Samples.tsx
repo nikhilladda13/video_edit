@@ -1,6 +1,6 @@
 // Style samples for pp-52hafte: one still per look, in the page's own palette (lime / ink / paper, Anton + mono).
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import { ALERT, INK, LIME, MUTED, PAPER } from "../../paisaplot/Plot";
 import { DISPLAY, MONO } from "../../fonts";
 import { Person } from "../../paisaplot/People";
@@ -35,16 +35,16 @@ const A: React.FC = () => (
 );
 
 // B: ₹100 note stacks, Jan vs Dec
-const Note: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 0 }) => (
-  <div style={{ position: "absolute", left: x, top: y, width: 300, height: 34, borderRadius: 6, background: "linear-gradient(90deg,#B9A6E8,#D9CCF5 50%,#B9A6E8)", border: "2px solid #5E4C9A", transform: `rotate(${r}deg)`, fontFamily: MONO, fontWeight: 800, fontSize: 22, color: "#4A3A86", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px", boxShadow: "0 3px 0 rgba(0,0,0,0.35)" }}><span>₹100</span><span>भारतीय रिज़र्व बैंक</span></div>
+const Note: React.FC<{ x: number; y: number; r?: number; dx?: number }> = ({ x, y, r = 0, dx = 0 }) => (
+  <Img src={staticFile("notes/100-front.png")} style={{ position: "absolute", left: x + dx, top: y, width: 320, transform: `perspective(900px) rotateX(58deg) rotate(${r}deg)`, transformOrigin: "50% 50%", filter: "drop-shadow(0 4px 2px rgba(0,0,0,0.45))" }} />
 );
 const B: React.FC = () => (
   <AbsoluteFill style={{ background: INK }}>
     <Kick text="EK HI SAAL. DO MAHINE." c={MUTED} />
     <div style={{ position: "absolute", top: 350, left: 70, fontFamily: DISPLAY, fontSize: 96, color: WHITE }}>JAN <span style={{ color: LIME }}>₹1,000</span></div>
     <div style={{ position: "absolute", top: 470, left: 70, fontFamily: DISPLAY, fontSize: 96, color: WHITE }}>DEC <span style={{ color: ALERT }}>₹20,200</span></div>
-    {Array.from({ length: 10 }, (_, i) => <Note key={"j" + i} x={80} y={1290 - i * 30} r={(i % 3) - 1} />)}
-    {Array.from({ length: 22 }, (_, i) => <Note key={"d" + i} x={500} y={1290 - i * 30} r={((i * 7) % 5) - 2} />)}
+    {Array.from({ length: 10 }, (_, i) => <Note key={"j" + i} x={70} y={1190 - i * 16} r={(i % 3) - 1} dx={((i * 5) % 7) - 3} />)}
+    {Array.from({ length: 40 }, (_, i) => <Note key={"d" + i} x={490} y={1190 - i * 16} r={((i * 7) % 5) - 2} dx={((i * 3) % 9) - 4} />)}
     <div style={{ position: "absolute", top: 1340, left: 80, width: 300, textAlign: "center", fontFamily: MONO, fontWeight: 800, fontSize: 30, color: LIME }}>JANUARY</div>
     <div style={{ position: "absolute", top: 1340, left: 500, width: 300, textAlign: "center", fontFamily: MONO, fontWeight: 800, fontSize: 30, color: ALERT }}>DECEMBER</div>
     <Cap text="4 hafton ka bill: ₹20,200" />

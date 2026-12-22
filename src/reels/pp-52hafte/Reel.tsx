@@ -1,268 +1,309 @@
 // Reel "pp-52hafte" (Paisa Plot): 52 hafte ka challenge -> ₹1,37,800 in 2027.
-// Look: Neon Tubes (Lemo-Opuscar library grammar): neon signs on a wet brick wall at night, rain,
-// every sign strikes with a two-flash flicker, December's sign cracks and drains, the 52-week chart
-// is a board of small tubes that strike one by one, and the street doubles in the wet asphalt.
+// Look: the page's ₹1 crore character template (PlotFrame, Headline, Person, Sticker, Chip), with real
+// ₹100 notes (RBI "Paisa Bolta Hai" SPECIMEN image, public/notes/100-front.png) as stacks and rain,
+// and December's bill as a printed receipt.
 // Pure math, no outside facts: 100 x (1+..+52) = 1,37,800; Jan 4 weeks = 1,000; Dec 4 weeks = 20,200.
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
-import { loadFont as loadNeon } from "@remotion/google-fonts/TiltNeon";
-import { loadFont as loadScript } from "@remotion/google-fonts/Neonderthaw";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { paisaPlot } from "../../presets";
-import { ReelFrame, type ReelProps } from "../../components";
-import { MusicBed, Sfx } from "../../motion";
-import { Chip } from "../../paisaplot/Plot";
+import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
+import { MusicBed, Sfx, Shake } from "../../motion";
+import { ALERT, Chip, DISPLAY, Headline, INK, LIME, MONO, MUTED, PAPER, PlotFrame, Reveal, Sticker, type Surface } from "../../paisaplot/Plot";
+import { Person, RoomBG, ShopBG, StageBG, StreetBG } from "../../paisaplot/People";
 import words from "../../../public/reels/pp-52hafte/captions.words.json";
 
-const NEON = loadNeon("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
-const SCRIPT = loadScript("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
 export const AUDIO = "reels/pp-52hafte/vo.wav";
 const LAST = words[words.length - 1].end;
-const END = Math.round((LAST + 1.6) * 30);
+const END = Math.round((LAST + 1.5) * 30);
 export const durationInFrames = END;
-
-// tube colours
-const CYAN = "#1FF2D9", PINK = "#FF3D9E", RED = "#FF2A08", BLUE = "#3D75FF", AMBER = "#FFB020", GREEN = "#7CFF4F", WHITE = "#FFF6EC";
-const KEYS = /^(₹100|2027|₹1,37,800!?|december|rukna|priya|₹200|zyada|₹1,000|pizza|shaadiyaan|₹20,200!?|haar|ulta|january|chart|52|₹5,200|kaato|tight|bonus|darti|a|b|c|comment|screenshot|follow|paisa|plot)[.,!?:]*$/i;
-const FLOOR = 1450; // wall meets the wet street
-
+const F = (s: number) => Math.round(s * 30);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const pop = (f: number, at: number) => interpolate(f, [at, at + 8], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.8)) });
 const rnd = (s: number) => { const x = Math.sin(s * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 const fmt = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+const WHITE = "#FFFFFF";
+const KEYS = /^(₹100|2027|₹1,37,800!?|december|rukna|priya|₹200|zyada|₹1,000|pizza|shaadiyaan|₹20,200!?|haar|ulta|january|chart|52|₹5,200|kaato|tight|bonus|darti|a|b|c|comment|screenshot|follow|paisa|plot)[.,!?:]*$/i;
 
-/** Light level of a tube: two-flash strike at `a`, steady hum, optional failure at `fail`, off at `off`. */
-const lit = (t: number, a: number, fail?: number, off?: number, seed = 1) => {
-  if (t < a) return 0;
-  if (off !== undefined && t >= off) return 0;
-  const s = t - a;
-  let v: number;
-  if (s < 0.06) v = 1; else if (s < 0.13) v = 0.05; else if (s < 0.18) v = 0.8; else if (s < 0.24) v = 0.15; else v = 1;
-  v *= 0.95 + 0.05 * Math.sin(t * 120 + seed * 7); // mains hum
-  if (fail !== undefined && t >= fail) {
-    const f = t - fail;
-    if (f < 0.05) return 1.6; // crack flash
-    const flick = rnd(Math.floor(t * 24) + seed) > 0.45 ? 1 : 0.1;
-    return Math.max(0, 1 - f / 0.9) * flick * 0.8;
-  }
-  return v;
+const S = {
+  hook: [0, F(5.5)], dec: [F(5.5), F(9.1)], plan: [F(9.1), F(15.3)], jan: [F(15.3), F(18.6)], bill: [F(18.6), F(24.6)],
+  quit: [F(24.6), F(26.5)], ulta: [F(26.5), F(29.6)], chart: [F(29.6), F(39.0)], win: [F(39.0), F(41.6)], ask: [F(41.6), F(46.1)], cta: [F(46.1), END],
+} as const;
+const CH = 11;
+const PRIYA = { shirt: "#E8564A", pants: "#2C3E66", hair: "long" as const };
+const Frame: React.FC<{ s: keyof typeof S; surface: Surface; ch: number; label: string; wipeFrom?: Surface }> = ({ s, surface, ch, label, wipeFrom }) => (
+  <PlotFrame surface={surface} chapter={ch} chapters={CH} label={label} from={S[s][0]} total={S[s][1] - S[s][0]} wipeFrom={wipeFrom} />
+);
+const Emoji: React.FC<{ name: string; size: number; at: number; left: number; top: number }> = ({ name, size, at, left, top }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  return <Img src={staticFile(`emoji/${name}.png`)} style={{ position: "absolute", left, top, width: size, height: size, transform: `scale(${pop(f, at)})` }} />;
 };
-const glow = (c: string, k: number, big = 1) =>
-  k <= 0.02 ? "none" : `0 0 ${3 * big}px ${c}, 0 0 ${10 * big}px ${c}, 0 0 ${24 * big * k}px ${c}, 0 0 ${52 * big * k}px ${c}`;
-
-// ---------- signs ----------
-/** A neon word, on a dark painted board or straight on the wall. Unlit tubes show as grey glass. */
-const Sign: React.FC<{ t: number; a: number; x: number; y: number; text: string; c: string; size?: number; fail?: number; off?: number; board?: boolean; script?: boolean; w?: number; align?: "left" | "center" | "right"; seed?: number; tilt?: number }> = ({ t, a, x, y, text, c, size = 120, fail, off, board = true, script, w = 780, align = "center", seed = 1, tilt = 0 }) => {
-  if (t < a - (board ? 0.6 : 0)) return null;
-  const k = lit(t, a, fail, off, seed);
+/** Big number slam. */
+const Slam: React.FC<{ at: number; text: string; top: number; size?: number; sub?: string; bg?: string; c?: string; left?: number; width?: number }> = ({ at, text, top, size = 170, sub, bg = LIME, c = INK, left = 90, width = 760 }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
   return (
-    <div data-el="headline" data-kind="content" style={{ position: "absolute", left: x, top: y, width: w, textAlign: align, transform: `rotate(${tilt}deg)` }}>
-      <span style={{ display: "inline-block", padding: board ? `${size * 0.12}px ${size * 0.28}px` : 0, borderRadius: 18, background: board ? "rgba(10,14,26,0.86)" : undefined, border: board ? "3px solid rgba(255,255,255,0.06)" : undefined, boxShadow: board ? `0 0 ${120 * Math.min(1, k)}px ${c}55, inset 0 0 40px rgba(0,0,0,0.6)` : undefined }}>
-        <span style={{ fontFamily: script ? SCRIPT : NEON, fontSize: size, lineHeight: 1.05, whiteSpace: "nowrap", color: k > 0.3 ? WHITE : "rgba(150,150,160,0.35)", textShadow: glow(c, Math.min(1.4, k), size / 110), WebkitTextStroke: k > 0.3 ? `${Math.max(1, size / 60)}px ${c}` : undefined }}>{text}</span>
-      </span>
+    <div data-el="card" data-kind="content" style={{ position: "absolute", top, left, width, textAlign: "center", transform: `scale(${pop(f, at)}) rotate(-2deg)` }}>
+      <span style={{ display: "inline-block", background: bg, color: c, fontFamily: DISPLAY, fontSize: size, lineHeight: 1.05, padding: "0 28px", border: `6px solid ${INK}`, borderRadius: 18, boxShadow: `12px 12px 0 ${INK}` }}>{text}</span>
+      {sub && <div style={{ marginTop: 18, fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 3, color: INK }}><span style={{ background: WHITE, padding: "4px 14px", borderRadius: 8, border: `3px solid ${INK}` }}>{sub}</span></div>}
     </div>
   );
 };
-/** A tube bar (meters, charts). */
-const Tube: React.FC<{ t: number; a: number; x: number; y: number; w: number; h: number; c: string; fail?: number; off?: number; seed?: number; grow?: number }> = ({ t, a, x, y, w, h, c, fail, off, seed = 1, grow = 0 }) => {
-  const k = lit(t, a, fail, off, seed);
-  const g = grow > 0 ? interpolate(t, [a, a + grow], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 1;
-  const hh = Math.max(4, h * g);
+
+// ---------- real ₹100 notes ----------
+const NOTE = staticFile("notes/100-front.png");
+/** A stack of real notes seen at an angle; notes drop in one by one from `at`. */
+const Stack: React.FC<{ n: number; x: number; base: number; at: number; step?: number; w?: number; gap?: number; label?: string; lc?: string }> = ({ n, x, base, at, step = 1, w = 300, gap = 13, label, lc = INK }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const shown = Math.min(n, Math.floor((f - at) / step) + 1);
   return (
-    <div style={{ position: "absolute", left: x, top: y + h - hh, width: w, height: hh, borderRadius: Math.min(w, h) / 2, background: k > 0.3 ? WHITE : "rgba(150,150,160,0.25)", border: k > 0.3 ? `3px solid ${c}` : "2px solid rgba(255,255,255,0.12)", boxShadow: glow(c, Math.min(1.4, k)) }} />
+    <div>
+      {Array.from({ length: shown }, (_, i) => {
+        const land = at + i * step, k = interpolate(f, [land, land + 5], [1, 0], { ...clamp, easing: Easing.in(Easing.quad) });
+        return <Img key={i} src={NOTE} style={{ position: "absolute", left: x + (rnd(i + x) - 0.5) * 16, top: base - i * gap - k * 160, width: w, transform: `perspective(900px) rotateX(60deg) rotate(${(rnd(i * 3 + x) - 0.5) * 7}deg)`, filter: "drop-shadow(0 5px 2px rgba(0,0,0,0.4))" }} />;
+      })}
+      {label && <div style={{ position: "absolute", left: x - 20, width: w + 40, top: base + 70, textAlign: "center", fontFamily: MONO, fontWeight: 800, fontSize: 30, color: lc }}>{label}</div>}
+    </div>
   );
 };
-
-// ---------- the street ----------
-const Wall: React.FC = () => (
-  <>
-    <AbsoluteFill style={{ backgroundColor: "#2A1A1C", backgroundImage: "repeating-linear-gradient(0deg, rgba(8,5,8,0.95) 0 4px, transparent 4px 64px), repeating-linear-gradient(90deg, rgba(8,5,8,0.8) 0 4px, transparent 4px 132px)", opacity: 0.55 }} />
-    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 0%, rgba(5,4,8,0.8) 72%)" }} />
-  </>
-);
-const Street: React.FC = () => (
-  <div style={{ position: "absolute", left: 0, top: FLOOR, width: 1080, height: 1920 - FLOOR, background: "linear-gradient(180deg, #0E0D14 0%, #050409 100%)" }}>
-    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 8, background: "#222030" }} />
-  </div>
-);
-const Rain: React.FC<{ t: number }> = ({ t }) => (
-  <>
-    {Array.from({ length: 70 }, (_, i) => {
-      const sp = 1500 + rnd(i) * 900, x0 = rnd(i + 3) * 1300 - 60;
-      const y = ((rnd(i + 9) * 2200 + t * sp) % 2200) - 200;
-      return <div key={i} style={{ position: "absolute", left: x0 - y * 0.18, top: y, width: 2, height: 46 + rnd(i + 5) * 40, background: "rgba(200,220,255,0.2)", transform: "rotate(10deg)" }} />;
-    })}
-  </>
-);
-
-// 52-cell neon board: 4 columns x 13 rows.
-const GX = 70, GY = 470, CW = 195, RH = 58;
-const ORDER = Array.from({ length: 50 }, (_, i) => i + 2).sort((p, q) => rnd(p * 3.1) - rnd(q * 3.1));
-const doneAt = (k: number) => (k === 1 ? 36.75 : k === 52 ? 38.6 : 34.3 + ORDER.indexOf(k) * (4.2 / 50));
-const sumDone = (t: number) => Array.from({ length: 52 }, (_, i) => i + 1).reduce((s, k) => s + (t >= doneAt(k) ? k * 100 : 0), 0);
-const Board: React.FC<{ t: number; a: number; all?: number }> = ({ t, a, all }) => (
-  <>
-    {Array.from({ length: 52 }, (_, i) => {
-      const k = i + 1, x = GX + (i % 4) * CW, y = GY + Math.floor(i / 4) * RH;
-      if (t < a + i * 0.02) return null;
-      const on = all !== undefined ? all + i * 0.012 : doneAt(k);
-      const c = k === 1 && all === undefined ? BLUE : k === 52 && all === undefined ? RED : GREEN;
-      const kk = Math.min(1, lit(t, on, undefined, undefined, k));
-      return (
-        <div key={k} style={{ position: "absolute", left: x + 6, top: y + 5, width: CW - 12, height: RH - 10, borderRadius: 10, border: `3px solid ${kk > 0.3 ? c : "rgba(255,255,255,0.14)"}`, boxShadow: glow(c, kk * 0.6), background: "rgba(10,14,26,0.8)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: NEON, fontSize: 30, color: kk > 0.3 ? WHITE : "rgba(180,180,190,0.45)", textShadow: glow(c, kk * 0.7, 0.4) }}>
-          {fmt(k * 100)}
-        </div>
-      );
-    })}
-  </>
-);
-
-// ---------- scenes (all signs live on the wall above FLOOR) ----------
-const Signs: React.FC<{ t: number }> = ({ t }) => {
-  const sc = (a: number, b: number) => t >= a && t < b;
+/** Notes raining down (the win). */
+const NoteRain: React.FC<{ at: number }> = ({ at }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
   return (
     <>
-      {/* 1 hook */}
-      {sc(0, 5.5) && <>
-        <Sign t={t} a={-1} x={70} y={290} text="52 HAFTE CHALLENGE" c={PINK} size={50} />
-        <Sign t={t} a={-1} x={70} y={420} text="₹100" c={CYAN} size={250} board={false} />
-        <Sign t={t} a={1.84} x={70} y={760} text="2027 MEIN ↓" c={AMBER} size={60} />
-        <Sign t={t} a={3.82} x={70} y={930} text="₹1,37,800" c={GREEN} size={170} board={false} />
-      </>}
-
-      {/* 2 December breaks it */}
-      {sc(5.5, 9.1) && <>
-        <Sign t={t} a={5.55} x={70} y={300} text="PAR..." c={AMBER} size={60} />
-        <Sign t={t} a={6.0} x={70} y={450} text="DECEMBER" c={RED} size={140} fail={7.35} seed={4} />
-        <Sign t={t} a={7.5} x={70} y={760} text="CHALLENGE OFF?" c={PINK} size={80} />
-        <Sign t={t} a={8.27} x={70} y={1000} text="END TAK RUKNA ↓" c={BLUE} size={56} />
-      </>}
-
-      {/* 3 Priya's plan: a meter that grows +₹100 a week */}
-      {sc(9.1, 15.3) && <>
-        <Sign t={t} a={9.15} x={90} w={740} y={280} text="Priya ka plan" c={PINK} size={112} board={false} script />
-        {[[10.37, 100], [11.96, 200], [13.22, 300]].map(([a, v], i) => (
-          <React.Fragment key={i}>
-            <Sign t={t} a={a} x={70} y={500 + i * 170} w={330} align="left" text={`HAFTA ${i + 1}`} c={CYAN} size={58} board={false} seed={i + 5} />
-            <Tube t={t} a={a + 0.1} x={340} y={520 + i * 170} w={(v / 300) * 440} h={44} c={CYAN} seed={i + 9} />
-            <Sign t={t} a={a + 0.3} x={560} y={570 + i * 170} w={290} align="right" text={fmt(v)} c={AMBER} size={48} board={false} seed={i + 12} />
-          </React.Fragment>
-        ))}
-        <Sign t={t} a={13.74} x={70} y={1060} text="+₹100 HAR HAFTE" c={GREEN} size={78} />
-      </>}
-
-      {/* 4 Jan vs Dec on one scale (₹5,200 = 560 px) */}
-      {sc(15.3, 24.6) && <>
-        <Sign t={t} a={15.34} x={70} y={290} text="JANUARY" c={GREEN} size={70} w={380} />
-        <Sign t={t} a={16.6} x={70} y={420} text="₹1,000" c={GREEN} size={96} w={380} board={false} />
-        <Sign t={t} a={17.27} x={70} y={560} text="< 1 PIZZA" c={AMBER} size={50} w={380} />
-        {[100, 200, 300, 400].map((v, i) => <Tube key={i} t={t} a={15.5 + i * 0.12} x={110 + i * 72} y={1330 - Math.max(14, (v * 560) / 5200)} w={46} h={Math.max(14, (v * 560) / 5200)} c={GREEN} seed={i} />)}
-        <Sign t={t} a={18.67} x={470} y={290} text="DECEMBER" c={RED} size={70} w={380} />
-        {[4900, 5000, 5100, 5200].map((v, i) => <Tube key={i} t={t} a={18.75 + i * 0.1} x={510 + i * 80} y={1330 - (v * 560) / 5200} w={52} h={(v * 560) / 5200} c={RED} seed={i + 20} grow={0.5} />)}
-        <Sign t={t} a={19.9} x={90} y={700} text="SHAADI" c={PINK} size={46} w={360} tilt={-4} />
-        <Sign t={t} a={20.62} x={90} y={800} text="GIFTS" c={AMBER} size={46} w={360} tilt={3} />
-        <Sign t={t} a={21.18} x={90} y={900} text="PARTY" c={BLUE} size={46} w={360} tilt={-2} />
-        <Sign t={t} a={22.98} x={430} y={420} text="₹20,200" c={RED} size={104} w={440} board={false} seed={30} />
-      </>}
-
-      {/* 5 Priya quits: the meter cracks and drains */}
-      {sc(24.6, 26.5) && <>
-        <Sign t={t} a={24.62} x={70} y={330} text="HAFTA 48 / 52" c={AMBER} size={70} fail={25.6} seed={41} />
-        <Tube t={t} a={24.62} x={120} y={560} w={680} h={50} c={AMBER} fail={25.6} seed={42} />
-        <Sign t={t} a={25.89} x={70} y={760} text="QUIT." c={RED} size={260} board={false} seed={43} />
-      </>}
-
-      {/* 6 reverse: same pain, in January */}
-      {sc(26.5, 29.6) && <>
-        <Sign t={t} a={26.54} x={70} y={290} text="ULTA CHALO?" c={AMBER} size={110} />
-        {[5200, 5100, 5000, 4900].map((v, i) => <Tube key={i} t={t} a={27.0 + i * 0.08} x={110 + i * 80} y={1330 - (v * 560) / 5200} w={52} h={(v * 560) / 5200} c={RED} seed={i + 50} grow={0.4} />)}
-        {[400, 300, 200, 100].map((v, i) => <Tube key={i} t={t} a={27.3 + i * 0.08} x={540 + i * 72} y={1330 - Math.max(14, (v * 560) / 5200)} w={46} h={Math.max(14, (v * 560) / 5200)} c={GREEN} seed={i + 60} />)}
-        <Sign t={t} a={27.0} x={70} y={1345} text="JAN" c={RED} size={40} w={380} board={false} />
-        <Sign t={t} a={27.3} x={470} y={1345} text="DEC" c={GREEN} size={40} w={380} board={false} />
-        <Sign t={t} a={27.51} x={470} y={560} text="WAHI ₹20,200" c={RED} size={54} w={380} />
-        <Sign t={t} a={28.19} x={470} y={680} text="BAS JAN MEIN" c={PINK} size={46} w={380} />
-      </>}
-
-      {/* 7 the real fix: the 52-tube chart */}
-      {sc(29.6, 39.0) && <>
-        <Sign t={t} a={29.62} x={90} y={270} text="asli jugaad" c={PINK} size={84} w={380} align="left" board={false} script />
-        <Sign t={t} a={30.53} x={70} y={370} text="CHART" c={GREEN} size={80} w={400} align="left" board={false} />
-        {t >= 34.3 && <div data-el="headline" data-kind="content" style={{ position: "absolute", left: 470, width: 380, top: 290, textAlign: "right", fontFamily: NEON }}>
-          <div style={{ fontSize: 32, color: WHITE, textShadow: glow(AMBER, 0.7, 0.4) }}>BACHAT</div>
-          <div style={{ fontSize: 86, lineHeight: 1, color: WHITE, WebkitTextStroke: `2px ${AMBER}`, textShadow: glow(AMBER, 1, 0.9) }}>{fmt(sumDone(t))}</div>
-        </div>}
-        <Board t={t} a={30.7} />
-        <Sign t={t} a={36.2} x={GX + CW + 20} y={GY - 10} w={300} align="left" text="TIGHT HAFTA" c={BLUE} size={34} />
-        <Sign t={t} a={37.3} x={GX + 20} y={GY + 12 * RH - 10} w={360} align="left" text="BONUS AAYA" c={RED} size={34} />
-      </>}
-
-      {/* 8 strike = life */}
-      {sc(39.0, 41.6) && <>
-        <Sign t={t} a={39.04} x={70} y={300} text="IS BAAR" c={PINK} size={60} />
-        <Sign t={t} a={39.1} x={70} y={430} text="52/52" c={GREEN} size={250} board={false} />
-        <Sign t={t} a={40.18} x={70} y={800} text="DECEMBER SE" c={AMBER} size={84} />
-        <Sign t={t} a={40.9} x={70} y={950} text="NAHI DARTI" c={PINK} size={84} />
-      </>}
-
-      {/* 9 A / B / C: two switch off, one stays */}
-      {sc(41.6, 46.1) && <>
-        <Sign t={t} a={41.67} x={70} y={290} text="TUM KAUNSA KAROGE?" c={AMBER} size={62} />
-        <Sign t={t} a={42.91} x={70} y={480} text="A · SEEDHA" c={BLUE} size={96} off={45.0} />
-        <Sign t={t} a={43.61} x={70} y={660} text="B · ULTA" c={PINK} size={96} off={45.0} />
-        <Sign t={t} a={44.78} x={70} y={840} text="C · CHART" c={GREEN} size={110} />
-        <Sign t={t} a={45.41} x={70} y={1060} text="COMMENT KARO ↓" c={RED} size={60} />
-      </>}
-
-      {/* 10 the lit chart, for the screenshot */}
-      {sc(46.1, 60) && <>
-        <Sign t={t} a={46.15} x={70} y={290} text="52 HAFTE CHART · 2027" c={PINK} size={54} />
-        <Board t={t} a={46.15} all={46.4} />
-        <Sign t={t} a={47.0} x={70} y={1240} text="TOTAL ₹1,37,800" c={AMBER} size={60} w={460} align="left" board={false} />
-        <Sign t={t} a={49.29} x={540} y={1255} text="@the.paisa.plot" c={PINK} size={38} w={310} align="right" board={false} />
-      </>}
+      {Array.from({ length: 26 }, (_, i) => {
+        const t0 = at + Math.floor(rnd(i) * 30), y = (f - t0) * (22 + rnd(i + 4) * 14) - 250;
+        if (f < t0 || y > 2000) return null;
+        return <Img key={i} src={NOTE} style={{ position: "absolute", left: rnd(i + 7) * 900 - 60, top: y, width: 230, transform: `rotate(${(f - t0) * (rnd(i + 2) - 0.5) * 9}deg) rotateX(${(f - t0) * 8}deg)`, opacity: 0.95 }} />;
+      })}
     </>
   );
 };
 
-const Film: React.FC = () => {
-  const t = useCurrentFrame() / 30;
-  const sh = (a: number, amp: number) => (t >= a && t < a + 0.3 ? (rnd(Math.floor(t * 60)) - 0.5) * amp * (1 - (t - a) / 0.3) : 0);
-  const sx = sh(7.35, 16) + sh(22.98, 22) + sh(25.6, 14);
-  const final = t > 46.1;
-  const push = final ? 1 : interpolate(t % 9.5, [0, 9.5], [1.0, 1.03]);
-  const blackout = [5.5, 9.1, 15.3, 24.6, 26.5, 29.6, 39.0, 41.6, 46.1].some((b) => t >= b - 0.05 && t < b + 0.04);
+// ---------- December's bill ----------
+const BillRow: React.FC<{ at: number; l: string; r: string; c?: string; em?: string }> = ({ at, l, r, c = INK, em }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
   return (
-    <AbsoluteFill style={{ background: "#050409", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `translateX(${sx}px) scale(${push})`, transformOrigin: "50% 40%" }}>
-        <Wall />
-        <Street />
-        {/* the signs doubled in the wet street */}
-        <div style={{ position: "absolute", left: 0, top: FLOOR, width: 1080, height: 1920 - FLOOR, overflow: "hidden", opacity: 0.3, filter: "blur(5px)" }}>
-          <div style={{ position: "absolute", left: 0, top: -FLOOR, width: 1080, height: 1920, transform: "scaleY(-1)", transformOrigin: `50% ${FLOOR}px` }}><Signs t={t} /></div>
-        </div>
-        <Signs t={t} />
-        <Rain t={t} />
-      </AbsoluteFill>
-      {blackout && <AbsoluteFill style={{ background: "rgba(0,0,0,0.85)" }} />}
-      <Chip words={words} keys={KEYS} top={1420} maxWords={3} />
-    </AbsoluteFill>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: MONO, fontWeight: 800, fontSize: 34, color: c, padding: "8px 0", borderBottom: "2px dashed #CFCBC2", opacity: interpolate(f, [at, at + 4], [0, 1], clamp) }}>
+      <span>{em && <Img src={staticFile(`emoji/${em}.png`)} style={{ width: 40, height: 40, verticalAlign: "middle", marginRight: 10 }} />}{l}</span><span>{r}</span>
+    </div>
+  );
+};
+const Bill: React.FC = () => {
+  const f = useCurrentFrame();
+  const a = S.bill[0];
+  const slide = interpolate(f, [a, a + 12], [-700, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  return (
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, top: 340, width: 560, transform: `translateY(${slide}px) rotate(-2deg)`, background: "#FBFAF6", padding: "34px 40px 40px", border: `4px solid ${INK}`, boxShadow: `12px 12px 0 ${INK}`, borderRadius: 6 }}>
+      <div style={{ textAlign: "center", fontFamily: MONO, fontWeight: 800, fontSize: 30, color: INK }}>DECEMBER KA BILL</div>
+      <div style={{ textAlign: "center", fontFamily: MONO, fontSize: 22, color: MUTED, marginBottom: 14 }}>PRIYA · 52 HAFTE CHALLENGE</div>
+      <BillRow at={a + 6} l="HAFTA 49" r="₹4,900" />
+      <BillRow at={a + 10} l="HAFTA 50" r="₹5,000" />
+      <BillRow at={a + 14} l="HAFTA 51" r="₹5,100" />
+      <BillRow at={a + 18} l="HAFTA 52" r="₹5,200" />
+      <BillRow at={F(19.9)} l="shaadi" r="+ ?" c={MUTED} em="ring" />
+      <BillRow at={F(20.62)} l="gifts" r="+ ?" c={MUTED} em="party" />
+      <BillRow at={F(21.18)} l="party" r="+ ?" c={MUTED} em="fireworks" />
+      {f >= F(22.98) && <div style={{ display: "flex", justifyContent: "space-between", fontFamily: DISPLAY, fontSize: 76, color: ALERT, marginTop: 14, transform: `scale(${pop(f, F(22.98))})` }}><span>TOTAL</span><span>₹20,200</span></div>}
+    </div>
   );
 };
 
-const s = (x: number) => Math.round(x * 30);
+// ---------- 52-week chart ----------
+const GX = 70, GY = 470, CW = 195, RH = 58;
+const ORDER = Array.from({ length: 50 }, (_, i) => i + 2).sort((p, q) => rnd(p * 3.1) - rnd(q * 3.1));
+const doneAt = (k: number) => F(k === 1 ? 36.75 : k === 52 ? 38.6 : 34.3 + ORDER.indexOf(k) * (4.2 / 50));
+const Chart: React.FC<{ at: number; fill?: boolean; dark?: boolean }> = ({ at, fill, dark }) => {
+  const f = useCurrentFrame();
+  const sum = Array.from({ length: 52 }, (_, i) => i + 1).reduce((s, k) => s + (fill && f >= doneAt(k) ? k * 100 : 0), 0);
+  return (
+    <>
+      {Array.from({ length: 52 }, (_, i) => {
+        const k = i + 1, x = GX + (i % 4) * CW, y = GY + Math.floor(i / 4) * RH;
+        if (f < at + i) return null;
+        const done = fill && f >= doneAt(k);
+        const hot = fill && ((k === 1 && f >= F(36.2)) || (k === 52 && f >= F(37.3)));
+        return (
+          <div key={k} data-el="card" data-kind="content" style={{ position: "absolute", left: x + 5, top: y + 5, width: CW - 10, height: RH - 10, borderRadius: 8, background: done ? LIME : dark ? "#1E1E1E" : WHITE, border: `3px solid ${hot ? (k === 1 ? "#3D75FF" : ALERT) : dark && !done ? "#444" : INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: MONO, fontWeight: 800, fontSize: 28, color: done || !dark ? INK : WHITE, textDecoration: done && fill ? "line-through" : undefined, transform: `scale(${done && f < doneAt(k) + 4 ? 1.12 : 1})` }}>
+            {fmt(k * 100)}
+          </div>
+        );
+      })}
+      {fill && f >= F(34.3) && <div data-el="headline" data-kind="content" style={{ position: "absolute", left: 70, width: 780, top: 1236, display: "flex", alignItems: "baseline", gap: 20 }}>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 3, color: MUTED }}>BACHAT</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 84, color: f >= F(38.6) ? LIME : WHITE, lineHeight: 1 }}>{fmt(sum)}</div>
+      </div>}
+    </>
+  );
+};
+const Opt: React.FC<{ at: number; k: string; l: string; top: number; win?: number }> = ({ at, k, l, top, win }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const w = win !== undefined && f >= win;
+  return (
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, width: 560, top, height: 150, borderRadius: 20, background: w ? LIME : WHITE, border: `5px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, display: "flex", alignItems: "center", gap: 30, padding: "0 34px", transform: `scale(${pop(f, at) * (w ? 1.05 : 1)})` }}>
+      <span style={{ fontFamily: DISPLAY, fontSize: 110, color: INK }}>{k}</span><span style={{ fontFamily: DISPLAY, fontSize: 86, color: INK }}>{l}</span>
+    </div>
+  );
+};
+const Meter: React.FC<{ at: number; to: number; stop: number }> = ({ at, to, stop }) => {
+  const f = useCurrentFrame();
+  const n = Math.round(interpolate(f, [at, stop], [1, to], clamp));
+  return (
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, width: 740, top: 560 }}>
+      <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 34, color: INK }}>HAFTA {n} / 52</div>
+      <div style={{ marginTop: 12, height: 40, borderRadius: 20, background: WHITE, border: `4px solid ${INK}` }}><div style={{ width: `${(n / 52) * 100}%`, height: "100%", borderRadius: 16, background: f >= stop ? ALERT : INK }} /></div>
+    </div>
+  );
+};
+
+const Visuals: React.FC = () => (
+  <>
+    {/* 1 hook */}
+    <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
+      <Frame s="hook" surface="ink" ch={1} label="52 HAFTE CHALLENGE" />
+      <StageBG from={-10} />
+      <Headline surface="ink" size={120} top={340} align="center" lines={[[{ t: "₹100", at: -12 }, { t: "SE SHURU", at: -12, accent: true }]]} />
+      <Slam at={F(3.82)} text="₹1,37,800" sub="2027 KE END MEIN" top={510} size={150} />
+      <Stack n={22} x={520} base={1300} at={F(0.3)} step={4} />
+      <Person {...PRIYA} x={290} feet={1400} h={540} pose="point" mouth="grin" at={-12} />
+    </SceneBlock>
+
+    {/* 2 December will break it */}
+    <SceneBlock name="dec" from={S.dec[0]} to={S.dec[1]}>
+      <Frame s="dec" surface="paper" ch={2} label="PAR EK JHATKA" wipeFrom="ink" />
+      <Reveal from={S.dec[0]}>
+        <RoomBG from={S.dec[0]} night={false} />
+        <Headline surface="paper" size={140} top={340} align="center" lines={[[{ t: "PAR", at: S.dec[0] + 2 }, { t: "DECEMBER...", at: F(6.03), accent: true }]]} />
+        <Emoji name="spiral-calendar" size={200} at={F(6.03)} left={620} top={820} />
+        <Person {...PRIYA} x={300} feet={1400} h={520} pose="shrug" mouth="o" worried at={S.dec[0] + 2} bubble={{ text: "chhod du?", at: F(7.35), side: "right", tone: "alert" }} />
+        <Sticker at={F(7.35)} text="CHALLENGE TOOTEGA" top={690} left={430} rotate={-4} tone="alert" size={44} />
+        <Sticker at={F(8.27)} text="END TAK RUKNA ↓" top={1060} left={520} rotate={3} tone="ink" size={40} />
+      </Reveal>
+    </SceneBlock>
+
+    {/* 3 Priya's plan with real notes */}
+    <SceneBlock name="plan" from={S.plan[0]} to={S.plan[1]}>
+      <Frame s="plan" surface="paper" ch={3} label="PRIYA KA PLAN" />
+      <RoomBG from={S.plan[0]} night={false} />
+      <Headline surface="paper" size={110} top={340} align="center" lines={[[{ t: "HAR HAFTE", at: S.plan[0] + 2 }, { t: "+₹100", at: F(13.74), accent: true }]]} />
+      <Stack n={1} x={320} base={1240} at={F(10.37)} w={170} gap={14} label="H1 · ₹100" />
+      <Stack n={2} x={510} base={1240} at={F(11.96)} step={3} w={170} gap={14} label="H2 · ₹200" />
+      <Stack n={3} x={700} base={1240} at={F(13.22)} step={3} w={170} gap={14} label="H3 · ₹300" />
+      <Person {...PRIYA} x={170} feet={1400} h={460} pose="hold" mouth="smile" at={S.plan[0] + 2} />
+    </SceneBlock>
+
+    {/* 4 January: ₹1,000 */}
+    <SceneBlock name="jan" from={S.jan[0]} to={S.jan[1]}>
+      <Frame s="jan" surface="paper" ch={4} label="POORA JANUARY" />
+      <Reveal from={S.jan[0]}>
+        <StreetBG from={S.jan[0]} />
+        <Slam at={S.jan[0] + 3} text="₹1,000" sub="POORA JANUARY" top={360} size={180} />
+        <Emoji name="pizza" size={150} at={F(17.27)} left={660} top={820} />
+        <Sticker at={F(17.27)} text="1 PIZZA SE BHI KAM" top={700} left={430} rotate={3} tone="lime" size={40} />
+        <Stack n={10} x={110} base={1180} at={F(15.4)} step={2} w={260} />
+        <Person {...PRIYA} x={480} feet={1400} h={420} pose="cheer" mouth="grin" at={S.jan[0] + 2} />
+      </Reveal>
+    </SceneBlock>
+
+    {/* 5 December's bill */}
+    <SceneBlock name="bill" from={S.bill[0]} to={S.bill[1]}>
+      <Frame s="bill" surface="ink" ch={5} label="PHIR AAYA DECEMBER" wipeFrom="paper" />
+      <ShopBG from={S.bill[0]} />
+      <Shake at={F(22.98)} strength={18}><Bill /></Shake>
+      <Person {...PRIYA} x={790} feet={1400} h={440} pose="shrug" mouth="o" worried at={S.bill[0] + 4} flip bubble={{ text: "₹20,200?!", at: F(23.3), side: "left", tone: "alert" }} />
+    </SceneBlock>
+
+    {/* 6 she quits */}
+    <SceneBlock name="quit" from={S.quit[0]} to={S.quit[1]}>
+      <Frame s="quit" surface="paper" ch={6} label="PRIYA NE HAAR MAAN LI" wipeFrom="ink" />
+      <RoomBG from={S.quit[0]} night />
+      <Meter at={S.quit[0]} to={48} stop={F(25.6)} />
+      <Slam at={F(25.89)} text="QUIT." sub="HAFTA 48 PE" top={760} size={190} bg={ALERT} c={WHITE} />
+      <Person {...PRIYA} x={760} feet={1400} h={400} pose="cross" mouth="sad" at={S.quit[0] + 2} flip />
+    </SceneBlock>
+
+    {/* 7 reverse */}
+    <SceneBlock name="ulta" from={S.ulta[0]} to={S.ulta[1]}>
+      <Frame s="ulta" surface="paper" ch={7} label="ULTA CHALO?" />
+      <Reveal from={S.ulta[0]}>
+        <Headline surface="paper" size={130} top={340} align="center" lines={[[{ t: "ULTA", at: F(26.54), accent: true }, { t: "CHALO?", at: F(26.8) }]]} />
+        <Stack n={36} x={90} base={1230} at={F(27.0)} step={1} w={280} gap={14} label="JANUARY" />
+        <Stack n={3} x={500} base={1230} at={F(27.3)} step={2} w={280} gap={14} label="DECEMBER" />
+        <Sticker at={F(27.51)} text="WAHI ₹20,200" top={620} left={470} rotate={-3} tone="alert" size={52} />
+        <Sticker at={F(28.19)} text="BAS JANUARY MEIN" top={740} left={480} rotate={2} tone="ink" size={40} />
+      </Reveal>
+    </SceneBlock>
+
+    {/* 8 the chart */}
+    <SceneBlock name="chart" from={S.chart[0]} to={S.chart[1]}>
+      <Frame s="chart" surface="ink" ch={8} label="ASLI JUGAAD" wipeFrom="paper" />
+      <Headline surface="ink" size={100} top={330} align="left" lines={[[{ t: "JUGAAD:", at: S.chart[0] + 2 }, { t: "CHART", at: F(30.53), accent: true }]]} />
+      <Chart at={F(30.7)} fill dark />
+      <Sticker at={F(36.2)} text="TIGHT HAFTA? ₹100" top={GY - 18} left={GX + CW + 10} rotate={-3} tone="lime" size={30} />
+      <Sticker at={F(37.3)} text="BONUS AAYA? ₹5,200" top={GY + 12 * RH - 16} left={GX + 10} rotate={2} tone="alert" size={30} />
+    </SceneBlock>
+
+    {/* 9 the win: note rain */}
+    <SceneBlock name="win" from={S.win[0]} to={S.win[1]}>
+      <Frame s="win" surface="paper" ch={9} label="IS BAAR" wipeFrom="ink" />
+      <StageBG from={S.win[0]} />
+      <NoteRain at={S.win[0]} />
+      <Slam at={F(39.04)} text="52 / 52" sub="DECEMBER SE NAHI DARTI" top={360} size={190} />
+      <Person {...PRIYA} x={460} feet={1400} h={520} pose="cheer" mouth="grin" at={S.win[0] + 2} bubble={{ text: "December?\neasy!", at: F(40.18), side: "right", tone: "lime" }} />
+    </SceneBlock>
+
+    {/* 10 A / B / C */}
+    <SceneBlock name="ask" from={S.ask[0]} to={S.ask[1]}>
+      <Frame s="ask" surface="paper" ch={10} label="TUMHARI BAARI" />
+      <Headline surface="paper" size={104} top={330} align="left" lines={[[{ t: "TUM", at: F(41.67) }, { t: "KAUNSA?", at: F(41.84), accent: true }]]} />
+      <Opt at={F(42.91)} k="A" l="SEEDHA" top={520} />
+      <Opt at={F(43.61)} k="B" l="ULTA" top={700} />
+      <Opt at={F(44.78)} k="C" l="CHART" top={880} win={F(45.0)} />
+      <Sticker at={F(45.41)} text="COMMENT KARO ↓" top={1080} left={120} rotate={-3} tone="alert" size={46} />
+      <Person {...PRIYA} x={790} feet={1400} h={420} pose="think" mouth="smile" at={S.ask[0] + 2} flip />
+    </SceneBlock>
+
+    {/* 11 the clean chart for the screenshot */}
+    <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
+      <Frame s="cta" surface="ink" ch={11} label="SCREENSHOT LO" wipeFrom="paper" />
+      <Headline surface="ink" size={90} top={330} align="left" lines={[[{ t: "52 HAFTE", at: S.cta[0] + 1 }, { t: "CHART", at: S.cta[0] + 1, accent: true }]]} />
+      <Chart at={S.cta[0]} />
+      <Sticker at={F(47.0)} text="TOTAL ₹1,37,800" top={1250} left={70} rotate={-2} tone="lime" size={44} />
+      <Sticker at={F(49.29)} text="FOLLOW @the.paisa.plot" top={1260} left={470} rotate={2} tone="alert" size={28} />
+    </SceneBlock>
+  </>
+);
+
+const Sounds: React.FC = () => (
+  <>
+    <MusicBed src="music/plotbeat.wav" volume={0.1} total={END} />
+    <Sfx at={F(0.05)} name="impact" volume={0.45} />
+    {Array.from({ length: 8 }, (_, i) => <Sfx key={"s" + i} at={F(0.3) + i * 10} name="tick" volume={0.25} />)}
+    <Sfx at={F(3.82)} name="ding" volume={0.5} />
+    {[S.dec, S.plan, S.jan, S.bill, S.quit, S.ulta, S.chart, S.win, S.ask, S.cta].map((x, i) => <Sfx key={"w" + i} at={x[0]} name="whoosh" />)}
+    <Sfx at={F(7.35)} name="glitch" volume={0.35} />
+    {[10.37, 11.96, 13.22, 16.2, 17.27, 19.9, 20.62, 21.18].map((x) => <Sfx key={x} at={F(x)} name="pop" volume={0.35} />)}
+    <Sfx at={F(22.98)} name="boom" volume={0.55} />
+    <Sfx at={F(25.6)} name="glitch" volume={0.35} />
+    <Sfx at={F(25.89)} name="impact" volume={0.5} />
+    <Sfx at={F(26.54)} name="rewind" volume={0.4} />
+    {[34.4, 35.0, 35.6, 36.2, 36.75, 37.3, 37.9, 38.6].map((x) => <Sfx key={x} at={F(x)} name="tick" volume={0.3} />)}
+    <Sfx at={F(38.6)} name="ding" volume={0.45} />
+    <Sfx at={F(39.04)} name="boom" volume={0.45} />
+    <Sfx at={F(45.0)} name="pop" volume={0.4} />
+    <Sfx at={F(49.29)} name="click" volume={0.4} />
+  </>
+);
+
 export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
-    <Film />
-    <MusicBed src="music/plotbeat.wav" volume={0.1} total={END} />
-    {[0.02, 1.84, 3.82, 5.55, 6.0, 8.27, 9.15, 10.37, 11.96, 13.22, 13.74, 15.34, 16.6, 17.27, 18.67, 19.9, 20.62, 21.18, 26.54, 29.62, 30.53, 39.04, 40.18, 40.9, 41.67, 42.91, 43.61, 44.78, 45.41, 46.15, 49.29].map((x) => <Sfx key={x} at={s(x)} name="click" />)}
-    <Sfx at={s(3.82)} name="ding" />
-    <Sfx at={s(7.35)} name="glitch" />
-    <Sfx at={s(18.75)} name="rise" />
-    <Sfx at={s(22.98)} name="boom" />
-    <Sfx at={s(25.6)} name="glitch" />
-    <Sfx at={s(25.89)} name="impact" />
-    <Sfx at={s(26.54)} name="rewind" />
-    {[34.4, 35.0, 35.6, 36.2, 36.75, 37.3, 37.9, 38.6].map((x) => <Sfx key={x} at={s(x)} name="tick" />)}
-    <Sfx at={s(38.6)} name="ding" />
-    <Sfx at={s(39.1)} name="boom" />
-    <Sfx at={s(45.0)} name="pop" />
+    <AbsoluteFill style={{ background: PAPER }} />
+    <Visuals />
+    <Chip words={words} keys={KEYS} top={1430} />
+    <Sounds />
   </ReelFrame>
 );
