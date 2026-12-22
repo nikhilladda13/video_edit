@@ -6,6 +6,7 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
 import { loadFont as loadArchivo } from "@remotion/google-fonts/ArchivoBlack";
+import { loadFont as loadScript } from "@remotion/google-fonts/GreatVibes";
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
 import { MusicBed, Sfx } from "../../motion";
@@ -19,6 +20,7 @@ const s = (x: number) => Math.round(x * 30);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const HEAD = loadAnton("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
+const SCRIPT = loadScript("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
 const BODY = loadArchivo("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
 const RED = "#E4232B";
 const YEL = "#FFD21F";
@@ -256,7 +258,10 @@ const Credit: React.FC = () => (
     <div style={{ position: "absolute", top: 1470, left: 60, width: 900, textAlign: "center", fontFamily: BODY, fontSize: 15, color: "rgba(20,20,20,0.5)", letterSpacing: 1 }}>
       DATA: CRICSHEET · PHOTOS: MUMBAI INDIANS, RCB
     </div>
-    <Img src={staticFile("brand/od-emblem.png")} style={{ position: "absolute", left: 884, top: 1452, height: 42, borderRadius: 6, opacity: 0.9, zIndex: 60 }} />
+    <div style={{ position: "absolute", left: 0, width: 1080, top: 1772, display: "flex", alignItems: "center", justifyContent: "center", gap: 14, zIndex: 60 }}>
+      <Img src={staticFile("brand/od-round.png")} style={{ width: 56, height: 56, borderRadius: 28, boxShadow: "0 2px 6px rgba(0,0,0,0.25)" }} />
+      <span style={{ fontFamily: SCRIPT, fontSize: 50, color: KEY, lineHeight: 1 }}>@odds._.decoded</span>
+    </div>
   </>
 );
 
