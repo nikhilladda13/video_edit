@@ -66,6 +66,7 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 
 - **Before every reel, go through `docs/reel-checklist.md` AND `docs/creator-9-skills.md`** (the user's 9 creator skills guide, saved permanently on 22 Dec 2026; show its PASS/FIX list with every script) (all the user's corrections and reference-reel tips in one place). The user asked that every reel remembers all of them.
 - Every new reel script uses `docs/hook-guide.txt` (hook templates + Hook Broadening method) and the story loop in `docs/story-loop.md`.
+- **2027 main format (user, 22 Dec 2026): line-icon business explainer, see `docs/line-icon-format.md`.** Plan new reels around it.
 - Paisa Plot reels now use the ₹1 crore character template inside (`src/reels/pp-1croremath`, `src/paisaplot/People.tsx`): it is the best performer. Older template: `src/paisaplot/Plot.tsx`.
 - Every Paisa Plot cover uses the lime `SeriesCover` in `src/paisaplot/PageKit.tsx` (like `CoverEmiLime`), so the profile grid stays one look. The user flagged a dark cover (₹1 crore reel) as "template galat".
 - Paisa Plot format (user's choice, after @learnnfinance): explain trending money/market news. Shock number in the first second, then "kyun?" and 3 numbered reasons with one picture each, a bonus question, then "comment: khareedo ya ruko?" and follow at 7 PM. Our own words and visuals, never a copy of another creator's reel.
