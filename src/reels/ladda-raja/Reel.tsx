@@ -97,7 +97,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = myBrand, debugSafeZones, pro
         <Shot file="uhold.jpg" from={raja} to={S[1]} zoom={0.0022} />
         <Shot file="ubox1.jpg" from={S[1]} to={S[2]} zoom={0.0014} />
         <Shot file="umango.jpg" from={S[2]} to={S[3]} zoom={0.0014} />
-        <Shot file="u10.mp4" from={S[3]} to={S[4]} skip={4.6} />
+        <Shot file="uclose.mp4" from={S[3]} to={S[4]} skip={5.3} />
         <Shot file="u12.mp4" from={S[4]} to={S[5]} skip={11.6} />
         <Shot file="ubox2.jpg" from={S[5]} to={at(46)} zoom={0.0018} />
         <Shot file="ubox.jpg" from={at(46)} to={S[6]} zoom={0.0018} />
