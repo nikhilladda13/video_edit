@@ -11,10 +11,10 @@ description: Make reels, scripts, captions and reel covers for Ladda's Alphonso 
 - Audience: premium customers. Tone: warm, proud, not salesy.
 
 ## Studio
-Build in this repository ( its Paisa Plot / Odds Decoded branding does NOT apply here).
+Build in /home/user/nikhilladda13/video_edit (the owner's repo; its Paisa Plot / Odds Decoded branding does NOT apply here).
 Follow .claude/skills/reels and sound-design, docs/reel-checklist.md (general parts), creator-9-skills.md, hook-guide.txt, story-loop.md.
 export BROWSER_EXECUTABLE=/opt/pw-browsers/chromium. Set brand values for Ladda's only, without changing other pages' files.
-Voice: free Edge voice. Do not use the ElevenLabs key or credits unless the owner says yes.
+Voice: ElevenLabs voice Ms9OTvWb99V6DwRHZn6q (owner approved), eleven_v4, the whole script as ONE continuous take with emotion tags (see projects/ladda-raja/vo_onetake.py on branch claude/ladda-reel-1).
 Hooks/captions: ig-reel, ig-caption, ig-human. Editing the owner's clips: ffmpeg-skill.
 
 ## Every reel, in order
@@ -28,5 +28,8 @@ No unconfirmed claims (naturally ripened, carbide-free, organic, GI tag, prices,
 Use the owner's real photos and clips for the mangoes; say so if anything is an illustration.
 No music or footage without the right to use it. Read every caption for wrong words before delivery.
 
-## Saving skills (owner's standing order)
-When a skill is added or changed, save it under .claude/skills in this repository, commit and push to branch claude/ladda-skills. The repository is public: no keys, no private data beyond the business phone numbers.
+## Owner's standing corrections (reel 1, Dec 2026)
+- Do NOT use the new crowned ribbon logo in reels or covers. Write the name "Ladda's Alphonso Mangoes" in text instead.
+- The season has not started: no ordering or booking lines until the owner says it has. End with "season coming soon, follow".
+- Use only the owner's sharpest clips and best photos, full screen. No stock footage, no clips with other sellers' names.
+- Never commit the owner's raw photos or videos to the public repository.
