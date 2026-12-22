@@ -90,6 +90,7 @@ const Brand: React.FC = () => (
   <>
     <Img src={staticFile("brand/od-round.png")} style={{ position: "absolute", left: 930, top: 236, width: 64, height: 64, borderRadius: 32, boxShadow: "0 2px 10px rgba(0,0,0,0.5)" }} />
     <div style={{ position: "absolute", left: 60, width: 960, top: 1500, textAlign: "center", fontFamily: BODY, fontSize: 15, letterSpacing: 2, color: "rgba(244,241,232,0.45)" }}>FILE PHOTOS · NEWS AGENCIES</div>
+    <div style={{ position: "absolute", left: 60, width: 960, top: 1524, textAlign: "center", fontFamily: BODY, fontSize: 15, letterSpacing: 2, color: "rgba(244,241,232,0.45)" }}>@odds._.decoded</div>
   </>
 );
 
