@@ -99,10 +99,10 @@ const Split: React.FC<{ at: number }> = ({ at }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 540, height: 1500, overflow: "hidden" }}>
-        <Img src={ph("yuvi07")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%" }} />
+        <Img src={staticFile("players/ab32/yuvi_face.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "45% 10%" }} />
       </div>
       <div style={{ position: "absolute", left: 540, top: 0, width: 540, height: 1500, overflow: "hidden" }}>
-        <Img src={ph("abhi_bat")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "55% 20%" }} />
+        <Img src={ph("abhi_portrait")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 8%" }} />
       </div>
       <div style={{ position: "absolute", left: 534, top: 0, width: 12, height: 1500 * p, background: GOLD, boxShadow: `0 0 24px ${GOLD}` }} />
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(11,19,38,0) 45%, rgba(11,19,38,0.9) 70%, ${NAVY} 80%)` }} />
