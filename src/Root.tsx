@@ -16,6 +16,7 @@ import { CoverIpl27Pathirana } from "./reels/ipl27-pathirana/Cover";
 import { SquadPost } from "./reels/ipl27-squads/Squad";
 import { SquadPostV2 } from "./reels/ipl27-squads/SquadV2";
 import { RefBranded } from "./reels/ipl27-squads/RefBranded";
+import { Samples52 } from "./reels/pp-52hafte/Samples";
 import { Cover2027Lime, Cover52HafteLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime } from "./paisaplot/PageKit";
 import React from "react";
 import { Composition, Folder } from "remotion";
@@ -114,6 +115,7 @@ export const Root: React.FC = () => (
     <Folder name="PaisaPlot-Covers">
       <Composition id="cover-pp-1croremath" component={CoverCroreLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-views" component={CoverViewsLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="samples-pp-52hafte" component={Samples52} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{ v: "A" as "A" | "B" | "C" | "D" }} />
       <Composition id="cover-pp-52hafte" component={Cover52HafteLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-2027" component={Cover2027Lime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-chai" component={CoverChaiLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
