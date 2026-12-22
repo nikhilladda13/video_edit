@@ -1,302 +1,302 @@
 [
   {
     "word": "Rukiye!",
-    "start": 0.15,
-    "end": 0.716
+    "start": 0.31,
+    "end": 0.752
   },
   {
     "word": "Yeh",
-    "start": 0.856,
-    "end": 1.071
+    "start": 1.072,
+    "end": 1.188
   },
   {
     "word": "sirf",
-    "start": 1.081,
-    "end": 1.354
+    "start": 1.258,
+    "end": 1.49
   },
   {
     "word": "aam",
-    "start": 1.364,
-    "end": 1.53
+    "start": 1.56,
+    "end": 1.641
   },
   {
     "word": "nahi",
-    "start": 1.54,
-    "end": 2.019
+    "start": 1.699,
+    "end": 1.85
   },
   {
     "word": "hai...",
-    "start": 2.028,
-    "end": 2.108
+    "start": 1.908,
+    "end": 2.084
   },
   {
     "word": "Yeh...",
-    "start": 2.407,
-    "end": 2.873
+    "start": 2.594,
+    "end": 2.994
   },
   {
     "word": "RAJA",
-    "start": 3.023,
-    "end": 3.509
+    "start": 3.195,
+    "end": 3.496
   },
   {
     "word": "hai!",
-    "start": 3.521,
-    "end": 3.787
+    "start": 3.554,
+    "end": 3.717
   },
   {
     "word": "Ratnagiri",
-    "start": 4.337,
-    "end": 5.052
+    "start": 4.367,
+    "end": 4.959
   },
   {
     "word": "aur",
-    "start": 5.063,
-    "end": 5.264
+    "start": 5.052,
+    "end": 5.133
   },
   {
     "word": "Devgad",
-    "start": 5.274,
-    "end": 5.738
+    "start": 5.191,
+    "end": 5.586
   },
   {
     "word": "ka",
-    "start": 5.748,
-    "end": 5.96
+    "start": 5.633,
+    "end": 5.725
   },
   {
     "word": "asli",
-    "start": 5.97,
-    "end": 6.313
+    "start": 5.76,
+    "end": 6.016
   },
   {
     "word": "Alphonso.",
-    "start": 6.323,
-    "end": 6.937
+    "start": 6.062,
+    "end": 6.71
   },
   {
     "word": "Woh",
-    "start": 7.188,
-    "end": 7.464
+    "start": 7.01,
+    "end": 7.126
   },
   {
     "word": "khushboo...",
-    "start": 7.476,
-    "end": 8.113
+    "start": 7.184,
+    "end": 7.86
   },
   {
     "word": "jo",
-    "start": 8.243,
-    "end": 8.549
+    "start": 8.001,
+    "end": 8.106
   },
   {
     "word": "dabba",
-    "start": 8.561,
-    "end": 8.927
+    "start": 8.152,
+    "end": 8.419
   },
   {
     "word": "khulte",
-    "start": 8.938,
-    "end": 9.245
+    "start": 8.477,
+    "end": 8.768
   },
   {
     "word": "hi",
-    "start": 9.257,
-    "end": 9.493
+    "start": 8.814,
+    "end": 8.895
   },
   {
     "word": "poore",
-    "start": 9.504,
-    "end": 9.894
+    "start": 8.953,
+    "end": 9.209
   },
   {
     "word": "ghar",
-    "start": 9.905,
-    "end": 10.118
+    "start": 9.278,
+    "end": 9.418
   },
   {
     "word": "mein",
-    "start": 10.129,
-    "end": 10.271
+    "start": 9.487,
+    "end": 9.58
   },
   {
     "word": "phail",
-    "start": 10.283,
-    "end": 11.008
+    "start": 9.615,
+    "end": 10.169
   },
   {
     "word": "jaaye.",
-    "start": 11.008,
-    "end": 11.417
+    "start": 10.56,
+    "end": 10.729
   },
   {
     "word": "Aur",
-    "start": 11.417,
-    "end": 11.659
+    "start": 10.729,
+    "end": 10.926
   },
   {
     "word": "ek",
-    "start": 11.669,
-    "end": 11.851
+    "start": 11.03,
+    "end": 11.205
   },
   {
     "word": "cut...",
-    "start": 11.861,
-    "end": 12.214
+    "start": 11.321,
+    "end": 11.739
   },
   {
     "word": "andar",
-    "start": 12.354,
-    "end": 12.737
+    "start": 11.843,
+    "end": 12.18
   },
   {
     "word": "poora",
-    "start": 12.747,
-    "end": 13.069
+    "start": 12.238,
+    "end": 12.47
   },
   {
     "word": "SONA!",
-    "start": 13.069,
-    "end": 13.47
+    "start": 12.47,
+    "end": 13.468
   },
   {
     "word": "Har",
-    "start": 13.873,
-    "end": 14.134
+    "start": 13.468,
+    "end": 13.665
   },
   {
     "word": "kisi",
-    "start": 14.146,
-    "end": 14.452
+    "start": 13.758,
+    "end": 14.014
   },
   {
     "word": "ke",
-    "start": 14.465,
-    "end": 14.587
+    "start": 14.06,
+    "end": 14.14
   },
   {
     "word": "liye",
-    "start": 14.587,
-    "end": 14.82
+    "start": 14.14,
+    "end": 14.304
   },
   {
     "word": "nahi...",
-    "start": 14.82,
-    "end": 15.423
+    "start": 14.304,
+    "end": 14.713
   },
   {
     "word": "unke",
-    "start": 15.45,
-    "end": 16.271
+    "start": 15.033,
+    "end": 15.428
   },
   {
     "word": "liye,",
-    "start": 16.271,
-    "end": 16.365
+    "start": 15.428,
+    "end": 15.451
   },
   {
     "word": "jinhe",
-    "start": 16.365,
-    "end": 16.867
+    "start": 15.451,
+    "end": 15.695
   },
   {
     "word": "sabse",
-    "start": 16.879,
-    "end": 17.786
+    "start": 15.753,
+    "end": 16.334
   },
   {
     "word": "accha",
-    "start": 17.786,
-    "end": 17.806
+    "start": 16.334,
+    "end": 16.403
   },
   {
     "word": "chahiye.",
-    "start": 17.806,
-    "end": 18.353
+    "start": 16.403,
+    "end": 16.808
   },
   {
     "word": "Ladda's",
-    "start": 18.704,
-    "end": 19.259
+    "start": 17.319,
+    "end": 17.772
   },
   {
     "word": "Alphonso",
-    "start": 19.269,
-    "end": 19.753
+    "start": 17.853,
+    "end": 18.469
   },
   {
     "word": "Mangoes,",
-    "start": 19.763,
-    "end": 20.418
+    "start": 18.538,
+    "end": 19.014
   },
   {
     "word": "seedha",
-    "start": 20.499,
-    "end": 21.013
+    "start": 19.119,
+    "end": 19.421
   },
   {
     "word": "aapke",
-    "start": 21.023,
-    "end": 21.336
+    "start": 19.467,
+    "end": 19.688
   },
   {
     "word": "ghar",
-    "start": 21.346,
-    "end": 21.537
+    "start": 19.734,
+    "end": 19.862
   },
   {
     "word": "tak.",
-    "start": 21.547,
-    "end": 21.834
+    "start": 19.908,
+    "end": 20.158
   },
   {
     "word": "Is",
-    "start": 22.09,
-    "end": 22.285
+    "start": 20.568,
+    "end": 20.684
   },
   {
     "word": "season",
-    "start": 22.295,
-    "end": 22.637
+    "start": 20.707,
+    "end": 20.986
   },
   {
     "word": "ka",
-    "start": 22.646,
-    "end": 22.822
+    "start": 21.044,
+    "end": 21.124
   },
   {
     "word": "apna",
-    "start": 22.832,
-    "end": 23.096
+    "start": 21.16,
+    "end": 21.334
   },
   {
     "word": "dabba",
-    "start": 23.105,
-    "end": 23.398
+    "start": 21.381,
+    "end": 21.624
   },
   {
     "word": "chahiye?",
-    "start": 23.408,
-    "end": 23.838
+    "start": 21.683,
+    "end": 22.112
   },
   {
     "word": "Comment",
-    "start": 23.998,
-    "end": 24.35
+    "start": 22.342,
+    "end": 22.597
   },
   {
     "word": "mein",
-    "start": 24.359,
-    "end": 24.447
+    "start": 22.644,
+    "end": 22.725
   },
   {
     "word": "likhiye...",
-    "start": 24.457,
-    "end": 24.916
+    "start": 22.771,
+    "end": 23.237
   },
   {
     "word": "AAM!",
-    "start": 25.076,
-    "end": 25.55
+    "start": 23.377,
+    "end": 23.576
   }
 ]
