@@ -1,7 +1,7 @@
 # pp-52hafte post kit
 
 Video: out/pp-52hafte.mp4 (52 s). Cover: out/pp-52hafte-cover.jpg (lime series cover).
-Test: bold data look (new) on the ₹1 challenge's audience; Part 2 of the savings-challenge lane.
+Test: Neon Tubes look (new for the page: neon signs on a wet wall at night) on the ₹1 challenge audience; Part 2 of the savings-challenge lane.
 
 ## Caption
 Hafte ka sirf ₹100 badhao... aur 2027 mein ₹1,37,800 📈 Par December ka bill ₹20,200 hai 😳
