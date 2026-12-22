@@ -1,0 +1,6 @@
+Source: Cricsheet IPL ball-by-ball JSON (cricsheet.org/downloads/ipl_json.zip), 1,245 matches, 2008-04-18 to 2026-05-31.
+Computed with scratchpad bowl.py. Bowler wickets exclude run outs; economy counts wides and no-balls against the bowler.
+Phases: powerplay overs 1-6, death overs 16-20.
+JJ Bumrah: 187 wkts, econ 7.34, avg 23.75, SR 19.42, dot 42.2%, maidens 8, best 5/10. PP econ 6.94 (40 wkts). Death econ 8.19, 102 wkts, SR 14.0.
+B Kumar:   226 wkts, econ 7.71, avg 26.16, SR 20.35, dot 43.6%, maidens 14, best 5/19. PP econ 6.55 (97 wkts). Death econ 9.30, 118 wkts.
+Difference in wickets: 226 - 187 = 39.

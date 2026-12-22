@@ -1,0 +1,18 @@
+# Odds Decoded: Bumrah vs Bhuvi, 5 rounds, data decides. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3), same as RCB.
+# Numbers: Cricsheet IPL ball-by-ball data 2008-2026 (projects/od-bumrah-vs-bhuvi/stats.txt). Numbers spoken as words.
+hook after=0.04    | [shocked] भुवी: उनतालीस विकेट ज़्यादा। [curious] फिर भी किंग बुमराह? || Bhuvi: 39 wicket zyada. Phir bhi king Bumrah?
+punch after=0.04   | [confident] फ़ैन्स नहीं, सिर्फ़ डेटा। पाँच राउंड। || Fans nahi, sirf data. 5 round.
+hook after=0.04    | [excited] राउंड वन, पावरप्ले। बुमराह की इकॉनमी, छह पॉइंट नौ चार। || Round 1, powerplay. Bumrah ki economy 6.94.
+punch after=0.04   | [impressed] भुवी, छह पॉइंट पाँच पाँच... और सत्तानवे विकेट! भुवी, वन-ज़ीरो। || Bhuvi 6.55, aur 97 wicket. Bhuvi 1-0.
+hook after=0.04    | [excited] राउंड टू, स्ट्राइक रेट। भुवी हर बीस बॉल पे विकेट। || Round 2, strike rate. Bhuvi har 20 ball pe wicket.
+punch after=0.04   | [confident] बुमराह, हर उन्नीस बॉल पे। स्कोर, वन-वन। || Bumrah har 19 ball pe. Score 1-1.
+hook after=0.04    | [excited] राउंड थ्री, डॉट बॉल। बुमराह, बयालीस परसेंट। || Round 3, dot ball. Bumrah 42%.
+punch after=0.04   | [impressed] भुवी, तैंतालीस पॉइंट छह परसेंट... और चौदह मेडन! भुवी, टू-वन। || Bhuvi 43.6%, aur 14 maiden. Bhuvi 2-1.
+hook after=0.04    | [serious] राउंड फ़ोर, डेथ ओवर्स। भुवी की इकॉनमी, नौ पॉइंट तीन। || Round 4, death overs. Bhuvi ki economy 9.3.
+punch after=0.04   | [shocked] बुमराह सिर्फ़ आठ पॉइंट दो... और एक सौ दो विकेट! फिर, टू-टू। || Bumrah sirf 8.2, aur 102 wicket. Phir 2-2.
+cliff after=0.04   | [whispers] डिसाइडर। पूरा करियर। [serious] भुवी, सात पॉइंट सात एक। बेस्ट, पाँच फ़ॉर उन्नीस। || Decider: poora career. Bhuvi 7.71, best 5 for 19.
+punch after=0.04   | [excited] बुमराह, सात पॉइंट तीन चार। बेस्ट, पाँच फ़ॉर दस! बुमराह, थ्री-टू! || Bumrah 7.34, best 5 for 10. Bumrah 3-2.
+punch after=0.04   | [respectful] पर नई बॉल के साथ, भुवी का कोई जवाब नहीं। || Par nayi ball ke saath Bhuvi ka koi jawab nahi.
+hook after=0.04    | [playful] कमेंट करो: बुमराह, या भुवी? || Comment karo: BUMRAH ya BHUVI?
+punch after=0.04   | [amused] भुवी फ़ैन दोस्त को भेजो। || Bhuvi fan dost ko bhejo.
+punch after=0.04   | [confident] फ़ॉलो करो ऑड्स डिकोडेड। अगला किंग, डेटा चुनेगा। || Follow karo Odds Decoded. Agla king, data chunega.
