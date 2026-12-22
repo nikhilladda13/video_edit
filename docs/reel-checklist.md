@@ -56,3 +56,5 @@ Go through this before the script, before the voice, before the render and befor
 
 ## 8. After posting (Windsor, 24 h)
 - Skip rate < 50%, average watch > 10 s, shares > 0, saves. Compare with the ₹1 crore reel and learn from it.
+
+- Character reels (Person from src/paisaplot/People.tsx): render with `--concurrency=1`. With 4, Chrome drops the character for single frames (it "blinks"); verified on pp-52hafte, 22 Dec 2026.

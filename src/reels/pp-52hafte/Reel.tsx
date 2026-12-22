@@ -179,7 +179,7 @@ const Visuals: React.FC = () => (
         <RoomBG from={S.dec[0] - 15} night={false} />
         <Headline surface="paper" size={140} top={340} align="center" lines={[[{ t: "PAR", at: S.dec[0] + 2 }, { t: "DECEMBER...", at: F(6.03), accent: true }]]} />
         <Emoji name="spiral-calendar" size={200} at={F(6.03)} left={620} top={820} />
-        <Person {...PRIYA} x={300} feet={1400} h={520} pose="shrug" mouth="o" worried at={S.dec[0] + 2} bubble={{ text: "chhod du?", at: F(7.35), side: "right", tone: "alert" }} />
+        <Person {...PRIYA} x={300} feet={1400} h={520} pose="shrug" mouth="o" worried at={S.dec[0] - 15} bubble={{ text: "chhod du?", at: F(7.35), side: "right", tone: "alert" }} />
         <Sticker at={F(7.35)} text="CHALLENGE TOOTEGA" top={690} left={430} rotate={-4} tone="alert" size={44} />
         <Sticker at={F(8.27)} text="END TAK RUKNA ↓" top={1060} left={520} rotate={3} tone="ink" size={40} />
       </>
@@ -193,7 +193,7 @@ const Visuals: React.FC = () => (
       <Stack n={1} x={320} base={1240} at={F(10.37)} w={170} gap={14} label="H1 · ₹100" />
       <Stack n={2} x={510} base={1240} at={F(11.96)} step={3} w={170} gap={14} label="H2 · ₹200" />
       <Stack n={3} x={700} base={1240} at={F(13.22)} step={3} w={170} gap={14} label="H3 · ₹300" />
-      <Person {...PRIYA} x={170} feet={1400} h={460} pose="hold" mouth="smile" at={S.plan[0] + 2} />
+      <Person {...PRIYA} x={170} feet={1400} h={460} pose="hold" mouth="smile" at={S.plan[0] - 15} />
     </SceneBlock>
 
     {/* 4 January: ₹1,000 */}
@@ -205,7 +205,7 @@ const Visuals: React.FC = () => (
         <Emoji name="pizza" size={150} at={F(17.27)} left={660} top={820} />
         <Sticker at={F(17.27)} text="1 PIZZA SE BHI KAM" top={700} left={430} rotate={3} tone="lime" size={40} />
         <Stack n={10} x={110} base={1180} at={F(15.4)} step={2} w={260} />
-        <Person {...PRIYA} x={480} feet={1400} h={420} pose="cheer" mouth="grin" at={S.jan[0] + 2} />
+        <Person {...PRIYA} x={480} feet={1400} h={420} pose="cheer" mouth="grin" at={S.jan[0] - 15} />
       </>
     </SceneBlock>
 
@@ -214,7 +214,7 @@ const Visuals: React.FC = () => (
       <Frame s="bill" surface="ink" ch={5} label="PHIR AAYA DECEMBER" />
       <ShopBG from={S.bill[0] - 15} />
       <Shake at={F(22.98)} strength={18}><Bill /></Shake>
-      <Person {...PRIYA} x={790} feet={1400} h={440} pose="shrug" mouth="o" worried at={S.bill[0] + 4} flip bubble={{ text: "₹20,200?!", at: F(23.3), side: "left", tone: "alert" }} />
+      <Person {...PRIYA} x={790} feet={1400} h={440} pose="shrug" mouth="o" worried at={S.bill[0] - 15} flip bubble={{ text: "₹20,200?!", at: F(23.3), side: "left", tone: "alert" }} />
     </SceneBlock>
 
     {/* 6 she quits */}
@@ -223,7 +223,7 @@ const Visuals: React.FC = () => (
       <RoomBG from={S.quit[0] - 15} night />
       <Meter at={S.quit[0]} to={48} stop={F(25.6)} />
       <Slam at={F(25.89)} text="QUIT." sub="HAFTA 48 PE" top={760} size={190} bg={ALERT} c={WHITE} />
-      <Person {...PRIYA} x={760} feet={1400} h={400} pose="cross" mouth="sad" at={S.quit[0] + 2} flip />
+      <Person {...PRIYA} x={760} feet={1400} h={400} pose="cross" mouth="sad" at={S.quit[0] - 15} flip />
     </SceneBlock>
 
     {/* 7 reverse */}
@@ -253,7 +253,7 @@ const Visuals: React.FC = () => (
       <StageBG from={S.win[0] - 15} />
       <NoteRain at={S.win[0]} />
       <Slam at={F(39.04)} text="52 / 52" sub="DECEMBER SE NAHI DARTI" top={360} size={190} />
-      <Person {...PRIYA} x={460} feet={1400} h={520} pose="cheer" mouth="grin" at={S.win[0] + 2} bubble={{ text: "December?\neasy!", at: F(40.18), side: "right", tone: "lime" }} />
+      <Person {...PRIYA} x={460} feet={1400} h={520} pose="cheer" mouth="grin" at={S.win[0] - 15} bubble={{ text: "December?\neasy!", at: F(40.18), side: "right", tone: "lime" }} />
     </SceneBlock>
 
     {/* 10 A / B / C */}
@@ -264,7 +264,7 @@ const Visuals: React.FC = () => (
       <Opt at={F(43.61)} k="B" l="ULTA" top={700} />
       <Opt at={F(44.78)} k="C" l="CHART" top={880} win={F(45.0)} />
       <Sticker at={F(45.41)} text="COMMENT KARO ↓" top={1080} left={120} rotate={-3} tone="alert" size={46} />
-      <Person {...PRIYA} x={790} feet={1400} h={420} pose="think" mouth="smile" at={S.ask[0] + 2} flip />
+      <Person {...PRIYA} x={790} feet={1400} h={420} pose="think" mouth="smile" at={S.ask[0] - 15} flip />
     </SceneBlock>
 
     {/* 11 the clean chart for the screenshot */}
