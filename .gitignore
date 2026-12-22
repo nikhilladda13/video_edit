@@ -12,3 +12,5 @@ public/reels/*/_raw.*
 
 # Stock footage: not redistributed in this public repository (see projects/ladda-raja/footage.txt)
 public/reels/ladda-raja/c*.mp4
+# Owner's own footage and photos: kept out of this public repository
+public/reels/ladda-raja/u*

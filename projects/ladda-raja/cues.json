@@ -11,128 +11,106 @@
    "why": "headline 'RUKIYE!'"
   },
   {
-   "frame": 30,
-   "time": 1.0,
-   "sound": "thump",
-   "why": "image appears (924x760)"
+   "frame": 29,
+   "time": 0.967,
+   "sound": "tick",
+   "note": "A6",
+   "why": "'Yeh sirf aam nahi hai…' appears"
   },
   {
-   "frame": 78,
-   "time": 2.6,
-   "sound": "thump",
-   "why": "image appears (1216x684)"
-  },
-  {
-   "frame": 94,
-   "time": 3.133,
+   "frame": 84,
+   "time": 2.8,
    "sound": "hit",
    "why": "headline 'RAJA hai!'"
   },
   {
-   "frame": 105,
-   "time": 3.5,
-   "sound": "thud",
-   "why": "lands"
+   "frame": 149,
+   "time": 4.967,
+   "sound": "tick",
+   "note": "C7",
+   "why": "'RATNAGIRI' appears"
   },
   {
-   "frame": 130,
-   "time": 4.333,
+   "frame": 178,
+   "time": 5.933,
+   "sound": "tick",
+   "note": "D7",
+   "why": "'DEVGAD' appears"
+  },
+  {
+   "frame": 204,
+   "time": 6.8,
+   "sound": "tick",
+   "note": "E7",
+   "why": "'ka asli Alphonso' appears"
+  },
+  {
+   "frame": 250,
+   "time": 8.333,
    "sound": "hit",
-   "why": "headline 'RATNAGIRI'"
+   "why": "headline 'Woh khushboo…'"
   },
   {
-   "frame": 154,
-   "time": 5.133,
-   "sound": "hit",
-   "why": "headline 'DEVGAD'"
-  },
-  {
-   "frame": 171,
-   "time": 5.7,
-   "sound": "thump",
-   "why": "image appears (934x768)"
-  },
-  {
-   "frame": 210,
-   "time": 7.0,
-   "sound": "thump",
-   "why": "image appears (859x706)"
-  },
-  {
-   "frame": 252,
-   "time": 8.4,
-   "sound": "thump",
-   "why": "image appears (936x769)"
-  },
-  {
-   "frame": 322,
-   "time": 10.733,
+   "frame": 379,
+   "time": 12.633,
    "sound": "hit",
    "why": "headline 'Ek cut…'"
   },
   {
-   "frame": 372,
-   "time": 12.4,
+   "frame": 433,
+   "time": 14.433,
    "sound": "hit",
    "why": "headline 'SONA!'"
   },
   {
-   "frame": 404,
-   "time": 13.467,
+   "frame": 468,
+   "time": 15.6,
    "sound": "thump",
-   "why": "image appears (859x706)"
+   "why": "image appears (1142x2030)"
   },
   {
-   "frame": 449,
-   "time": 14.967,
-   "sound": "thump",
-   "why": "image appears (938x771)"
+   "frame": 513,
+   "time": 17.1,
+   "sound": "hit",
+   "why": "headline 'Unke liye,'"
   },
   {
-   "frame": 462,
-   "time": 15.4,
-   "sound": "thump",
-   "why": "image appears (949x780)"
+   "frame": 596,
+   "time": 19.867,
+   "sound": "hit",
+   "why": "headline 'Ladda’s'"
   },
   {
-   "frame": 520,
-   "time": 17.333,
-   "sound": "thump",
-   "why": "image appears (674x656)"
-  },
-  {
-   "frame": 574,
-   "time": 19.133,
+   "frame": 604,
+   "time": 20.133,
    "sound": "tick",
-   "note": "A6",
+   "note": "G7",
+   "why": "'Alphonso Mangoes' appears"
+  },
+  {
+   "frame": 653,
+   "time": 21.767,
+   "sound": "tick",
+   "note": "A7",
    "why": "'Seedha aapke ghar tak' appears"
   },
   {
-   "frame": 615,
-   "time": 20.5,
-   "sound": "tick",
-   "note": "C7",
-   "why": "'Is season ka dabba chahi' appears"
+   "frame": 708,
+   "time": 23.6,
+   "sound": "thump",
+   "why": "image appears (1141x2029)"
   },
   {
-   "frame": 669,
-   "time": 22.3,
+   "frame": 714,
+   "time": 23.8,
    "sound": "hit",
-   "why": "headline 'COMMENT: AAM'"
+   "why": "headline 'Ladda’s Alphonso Mangoes'"
   },
   {
-   "frame": 678,
-   "time": 22.6,
-   "sound": "tick",
-   "note": "D7",
-   "why": "'80731 20480 · 81239 9320' appears"
-  },
-  {
-   "frame": 682,
-   "time": 22.733,
-   "sound": "tick",
-   "note": "E7",
-   "why": "'Home delivery · Kalabura' appears"
+   "frame": 761,
+   "time": 25.367,
+   "sound": "hit",
+   "why": "headline 'Ladda’s Alphonso Mangoes'"
   }
  ]
 }

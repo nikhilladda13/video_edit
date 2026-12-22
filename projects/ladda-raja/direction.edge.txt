@@ -6,4 +6,4 @@ soft after=0.4     | वो ख़ुशबू... जो डिब्बा ख�
 normal after=0.35  | और एक कट... अंदर पूरा सोना! || Aur ek cut... andar poora SONA!
 cliff after=0.35   | हर किसी के लिए नहीं... उनके लिए, जिन्हें सबसे अच्छा चाहिए। || Har kisi ke liye nahi... unke liye, jinhe sabse accha chahiye.
 normal after=0.25  | लड्ढाज़ अल्फ़ॉन्सो मैंगोज़, सीधा आपके घर तक। || Ladda's Alphonso Mangoes, seedha aapke ghar tak.
-hook after=0.3     | इस सीज़न का अपना डिब्बा चाहिए? कमेंट में लिखिए... आम! || Is season ka apna dabba chahiye? Comment mein likhiye... AAM!
+hook after=0.3     | सीज़न जल्द शुरू होने वाला है... फ़ॉलो कीजिए! || Season jald shuru hone wala hai... Follow kijiye!

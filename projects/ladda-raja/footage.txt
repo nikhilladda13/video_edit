@@ -1,2 +1,6 @@
+CURRENT: owner's own footage (public/reels/ladda-raja/u*, gitignored). The Mixkit list below is the old, rejected version.
 Mixkit Stock Video Free License (https://mixkit.co/license/#videoFree), downloaded 22 Dec 2026: clips 9315, 9316, 11782, 22839, 43917.
 Placeholders: these are not Ladda's own mangoes and may not be Alphonso.
+
+# Voice: one continuous take (natural flow) on eleven_v4
+Run: python3 projects/ladda-raja/vo_onetake.py, then npm run sync -- ladda-raja --lang hi
