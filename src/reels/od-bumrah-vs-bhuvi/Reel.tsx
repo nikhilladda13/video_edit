@@ -252,9 +252,12 @@ const Caption: React.FC = () => {
 };
 
 const Credit: React.FC = () => (
-  <div style={{ position: "absolute", top: 1466, left: 60, width: 900, textAlign: "center", fontFamily: BODY, fontSize: 17, color: "rgba(20,20,20,0.55)", letterSpacing: 1 }}>
-    IPL 2008-2026 · DATA: CRICSHEET · PHOTOS: MUMBAI INDIANS, RCB · @odds._.decoded
-  </div>
+  <>
+    <div style={{ position: "absolute", top: 1470, left: 60, width: 900, textAlign: "center", fontFamily: BODY, fontSize: 15, color: "rgba(20,20,20,0.5)", letterSpacing: 1 }}>
+      DATA: CRICSHEET · PHOTOS: MUMBAI INDIANS, RCB
+    </div>
+    <Img src={staticFile("brand/od-emblem.png")} style={{ position: "absolute", left: 884, top: 1452, height: 42, borderRadius: 6, opacity: 0.9, zIndex: 60 }} />
+  </>
 );
 
 const Emoji: React.FC<{ name: string; size: number; at: number; style?: React.CSSProperties }> = ({ name, size, at, style }) => {
