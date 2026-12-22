@@ -143,7 +143,7 @@ const EndCard: React.FC = () => {
 export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
     <MusicBed src="music/sport-verdict.wav" volume={0.12} total={durationInFrames} />
-    {[0.24, 0.69, 1.15, 1.6].map((x) => <Sfx key={x} at={s(x)} name="impact" />)}
+    {[0.24, 0.69, 1.15, 1.6].map((x) => <React.Fragment key={x}><Sfx at={s(x)} name="impact" /><Sfx at={s(x) + 2} name="boom" /></React.Fragment>)}
     <Sfx at={s(4.06)} name="whoosh" />
     <Sfx at={s(6.33)} name="rewind" />
     <Sfx at={s(10.34)} name="impact" />

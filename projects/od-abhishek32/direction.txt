@@ -1,5 +1,5 @@
 # Odds Decoded: Abhishek 32 in an over. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). Sources in script.md.
-hook after=0.25    | [excited] छक्का! छक्का! छक्का! छक्का! || 6! 6! 6! 6!
+# (removed: spoken "chhakka x4"; bat-hit sounds only)
 hook after=0.3     | [intense] चार गेंद, चार छक्के... || Chaar gend, chaar chhakke...
 punch after=0.3    | [mysterious] और सबको बस एक ही नाम याद आया। || Aur sabko bas ek hi naam yaad aaya.
 normal after=0.25   | [dramatic] दो हज़ार सात, डरबन। युवराज सिंह। || 2007, Durban. Yuvraj Singh.
