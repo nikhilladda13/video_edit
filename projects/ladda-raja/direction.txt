@@ -1,0 +1,9 @@
+# Ladda's reel 1: "Aam nahi, raja". eleven_v3 + emotion tags. No unverified claims.
+hook after=0.35    | [excited] रुकिए! [curious] ये सिर्फ़ आम नहीं है... || Rukiye! Yeh sirf aam nahi hai...
+punch after=0.55   | [dramatic] ये... राजा है! || Yeh... RAJA hai!
+normal after=0.25  | [warm] रत्नागिरी और देवगढ़ का असली अल्फ़ॉन्सो। || Ratnagiri aur Devgad ka asli Alphonso.
+soft after=0.4     | [whispers] वो ख़ुशबू... जो डिब्बा खुलते ही पूरे घर में फैल जाए। || Woh khushboo... jo dabba khulte hi poore ghar mein phail jaaye.
+normal after=0.35  | [excited] और एक कट... अंदर पूरा सोना! || Aur ek cut... andar poora SONA!
+cliff after=0.35   | [serious] हर किसी के लिए नहीं... [warm] उनके लिए, जिन्हें सबसे अच्छा चाहिए। || Har kisi ke liye nahi... unke liye, jinhe sabse accha chahiye.
+normal after=0.25  | [confident] लड्ढाज़ अल्फ़ॉन्सो मैंगोज़, सीधा आपके घर तक। || Ladda's Alphonso Mangoes, seedha aapke ghar tak.
+hook after=0.3     | [excited] इस सीज़न का अपना डिब्बा चाहिए? कमेंट में लिखिए... आम! || Is season ka apna dabba chahiye? Comment mein likhiye... AAM!

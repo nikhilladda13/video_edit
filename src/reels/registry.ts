@@ -38,6 +38,7 @@ import * as r_pp_chai from "./pp-chai/Reel";
 import * as r_pp_2027 from "./pp-2027/Reel";
 import * as r_od_bumrah_vs_bhuvi from "./od-bumrah-vs-bhuvi/Reel";
 import * as r_od_abhishek32 from "./od-abhishek32/Reel";
+import * as r_ladda_raja from "./ladda-raja/Reel";
 // <new-reel-imports>
 
 export type ReelEntry = {
@@ -94,6 +95,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-2027", Component: r_pp_2027.Reel, durationInFrames: r_pp_2027.durationInFrames },
   { id: "od-bumrah-vs-bhuvi", Component: r_od_bumrah_vs_bhuvi.Reel, durationInFrames: r_od_bumrah_vs_bhuvi.durationInFrames },
   { id: "od-abhishek32", Component: r_od_abhishek32.Reel, durationInFrames: r_od_abhishek32.durationInFrames },
+  { id: "ladda-raja", Component: r_ladda_raja.Reel, durationInFrames: r_ladda_raja.durationInFrames },
   // <new-reel-entries>
 ];
 

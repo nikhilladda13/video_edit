@@ -1,0 +1,138 @@
+{
+ "reel": "ladda-raja",
+ "key": "A-minor",
+ "music_bed": "music/plotbeat.wav",
+ "fps": 30.0,
+ "cues": [
+  {
+   "frame": 2,
+   "time": 0.067,
+   "sound": "hit",
+   "why": "headline 'RUKIYE!'"
+  },
+  {
+   "frame": 24,
+   "time": 0.8,
+   "sound": "thump",
+   "why": "image appears (919x756)"
+  },
+  {
+   "frame": 72,
+   "time": 2.4,
+   "sound": "thump",
+   "why": "image appears (1216x684)"
+  },
+  {
+   "frame": 89,
+   "time": 2.967,
+   "sound": "hit",
+   "why": "headline 'RAJA hai!'"
+  },
+  {
+   "frame": 100,
+   "time": 3.333,
+   "sound": "thud",
+   "why": "lands"
+  },
+  {
+   "frame": 129,
+   "time": 4.3,
+   "sound": "hit",
+   "why": "headline 'RATNAGIRI'"
+  },
+  {
+   "frame": 156,
+   "time": 5.2,
+   "sound": "hit",
+   "why": "headline 'DEVGAD'"
+  },
+  {
+   "frame": 177,
+   "time": 5.9,
+   "sound": "thump",
+   "why": "image appears (940x773)"
+  },
+  {
+   "frame": 216,
+   "time": 7.2,
+   "sound": "thump",
+   "why": "image appears (859x706)"
+  },
+  {
+   "frame": 266,
+   "time": 8.867,
+   "sound": "thump",
+   "why": "image appears (942x775)"
+  },
+  {
+   "frame": 343,
+   "time": 11.433,
+   "sound": "hit",
+   "why": "headline 'Ek cut…'"
+  },
+  {
+   "frame": 390,
+   "time": 13.0,
+   "sound": "hit",
+   "why": "headline 'SONA!'"
+  },
+  {
+   "frame": 416,
+   "time": 13.867,
+   "sound": "thump",
+   "why": "image appears (859x706)"
+  },
+  {
+   "frame": 462,
+   "time": 15.4,
+   "sound": "thump",
+   "why": "image appears (939x772)"
+  },
+  {
+   "frame": 489,
+   "time": 16.3,
+   "sound": "thump",
+   "why": "image appears (961x790)"
+  },
+  {
+   "frame": 561,
+   "time": 18.7,
+   "sound": "thump",
+   "why": "image appears (674x656)"
+  },
+  {
+   "frame": 615,
+   "time": 20.5,
+   "sound": "tick",
+   "note": "A6",
+   "why": "'Seedha aapke ghar tak' appears"
+  },
+  {
+   "frame": 661,
+   "time": 22.033,
+   "sound": "tick",
+   "note": "C7",
+   "why": "'Is season ka dabba chahi' appears"
+  },
+  {
+   "frame": 719,
+   "time": 23.967,
+   "sound": "hit",
+   "why": "headline 'COMMENT: AAM'"
+  },
+  {
+   "frame": 728,
+   "time": 24.267,
+   "sound": "tick",
+   "note": "D7",
+   "why": "'80731 20480 · 81239 9320' appears"
+  },
+  {
+   "frame": 732,
+   "time": 24.4,
+   "sound": "tick",
+   "note": "E7",
+   "why": "'Home delivery · Kalabura' appears"
+  }
+ ]
+}
