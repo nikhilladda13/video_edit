@@ -1,11 +1,11 @@
-// Reel "od-bumrah-vs-bhuvi" (@odds._.decoded): Bumrah vs Bhuvi, 5 rounds, data decides.
-// Format from the user's reference reel (two cards, VS, rounds, running score, winner colour).
-// Numbers: Cricsheet IPL ball-by-ball 2008-2026, see projects/od-bumrah-vs-bhuvi/stats.txt.
-// Photos: official mumbaiindians.com and royalchallengers.com albums and squad cut-outs (public/players/bvb).
+// Reel "od-bumrah-vs-bhuvi" v3 (@odds._.decoded): Bumrah vs Bhuvi, 5 rounds, in a 60s POP-ART poster style
+// (Lemo-Opuscar "pop-art" grammar: paper, Ben-Day dots, flat red/yellow/blue plates, black key, stamped prints, card flips).
+// Numbers: Cricsheet IPL ball-by-ball 2008-2026 (projects/od-bumrah-vs-bhuvi/stats.txt). 2016 Purple Cap + title: Wikipedia.
+// Photos: official MI / RCB albums and squad cut-outs, solo shots only, paired by pose; shown clear (no filter), only the frame is pop-art.
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, interpolateColors, staticFile, useCurrentFrame } from "remotion";
-import { loadFont as loadBarlowC } from "@remotion/google-fonts/BarlowCondensed";
-import { loadFont as loadKanit } from "@remotion/google-fonts/Kanit";
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
+import { loadFont as loadArchivo } from "@remotion/google-fonts/ArchivoBlack";
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
 import { MusicBed, Sfx } from "../../motion";
@@ -14,358 +14,412 @@ import words from "../../../public/reels/od-bumrah-vs-bhuvi/captions.words.json"
 
 export const t = timing(words);
 export const AUDIO = "reels/od-bumrah-vs-bhuvi/vo.wav";
-export const durationInFrames = Math.round((56.11 + 1.5) * 30);
-const sec = (s: number) => Math.round(s * 30);
+export const durationInFrames = Math.round((57.67 + 1.2) * 30);
+const s = (x: number) => Math.round(x * 30);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const ease = Easing.out(Easing.cubic);
 
-const COND = loadBarlowC("normal", { weights: ["700", "800", "900"], subsets: ["latin"] }).fontFamily;
-const BODY = loadKanit("normal", { weights: ["600", "800", "900"], subsets: ["latin"] }).fontFamily;
-const INK = "#0E1220";
-const BLUE = "#1C4FB0";
-const BLUE2 = "#2F6BE0";
-const RED = "#C8102E";
-const RED2 = "#E23A4E";
-const GOLD = "#FFC53D";
-const PANEL = "#111827";
-const BG_N = "#DDEDE3";
-const BG_B = "#D3E2FA";
-const BG_R = "#F8D9DC";
-const BG_D = "#F4EBCF";
+const HEAD = loadAnton("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
+const BODY = loadArchivo("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
+const RED = "#E4232B";
+const YEL = "#FFD21F";
+const BLUE = "#1E62B0";
+const KEY = "#141414";
+const PAPER = "#F8F2E2";
 
-const useK = (at: number, len = 8) => {
-  const f = useCurrentFrame();
-  return interpolate(f, [at, at + len], [0, 1], { ...clamp, easing: ease });
+// stamped print: 1.12 -> 1 with the plate sliding into register
+const stamp = (f: number, at: number) => {
+  if (f < at) return { on: false, sc: 1, off: 0 };
+  const p = interpolate(f, [at, at + 6], [0, 1], clamp);
+  return { on: true, sc: interpolate(p, [0, 0.6, 1], [1.12, 0.97, 1]), off: interpolate(p, [0, 1], [14, 5]) };
 };
-const pop = (f: number, at: number) => (f >= at ? interpolate(f, [at, at + 5, at + 10], [1.22, 0.95, 1], clamp) : 0);
+const dots = (col: string, size = 22, r = 5) => ({
+  backgroundImage: `radial-gradient(${col} ${r}px, transparent ${r + 0.6}px)`,
+  backgroundSize: `${size}px ${size}px`,
+});
 
-// ---------- rounds ----------
+// ---------- data ----------
 type Stat = { label: string; value: string; at: number; win?: boolean };
-type Round = {
-  key: string; tag: string; title: string; sub: string; from: number; to: number;
-  bg: [number, string][]; bum: string; bhu: string;
-  left: Stat[]; right: Stat[]; result: number; winner: "B" | "H";
+type Rd = {
+  key: string; n: string; title: string; sub: string; from: number; to: number;
+  bum: string; bhu: string; left: Stat[]; right: Stat[]; result: number; winner: "B" | "H"; dark?: number;
 };
-const R: Round[] = [
-  {
-    key: "r1", tag: "01 · POWERPLAY (OV 1-6)", title: "POWERPLAY", sub: "nayi ball, pehle 6 over", from: sec(5.82), to: sec(14.62),
-    bg: [[sec(5.82), BG_N], [sec(13.84), BG_R]], bum: "bum2.jpg", bhu: "bhu2.jpg",
-    left: [{ label: "PP ECONOMY", value: "6.94", at: sec(8.41) }],
-    right: [{ label: "PP ECONOMY", value: "6.55", at: sec(10.11), win: true }, { label: "PP WICKETS", value: "97", at: sec(11.82), win: true }],
-    result: sec(13.84), winner: "H",
-  },
-  {
-    key: "r2", tag: "02 · WICKET EFFICIENCY", title: "STRIKE RATE", sub: "kitni ball pe ek wicket", from: sec(14.62), to: sec(20.66),
-    bg: [[sec(14.62), BG_R], [sec(15.3), BG_N], [sec(19.77), BG_B]], bum: "bum4.jpg", bhu: "bhu4.jpg",
-    left: [{ label: "BALLS / WICKET", value: "19.4", at: sec(18.95), win: true }],
-    right: [{ label: "BALLS / WICKET", value: "20.4", at: sec(16.94) }],
-    result: sec(19.77), winner: "B",
-  },
-  {
-    key: "r3", tag: "03 · PRESSURE CONTROL", title: "DOT BALLS", sub: "har doosri ball dot", from: sec(20.66), to: sec(29.82),
-    bg: [[sec(20.66), BG_B], [sec(21.3), BG_N], [sec(28.64), BG_R]], bum: "bum3.jpg", bhu: "bhu5.jpg",
-    left: [{ label: "DOT BALLS", value: "42.2%", at: sec(22.63) }, { label: "MAIDENS", value: "8", at: sec(26.75) }],
-    right: [{ label: "DOT BALLS", value: "43.6%", at: sec(24.52), win: true }, { label: "MAIDENS", value: "14", at: sec(26.75), win: true }],
-    result: sec(28.64), winner: "H",
-  },
-  {
-    key: "r4", tag: "04 · DEATH OVERS (OV 16-20)", title: "DEATH OVERS", sub: "aakhri 5 over ka pressure", from: sec(29.82), to: sec(37.68),
-    bg: [[sec(29.82), BG_R], [sec(30.5), BG_N], [sec(36.79), BG_B]], bum: "bum5.jpg", bhu: "bhu3.jpg",
-    left: [{ label: "DEATH ECONOMY", value: "8.2", at: sec(34.45), win: true }, { label: "DEATH WICKETS", value: "102", at: sec(35.48), win: true }],
-    right: [{ label: "DEATH ECONOMY", value: "9.3", at: sec(32.77) }],
-    result: sec(36.79), winner: "B",
-  },
-  {
-    key: "r5", tag: "05 · THE DECIDER (2-2)", title: "THE DECIDER", sub: "poora IPL career", from: sec(37.68), to: sec(46.74),
-    bg: [[sec(37.68), BG_B], [sec(38.3), BG_D], [sec(45.99), BG_B]], bum: "bum6.jpg", bhu: "bhu1.png",
-    left: [{ label: "CAREER ECONOMY", value: "7.34", at: sec(42.75), win: true }, { label: "BEST SPELL", value: "5/10", at: sec(44.33), win: true }],
-    right: [{ label: "CAREER ECONOMY", value: "7.71", at: sec(39.0) }, { label: "BEST SPELL", value: "5/19", at: sec(41.26) }],
-    result: sec(45.99), winner: "B",
-  },
+const R: Rd[] = [
+  { key: "r1", n: "ROUND 1", title: "NAYI BALL", sub: "POWERPLAY · OVERS 1-6", from: s(6.61), to: s(15.38), bum: "bum5", bhu: "bhu4",
+    left: [{ label: "PP WICKETS", value: "40", at: s(12.81) }],
+    right: [{ label: "PP WICKETS", value: "97", at: s(9.26), win: true }, { label: "IPL HISTORY", value: "#1", at: s(10.5), win: true }],
+    result: s(14.42), winner: "H" },
+  { key: "r2", n: "ROUND 2", title: "STRIKE RATE", sub: "BALLS PER WICKET", from: s(15.38), to: s(20.8), bum: "bum6", bhu: "bhu2",
+    left: [{ label: "BALLS / WICKET", value: "19", at: s(17.21), win: true }],
+    right: [{ label: "BALLS / WICKET", value: "20", at: s(18.75) }],
+    result: s(19.84), winner: "B" },
+  { key: "r3", n: "ROUND 3", title: "DOT BALL", sub: "PRESSURE CONTROL", from: s(20.8), to: s(27.87), bum: "bum3", bhu: "bhu6",
+    left: [{ label: "DOT BALLS", value: "42.2%", at: s(22.6) }, { label: "MAIDENS", value: "8", at: s(24.32) }],
+    right: [{ label: "DOT BALLS", value: "43.6%", at: s(22.31), win: true }, { label: "MAIDENS", value: "14", at: s(24.32), win: true }],
+    result: s(26.57), winner: "H" },
+  { key: "r4", n: "ROUND 4", title: "AAKHRI 5 OVER", sub: "DEATH OVERS · 16-20", from: s(27.87), to: s(35.88), bum: "bum7", bhu: "bhu7", dark: s(27.87),
+    left: [{ label: "DEATH ECONOMY", value: "8.2", at: s(33.79), win: true }],
+    right: [{ label: "DEATH ECONOMY", value: "9.3", at: s(30.8) }],
+    result: s(34.87), winner: "B" },
+  { key: "r5", n: "DECIDER", title: "POORA CAREER", sub: "IPL 2008-2026", from: s(35.88), to: s(44.15), bum: "bum1c", bhu: "bhu1",
+    left: [{ label: "ECONOMY", value: "7.34", at: s(37.15), win: true }, { label: "BEST SPELL", value: "5/10", at: s(41.86), win: true }],
+    right: [{ label: "ECONOMY", value: "7.71", at: s(38.69) }, { label: "BEST SPELL", value: "5/19", at: s(40.87) }],
+    result: s(43.25), winner: "B" },
 ];
-const scoreAt = (f: number) => {
+const score = (f: number) => {
   let b = 0, h = 0;
-  const badges: { r: number; w: "B" | "H" }[] = [];
-  R.forEach((r, i) => { if (f >= r.result) { if (r.winner === "B") b++; else h++; badges.push({ r: i + 1, w: r.winner }); } });
-  return { b, h, badges };
+  R.forEach((r) => { if (f >= r.result) { if (r.winner === "B") b++; else h++; } });
+  return { b, h };
 };
+const PUNCH = [s(0.49), s(3.15), s(5.42), ...R.map((r) => r.result), s(45.63), s(50.85)];
 
 // ---------- pieces ----------
-const Emoji: React.FC<{ name: string; size: number; at: number; style?: React.CSSProperties }> = ({ name, size, at, style }) => {
+const Paper: React.FC = () => {
   const f = useCurrentFrame();
-  if (f < at) return null;
-  return <Img src={staticFile(`emoji/${name}.png`)} style={{ width: size, height: size, transform: `scale(${pop(f, at)}) rotate(${Math.sin((f - at) / 9) * 6}deg)`, ...style }} />;
-};
-
-const Heading: React.FC<{ tag: string; title: React.ReactNode; sub?: string; at: number }> = ({ tag, title, sub, at }) => {
-  const k = useK(at, 9);
+  const r4 = R[3];
+  // round 4 tension: red + blue dots grow over the sheet, then clear at the 2-2
+  const dark = f >= r4.from && f < r4.result + 10
+    ? interpolate(f, [r4.from, r4.from + 40, r4.result, r4.result + 10], [0, 1, 1, 0], clamp) : 0;
+  const last = [...R].reverse().find((r) => f >= r.result && f < r.to + 2);
+  const flash = last ? interpolate(f, [last.result, last.result + 3, last.result + 12], [0, 0.9, 0], clamp) : 0;
   return (
-    <div data-kind="content" style={{ position: "absolute", top: 236, left: 60, width: 900, textAlign: "center", opacity: k, transform: `translateY(${(1 - k) * -30}px)` }}>
-      <span style={{ display: "inline-block", padding: "8px 22px", borderRadius: 40, background: INK, color: "#fff", fontFamily: BODY, fontWeight: 800, fontSize: 26, letterSpacing: 2 }}>{tag}</span>
-      <div style={{ fontFamily: COND, fontWeight: 900, fontSize: 112, lineHeight: 0.98, color: INK, marginTop: 10, letterSpacing: 1 }}>{title}</div>
-      {sub ? <div style={{ fontFamily: BODY, fontWeight: 600, fontStyle: "italic", fontSize: 30, color: "rgba(14,18,32,0.62)", marginTop: 2 }}>{sub}</div> : null}
-    </div>
-  );
-};
-
-const CardStat: React.FC<{ s: Stat; side: "B" | "H"; resolved: boolean }> = ({ s, side, resolved }) => {
-  const f = useCurrentFrame();
-  const k = useK(s.at - 4, 8);
-  if (f < s.at - 4) return <div style={{ height: 96 }} />;
-  const win = resolved && s.win;
-  return (
-    <div style={{ height: 88, marginBottom: 8, borderRadius: 14, background: PANEL, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 18px",
-      opacity: k, transform: `translateY(${(1 - k) * 30}px)`, boxShadow: win ? `0 0 0 4px ${GOLD}` : "none" }}>
-      <div style={{ fontFamily: BODY, fontWeight: 800, fontSize: 20, color: "rgba(255,255,255,0.7)", letterSpacing: 1, lineHeight: 1.1, width: 150 }}>{s.label}</div>
-      <div style={{ fontFamily: COND, fontWeight: 900, fontSize: 66, color: win ? GOLD : side === "B" ? "#9CC0FF" : "#FF9AA8", transform: `scale(${pop(f, s.at) || 1})`, transformOrigin: "100% 50%" }}>{s.value}</div>
-    </div>
-  );
-};
-
-const PlayerCard: React.FC<{ side: "B" | "H"; photo: string; stats: Stat[]; result?: number; winner?: "B" | "H"; at: number; tagline?: React.ReactNode }> = ({ side, photo, stats, result, winner, at, tagline }) => {
-  const f = useCurrentFrame();
-  const k = useK(at, 10);
-  const resolved = result !== undefined && f >= result;
-  const won = resolved && winner === side;
-  const lost = resolved && winner !== side;
-  const col = side === "B" ? BLUE : RED;
-  const col2 = side === "B" ? BLUE2 : RED2;
-  const x = side === "B" ? 72 : 548;
-  const isCut = photo.endsWith(".png");
-  return (
-    <div data-kind="content" data-el="card" style={{ position: "absolute", top: 468, left: x, width: 400, opacity: k * (lost ? 0.5 : 1),
-      transform: `translateX(${(1 - k) * (side === "B" ? -80 : 80)}px) scale(${won ? interpolate(f, [result!, result! + 6, result! + 12], [1, 1.05, 1.02], clamp) : 1})`,
-      filter: lost ? "grayscale(0.6)" : "none" }}>
-      <div style={{ borderRadius: 22, overflow: "hidden", background: "#fff", boxShadow: won ? `0 0 0 7px ${GOLD}, 0 18px 40px rgba(0,0,0,0.25)` : "0 14px 34px rgba(0,0,0,0.18)" }}>
-        <div style={{ position: "relative", height: 430, background: `repeating-linear-gradient(135deg, ${col} 0 18px, ${col2} 18px 36px)`, overflow: "hidden" }}>
-          <Img src={staticFile(`players/bvb/${photo}`)} style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: isCut ? "50% 0%" : "50% 18%" }} />
-          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 60, background: `linear-gradient(0deg, ${col}EE, ${col}00)` }} />
-          <div style={{ position: "absolute", left: 18, bottom: 10, fontFamily: BODY, fontWeight: 900, fontSize: 30, color: "#fff", letterSpacing: 1 }}>
-            {side === "B" ? "BUMRAH · MI" : "BHUVI · RCB"}
-          </div>
-          {won ? <div style={{ position: "absolute", right: 12, top: 12, padding: "6px 16px", borderRadius: 30, background: GOLD, fontFamily: BODY, fontWeight: 900, fontSize: 26, color: INK, transform: `scale(${pop(f, result!)})` }}>WINNER</div> : null}
-        </div>
-        <div style={{ padding: "12px 12px 4px", minHeight: 104 }}>
-          {tagline}
-          {stats.map((s) => <CardStat key={s.label} s={s} side={side} resolved={resolved} />)}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const Vs: React.FC<{ at: number }> = ({ at }) => {
-  const f = useCurrentFrame();
-  return (
-    <div style={{ position: "absolute", left: 540 - 46, top: 640, width: 92, height: 92, borderRadius: 46, background: GOLD, border: `6px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center",
-      fontFamily: COND, fontWeight: 900, fontSize: 46, color: INK, transform: `scale(${pop(f, at) || 0}) rotate(${Math.sin(f / 14) * 5}deg)`, zIndex: 5 }}>VS</div>
-  );
-};
-
-const Scoreboard: React.FC = () => {
-  const f = useCurrentFrame();
-  const k = useK(sec(5.2), 10);
-  const { b, h, badges } = scoreAt(f);
-  const last = [...R].reverse().find((r) => f >= r.result);
-  const box = (side: "B" | "H", n: number) => {
-    const col = side === "B" ? BLUE : RED;
-    const hit = last && last.winner === side ? pop(f, last.result) || 1 : 1;
-    return (
-      <div style={{ width: 400, height: 96, borderRadius: 18, background: "#fff", border: `4px solid ${col}`, display: "flex", alignItems: "center", padding: "0 18px", gap: 14 }}>
-        <div style={{ fontFamily: BODY, fontWeight: 800, fontSize: 22, color: col, lineHeight: 1.05, width: 110 }}>{side === "B" ? "MI\nBUMRAH" : "RCB\nBHUVI"}</div>
-        <div style={{ fontFamily: COND, fontWeight: 900, fontSize: 74, color: INK, transform: `scale(${hit})` }}>{n}</div>
-        <div style={{ flex: 1, display: "flex", justifyContent: "flex-end", gap: 6 }}>
-          {badges.filter((x) => x.w === side).map((x) => (
-            <span key={x.r} style={{ padding: "4px 9px", borderRadius: 8, background: col, color: "#fff", fontFamily: BODY, fontWeight: 900, fontSize: 20 }}>R{x.r}</span>
-          ))}
-        </div>
-      </div>
-    );
-  };
-  return (
-    <div data-kind="content" style={{ position: "absolute", top: 1196, left: 72, width: 876, display: "flex", justifyContent: "space-between", opacity: k, whiteSpace: "pre" }}>
-      {box("B", b)}
-      {box("H", h)}
-    </div>
-  );
-};
-
-/** Short subtitle pill under the score, 3-4 words at a time (the reference's bottom pill). */
-const Caption: React.FC = () => {
-  const f = useCurrentFrame();
-  const s = f / 30;
-  const W = words as { word: string; start: number; end: number }[];
-  const groups: { a: number; b: number; i: number }[] = [];
-  let i = 0;
-  while (i < W.length) {
-    let j = i;
-    while (j < W.length - 1 && j - i < 3 && !/[.?!,:]$/.test(W[j].word)) j++;
-    groups.push({ a: i, b: j, i: groups.length });
-    i = j + 1;
-  }
-  const g = groups.find((x, n) => s >= W[x.a].start - 0.05 && (n === groups.length - 1 || s < W[groups[n + 1].a].start - 0.05));
-  if (!g || s > W[W.length - 1].end + 0.6) return null;
-  const KEY = /^(\d|bumrah|bhuvi|king|data|round|powerplay|economy|wicket|strike|dot|maiden|death|decider|best|comment|follow|odds|decoded|bhejo)/i;
-  return (
-    <div data-kind="caption" style={{ position: "absolute", top: 1336, left: 60, width: 900, display: "flex", justifyContent: "center", zIndex: 50 }}>
-      <div style={{ padding: "12px 26px", borderRadius: 16, background: "#fff", border: `3px solid ${INK}`, boxShadow: `0 6px 0 ${INK}`, fontFamily: BODY, fontWeight: 900, fontSize: 40, color: INK, whiteSpace: "nowrap", letterSpacing: 0.5 }}>
-        {W.slice(g.a, g.b + 1).map((w, n) => {
-          const on = s >= w.start - 0.03;
-          const clean = w.word.replace(/[.,!?:]+$/, "");
-          return <span key={n} style={{ color: KEY.test(clean) ? (on ? (/bhuvi/i.test(clean) ? RED : BLUE) : "#9AA3B2") : on ? INK : "#9AA3B2", marginRight: 12 }}>{clean.toUpperCase()}</span>;
-        })}
-      </div>
-    </div>
-  );
-};
-
-const Background: React.FC = () => {
-  const f = useCurrentFrame();
-  const stops: [number, string][] = [[0, BG_N], ...R.flatMap((r) => r.bg), [sec(46.74), BG_R], [sec(49.3), BG_N]];
-  stops.sort((a, b) => a[0] - b[0]);
-  let c = stops[0][1];
-  for (let n = 0; n < stops.length; n++) {
-    const [at, col] = stops[n];
-    if (f >= at) c = f < at + 8 && n > 0 ? interpolateColors(f, [at, at + 8], [stops[n - 1][1], col]) : col;
-  }
-  return (
-    <AbsoluteFill style={{ background: c }}>
-      <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(14,18,32,0.06) 2px, transparent 2px)", backgroundSize: "26px 26px" }} />
+    <AbsoluteFill style={{ background: PAPER }}>
+      <AbsoluteFill style={{ ...dots("rgba(20,20,20,0.07)", 18, 2.2) }} />
+      <AbsoluteFill style={{ ...dots(RED, 16, 3 + dark * 4), opacity: dark * 0.85 }} />
+      <AbsoluteFill style={{ ...dots(BLUE, 16, 3 + dark * 4), backgroundPosition: "8px 8px", opacity: dark * 0.85 }} />
+      <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
     </AbsoluteFill>
   );
 };
 
-const Footer: React.FC = () => (
-  <div style={{ position: "absolute", top: 1452, left: 60, width: 900, textAlign: "center", fontFamily: BODY, fontWeight: 700, fontSize: 20, color: "rgba(14,18,32,0.5)", letterSpacing: 1 }}>
-    IPL 2008-2026 · DATA: CRICSHEET BALL-BY-BALL · PHOTOS: MI, RCB · @odds._.decoded
+/** Headline: Anton, colour fill, black key outline, offset shadow in another plate. */
+const Headline: React.FC<{ at: number; kicker: string; text: React.ReactNode; sub?: string; fill?: string; shadow?: string; size?: number }> = ({ at, kicker, text, sub, fill = YEL, shadow = RED, size = 132 }) => {
+  const f = useCurrentFrame();
+  const st = stamp(f, at);
+  if (!st.on) return null;
+  return (
+    <div data-kind="content" style={{ position: "absolute", top: 232, left: 60, width: 900, textAlign: "center", transform: `scale(${st.sc})` }}>
+      <div style={{ display: "inline-block", position: "relative", transform: "rotate(-2deg)" }}>
+        <div style={{ position: "absolute", inset: 0, background: BLUE, transform: `translate(${st.off}px, ${st.off}px)`, border: `4px solid ${KEY}` }} />
+        <div style={{ position: "relative", padding: "6px 22px", background: PAPER, border: `4px solid ${KEY}`, fontFamily: BODY, fontSize: 32, color: KEY, letterSpacing: 2 }}>{kicker}</div>
+      </div>
+      <div style={{ fontFamily: HEAD, fontSize: size, lineHeight: 1.02, color: fill, WebkitTextStroke: `5px ${KEY}`, paintOrder: "stroke fill",
+        textShadow: `${st.off + 3}px ${st.off + 3}px 0 ${shadow}`, marginTop: 8, letterSpacing: 1 }}>{text}</div>
+      {sub ? <div style={{ fontFamily: BODY, fontSize: 28, color: KEY, marginTop: 2, letterSpacing: 2 }}>{sub}</div> : null}
+    </div>
+  );
+};
+
+/** A printed photo: black key frame, plate-coloured offset block, tilted, stamped in; flips (card turn) when the photo changes. */
+const Print: React.FC<{ side: "B" | "H"; photo: string; at: number; flipAt?: number; result?: number; winner?: "B" | "H"; x?: number; w?: number; h?: number; top?: number; tilt?: number }> = ({ side, photo, at, flipAt, result, winner, x, w = 390, h = 470, top = 500, tilt }) => {
+  const f = useCurrentFrame();
+  const st = stamp(f, at);
+  if (!st.on) return null;
+  const flip = flipAt !== undefined ? Math.abs(Math.cos(interpolate(f, [flipAt, flipAt + 8], [0, Math.PI], clamp) / 1)) : 1;
+  const won = result !== undefined && f >= result && winner === side;
+  const lost = result !== undefined && f >= result && winner !== side;
+  const col = side === "B" ? BLUE : RED;
+  const left = x ?? (side === "B" ? 86 : 548);
+  const rot = tilt ?? (side === "B" ? -2.5 : 2.5);
+  const isCut = photo === "bum1c" || photo === "bhu1";
+  return (
+    <div data-kind="content" data-el="card" style={{ position: "absolute", left, top, width: w, height: h,
+      transform: `rotate(${rot}deg) scale(${st.sc * (won ? interpolate(f, [result!, result! + 5, result! + 10], [1, 1.07, 1.03], clamp) : 1)}) scaleX(${flip})`,
+      filter: lost ? "grayscale(0.85) contrast(0.9)" : "none", opacity: lost ? 0.75 : 1 }}>
+      <div style={{ position: "absolute", inset: 0, background: won ? YEL : col, border: `6px solid ${KEY}`, transform: `translate(${st.off + 6}px, ${st.off + 6}px)` }} />
+      <div style={{ position: "absolute", inset: 0, border: `7px solid ${KEY}`, overflow: "hidden",
+        background: isCut ? col : PAPER, ...(isCut ? dots(side === "B" ? "#3E86E0" : "#FF5A60", 22, 6) : {}) }}>
+        <Img src={staticFile(`players/bvb/${photo}.${isCut ? "png" : "jpg"}`)} style={{ position: "absolute", left: 0, top: isCut ? 18 : 0, width: "100%", height: isCut ? "104%" : "100%", objectFit: "cover", objectPosition: "50% 0%" }} />
+      </div>
+      <div style={{ position: "absolute", left: 10, bottom: -18, padding: "4px 16px", background: PAPER, border: `5px solid ${KEY}`, fontFamily: HEAD, fontSize: 44, color: col, transform: "rotate(-3deg)", letterSpacing: 1 }}>
+        {side === "B" ? "BUMRAH" : "BHUVI"}
+      </div>
+      {won ? (
+        <div style={{ position: "absolute", right: -26, top: -30, transform: `rotate(12deg) scale(${stamp(f, result!).sc})` }}>
+          <Burst size={150} fill={YEL} text="WIN!" />
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+const Burst: React.FC<{ size: number; fill: string; text: string; color?: string; fs?: number }> = ({ size, fill, text, color = KEY, fs }) => {
+  const pts = Array.from({ length: 24 }, (_, i) => {
+    const a = (i / 24) * Math.PI * 2, r = i % 2 ? 0.36 : 0.5;
+    return `${50 + Math.cos(a) * r * 100},${50 + Math.sin(a) * r * 100}`;
+  }).join(" ");
+  return (
+    <div style={{ position: "relative", width: size, height: size }}>
+      <svg viewBox="0 0 100 100" style={{ position: "absolute", inset: 0 }}>
+        <polygon points={pts} fill={KEY} transform="translate(3 3)" />
+        <polygon points={pts} fill={fill} stroke={KEY} strokeWidth={3} strokeLinejoin="round" />
+      </svg>
+      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontFamily: HEAD, fontSize: fs ?? size * 0.26, color, lineHeight: 0.95 }}>{text}</div>
+    </div>
+  );
+};
+
+/** Stat slip: paper slip, black frame, offset plate block; big Anton number. */
+const Slip: React.FC<{ st: Stat; side: "B" | "H"; i: number; resolved: boolean }> = ({ st, side, i, resolved }) => {
+  const f = useCurrentFrame();
+  const sp = stamp(f, st.at);
+  if (!sp.on) return null;
+  const win = resolved && st.win;
+  const col = side === "B" ? BLUE : RED;
+  const left = side === "B" ? 60 + i * 18 : 548 - i * 10;
+  return (
+    <div data-kind="content" style={{ position: "absolute", left, top: 990 + i * 112, width: 400, transform: `rotate(${side === "B" ? -2 : 2}deg) scale(${sp.sc})`, zIndex: 5 }}>
+      <div style={{ position: "absolute", inset: 0, background: win ? YEL : col, border: `4px solid ${KEY}`, transform: `translate(${sp.off}px, ${sp.off}px)` }} />
+      <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 18px", height: 96, background: PAPER, border: `4px solid ${KEY}` }}>
+        <span style={{ fontFamily: BODY, fontSize: 22, color: KEY, letterSpacing: 1, width: 170, lineHeight: 1.1 }}>{st.label}</span>
+        <span style={{ fontFamily: HEAD, fontSize: 78, color: col, WebkitTextStroke: win ? `2px ${KEY}` : "0", textShadow: win ? `3px 3px 0 ${YEL}` : "none" }}>{st.value}</span>
+      </div>
+    </div>
+  );
+};
+
+const Score: React.FC<{ from: number }> = ({ from }) => {
+  const f = useCurrentFrame();
+  if (f < from) return null;
+  const { b, h } = score(f);
+  const last = [...R].reverse().find((r) => f >= r.result);
+  const dot = (side: "B" | "H", n: number) => {
+    const col = side === "B" ? BLUE : RED;
+    const hit = last && last.winner === side ? stamp(f, last.result).sc : 1;
+    return (
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexDirection: side === "B" ? "row" : "row-reverse" }}>
+        <div style={{ width: 92, height: 92, borderRadius: 46, background: col, border: `5px solid ${KEY}`, boxShadow: `4px 4px 0 ${KEY}`, display: "flex", alignItems: "center", justifyContent: "center",
+          fontFamily: HEAD, fontSize: 64, color: PAPER, transform: `scale(${hit})` }}>{n}</div>
+        <span style={{ fontFamily: HEAD, fontSize: 36, color: KEY }}>{side === "B" ? "MI · BUMRAH" : "RCB · BHUVI"}</span>
+      </div>
+    );
+  };
+  return (
+    <div data-kind="content" style={{ position: "absolute", top: 1218, left: 70, width: 880, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      {dot("B", b)}
+      <span style={{ fontFamily: HEAD, fontSize: 40, color: KEY }}>VS</span>
+      {dot("H", h)}
+    </div>
+  );
+};
+
+const ResultStamp: React.FC<{ r: Rd }> = ({ r }) => {
+  const f = useCurrentFrame();
+  const sp = stamp(f, r.result);
+  if (!sp.on) return null;
+  const { b, h } = score(f);
+  const txt = r.winner === "B" ? `BUMRAH ${b}-${h}!` : `BHUVI ${h}-${b}!`;
+  const extra = r.key === "r4" ? "PALAT GAYA!" : r.key === "r5" ? "KING!" : null;
+  return (
+    <div style={{ position: "absolute", left: 0, width: 1080, top: 640, display: "flex", justifyContent: "center", zIndex: 20, transform: `scale(${sp.sc * 1.0}) rotate(-6deg)` }}>
+      <div style={{ position: "relative" }}>
+        <div style={{ position: "absolute", inset: 0, background: KEY, transform: "translate(10px,10px)" }} />
+        <div style={{ position: "relative", padding: "6px 30px", background: r.winner === "B" ? BLUE : RED, border: `6px solid ${KEY}`, fontFamily: HEAD, fontSize: 110, color: YEL, WebkitTextStroke: `4px ${KEY}`, paintOrder: "stroke fill" }}>{txt}</div>
+        {extra ? <div style={{ position: "absolute", right: -70, top: -96, transform: "rotate(14deg)" }}><Burst size={190} fill={YEL} text={extra} fs={40} /></div> : null}
+      </div>
+    </div>
+  );
+};
+
+/** Subtitle: paper slip at the bottom centre, 3-4 words at a time. */
+const Caption: React.FC = () => {
+  const f = useCurrentFrame();
+  const sec = f / 30;
+  const W = words as { word: string; start: number; end: number }[];
+  const groups: { a: number; b: number }[] = [];
+  let i = 0;
+  while (i < W.length) {
+    let j = i;
+    while (j < W.length - 1 && j - i < 3 && !/[.?!,]$/.test(W[j].word)) j++;
+    groups.push({ a: i, b: j }); i = j + 1;
+  }
+  const g = groups.find((x, n) => sec >= W[x.a].start - 0.05 && (n === groups.length - 1 || sec < W[groups[n + 1].a].start - 0.05));
+  if (!g || sec > W[W.length - 1].end + 0.6) return null;
+  return (
+    <div data-kind="caption" style={{ position: "absolute", top: 1352, left: 60, width: 900, display: "flex", justifyContent: "center", zIndex: 50 }}>
+      <div style={{ position: "relative" }}>
+        <div style={{ position: "absolute", inset: 0, background: YEL, border: `4px solid ${KEY}`, transform: "translate(7px,7px)" }} />
+        <div style={{ position: "relative", padding: "10px 24px", background: PAPER, border: `4px solid ${KEY}`, fontFamily: BODY, fontSize: 38, color: KEY, whiteSpace: "nowrap" }}>
+          {W.slice(g.a, g.b + 1).map((w, n) => {
+            const c = w.word.replace(/[.,!?]+$/, "").replace(/\.\.\.$/, "");
+            const on = sec >= w.start - 0.03;
+            const hot = /^(\d|bumrah|bhuvi|king|data|round|palat|wicket|purple|trophy|record|comment|follow)/i.test(c);
+            return <span key={n} style={{ color: !on ? "#B9B2A0" : hot ? (/bhuvi/i.test(c) ? RED : BLUE) : KEY, marginRight: 12 }}>{c.toUpperCase()}</span>;
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Credit: React.FC = () => (
+  <div style={{ position: "absolute", top: 1466, left: 60, width: 900, textAlign: "center", fontFamily: BODY, fontSize: 17, color: "rgba(20,20,20,0.55)", letterSpacing: 1 }}>
+    IPL 2008-2026 · DATA: CRICSHEET · PHOTOS: MUMBAI INDIANS, RCB · @odds._.decoded
   </div>
 );
+
+const Emoji: React.FC<{ name: string; size: number; at: number; style?: React.CSSProperties }> = ({ name, size, at, style }) => {
+  const f = useCurrentFrame();
+  const sp = stamp(f, at);
+  if (!sp.on) return null;
+  return <Img src={staticFile(`emoji/${name}.png`)} style={{ position: "absolute", width: size, height: size, transform: `scale(${sp.sc}) rotate(${Math.sin((f - at) / 8) * 8}deg)`, zIndex: 12, ...style }} />;
+};
 
 // ---------- scenes ----------
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const q = sec(1.96);
+  const q = s(2.17);
   return (
     <>
-      <Heading at={-12} tag="IPL PACE KING · 5 ROUNDS" title={<>BHUVI: <span style={{ color: RED }}>+39</span> WICKETS</>} sub={f >= q ? "phir bhi king Bumrah?" : "fans nahi, sirf data"} />
-      <PlayerCard side="B" at={-12} photo="bum1.png" stats={[{ label: "IPL WICKETS", value: "187", at: -12 }]} />
-      <PlayerCard side="H" at={-12} photo="bhu1.png" stats={[{ label: "IPL WICKETS", value: "226", at: -12, win: true }]} result={0} winner="H" />
-      <Vs at={-6} />
-      <Emoji name="crown" size={110} at={q} style={{ position: "absolute", left: 340, top: 440, zIndex: 8 }} />
-      <Emoji name="thinking" size={90} at={q + 8} style={{ position: "absolute", left: 90, top: 760, zIndex: 8 }} />
-      {f >= sec(5.0) ? (
-        <div style={{ position: "absolute", top: 1100, left: 0, width: 1080, display: "flex", justifyContent: "center", gap: 12 }}>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <span key={n} style={{ padding: "8px 16px", borderRadius: 10, background: INK, color: GOLD, fontFamily: BODY, fontWeight: 900, fontSize: 28, transform: `scale(${pop(f, sec(5.0) + n * 2) || 0})` }}>R{n}</span>
-          ))}
+      {f < q
+        ? <Headline at={-8} kicker="IPL PACE KING · 5 ROUNDS" text={<>BHUVI: <span style={{ color: RED }}>+39</span> WICKETS</>} sub="MORE THAN BUMRAH" size={108} />
+        : <Headline at={q} kicker="PHIR BHI..." text={<>KING <span style={{ color: BLUE }}>BUMRAH?</span></>} fill={YEL} shadow={BLUE} size={150} />}
+      <Print side="B" photo="bum1c" at={-8} />
+      <Print side="H" photo="bhu1" at={-4} />
+      <Slip st={{ label: "IPL WICKETS", value: "187", at: -8 }} side="B" i={0} resolved={false} />
+      <Slip st={{ label: "IPL WICKETS", value: "226", at: s(0.49), win: true }} side="H" i={0} resolved />
+      <Emoji name="crown" size={140} at={s(3.15)} style={{ left: 210, top: 420 }} />
+      <Emoji name="thinking" size={110} at={s(3.6)} style={{ left: 440, top: 640 }} />
+      {f >= s(4.38) ? (
+        <div style={{ position: "absolute", left: 0, width: 1080, top: 1104, display: "flex", justifyContent: "center", gap: 14, zIndex: 8 }}>
+          {[1, 2, 3, 4, 5].map((n) => {
+            const sp = stamp(f, s(4.38) + n * 2);
+            const hot = n === 4 && f >= s(5.42);
+            return <div key={n} style={{ width: 96, height: 96, borderRadius: 48, background: hot ? RED : PAPER, border: `5px solid ${KEY}`, boxShadow: `4px 4px 0 ${KEY}`, display: "flex", alignItems: "center", justifyContent: "center",
+              fontFamily: HEAD, fontSize: 40, color: hot ? YEL : KEY, transform: `scale(${sp.on ? sp.sc * (hot ? 1.25 : 1) : 0})` }}>R{n}</div>;
+          })}
         </div>
       ) : null}
+      {f >= s(5.42) ? <div style={{ position: "absolute", left: 770, top: 420, transform: "rotate(10deg)", zIndex: 9 }}><Burst size={190} fill={YEL} text="SAB PALAT!" fs={42} /></div> : null}
     </>
   );
 };
 
-const RoundScene: React.FC<{ r: Round }> = ({ r }) => {
-  const f = useCurrentFrame();
-  const bumPhoto = r.key === "r5" && f >= r.result ? "bum2.jpg" : r.bum;
+const Round: React.FC<{ r: Rd }> = ({ r }) => {
+  const res = useCurrentFrame() >= r.result;
   return (
-    <>
-      <Heading at={r.from} tag={r.tag} title={r.title} sub={r.sub} />
-      <PlayerCard side="B" at={r.from} photo={bumPhoto} stats={r.left} result={r.result} winner={r.winner} />
-      <PlayerCard side="H" at={r.from} photo={r.bhu} stats={r.right} result={r.result} winner={r.winner} />
-      <Vs at={r.from + 3} />
-      {f >= r.result ? (
-        <div style={{ position: "absolute", top: 1112, left: 60, width: 900, textAlign: "center", zIndex: 6 }}>
-          <span style={{ display: "inline-block", padding: "6px 22px", borderRadius: 12, background: r.winner === "B" ? BLUE : RED, color: "#fff", fontFamily: COND, fontWeight: 900, fontSize: 48,
-            transform: `scale(${pop(f, r.result)}) rotate(-2deg)` }}>
-            {r.winner === "B" ? `BUMRAH ${scoreAt(f).b}-${scoreAt(f).h}` : `BHUVI ${scoreAt(f).h}-${scoreAt(f).b}`}
-          </span>
-        </div>
-      ) : null}
-    </>
+  <>
+    <Headline at={r.from} kicker={r.n} text={r.title} sub={r.sub} fill={r.key === "r4" ? PAPER : YEL} shadow={r.key === "r4" ? KEY : RED} />
+    <Print side="B" photo={r.bum} at={r.from} flipAt={r.from} result={r.result} winner={r.winner} />
+    <Print side="H" photo={r.bhu} at={r.from + 2} flipAt={r.from + 2} result={r.result} winner={r.winner} />
+    {r.left.map((st, i) => <Slip key={"l" + i} st={st} side="B" i={i} resolved={res} />)}
+    {r.right.map((st, i) => <Slip key={"r" + i} st={st} side="H" i={i} resolved={res} />)}
+    <ResultStamp r={r} />
+    {r.key === "r5" ? <Emoji name="crown" size={150} at={r.result + 6} style={{ left: 200, top: 410 }} /> : null}
+  </>
   );
 };
 
 const Tribute: React.FC = () => {
-  const at = sec(46.74);
+  const f = useCurrentFrame();
+  const split = s(49.15);
   return (
     <>
-      <Heading at={at} tag="FINAL · BUMRAH 3-2" title={<>PAR NAYI BALL?</>} sub="swing ka asli raja" />
-      <PlayerCard side="B" at={at} photo="bum2.jpg" stats={[{ label: "ROUNDS WON", value: "3", at, win: true }]} result={at} winner="B" />
-      <PlayerCard side="H" at={at} photo="bhu2.jpg" stats={[{ label: "PP WICKETS", value: "97", at: sec(47.8), win: true }]}
-        tagline={<div style={{ fontFamily: BODY, fontWeight: 900, fontSize: 24, color: RED, marginBottom: 6 }}>NEW-BALL KING 👑</div>} />
-      <Vs at={at + 3} />
+      {f < s(45.63)
+        ? <Headline at={s(44.15)} kicker="PAR EK BAAT..." text="MAT BHOOLNA" fill={PAPER} shadow={RED} />
+        : f < split
+          ? <Headline at={s(45.63)} kicker="IPL 2016" text={<><span style={{ color: YEL }}>2016</span> BHUVI KA</>} fill={RED} shadow={KEY} />
+          : <Headline at={split} kicker="DONO KING" text={<>RECORD <span style={{ color: RED }}>vs</span> TROPHY</>} fill={YEL} shadow={BLUE} size={124} />}
+      {f < split
+        ? <Print side="H" photo="bhu2" at={s(44.15)} x={255} w={570} h={600} top={500} tilt={-1.5} />
+        : <>
+            <Print side="B" photo="bum5" at={split} flipAt={split} />
+            <Print side="H" photo="bhu2" at={split + 2} />
+          </>}
+      {f >= s(46.36) && f < split ? <div style={{ position: "absolute", left: 90, top: 900, transform: "rotate(-10deg)", zIndex: 9 }}><Burst size={230} fill="#9B4BC8" color={PAPER} text="PURPLE CAP" fs={44} /></div> : null}
+      {f >= s(48.25) && f < split ? <div style={{ position: "absolute", left: 720, top: 930, transform: "rotate(9deg)", zIndex: 9 }}><Burst size={230} fill={YEL} text="IPL TROPHY" fs={44} /></div> : null}
+      <Emoji name="trophy" size={130} at={s(48.25)} style={{ left: 830, top: 470 }} />
+      {f >= split ? <Slip st={{ label: "BUMRAH NE BANAYE", value: "RECORD", at: s(49.36) }} side="B" i={0} resolved={false} /> : null}
+      {f >= split ? <Slip st={{ label: "BHUVI NE UTHAYI", value: "TROPHY", at: s(50.85), win: true }} side="H" i={0} resolved /> : null}
     </>
   );
 };
 
 const Cta: React.FC = () => {
   const f = useCurrentFrame();
-  const ask = sec(49.33);
-  const opt = (at: number, side: "B" | "H") => {
-    const col = side === "B" ? BLUE : RED;
+  const btn = (at: number, side: "B" | "H") => {
+    const sp = stamp(f, at);
     return (
-      <div style={{ flex: 1, height: 150, borderRadius: 24, background: col, display: "flex", alignItems: "center", justifyContent: "center", gap: 16, transform: `scale(${pop(f, at) || 0})`, boxShadow: `0 8px 0 ${INK}` }}>
-        <span style={{ fontFamily: COND, fontWeight: 900, fontSize: 80, color: "#fff" }}>{side === "B" ? "BUMRAH" : "BHUVI"}</span>
+      <div style={{ position: "relative", width: 380, height: 170, transform: `rotate(${side === "B" ? -3 : 3}deg) scale(${sp.on ? sp.sc : 0})` }}>
+        <div style={{ position: "absolute", inset: 0, background: KEY, transform: "translate(9px,9px)" }} />
+        <div style={{ position: "absolute", inset: 0, background: side === "B" ? BLUE : RED, border: `6px solid ${KEY}`, display: "flex", alignItems: "center", justifyContent: "center",
+          fontFamily: HEAD, fontSize: 96, color: YEL, WebkitTextStroke: `3px ${KEY}`, paintOrder: "stroke fill", ...dots("rgba(255,255,255,0.12)", 20, 4) }}>{side === "B" ? "BUMRAH" : "BHUVI"}</div>
       </div>
     );
   };
+  const fol = stamp(f, s(55.08));
   return (
     <>
-      <Heading at={ask} tag="AB TUMHARI BAARI" title="KAUN HAI KING?" sub="comment mein ek naam likho" />
-      <div data-kind="content" data-el="card" style={{ position: "absolute", top: 520, left: 90, width: 840, display: "flex", gap: 30, alignItems: "center" }}>
-        {opt(sec(49.91), "B")}
-        <span style={{ fontFamily: COND, fontWeight: 900, fontSize: 54, color: INK }}>YA</span>
-        {opt(sec(50.72), "H")}
+      <Headline at={s(52.12)} kicker="AB TUMHARI BAARI" text="TUMHARA KING?" fill={YEL} shadow={RED} />
+      <div data-kind="content" data-el="card" style={{ position: "absolute", top: 560, left: 80, width: 860, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        {btn(s(53.8), "B")}
+        {btn(s(54.48), "H")}
       </div>
-      <div data-kind="content" data-el="card" style={{ position: "absolute", top: 740, left: 90, width: 840, display: "flex", alignItems: "center", gap: 18, padding: "22px 28px", borderRadius: 22, background: "#fff", border: `4px solid ${INK}`,
-        opacity: useK(sec(51.3), 8), transform: `translateY(${(1 - useK(sec(51.3), 8)) * 40}px)` }}>
-        <Emoji name="send" size={70} at={sec(51.36)} />
-        <span style={{ fontFamily: BODY, fontWeight: 900, fontSize: 42, color: INK }}>Bhuvi fan dost ko bhejo</span>
-      </div>
-      <div data-kind="content" data-el="card" style={{ position: "absolute", top: 900, left: 90, width: 840, display: "flex", alignItems: "center", gap: 22, padding: "24px 28px", borderRadius: 22, background: INK,
-        transform: `scale(${pop(f, sec(53.15)) || 0})` }}>
-        <Img src={staticFile("brand/od-mark.png")} style={{ width: 96, height: 96, borderRadius: 48 }} />
-        <div style={{ flex: 1 }}>
-          <div style={{ fontFamily: COND, fontWeight: 900, fontSize: 56, color: "#fff", lineHeight: 1 }}>@odds._.decoded</div>
-          <div style={{ fontFamily: BODY, fontWeight: 700, fontSize: 26, color: GOLD }}>agla king, data chunega</div>
+      <Emoji name="speech-balloon" size={120} at={s(52.92)} style={{ left: 480, top: 760 }} />
+      {fol.on ? (
+        <div data-kind="content" data-el="card" style={{ position: "absolute", top: 900, left: 110, width: 800, transform: `rotate(-1.5deg) scale(${fol.sc})` }}>
+          <div style={{ position: "absolute", inset: 0, background: YEL, border: `5px solid ${KEY}`, transform: `translate(${fol.off + 4}px, ${fol.off + 4}px)` }} />
+          <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 20, padding: "20px 26px", background: PAPER, border: `5px solid ${KEY}` }}>
+            <Img src={staticFile("brand/od-mark.png")} style={{ width: 96, height: 96, borderRadius: 48, border: `4px solid ${KEY}` }} />
+            <div style={{ flex: 1 }}>
+              <div style={{ fontFamily: HEAD, fontSize: 56, color: KEY, lineHeight: 1 }}>FOLLOW @odds._.decoded</div>
+              <div style={{ fontFamily: BODY, fontSize: 24, color: RED }}>AGLA KING BHI DATA HI CHUNEGA</div>
+            </div>
+          </div>
         </div>
-        <div style={{ padding: "14px 26px", borderRadius: 16, background: f >= sec(53.5) ? GOLD : "#2A3247", fontFamily: BODY, fontWeight: 900, fontSize: 34, color: INK }}>{f >= sec(53.5) ? "FOLLOW ✓" : "FOLLOW"}</div>
-      </div>
-      <Emoji name="crown" size={110} at={sec(54.86)} style={{ position: "absolute", left: 485, top: 1090 }} />
+      ) : null}
+      <Emoji name="crown" size={120} at={s(56.35)} style={{ left: 480, top: 1080 }} />
     </>
   );
 };
 
+/** Whole-poster punch on the hard beats (the pause lands, then the stamp). */
+const Punch: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const f = useCurrentFrame();
+  let sc = 1, dx = 0;
+  for (const p of PUNCH) {
+    if (f >= p && f < p + 10) { sc = interpolate(f, [p, p + 3, p + 10], [1, 1.035, 1], clamp); dx = Math.sin((f - p) * 2.4) * interpolate(f, [p, p + 10], [7, 0], clamp); }
+  }
+  return <AbsoluteFill style={{ transform: `translateX(${dx}px) scale(${sc})` }}>{children}</AbsoluteFill>;
+};
+
 export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
-    <Background />
-    <MusicBed src="music/sport-verdict.wav" volume={0.16} total={durationInFrames} />
-    <SceneBlock name="hook" from={0} to={R[0].from}>
-      <Hook />
-      <Sfx at={0} name="impact" />
-      <Sfx at={sec(1.96)} name="boom" />
-      <Sfx at={sec(5.0)} name="tick" />
-    </SceneBlock>
-    {R.map((r) => (
-      <SceneBlock key={r.key} name={r.key} from={r.from} to={r.to}>
-        <RoundScene r={r} />
-        <Sfx at={r.from} name="whoosh" />
-        {[...r.left, ...r.right].map((s, n) => <Sfx key={n} at={s.at} name="click" />)}
-        <Sfx at={r.result} name={r.key === "r5" ? "boom" : "ding"} />
+    <Paper />
+    <MusicBed src="music/sport-verdict.wav" volume={0.13} total={durationInFrames} />
+    <Punch>
+      <SceneBlock name="hook" from={0} to={R[0].from}>
+        <Hook />
+        <Sfx at={0} name="impact" />
+        <Sfx at={s(0.49)} name="pop" />
+        <Sfx at={s(2.17)} name="impact" />
+        <Sfx at={s(3.15)} name="ding" />
+        <Sfx at={s(5.42)} name="boom" />
       </SceneBlock>
-    ))}
-    <SceneBlock name="tribute" from={sec(46.74)} to={sec(49.3)}>
-      <Tribute />
-      <Sfx at={sec(46.74)} name="whoosh" />
-    </SceneBlock>
-    <SceneBlock name="cta" from={sec(49.3)} to={durationInFrames}>
-      <Cta />
-      <Sfx at={sec(49.91)} name="pop" />
-      <Sfx at={sec(50.72)} name="pop" />
-      <Sfx at={sec(53.15)} name="ding" />
-    </SceneBlock>
-    <Scoreboard />
+      {R.map((r) => (
+        <SceneBlock key={r.key} name={r.key} from={r.from} to={r.to}>
+          <Round r={r} />
+          <Sfx at={r.from} name="whoosh" />
+          {[...r.left, ...r.right].map((st, n) => <Sfx key={n} at={st.at} name="pop" />)}
+          <Sfx at={r.result} name={r.key === "r4" || r.key === "r5" ? "boom" : "impact"} />
+          {r.key === "r4" ? <Sfx at={r.from + 10} name="heartbeat" /> : null}
+        </SceneBlock>
+      ))}
+      <SceneBlock name="tribute" from={s(44.15)} to={s(52.12)}>
+        <Tribute />
+        <Sfx at={s(44.15)} name="whoosh" />
+        <Sfx at={s(46.36)} name="impact" />
+        <Sfx at={s(48.25)} name="ding" />
+        <Sfx at={s(49.15)} name="whoosh" />
+      </SceneBlock>
+      <SceneBlock name="cta" from={s(52.12)} to={durationInFrames}>
+        <Cta />
+        <Sfx at={s(53.8)} name="impact" />
+        <Sfx at={s(54.48)} name="impact" />
+        <Sfx at={s(55.08)} name="ding" />
+      </SceneBlock>
+      <Score from={0} />
+    </Punch>
     <Caption />
-    <Footer />
+    <Credit />
   </ReelFrame>
 );
