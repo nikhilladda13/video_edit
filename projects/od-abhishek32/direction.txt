@@ -1,0 +1,14 @@
+# Odds Decoded: Abhishek 32 in an over. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). Sources in script.md.
+hook after=0.25    | [excited] छक्का! छक्का! छक्का! छक्का! || 6! 6! 6! 6!
+hook after=0.3     | [intense] चार गेंद, चार छक्के... || Chaar gend, chaar chhakke...
+punch after=0.3    | [mysterious] और सबको बस एक ही नाम याद आया। || Aur sabko bas ek hi naam yaad aaya.
+normal after=0.25   | [dramatic] दो हज़ार सात, डरबन। युवराज सिंह। || 2007, Durban. Yuvraj Singh.
+normal after=0.4    | [excited] सामने स्टुअर्ट ब्रॉड... छह गेंद, छह छक्के! || Saamne Stuart Broad... 6 gend, 6 chhakke!
+normal after=0.25   | [proud] और आज राजकोट में क्रीज़ पे उनका ही चेला... अभिषेक शर्मा। || Aur aaj Rajkot mein crease pe unka hi chela... Abhishek Sharma.
+normal after=0.3    | [warmly] लॉकडाउन में युवी ने ख़ुद इसे ट्रेन किया था। || Lockdown mein Yuvi ne khud isse train kiya tha.
+normal after=0.25   | [tense] सामने श्रीलंका के महीश तीक्षणा। चार छक्के हो चुके, दो गेंद बाकी। || Saamne Sri Lanka ke Maheesh Theekshana. 4 chhakke ho chuke, 2 gend baaki.
+normal after=0.25   | [fast] पाँचवीं गेंद... चौका। छठी... फिर चौका! || Paanchvi gend... chauka. Chhathi... phir chauka!
+punch after=0.3    | [amazed] एक ओवर में बत्तीस रन। गुरु के छत्तीस से सिर्फ़ चार कम। || Ek over mein 32 run. Guru ke 36 se sirf 4 kam.
+punch after=0.3    | [serious] इंडिया के लिए एक ओवर में इससे ज़्यादा सिर्फ़ युवी ने बनाए हैं। || India ke liye ek over mein isse zyada sirf Yuvi ne banaye hain.
+normal after=0.2      | [curious] अब बताओ... गुरु वाले छह छक्के, चेला कब मारेगा? || Ab batao... guru wale 6 chhakke, chela kab maarega?
+normal after=0.3      | [friendly] कमेंट करो, और फ़ॉलो करो ऑड्स डिकोडेड। || Comment karo, aur follow karo Odds Decoded.
