@@ -8,7 +8,7 @@ import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } f
 import { paisaPlot } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
 import { MusicBed, Sfx, Shake } from "../../motion";
-import { ALERT, Chip, DISPLAY, Headline, INK, LIME, MONO, MUTED, PAPER, PlotFrame, Reveal, Sticker, type Surface } from "../../paisaplot/Plot";
+import { ALERT, Chip, DISPLAY, Headline, INK, LIME, MONO, MUTED, PAPER, PlotFrame, Sticker, type Surface } from "../../paisaplot/Plot";
 import { Person, RoomBG, ShopBG, StageBG, StreetBG } from "../../paisaplot/People";
 import words from "../../../public/reels/pp-52hafte/captions.words.json";
 
@@ -174,21 +174,21 @@ const Visuals: React.FC = () => (
 
     {/* 2 December will break it */}
     <SceneBlock name="dec" from={S.dec[0]} to={S.dec[1]}>
-      <Frame s="dec" surface="paper" ch={2} label="PAR EK JHATKA" wipeFrom="ink" />
-      <Reveal from={S.dec[0]}>
-        <RoomBG from={S.dec[0]} night={false} />
+      <Frame s="dec" surface="paper" ch={2} label="PAR EK JHATKA" />
+      <>
+        <RoomBG from={S.dec[0] - 15} night={false} />
         <Headline surface="paper" size={140} top={340} align="center" lines={[[{ t: "PAR", at: S.dec[0] + 2 }, { t: "DECEMBER...", at: F(6.03), accent: true }]]} />
         <Emoji name="spiral-calendar" size={200} at={F(6.03)} left={620} top={820} />
         <Person {...PRIYA} x={300} feet={1400} h={520} pose="shrug" mouth="o" worried at={S.dec[0] + 2} bubble={{ text: "chhod du?", at: F(7.35), side: "right", tone: "alert" }} />
         <Sticker at={F(7.35)} text="CHALLENGE TOOTEGA" top={690} left={430} rotate={-4} tone="alert" size={44} />
         <Sticker at={F(8.27)} text="END TAK RUKNA ↓" top={1060} left={520} rotate={3} tone="ink" size={40} />
-      </Reveal>
+      </>
     </SceneBlock>
 
     {/* 3 Priya's plan with real notes */}
     <SceneBlock name="plan" from={S.plan[0]} to={S.plan[1]}>
       <Frame s="plan" surface="paper" ch={3} label="PRIYA KA PLAN" />
-      <RoomBG from={S.plan[0]} night={false} />
+      <RoomBG from={S.plan[0] - 15} night={false} />
       <Headline surface="paper" size={110} top={340} align="center" lines={[[{ t: "HAR HAFTE", at: S.plan[0] + 2 }, { t: "+₹100", at: F(13.74), accent: true }]]} />
       <Stack n={1} x={320} base={1240} at={F(10.37)} w={170} gap={14} label="H1 · ₹100" />
       <Stack n={2} x={510} base={1240} at={F(11.96)} step={3} w={170} gap={14} label="H2 · ₹200" />
@@ -199,28 +199,28 @@ const Visuals: React.FC = () => (
     {/* 4 January: ₹1,000 */}
     <SceneBlock name="jan" from={S.jan[0]} to={S.jan[1]}>
       <Frame s="jan" surface="paper" ch={4} label="POORA JANUARY" />
-      <Reveal from={S.jan[0]}>
-        <StreetBG from={S.jan[0]} />
+      <>
+        <StreetBG from={S.jan[0] - 15} />
         <Slam at={S.jan[0] + 3} text="₹1,000" sub="POORA JANUARY" top={360} size={180} />
         <Emoji name="pizza" size={150} at={F(17.27)} left={660} top={820} />
         <Sticker at={F(17.27)} text="1 PIZZA SE BHI KAM" top={700} left={430} rotate={3} tone="lime" size={40} />
         <Stack n={10} x={110} base={1180} at={F(15.4)} step={2} w={260} />
         <Person {...PRIYA} x={480} feet={1400} h={420} pose="cheer" mouth="grin" at={S.jan[0] + 2} />
-      </Reveal>
+      </>
     </SceneBlock>
 
     {/* 5 December's bill */}
     <SceneBlock name="bill" from={S.bill[0]} to={S.bill[1]}>
-      <Frame s="bill" surface="ink" ch={5} label="PHIR AAYA DECEMBER" wipeFrom="paper" />
-      <ShopBG from={S.bill[0]} />
+      <Frame s="bill" surface="ink" ch={5} label="PHIR AAYA DECEMBER" />
+      <ShopBG from={S.bill[0] - 15} />
       <Shake at={F(22.98)} strength={18}><Bill /></Shake>
       <Person {...PRIYA} x={790} feet={1400} h={440} pose="shrug" mouth="o" worried at={S.bill[0] + 4} flip bubble={{ text: "₹20,200?!", at: F(23.3), side: "left", tone: "alert" }} />
     </SceneBlock>
 
     {/* 6 she quits */}
     <SceneBlock name="quit" from={S.quit[0]} to={S.quit[1]}>
-      <Frame s="quit" surface="paper" ch={6} label="PRIYA NE HAAR MAAN LI" wipeFrom="ink" />
-      <RoomBG from={S.quit[0]} night />
+      <Frame s="quit" surface="paper" ch={6} label="PRIYA NE HAAR MAAN LI" />
+      <RoomBG from={S.quit[0] - 15} night />
       <Meter at={S.quit[0]} to={48} stop={F(25.6)} />
       <Slam at={F(25.89)} text="QUIT." sub="HAFTA 48 PE" top={760} size={190} bg={ALERT} c={WHITE} />
       <Person {...PRIYA} x={760} feet={1400} h={400} pose="cross" mouth="sad" at={S.quit[0] + 2} flip />
@@ -229,18 +229,18 @@ const Visuals: React.FC = () => (
     {/* 7 reverse */}
     <SceneBlock name="ulta" from={S.ulta[0]} to={S.ulta[1]}>
       <Frame s="ulta" surface="paper" ch={7} label="ULTA CHALO?" />
-      <Reveal from={S.ulta[0]}>
+      <>
         <Headline surface="paper" size={130} top={340} align="center" lines={[[{ t: "ULTA", at: F(26.54), accent: true }, { t: "CHALO?", at: F(26.8) }]]} />
         <Stack n={36} x={90} base={1230} at={F(27.0)} step={1} w={280} gap={14} label="JANUARY" />
         <Stack n={3} x={500} base={1230} at={F(27.3)} step={2} w={280} gap={14} label="DECEMBER" />
         <Sticker at={F(27.51)} text="WAHI ₹20,200" top={620} left={470} rotate={-3} tone="alert" size={52} />
         <Sticker at={F(28.19)} text="BAS JANUARY MEIN" top={740} left={480} rotate={2} tone="ink" size={40} />
-      </Reveal>
+      </>
     </SceneBlock>
 
     {/* 8 the chart */}
     <SceneBlock name="chart" from={S.chart[0]} to={S.chart[1]}>
-      <Frame s="chart" surface="ink" ch={8} label="ASLI JUGAAD" wipeFrom="paper" />
+      <Frame s="chart" surface="ink" ch={8} label="ASLI JUGAAD" />
       <Headline surface="ink" size={100} top={330} align="left" lines={[[{ t: "JUGAAD:", at: S.chart[0] + 2 }, { t: "CHART", at: F(30.53), accent: true }]]} />
       <Chart at={F(30.7)} fill dark />
       <Sticker at={F(36.2)} text="TIGHT HAFTA? ₹100" top={GY - 18} left={GX + CW + 10} rotate={-3} tone="lime" size={30} />
@@ -249,8 +249,8 @@ const Visuals: React.FC = () => (
 
     {/* 9 the win: note rain */}
     <SceneBlock name="win" from={S.win[0]} to={S.win[1]}>
-      <Frame s="win" surface="paper" ch={9} label="IS BAAR" wipeFrom="ink" />
-      <StageBG from={S.win[0]} />
+      <Frame s="win" surface="paper" ch={9} label="IS BAAR" />
+      <StageBG from={S.win[0] - 15} />
       <NoteRain at={S.win[0]} />
       <Slam at={F(39.04)} text="52 / 52" sub="DECEMBER SE NAHI DARTI" top={360} size={190} />
       <Person {...PRIYA} x={460} feet={1400} h={520} pose="cheer" mouth="grin" at={S.win[0] + 2} bubble={{ text: "December?\neasy!", at: F(40.18), side: "right", tone: "lime" }} />
@@ -269,7 +269,7 @@ const Visuals: React.FC = () => (
 
     {/* 11 the clean chart for the screenshot */}
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
-      <Frame s="cta" surface="ink" ch={11} label="SCREENSHOT LO" wipeFrom="paper" />
+      <Frame s="cta" surface="ink" ch={11} label="SCREENSHOT LO" />
       <Headline surface="ink" size={90} top={330} align="left" lines={[[{ t: "52 HAFTE", at: S.cta[0] + 1 }, { t: "CHART", at: S.cta[0] + 1, accent: true }]]} />
       <Chart at={S.cta[0]} />
       <Sticker at={F(47.0)} text="TOTAL ₹1,37,800" top={1250} left={70} rotate={-2} tone="lime" size={44} />
