@@ -1,6 +1,6 @@
 // Reel "od-bumrah-vs-bhuvi" v3 (@odds._.decoded): Bumrah vs Bhuvi, 5 rounds, in a 60s POP-ART poster style
 // (Lemo-Opuscar "pop-art" grammar: paper, Ben-Day dots, flat red/yellow/blue plates, black key, stamped prints, card flips).
-// Numbers: Cricsheet IPL ball-by-ball 2008-2026 (projects/od-bumrah-vs-bhuvi/stats.txt). 2016 Purple Cap + title: Wikipedia.
+// Numbers: Cricsheet IPL ball-by-ball 2008-2026 (projects/od-bumrah-vs-bhuvi/stats.txt). Purple Cap 2016 + 2017 (SRH): Wikipedia, List of IPL awards.
 // Photos: official MI / RCB albums and squad cut-outs, solo shots only, paired by pose; shown clear (no filter), only the frame is pop-art.
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
@@ -14,7 +14,7 @@ import words from "../../../public/reels/od-bumrah-vs-bhuvi/captions.words.json"
 
 export const t = timing(words);
 export const AUDIO = "reels/od-bumrah-vs-bhuvi/vo.wav";
-export const durationInFrames = Math.round((57.67 + 1.2) * 30);
+export const durationInFrames = Math.round((57.82 + 1.2) * 30);
 const s = (x: number) => Math.round(x * 30);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -70,7 +70,7 @@ const score = (f: number) => {
   R.forEach((r) => { if (f >= r.result) { if (r.winner === "B") b++; else h++; } });
   return { b, h };
 };
-const PUNCH = [s(0.49), s(3.15), s(5.42), ...R.map((r) => r.result), s(45.63), s(50.85)];
+const PUNCH = [s(0.49), s(3.15), s(5.42), ...R.map((r) => r.result), s(45.55), s(51.43)];
 
 // ---------- pieces ----------
 const Paper: React.FC = () => {
@@ -311,25 +311,25 @@ const Round: React.FC<{ r: Rd }> = ({ r }) => {
 
 const Tribute: React.FC = () => {
   const f = useCurrentFrame();
-  const split = s(49.15);
+  const split = s(49.86);
+  const cap = (at: number, year: string, left: number, top: number, rot: number) =>
+    f >= at ? <div style={{ position: "absolute", left, top, transform: `rotate(${rot}deg) scale(${stamp(f, at).sc})`, zIndex: 9 }}><Burst size={210} fill="#9B4BC8" color={PAPER} text={`PURPLE CAP ${year}`} fs={38} /></div> : null;
   return (
     <>
-      {f < s(45.63)
+      {f < s(45.55)
         ? <Headline at={s(44.15)} kicker="PAR EK BAAT..." text="MAT BHOOLNA" fill={PAPER} shadow={RED} />
-        : f < split
-          ? <Headline at={s(45.63)} kicker="IPL 2016" text={<><span style={{ color: YEL }}>2016</span> BHUVI KA</>} fill={RED} shadow={KEY} />
-          : <Headline at={split} kicker="DONO KING" text={<>RECORD <span style={{ color: RED }}>vs</span> TROPHY</>} fill={YEL} shadow={BLUE} size={124} />}
+        : <Headline at={s(45.55)} kicker="SEASON KE SABSE ZYADA WICKET" text={<span style={{ color: "#9B4BC8" }}>PURPLE CAP</span>} fill={YEL} shadow={KEY} />}
       {f < split
         ? <Print side="H" photo="bhu2" at={s(44.15)} x={255} w={570} h={600} top={500} tilt={-1.5} />
         : <>
-            <Print side="B" photo="bum5" at={split} flipAt={split} />
-            <Print side="H" photo="bhu2" at={split + 2} />
+            <Print side="B" photo="bum5" at={split} flipAt={split} result={s(51.43)} winner="H" />
+            <Print side="H" photo="bhu2" at={split + 2} result={s(51.43)} winner="H" />
           </>}
-      {f >= s(46.36) && f < split ? <div style={{ position: "absolute", left: 90, top: 900, transform: "rotate(-10deg)", zIndex: 9 }}><Burst size={230} fill="#9B4BC8" color={PAPER} text="PURPLE CAP" fs={44} /></div> : null}
-      {f >= s(48.25) && f < split ? <div style={{ position: "absolute", left: 720, top: 930, transform: "rotate(9deg)", zIndex: 9 }}><Burst size={230} fill={YEL} text="IPL TROPHY" fs={44} /></div> : null}
-      <Emoji name="trophy" size={130} at={s(48.25)} style={{ left: 830, top: 470 }} />
-      {f >= split ? <Slip st={{ label: "BUMRAH NE BANAYE", value: "RECORD", at: s(49.36) }} side="B" i={0} resolved={false} /> : null}
-      {f >= split ? <Slip st={{ label: "BHUVI NE UTHAYI", value: "TROPHY", at: s(50.85), win: true }} side="H" i={0} resolved /> : null}
+      {f < split ? cap(s(47.85), "2016", 70, 880, -10) : null}
+      {f < split ? cap(s(48.81), "2017", 740, 900, 9) : null}
+      {f >= s(46.88) && f < split ? <div style={{ position: "absolute", left: 0, width: 1080, top: 1150, textAlign: "center", fontFamily: BODY, fontSize: 30, color: KEY, zIndex: 9 }}>DONO BAAR SUNRISERS HYDERABAD KE SAATH</div> : null}
+      {f >= split ? <Slip st={{ label: "PURPLE CAP", value: "0", at: s(51.43) }} side="B" i={0} resolved /> : null}
+      {f >= split ? <Slip st={{ label: "PURPLE CAP", value: "2", at: s(49.86), win: true }} side="H" i={0} resolved /> : null}
     </>
   );
 };
@@ -346,15 +346,15 @@ const Cta: React.FC = () => {
       </div>
     );
   };
-  const fol = stamp(f, s(55.08));
+  const fol = stamp(f, s(55.23));
   return (
     <>
       <Headline at={s(52.12)} kicker="AB TUMHARI BAARI" text="TUMHARA KING?" fill={YEL} shadow={RED} />
       <div data-kind="content" data-el="card" style={{ position: "absolute", top: 560, left: 80, width: 860, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        {btn(s(53.8), "B")}
-        {btn(s(54.48), "H")}
+        {btn(s(53.95), "B")}
+        {btn(s(54.63), "H")}
       </div>
-      <Emoji name="speech-balloon" size={120} at={s(52.92)} style={{ left: 480, top: 760 }} />
+      <Emoji name="speech-balloon" size={120} at={s(53.07)} style={{ left: 480, top: 760 }} />
       {fol.on ? (
         <div data-kind="content" data-el="card" style={{ position: "absolute", top: 900, left: 110, width: 800, transform: `rotate(-1.5deg) scale(${fol.sc})` }}>
           <div style={{ position: "absolute", inset: 0, background: YEL, border: `5px solid ${KEY}`, transform: `translate(${fol.off + 4}px, ${fol.off + 4}px)` }} />
@@ -367,7 +367,7 @@ const Cta: React.FC = () => {
           </div>
         </div>
       ) : null}
-      <Emoji name="crown" size={120} at={s(56.35)} style={{ left: 480, top: 1080 }} />
+      <Emoji name="crown" size={120} at={s(56.49)} style={{ left: 480, top: 1080 }} />
     </>
   );
 };
@@ -407,15 +407,17 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
       <SceneBlock name="tribute" from={s(44.15)} to={s(52.12)}>
         <Tribute />
         <Sfx at={s(44.15)} name="whoosh" />
-        <Sfx at={s(46.36)} name="impact" />
-        <Sfx at={s(48.25)} name="ding" />
-        <Sfx at={s(49.15)} name="whoosh" />
+        <Sfx at={s(45.55)} name="impact" />
+        <Sfx at={s(47.85)} name="ding" />
+        <Sfx at={s(48.81)} name="ding" />
+        <Sfx at={s(49.86)} name="whoosh" />
+        <Sfx at={s(51.43)} name="boom" />
       </SceneBlock>
       <SceneBlock name="cta" from={s(52.12)} to={durationInFrames}>
         <Cta />
-        <Sfx at={s(53.8)} name="impact" />
-        <Sfx at={s(54.48)} name="impact" />
-        <Sfx at={s(55.08)} name="ding" />
+        <Sfx at={s(53.95)} name="impact" />
+        <Sfx at={s(54.63)} name="impact" />
+        <Sfx at={s(55.23)} name="ding" />
       </SceneBlock>
       <Score from={0} />
     </Punch>
