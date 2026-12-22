@@ -13,9 +13,12 @@ Topic from @zorvainx (user's pick, 22 Dec 2026). Our own words, numbers and icon
 10. Number 3: Salon jaisi service. Kamaai tumhare haathon pe tiki hai. [TUMHARE HAATH]
 11. Din mein 8 ghante, toh lagbhag 8 customer. Usse zyada nahi. [1 DIN = 8 CUSTOMER]
 12. Badhana hai toh price badhao... ya staff rakho, aur quality ka risk lo. [PRICE YA STAFF?]
-13. Matlab tum chhutti pe, toh kamaai bhi chhutti pe. [SCALE MUSHKIL]
-14. Toh shuru kya karein? 3 kam paise wale business agli reel mein. [3 BEST IDEAS]
-15. "IDEAS" comment karo, aur Paisa Plot follow karo, taaki miss na ho. [FOLLOW]
+13. Achhi kamaai ho sakti hai... par tumhare bina chalne wala business banana sabse mushkil. [SCALE MUSHKIL]
+14. Agar tum bhi 2027 mein apna profitable business shuru karna chahte ho... [2027 MEIN BUSINESS?]
+15. Comment karo "START"... aur main tumhe DM mein 3 business ideas ki list bhejunga, jo kam paise mein shuru ho sakte hain. [COMMENT KARO: START]
+16. Follow Paisa Plot. [3 BEST IDEAS, LOW INVESTMENT]
+
+Ending mechanic same as the reference: comment keyword -> DM list. The user (or an auto-DM tool) must send the list to each commenter, so the list must be ready before posting.
 
 ## Sources
 - Restaurant food cost 30-35% and net margin about 5-15%: Limetray (Table & Fork benchmarks), DineOpen India guide. Industry estimates, so said as "lagbhag"/a range.
