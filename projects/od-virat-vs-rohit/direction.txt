@@ -1,0 +1,16 @@
+# Odds Decoded: Virat vs Rohit, 5 round. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3).
+# Numbers: Cricsheet IPL ball-by-ball 2008 to 31 May 2026. Trophies: IPL winners list (Rohit 2009 DC + 5 MI; Virat RCB 2025, 2026).
+hook after=0.45   | [whispers] रोहित के छह ट्रॉफी... विराट के दो। || Rohit ke 6 trophy... Virat ke 2.
+hook after=0.3    | [challenging] पर डेटा किसको किंग बोलता है? || Par data kisko king bolta hai?
+punch after=0.35  | [confident] पाँच राउंड। सिर्फ़ नंबर। || 5 round. Sirf number.
+normal after=0.2  | राउंड वन, रन। विराट नौ हज़ार तीन सौ छियालीस, रोहित सात हज़ार तीन सौ इकतीस। || Round 1, runs. Virat 9,346, Rohit 7,331.
+punch after=0.3   | विराट एक-ज़ीरो। || Virat 1-0.
+normal after=0.2  | राउंड टू, छक्के। रोहित तीन सौ चौबीस, विराट तीन सौ सत्रह। || Round 2, chhakke. Rohit 324, Virat 317.
+punch after=0.3   | [excited] हिटमैन ने बराबर कर दिया! || Hitman ne barabar kar diya!
+normal after=0.3  | राउंड थ्री, सेंचुरी। विराट नौ... रोहित सिर्फ़ दो। || Round 3, century. Virat 9... Rohit sirf 2.
+normal after=0.2  | राउंड फ़ोर, डेथ ओवर्स। विराट का स्ट्राइक रेट एक सौ अट्ठासी, रोहित एक सौ इक्यासी। || Round 4, death overs. Virat ka strike rate 188, Rohit 181.
+punch after=0.35  | विराट तीन-एक। || Virat 3-1.
+cliff after=0.4   | [mysterious] पर राउंड फ़ाइव... सबसे बड़ा है। || Par round 5... sabse bada hai.
+punch after=0.3   | [excited] ट्रॉफी! रोहित छह, विराट दो! || Trophy! Rohit 6, Virat 2!
+punch after=0.35  | [challenging] स्टैट्स विराट के, ट्रॉफी रोहित की। असली किंग कौन? || Stats Virat ke, trophy Rohit ki. Asli king kaun?
+fast after=0.0    | कमेंट करो, विराट या रोहित। और फ़ॉलो करो ऑड्स डिकोडेड। || Comment karo, VIRAT ya ROHIT. Aur follow karo Odds Decoded.

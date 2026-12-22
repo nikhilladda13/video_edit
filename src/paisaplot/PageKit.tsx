@@ -188,7 +188,7 @@ export const Cover2027Lime: React.FC = () => (
 );
 
 export const Cover52HafteLime: React.FC = () => (
-  <SeriesCover kicker="52 hafte challenge" count="₹100" title={["Hafte ka ₹100.", "2027 mein", "₹1,37,800"]} hook={["par december ka bill ₹20,200…", "chart end mein hai"]} chips={["seedha", "ulta", "chart"]} pill="save karo" />
+  <SeriesCover kicker="52 hafte challenge" count="₹100" title={["Hafte ka ₹100.", "2027 mein", "₹1,37,800"]} hook={["par december ka bill ₹20,200…", "chart end mein hai"]} chips={["seedha ya ulta", "chart"]} pill="save karo" />
 );
 
 export const CoverChaiLime: React.FC = () => (
