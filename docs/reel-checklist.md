@@ -1,5 +1,7 @@
 # Reel checklist (every reel, both pages). Built from the user's corrections and reference reels, Dec 2026.
 
+> **Also mandatory for every reel: `docs/creator-9-skills.md`** (the user's 9-skills guide: storytelling, hook psychology, editing rhythm, pattern interrupts, curiosity gaps, emotional triggers, retention and open loops, captions that convert, audience research and analytics). Show its PASS/FIX list with every script.
+
 Go through this before the script, before the voice, before the render and before handing over.
 
 ## 1. Topic

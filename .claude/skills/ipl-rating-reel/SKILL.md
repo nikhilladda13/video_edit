@@ -12,6 +12,8 @@ description: >-
 
 # IPL rating reel (Odds Decoded)
 
+> **Mandatory gate (user's standing order):** every reel passes `docs/reel-checklist.md` and `docs/creator-9-skills.md` (9 creator skills). Show the 9-skills PASS/FIX list together with the script at the approval gate, re-check 3-4 while building scenes, and 8-9 in the post kit.
+
 One team per reel. Parts 1–3 (RCB, MI, CSK) are done and are the templates:
 `src/reels/ipl27-xi-csk/` (newest, start from it), `src/reels/ipl27-xi-mi/`, `src/reels/ipl27-xi-rcb/`,
 with their `projects/ipl27-xi-<team>/` folders (script.md, direction.txt, post.md).

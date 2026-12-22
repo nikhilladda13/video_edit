@@ -5,6 +5,8 @@ description: Make a finished vertical reel from one line. Use when the user says
 
 # Reels skill
 
+> **Mandatory gate (user's standing order):** every reel passes `docs/reel-checklist.md` and `docs/creator-9-skills.md` (9 creator skills). Show the 9-skills PASS/FIX list together with the script at the approval gate, re-check 3-4 while building scenes, and 8-9 in the post kit.
+
 You turn one line (`reel banao: <topic>` or English) into a finished 9:16 reel with this folder's Remotion project. Work through the steps **in order**. Tell the user which step you are on in one short line. Reply in the user's language (Hinglish in, Hinglish out; on-screen text language follows what they want, ask once if unclear).
 
 Pick a short kebab-case `<id>` from the topic (`sleep-mistakes`). Check the basics first, once: `node -v` (18+), `ffmpeg -version`, `ls node_modules` (else `npm install`).
