@@ -1,0 +1,17 @@
+# Paisa Plot: 52 hafte ka challenge (v3 approved 22 Dec, style: marker on paper). Voice FZkK3TvQ0pjyDmT8fzIW. Pure math: sum 1..52 x 100 = 1,37,800; Jan 4 weeks = 1,000; Dec 4 weeks = 20,200.
+hook after=0.05    | [excited] सौ रुपये से शुरू... और दो हज़ार सत्ताईस में, एक लाख सैंतीस हज़ार आठ सौ! || ₹100 se shuru... 2027 mein ₹1,37,800!
+cliff after=0.06   | [serious] पर दिसंबर तुमसे ये चैलेंज छुड़वा देगा। एंड तक रुकना। || Par December tumse yeh challenge chhudwa dega. End tak rukna.
+normal after=0.05  | [storytelling] प्रिया ने भी यही सोचा। हफ़्ता एक: सौ। हफ़्ता दो: दो सौ। || Priya ne bhi yahi socha. Hafta 1: ₹100. Hafta 2: ₹200.
+normal after=0.05  | [confident] हर हफ़्ते बस सौ रुपये ज़्यादा। || Har hafte bas ₹100 zyada.
+normal after=0.05  | [relaxed] पूरा जनवरी? सिर्फ़ एक हज़ार। एक पिज़्ज़ा से भी कम। || Poora January? Sirf ₹1,000. Ek pizza se bhi kam.
+cliff after=0.06   | [surprised] फिर आया दिसंबर। शादियाँ, गिफ़्ट्स, पार्टी... || Phir aaya December. Shaadiyaan, gifts, party...
+punch after=0.06   | [shocked] और चार हफ़्तों का बिल: बीस हज़ार दो सौ! || Aur 4 hafton ka bill: ₹20,200!
+punch after=0.06   | [sad] प्रिया ने वहीं हार मान ली। || Priya ne wahin haar maan li.
+normal after=0.05  | [curious] उल्टा चलो? वही बीस हज़ार दो सौ, बस जनवरी में। || Ulta chalo? Wahi ₹20,200, bas January mein.
+punch after=0.06   | [mischievously] असली जुगाड़: चार्ट। बावन खाने, सौ से बावन सौ तक। || Asli jugaad: chart. 52 khaane, ₹100 se ₹5,200 tak.
+normal after=0.05  | [confident] हर हफ़्ते कोई भी एक खाना काटो। || Har hafte koi bhi ek khaana kaato.
+normal after=0.05  | [playful] टाइट हफ़्ता? सौ। बोनस आया? बावन सौ। || Tight hafta? ₹100. Bonus aaya? ₹5,200.
+punch after=0.06   | [satisfied] इस बार प्रिया दिसंबर से नहीं डरती। || Is baar Priya December se nahi darti.
+normal after=0.05  | [curious] तुम कौन सा करोगे? ए सीधा, बी उल्टा, सी चार्ट। कमेंट करो। || Tum kaunsa karoge? A seedha, B ulta, C chart. Comment karo.
+normal after=0.05  | [warm] ये रहा चार्ट। स्क्रीनशॉट लो। || Yeh raha chart. Screenshot lo.
+normal after=0.05  | [confident] सौ रुपये से शुरू करो। फ़ॉलो करो पैसा प्लॉट। || ₹100 se shuru karo. Follow karo Paisa Plot.

@@ -1,0 +1,597 @@
+[
+  {
+    "word": "₹100",
+    "start": 0.15,
+    "end": 0.83
+  },
+  {
+    "word": "se",
+    "start": 0.83,
+    "end": 0.95
+  },
+  {
+    "word": "shuru...",
+    "start": 0.99,
+    "end": 1.84
+  },
+  {
+    "word": "2027",
+    "start": 1.84,
+    "end": 3.06
+  },
+  {
+    "word": "mein",
+    "start": 3.06,
+    "end": 3.82
+  },
+  {
+    "word": "₹1,37,800!",
+    "start": 3.82,
+    "end": 5.5
+  },
+  {
+    "word": "Par",
+    "start": 5.5,
+    "end": 6.03
+  },
+  {
+    "word": "December",
+    "start": 6.03,
+    "end": 6.51
+  },
+  {
+    "word": "tumse",
+    "start": 6.51,
+    "end": 6.83
+  },
+  {
+    "word": "yeh",
+    "start": 6.85,
+    "end": 6.93
+  },
+  {
+    "word": "challenge",
+    "start": 6.99,
+    "end": 7.31
+  },
+  {
+    "word": "chhudwa",
+    "start": 7.35,
+    "end": 7.63
+  },
+  {
+    "word": "dega.",
+    "start": 7.71,
+    "end": 8.19
+  },
+  {
+    "word": "End",
+    "start": 8.27,
+    "end": 8.43
+  },
+  {
+    "word": "tak",
+    "start": 8.51,
+    "end": 8.67
+  },
+  {
+    "word": "rukna.",
+    "start": 8.71,
+    "end": 9.07
+  },
+  {
+    "word": "Priya",
+    "start": 9.16,
+    "end": 9.41
+  },
+  {
+    "word": "ne",
+    "start": 9.45,
+    "end": 9.53
+  },
+  {
+    "word": "bhi",
+    "start": 9.55,
+    "end": 9.65
+  },
+  {
+    "word": "yahi",
+    "start": 9.677,
+    "end": 9.81
+  },
+  {
+    "word": "socha.",
+    "start": 9.85,
+    "end": 10.21
+  },
+  {
+    "word": "Hafta",
+    "start": 10.365,
+    "end": 11.51
+  },
+  {
+    "word": "1:",
+    "start": 11.52,
+    "end": 11.627
+  },
+  {
+    "word": "₹100.",
+    "start": 11.627,
+    "end": 11.84
+  },
+  {
+    "word": "Hafta",
+    "start": 11.955,
+    "end": 12.65
+  },
+  {
+    "word": "2:",
+    "start": 12.65,
+    "end": 13.007
+  },
+  {
+    "word": "₹200.",
+    "start": 13.007,
+    "end": 13.22
+  },
+  {
+    "word": "Har",
+    "start": 13.22,
+    "end": 13.7
+  },
+  {
+    "word": "hafte",
+    "start": 13.74,
+    "end": 14.1
+  },
+  {
+    "word": "bas",
+    "start": 14.18,
+    "end": 14.58
+  },
+  {
+    "word": "₹100",
+    "start": 14.58,
+    "end": 14.86
+  },
+  {
+    "word": "zyada.",
+    "start": 14.86,
+    "end": 15.22
+  },
+  {
+    "word": "Poora",
+    "start": 15.342,
+    "end": 15.59
+  },
+  {
+    "word": "January?",
+    "start": 15.654,
+    "end": 16.205
+  },
+  {
+    "word": "Sirf",
+    "start": 16.205,
+    "end": 16.6
+  },
+  {
+    "word": "₹1,000.",
+    "start": 16.6,
+    "end": 16.627
+  },
+  {
+    "word": "Ek",
+    "start": 16.627,
+    "end": 16.707
+  },
+  {
+    "word": "pizza",
+    "start": 17.275,
+    "end": 17.96
+  },
+  {
+    "word": "se",
+    "start": 18.0,
+    "end": 18.12
+  },
+  {
+    "word": "bhi",
+    "start": 18.14,
+    "end": 18.22
+  },
+  {
+    "word": "kam.",
+    "start": 18.253,
+    "end": 18.53
+  },
+  {
+    "word": "Phir",
+    "start": 18.672,
+    "end": 18.76
+  },
+  {
+    "word": "aaya",
+    "start": 18.813,
+    "end": 19.0
+  },
+  {
+    "word": "December.",
+    "start": 19.0,
+    "end": 19.9
+  },
+  {
+    "word": "Shaadiyaan,",
+    "start": 19.9,
+    "end": 20.58
+  },
+  {
+    "word": "gifts,",
+    "start": 20.62,
+    "end": 21.14
+  },
+  {
+    "word": "party...",
+    "start": 21.18,
+    "end": 21.86
+  },
+  {
+    "word": "Aur",
+    "start": 22.047,
+    "end": 22.127
+  },
+  {
+    "word": "4",
+    "start": 22.5,
+    "end": 22.54
+  },
+  {
+    "word": "hafton",
+    "start": 22.54,
+    "end": 22.78
+  },
+  {
+    "word": "ka",
+    "start": 22.82,
+    "end": 22.94
+  },
+  {
+    "word": "bill:",
+    "start": 22.98,
+    "end": 23.26
+  },
+  {
+    "word": "₹20,200!",
+    "start": 23.26,
+    "end": 24.79
+  },
+  {
+    "word": "Priya",
+    "start": 24.79,
+    "end": 25.45
+  },
+  {
+    "word": "ne",
+    "start": 25.49,
+    "end": 25.65
+  },
+  {
+    "word": "wahin",
+    "start": 25.69,
+    "end": 25.85
+  },
+  {
+    "word": "haar",
+    "start": 25.89,
+    "end": 26.01
+  },
+  {
+    "word": "maan",
+    "start": 26.05,
+    "end": 26.25
+  },
+  {
+    "word": "li.",
+    "start": 26.29,
+    "end": 26.37
+  },
+  {
+    "word": "Ulta",
+    "start": 26.542,
+    "end": 26.72
+  },
+  {
+    "word": "chalo?",
+    "start": 26.8,
+    "end": 27.225
+  },
+  {
+    "word": "Wahi",
+    "start": 27.225,
+    "end": 27.51
+  },
+  {
+    "word": "₹20,200,",
+    "start": 27.51,
+    "end": 28.19
+  },
+  {
+    "word": "bas",
+    "start": 28.19,
+    "end": 28.78
+  },
+  {
+    "word": "January",
+    "start": 28.844,
+    "end": 29.18
+  },
+  {
+    "word": "mein.",
+    "start": 29.22,
+    "end": 29.42
+  },
+  {
+    "word": "Asli",
+    "start": 29.621,
+    "end": 29.79
+  },
+  {
+    "word": "jugaad:",
+    "start": 29.83,
+    "end": 30.45
+  },
+  {
+    "word": "chart.",
+    "start": 30.53,
+    "end": 31.24
+  },
+  {
+    "word": "52",
+    "start": 31.34,
+    "end": 31.64
+  },
+  {
+    "word": "khaane,",
+    "start": 31.64,
+    "end": 32.51
+  },
+  {
+    "word": "₹100",
+    "start": 32.51,
+    "end": 32.57
+  },
+  {
+    "word": "se",
+    "start": 32.57,
+    "end": 32.71
+  },
+  {
+    "word": "₹5,200",
+    "start": 32.71,
+    "end": 33.23
+  },
+  {
+    "word": "tak.",
+    "start": 33.23,
+    "end": 34.12
+  },
+  {
+    "word": "Har",
+    "start": 34.319,
+    "end": 34.399
+  },
+  {
+    "word": "hafte",
+    "start": 34.42,
+    "end": 34.74
+  },
+  {
+    "word": "koi",
+    "start": 34.86,
+    "end": 35.06
+  },
+  {
+    "word": "bhi",
+    "start": 35.14,
+    "end": 35.3
+  },
+  {
+    "word": "ek",
+    "start": 35.38,
+    "end": 35.54
+  },
+  {
+    "word": "khaana",
+    "start": 35.58,
+    "end": 35.78
+  },
+  {
+    "word": "kaato.",
+    "start": 35.86,
+    "end": 36.18
+  },
+  {
+    "word": "Tight",
+    "start": 36.18,
+    "end": 36.302
+  },
+  {
+    "word": "hafta?",
+    "start": 36.302,
+    "end": 37.16
+  },
+  {
+    "word": "₹100.",
+    "start": 37.17,
+    "end": 37.24
+  },
+  {
+    "word": "Bonus",
+    "start": 37.24,
+    "end": 38.08
+  },
+  {
+    "word": "aaya?",
+    "start": 38.133,
+    "end": 38.52
+  },
+  {
+    "word": "₹5,200.",
+    "start": 38.65,
+    "end": 39.04
+  },
+  {
+    "word": "Is",
+    "start": 39.04,
+    "end": 39.41
+  },
+  {
+    "word": "baar",
+    "start": 39.593,
+    "end": 39.86
+  },
+  {
+    "word": "Priya",
+    "start": 39.9,
+    "end": 40.18
+  },
+  {
+    "word": "December",
+    "start": 40.18,
+    "end": 40.7
+  },
+  {
+    "word": "se",
+    "start": 40.7,
+    "end": 40.82
+  },
+  {
+    "word": "nahi",
+    "start": 40.9,
+    "end": 41.14
+  },
+  {
+    "word": "darti.",
+    "start": 41.18,
+    "end": 41.54
+  },
+  {
+    "word": "Tum",
+    "start": 41.67,
+    "end": 41.76
+  },
+  {
+    "word": "kaunsa",
+    "start": 41.84,
+    "end": 42.16
+  },
+  {
+    "word": "karoge?",
+    "start": 42.187,
+    "end": 42.87
+  },
+  {
+    "word": "A",
+    "start": 42.91,
+    "end": 42.987
+  },
+  {
+    "word": "seedha,",
+    "start": 42.987,
+    "end": 43.53
+  },
+  {
+    "word": "B",
+    "start": 43.61,
+    "end": 43.77
+  },
+  {
+    "word": "ulta,",
+    "start": 43.797,
+    "end": 44.62
+  },
+  {
+    "word": "C",
+    "start": 44.78,
+    "end": 44.849
+  },
+  {
+    "word": "chart.",
+    "start": 44.849,
+    "end": 45.26
+  },
+  {
+    "word": "Comment",
+    "start": 45.415,
+    "end": 45.72
+  },
+  {
+    "word": "karo.",
+    "start": 45.773,
+    "end": 46.04
+  },
+  {
+    "word": "Yeh",
+    "start": 46.17,
+    "end": 46.31
+  },
+  {
+    "word": "raha",
+    "start": 46.35,
+    "end": 46.51
+  },
+  {
+    "word": "chart.",
+    "start": 46.55,
+    "end": 47.015
+  },
+  {
+    "word": "Screenshot",
+    "start": 47.03,
+    "end": 47.61
+  },
+  {
+    "word": "lo.",
+    "start": 47.65,
+    "end": 47.94
+  },
+  {
+    "word": "₹100",
+    "start": 47.94,
+    "end": 48.062
+  },
+  {
+    "word": "se",
+    "start": 48.062,
+    "end": 48.15
+  },
+  {
+    "word": "shuru",
+    "start": 48.51,
+    "end": 48.79
+  },
+  {
+    "word": "karo.",
+    "start": 48.843,
+    "end": 49.25
+  },
+  {
+    "word": "Follow",
+    "start": 49.29,
+    "end": 49.57
+  },
+  {
+    "word": "karo",
+    "start": 49.597,
+    "end": 49.73
+  },
+  {
+    "word": "Paisa",
+    "start": 49.77,
+    "end": 50.01
+  },
+  {
+    "word": "Plot.",
+    "start": 50.03,
+    "end": 50.37
+  }
+]
