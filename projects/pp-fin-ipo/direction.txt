@@ -1,0 +1,15 @@
+# Paisa Plot: 15 finance IPO, sirf 5 mein fayda. Voice FZkK3TvQ0pjyDmT8fzIW (eleven_v3). Source: Moneycontrol 22 Dec 2026 (script.md). % vs listing-day close, 21 Dec.
+hook after=0.05    | [excited] दो हज़ार छब्बीस के पंद्रह फ़ाइनेंस आईपीओ... [amazed] सिर्फ़ पाँच ने पैसा बनाया! || 2026 ke 15 finance IPO... sirf 5 ne paisa banaya!
+punch after=0.06   | [serious] एसबीआई वाला भी... तेरह परसेंट नीचे। || SBI wala bhi... 13% neeche.
+punch after=0.06   | [mischievously] कौन सा आईपीओ जीतेगा, पहचानने का तरीका... एंड में है। || Kaunsa IPO jeetega, pehchanne ka tarika... end mein hai.
+normal after=0.05  | [storytelling] एसबीआई फ़ंड्स: छह सौ दस से पाँच सौ बत्तीस। || SBI Funds: ₹610 se ₹532.
+punch after=0.06   | [surprised] और टर्टलमिंट? लगभग साठ परसेंट साफ़! || Aur Turtlemint? Lagbhag 60% saaf!
+normal after=0.05  | [curious] पर क्यों? तीन वजह। || Par kyun? Teen wajah.
+normal after=0.05  | [serious] एक: मार्केट का मूड। मार्केट गिरा, क्रूड ऑयल महँगा। || Ek: market ka mood. Market gira, crude oil mehenga.
+normal after=0.05  | [serious] दो: रूल बदले। इरडाई के कमीशन पेपर के बाद... टर्टलमिंट गिरा। || Do: rule badle. IRDAI ke commission paper ke baad... Turtlemint gira.
+punch after=0.06   | [excited] तीन: दाम। किश्त का आईपीओ सस्ता था... और वही प्लस इक्यावन परसेंट! || Teen: daam. Kissht ka IPO sasta tha... aur wahi plus 51%!
+normal after=0.05  | [confident] तो अगले आईपीओ से पहले तीन चीज़ें चेक करो। || Toh agle IPO se pehle teen cheezein check karo.
+normal after=0.05  | [confident] दाम सस्ता है? रूल बदल सकते हैं? मार्केट का मूड कैसा है? || Daam sasta hai? Rule badal sakte hain? Market ka mood kaisa hai?
+normal after=0.05  | [curious] तुम क्या करोगे? ए: अप्लाई... या बी: रुको? कमेंट करो। || Tum kya karoge? A: apply... ya B: ruko? Comment karo.
+normal after=0.05  | [playful] और उस दोस्त को भेजो, जो हर आईपीओ में अप्लाई करता है। || Aur us dost ko bhejo, jo har IPO mein apply karta hai.
+normal after=0.0   | [confident] चेकलिस्ट सेव करो, और फ़ॉलो करो पैसा प्लॉट! || Checklist save karo, aur follow karo Paisa Plot!

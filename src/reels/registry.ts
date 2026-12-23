@@ -37,6 +37,7 @@ import * as r_od_vaibhav15 from "./od-vaibhav15/Reel";
 import * as r_pp_chai from "./pp-chai/Reel";
 import * as r_pp_2027 from "./pp-2027/Reel";
 import * as r_pp_52hafte from "./pp-52hafte/Reel";
+import * as r_pp_fin_ipo from "./pp-fin-ipo/Reel";
 import * as r_od_bumrah_vs_bhuvi from "./od-bumrah-vs-bhuvi/Reel";
 import * as r_od_virat_vs_rohit from "./od-virat-vs-rohit/Reel";
 import * as r_od_rcb_mi_alltime from "./od-rcb-mi-alltime/Reel";
@@ -97,6 +98,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-chai", Component: r_pp_chai.Reel, durationInFrames: r_pp_chai.durationInFrames },
   { id: "pp-2027", Component: r_pp_2027.Reel, durationInFrames: r_pp_2027.durationInFrames },
   { id: "pp-52hafte", Component: r_pp_52hafte.Reel, durationInFrames: r_pp_52hafte.durationInFrames },
+  { id: "pp-fin-ipo", Component: r_pp_fin_ipo.Reel, durationInFrames: r_pp_fin_ipo.durationInFrames },
   { id: "od-bumrah-vs-bhuvi", Component: r_od_bumrah_vs_bhuvi.Reel, durationInFrames: r_od_bumrah_vs_bhuvi.durationInFrames },
   { id: "od-virat-vs-rohit", Component: r_od_virat_vs_rohit.Reel, durationInFrames: r_od_virat_vs_rohit.durationInFrames },
   { id: "od-rcb-mi-alltime", Component: r_od_rcb_mi_alltime.Reel, durationInFrames: r_od_rcb_mi_alltime.durationInFrames },
