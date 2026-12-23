@@ -41,6 +41,10 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Sales calendar (owner, 23 Dec 2026): season opens mid-February at premium prices; business really starts at Ugadi (buying mangoes for Ugadi is a religious custom) and peaks after, when prices are moderate and middle-class families can afford them. No influencer collaborations before the Ugadi push.
 - Correction (owner): season starts in February with loyal premium customers who order from the beginning; the main middle-class crowd starts from Holi or Ugadi. Push mass-audience content and collabs from Holi, not before.
 - Current content calendar: references/content-calendar.md. Follow and update it.
-- Carousels (owner): make them designed and attractive (arched or circle photo frames, mango-yellow and cream, leaves, big Elsie headlines), and never reuse the same shots as the current reel.
-- Posts (owner): may use elegant internet photos so posts differ from reels. Use only free-for-commercial-use sources (Shopify Burst, Kaboompics, StockSnap), never random search images; never present a stock mango as Ladda's fruit; end a carousel on the owner's own box.
-- Only mangoes (owner): no other fruit may appear in any photo used in a post or reel.
+
+## STRICT photo rules for every post (owner repeated these; never break them)
+1. Posts use photos from the internet. The owner's own photos and clips are for reels only.
+2. No photo appears twice: not twice in one post (no re-crops), not in two posts, not in a post and a reel. Log each used source URL in references/used-photos.md and check it first.
+3. Only Alphonso (Hapus) mango photos. No other fruit, not even as decoration. If it cannot be told that a photo is Alphonso, say so or leave it out.
+4. Only photos licensed for commercial use; give the required credit in the caption. Never present them as Ladda's own fruit.
+5. Carousels are designed and attractive. Check every slide against rules 1-4 before sending.
