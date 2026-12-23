@@ -42,3 +42,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Correction (owner): season starts in February with loyal premium customers who order from the beginning; the main middle-class crowd starts from Holi or Ugadi. Push mass-audience content and collabs from Holi, not before.
 - Current content calendar: references/content-calendar.md. Follow and update it.
 - Carousels (owner): make them designed and attractive (arched or circle photo frames, mango-yellow and cream, leaves, big Elsie headlines), and never reuse the same shots as the current reel.
+- Posts (owner): may use elegant internet photos so posts differ from reels. Use only free-for-commercial-use sources (Shopify Burst, Kaboompics, StockSnap), never random search images; never present a stock mango as Ladda's fruit; end a carousel on the owner's own box.
