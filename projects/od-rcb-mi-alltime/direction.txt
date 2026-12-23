@@ -1,0 +1,21 @@
+# Odds Decoded: All-time RCB XI vs MI XI. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3).
+# Data: Cricsheet IPL ball-by-ball 2008 to 31 May 2026, franchise-only. Batter = strike rate, bowler = economy.
+hook after=0.3    | [excited] आरसीबी की ऑल-टाइम इलेवन... वर्सेज़ एमआई की ऑल-टाइम इलेवन। || RCB ki all-time XI... vs MI ki all-time XI.
+hook after=0.35   | [challenging] ग्यारह पोज़िशन, ग्यारह टक्कर। एमआई फ़ैन्स, दिल थाम के देखना। || 11 position, 11 takkar. MI fans, dil thaam ke dekhna.
+fast after=0.25   | बैट्समैन का स्ट्राइक रेट, बॉलर की इकॉनमी। सिर्फ़ अपनी टीम के लिए। || Batsman ka strike rate, bowler ki economy. Sirf apni team ke liye.
+fast after=0.15   | नंबर वन। गेल एक सौ तिरपन, रोहित एक सौ तैंतीस। || Number 1. Gayle 153, Rohit 133.
+fast after=0.15   | नंबर टू। विराट एक सौ पैंतीस, सचिन एक सौ बीस। || Number 2. Virat 135, Sachin 120.
+fast after=0.15   | थ्री। पाटीदार एक सौ चौंसठ, सूर्या एक सौ बावन। || 3. Patidar 164, Surya 152.
+fast after=0.15   | फ़ोर। एबी एक सौ उनसठ, ईशान एक सौ सैंतीस। || 4. AB 159, Ishan 137.
+fast after=0.15   | फ़ाइव। मैक्सवेल एक सौ उनसठ, पोलार्ड एक सौ अड़तालीस। || 5. Maxwell 159, Pollard 148.
+fast after=0.15   | सिक्स। डीके एक सौ तिरसठ, हार्दिक एक सौ बावन। || 6. DK 163, Hardik 152.
+fast after=0.2    | सेवन। सुंदर सात पॉइंट एक आठ, क्रुणाल सात पॉइंट तीन सात। || 7. Sundar 7.18, Krunal 7.37.
+cliff after=0.6   | [dramatic] सात-ज़ीरो... अब बॉलिंग आई। और गेम पलट गया। || 7-0... ab bowling aayi. Aur game palat gaya.
+fast after=0.15   | एट। भज्जी छह पॉइंट नौ छह, हर्षल आठ पॉइंट चार आठ। || 8. Bhajji 6.96, Harshal 8.48.
+fast after=0.15   | नाइन। मलिंगा सात पॉइंट एक चार, सिराज आठ पॉइंट छह। || 9. Malinga 7.14, Siraj 8.60.
+fast after=0.25   | टेन। बुमराह सात पॉइंट तीन चार, हेज़लवुड आठ पॉइंट आठ तीन। || 10. Bumrah 7.34, Hazlewood 8.83.
+punch after=0.3   | [tense] सात-तीन। आख़िरी टक्कर... चहल सात पॉइंट पाँच आठ, बोल्ट आठ पॉइंट छह चार। || 7-3. Aakhri takkar... Chahal 7.58, Boult 8.64.
+punch after=0.35  | [excited] आरसीबी आठ, एमआई तीन! || RCB 8, MI 3!
+cliff after=0.3   | [mysterious] पर ट्रॉफी? एमआई पाँच, आरसीबी दो। || Par trophy? MI 5, RCB 2.
+punch after=0.3   | बैटिंग मैच जिताती है... बॉलिंग ट्रॉफी। || Batting match jitati hai... bowling trophy.
+fast after=0.0    | तुम्हारी इलेवन में किसे बदलोगे? कमेंट करो, और फ़ॉलो करो ऑड्स डिकोडेड। || Tumhari XI mein kise badloge? Comment karo, aur follow karo Odds Decoded.

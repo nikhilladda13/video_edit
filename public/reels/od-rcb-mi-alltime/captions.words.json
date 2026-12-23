@@ -1,0 +1,572 @@
+[
+  {
+    "word": "RCB",
+    "start": 0.0,
+    "end": 0.62
+  },
+  {
+    "word": "ki",
+    "start": 0.62,
+    "end": 0.72
+  },
+  {
+    "word": "all-time",
+    "start": 0.72,
+    "end": 1.14
+  },
+  {
+    "word": "XI...",
+    "start": 1.14,
+    "end": 1.68
+  },
+  {
+    "word": "vs",
+    "start": 1.68,
+    "end": 1.96
+  },
+  {
+    "word": "MI",
+    "start": 1.96,
+    "end": 2.4
+  },
+  {
+    "word": "ki",
+    "start": 2.4,
+    "end": 2.6
+  },
+  {
+    "word": "all-time",
+    "start": 2.6,
+    "end": 2.88
+  },
+  {
+    "word": "XI.",
+    "start": 2.88,
+    "end": 2.9
+  },
+  {
+    "word": "11",
+    "start": 2.9,
+    "end": 3.22
+  },
+  {
+    "word": "position,",
+    "start": 3.66,
+    "end": 4.26
+  },
+  {
+    "word": "11",
+    "start": 4.4,
+    "end": 4.76
+  },
+  {
+    "word": "takkar.",
+    "start": 4.76,
+    "end": 5.02
+  },
+  {
+    "word": "MI",
+    "start": 5.2,
+    "end": 5.44
+  },
+  {
+    "word": "fans,",
+    "start": 5.44,
+    "end": 5.78
+  },
+  {
+    "word": "dil",
+    "start": 6.08,
+    "end": 6.26
+  },
+  {
+    "word": "thaam",
+    "start": 6.26,
+    "end": 6.48
+  },
+  {
+    "word": "ke",
+    "start": 6.48,
+    "end": 6.62
+  },
+  {
+    "word": "dekhna.",
+    "start": 6.62,
+    "end": 6.92
+  },
+  {
+    "word": "Number",
+    "start": 7.22,
+    "end": 7.48
+  },
+  {
+    "word": "1.",
+    "start": 7.48,
+    "end": 7.78
+  },
+  {
+    "word": "Gayle",
+    "start": 8.06,
+    "end": 8.26
+  },
+  {
+    "word": "153,",
+    "start": 8.26,
+    "end": 8.62
+  },
+  {
+    "word": "Rohit",
+    "start": 9.02,
+    "end": 9.34
+  },
+  {
+    "word": "133.",
+    "start": 9.34,
+    "end": 9.86
+  },
+  {
+    "word": "Number",
+    "start": 10.18,
+    "end": 10.34
+  },
+  {
+    "word": "2.",
+    "start": 10.34,
+    "end": 10.6
+  },
+  {
+    "word": "Virat",
+    "start": 10.98,
+    "end": 11.18
+  },
+  {
+    "word": "135,",
+    "start": 11.18,
+    "end": 11.44
+  },
+  {
+    "word": "Sachin",
+    "start": 12.12,
+    "end": 12.38
+  },
+  {
+    "word": "120.",
+    "start": 12.38,
+    "end": 12.68
+  },
+  {
+    "word": "3.",
+    "start": 13.16,
+    "end": 13.36
+  },
+  {
+    "word": "Patidar",
+    "start": 13.72,
+    "end": 13.94
+  },
+  {
+    "word": "164,",
+    "start": 13.94,
+    "end": 14.52
+  },
+  {
+    "word": "Surya",
+    "start": 14.92,
+    "end": 15.24
+  },
+  {
+    "word": "152.",
+    "start": 15.24,
+    "end": 15.46
+  },
+  {
+    "word": "4.",
+    "start": 15.9,
+    "end": 16.32
+  },
+  {
+    "word": "AB",
+    "start": 16.62,
+    "end": 16.76
+  },
+  {
+    "word": "159,",
+    "start": 16.76,
+    "end": 17.36
+  },
+  {
+    "word": "Ishan",
+    "start": 17.8,
+    "end": 18.12
+  },
+  {
+    "word": "137.",
+    "start": 18.12,
+    "end": 18.4
+  },
+  {
+    "word": "5.",
+    "start": 19.0,
+    "end": 19.32
+  },
+  {
+    "word": "Maxwell",
+    "start": 20.0,
+    "end": 20.56
+  },
+  {
+    "word": "159,",
+    "start": 20.56,
+    "end": 20.82
+  },
+  {
+    "word": "Pollard",
+    "start": 20.82,
+    "end": 21.1
+  },
+  {
+    "word": "148.",
+    "start": 21.1,
+    "end": 21.58
+  },
+  {
+    "word": "6.",
+    "start": 21.94,
+    "end": 22.22
+  },
+  {
+    "word": "DK",
+    "start": 22.68,
+    "end": 22.86
+  },
+  {
+    "word": "163,",
+    "start": 22.86,
+    "end": 23.44
+  },
+  {
+    "word": "Hardik",
+    "start": 23.86,
+    "end": 24.16
+  },
+  {
+    "word": "152.",
+    "start": 24.16,
+    "end": 24.42
+  },
+  {
+    "word": "7.",
+    "start": 24.42,
+    "end": 25.12
+  },
+  {
+    "word": "Sundar",
+    "start": 25.12,
+    "end": 25.8
+  },
+  {
+    "word": "7.18,",
+    "start": 25.8,
+    "end": 26.44
+  },
+  {
+    "word": "Krunal",
+    "start": 26.44,
+    "end": 27.24
+  },
+  {
+    "word": "7.37.",
+    "start": 27.24,
+    "end": 27.9
+  },
+  {
+    "word": "7-0...",
+    "start": 27.9,
+    "end": 29.02
+  },
+  {
+    "word": "ab",
+    "start": 29.02,
+    "end": 29.46
+  },
+  {
+    "word": "bowling",
+    "start": 29.46,
+    "end": 29.728
+  },
+  {
+    "word": "aayi.",
+    "start": 29.728,
+    "end": 29.92
+  },
+  {
+    "word": "Aur",
+    "start": 29.92,
+    "end": 30.3
+  },
+  {
+    "word": "game",
+    "start": 30.3,
+    "end": 30.66
+  },
+  {
+    "word": "palat",
+    "start": 30.66,
+    "end": 30.88
+  },
+  {
+    "word": "gaya.",
+    "start": 30.88,
+    "end": 31.1
+  },
+  {
+    "word": "8.",
+    "start": 31.1,
+    "end": 31.84
+  },
+  {
+    "word": "Bhajji",
+    "start": 31.84,
+    "end": 32.4
+  },
+  {
+    "word": "6.96,",
+    "start": 32.4,
+    "end": 33.02
+  },
+  {
+    "word": "Harshal",
+    "start": 33.02,
+    "end": 33.78
+  },
+  {
+    "word": "8.48.",
+    "start": 33.78,
+    "end": 34.6
+  },
+  {
+    "word": "9.",
+    "start": 34.6,
+    "end": 35.1
+  },
+  {
+    "word": "Malinga",
+    "start": 35.1,
+    "end": 35.86
+  },
+  {
+    "word": "7.14,",
+    "start": 35.86,
+    "end": 36.56
+  },
+  {
+    "word": "Siraj",
+    "start": 36.56,
+    "end": 37.38
+  },
+  {
+    "word": "8.60.",
+    "start": 37.38,
+    "end": 38.24
+  },
+  {
+    "word": "10.",
+    "start": 38.24,
+    "end": 38.68
+  },
+  {
+    "word": "Bumrah",
+    "start": 38.68,
+    "end": 39.3
+  },
+  {
+    "word": "7.34,",
+    "start": 39.3,
+    "end": 40.02
+  },
+  {
+    "word": "Hazlewood",
+    "start": 40.48,
+    "end": 40.78
+  },
+  {
+    "word": "8.83.",
+    "start": 40.78,
+    "end": 41.8
+  },
+  {
+    "word": "7-3.",
+    "start": 41.8,
+    "end": 42.84
+  },
+  {
+    "word": "Aakhri",
+    "start": 43.4,
+    "end": 43.72
+  },
+  {
+    "word": "takkar...",
+    "start": 43.72,
+    "end": 43.74
+  },
+  {
+    "word": "Chahal",
+    "start": 43.74,
+    "end": 44.28
+  },
+  {
+    "word": "7.58,",
+    "start": 44.28,
+    "end": 45.1
+  },
+  {
+    "word": "Boult",
+    "start": 45.1,
+    "end": 45.82
+  },
+  {
+    "word": "8.64.",
+    "start": 45.82,
+    "end": 46.73
+  },
+  {
+    "word": "RCB",
+    "start": 46.74,
+    "end": 47.42
+  },
+  {
+    "word": "8,",
+    "start": 47.42,
+    "end": 47.84
+  },
+  {
+    "word": "MI",
+    "start": 48.06,
+    "end": 48.32
+  },
+  {
+    "word": "3!",
+    "start": 48.32,
+    "end": 48.98
+  },
+  {
+    "word": "Par",
+    "start": 48.98,
+    "end": 49.674
+  },
+  {
+    "word": "trophy?",
+    "start": 49.674,
+    "end": 50.1
+  },
+  {
+    "word": "MI",
+    "start": 50.1,
+    "end": 50.52
+  },
+  {
+    "word": "5,",
+    "start": 50.52,
+    "end": 50.88
+  },
+  {
+    "word": "RCB",
+    "start": 51.14,
+    "end": 51.52
+  },
+  {
+    "word": "2.",
+    "start": 51.52,
+    "end": 51.7
+  },
+  {
+    "word": "Batting",
+    "start": 51.7,
+    "end": 52.54
+  },
+  {
+    "word": "match",
+    "start": 52.54,
+    "end": 52.56
+  },
+  {
+    "word": "jitati",
+    "start": 52.56,
+    "end": 52.96
+  },
+  {
+    "word": "hai...",
+    "start": 52.96,
+    "end": 53.14
+  },
+  {
+    "word": "bowling",
+    "start": 53.34,
+    "end": 53.7
+  },
+  {
+    "word": "trophy.",
+    "start": 53.7,
+    "end": 54.0
+  },
+  {
+    "word": "Tumhari",
+    "start": 54.0,
+    "end": 54.513
+  },
+  {
+    "word": "XI",
+    "start": 54.513,
+    "end": 54.66
+  },
+  {
+    "word": "mein",
+    "start": 54.98,
+    "end": 55.1
+  },
+  {
+    "word": "kise",
+    "start": 55.1,
+    "end": 55.34
+  },
+  {
+    "word": "badloge?",
+    "start": 55.34,
+    "end": 55.74
+  },
+  {
+    "word": "Comment",
+    "start": 55.74,
+    "end": 56.26
+  },
+  {
+    "word": "karo,",
+    "start": 56.26,
+    "end": 56.48
+  },
+  {
+    "word": "aur",
+    "start": 56.68,
+    "end": 56.82
+  },
+  {
+    "word": "follow",
+    "start": 56.82,
+    "end": 57.12
+  },
+  {
+    "word": "karo",
+    "start": 57.12,
+    "end": 57.38
+  },
+  {
+    "word": "Odds",
+    "start": 57.38,
+    "end": 57.76
+  },
+  {
+    "word": "Decoded.",
+    "start": 57.76,
+    "end": 58.2
+  }
+]

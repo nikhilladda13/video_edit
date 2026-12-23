@@ -39,6 +39,7 @@ import * as r_pp_2027 from "./pp-2027/Reel";
 import * as r_pp_52hafte from "./pp-52hafte/Reel";
 import * as r_od_bumrah_vs_bhuvi from "./od-bumrah-vs-bhuvi/Reel";
 import * as r_od_virat_vs_rohit from "./od-virat-vs-rohit/Reel";
+import * as r_od_rcb_mi_alltime from "./od-rcb-mi-alltime/Reel";
 import * as r_od_abhishek32 from "./od-abhishek32/Reel";
 // <new-reel-imports>
 
@@ -97,6 +98,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-52hafte", Component: r_pp_52hafte.Reel, durationInFrames: r_pp_52hafte.durationInFrames },
   { id: "od-bumrah-vs-bhuvi", Component: r_od_bumrah_vs_bhuvi.Reel, durationInFrames: r_od_bumrah_vs_bhuvi.durationInFrames },
   { id: "od-virat-vs-rohit", Component: r_od_virat_vs_rohit.Reel, durationInFrames: r_od_virat_vs_rohit.durationInFrames },
+  { id: "od-rcb-mi-alltime", Component: r_od_rcb_mi_alltime.Reel, durationInFrames: r_od_rcb_mi_alltime.durationInFrames },
   { id: "od-abhishek32", Component: r_od_abhishek32.Reel, durationInFrames: r_od_abhishek32.durationInFrames },
   // <new-reel-entries>
 ];
