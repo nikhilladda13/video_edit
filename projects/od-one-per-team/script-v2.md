@@ -1,0 +1,36 @@
+# Odds Decoded: Best XI, har IPL team se 1 khiladi, har position ka best (IPL 2026)
+Source: Cricsheet IPL 2026 ball-by-ball (computed). Same template and flow as od-one-per-team.
+
+Rule: har position pe us role ka best 2026 performer. Ek team se ek hi khiladi.
+
+| # | Role | Player | Team | 2026 |
+|---|---|---|---|---|
+| 1 | Opener | Vaibhav Sooryavanshi | RR | 776 run, SR 237 (most runs) |
+| 2 | Opener | Shubman Gill | GT | 732 run |
+| 3 | No. 3 | Ishan Kishan | SRH | 602 run @182 (most at No. 3) |
+| 4 | No. 4, captain | Shreyas Iyer | PBKS | 498 @169 |
+| 5 | Keeper | KL Rahul | DC | 593 run |
+| 6 | Finisher | Tilak Varma | MI | death overs SR 257 |
+| 7 | Spin all-rounder | Sunil Narine | KKR | econ 6.6 (lowest, 10+ wkts) |
+| 8 | New ball | Bhuvneshwar Kumar | RCB | 28 wkt @7.95 |
+| 9 | Death bowler | Anshul Kamboj | CSK | 13 death-over wkts (most) |
+| 10 | Pace | Prince Yadav | LSG | 16 wkt |
+| 11 | Any team | Kagiso Rabada | GT | 29 wkt (most) |
+
+Cuts: Kohli (RCB slot goes to Bhuvi), Klaasen and Abhishek (SRH slot to Ishan), Patidar, Bumrah (4 wkt).
+
+## Voice
+1. Har position ka best... har team se sirf ek. Aur Kohli... bahar.
+2. 10 team, 10 khiladi. 11th kahin se bhi.
+3. Rule: sirf 2026 ke numbers, aur har role ka best.
+4. Openers. Rajasthan se Vaibhav: 776 run, strike rate 237. Gujarat se Gill: 732.
+5. Number 3, Hyderabad se Ishan Kishan: 602 run. Number 3 pe sabse zyada.
+6. Number 4 aur captain: Punjab se Shreyas Iyer.
+7. Keeper, Delhi se KL Rahul: 593 run.
+8. Ab sabse mushkil cut. Kohli ke 675 run... par RCB ka ek hi slot. Aur Bhuvi: 28 wicket, economy 7.95. Bhuvi andar... Kohli bahar.
+9. Finisher, Mumbai se Tilak Varma: last 5 over mein strike rate 257.
+10. Kolkata se Narine: economy sirf 6.6, sabse kam.
+11. Death overs, Chennai se Kamboj: 13 wicket, sabse zyada.
+12. Lucknow se Prince Yadav: 16 wicket.
+13. Aur 11th, kisi bhi team se: Rabada. 29 wicket, season mein sabse zyada.
+14. Kohli bahar sahi hai ya galat? Comment karo. Follow karo Odds Decoded.
