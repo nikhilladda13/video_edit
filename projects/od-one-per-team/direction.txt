@@ -1,0 +1,21 @@
+# Odds Decoded: Har IPL team se 1 khiladi (IPL 2026 numbers). Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3).
+hook after=0.4    | [confident] मेरी प्लेइंग इलेवन। हर आईपीएल टीम से... सिर्फ़ एक खिलाड़ी। || Meri playing XI. Har IPL team se... sirf ek khiladi.
+punch after=0.5   | [mysterious] और हाँ... बुमराह बाहर है। || Aur haan... Bumrah bahar hai.
+normal after=0.3  | दस टीम, दस खिलाड़ी... ग्यारहवाँ कहीं से भी। || 10 team, 10 khiladi... 11th kahin se bhi.
+normal after=0.5  | हर टीम का टॉप स्कोरर उठाओ, तो दस बैट्समैन आते हैं... बॉलर एक भी नहीं। || Har team ka top scorer uthao, toh 10 batsman aate hain... bowler ek bhi nahi.
+normal after=0.4  | तो रूल: सिर्फ़ दो हज़ार छब्बीस के नंबर्स। || Toh rule: sirf 2026 ke numbers.
+normal after=0.3  | [excited] ओपनर्स। राजस्थान से वैभव: सात सौ छिहत्तर रन, स्ट्राइक रेट दो सौ सैंतीस। || Openers. Rajasthan se Vaibhav: 776 run, strike rate 237.
+normal after=0.3  | गुजरात से गिल: सात सौ बत्तीस। || Gujarat se Gill: 732.
+normal after=0.3  | नंबर तीन, आरसीबी से विराट कोहली: छह सौ पचहत्तर। || Number 3, RCB se Virat Kohli: 675.
+normal after=0.4  | नंबर चार, दिल्ली से केएल राहुल: पाँच सौ तिरानवे रन... और ग्लव्स भी। || Number 4, Delhi se KL Rahul: 593 run... aur gloves bhi.
+cliff after=0.5   | [serious] अब सबसे मुश्किल कट। || Ab sabse mushkil cut.
+normal after=0.6  | कोहली लिया... मतलब आरसीबी के भुवी, अट्ठाईस विकेट... बाहर। || Kohli liya... matlab RCB ke Bhuvi, 28 wicket... bahar.
+normal after=0.6  | नंबर पाँच, हैदराबाद से क्लासेन: छह सौ चौबीस रन। मतलब अभिषेक भी... बाहर। || Number 5, Hyderabad se Klaasen: 624 run. Matlab Abhishek bhi... bahar.
+normal after=0.4  | [proud] नंबर छह, और कैप्टन: पंजाब से श्रेयस अय्यर। || Number 6, aur captain: Punjab se Shreyas Iyer.
+cliff after=0.4   | [serious] और मुंबई? बुमराह के दो हज़ार छब्बीस में... सिर्फ़ चार विकेट। || Aur Mumbai? Bumrah ke 2026 mein... sirf 4 wicket.
+normal after=0.4  | इसलिए नंबर सात, रिकेल्टन: चार सौ अड़तालीस रन। || Isliye number 7, Rickelton: 448 run.
+normal after=0.3  | नंबर आठ, कोलकाता से नरेन: इकॉनमी सिर्फ़ छह पॉइंट छह। || Number 8, Kolkata se Narine: economy sirf 6.6.
+normal after=0.3  | नंबर नौ, चेन्नई से अंशुल कंबोज: इक्कीस विकेट। || Number 9, Chennai se Anshul Kamboj: 21 wicket.
+normal after=0.4  | नंबर दस, लखनऊ से प्रिंस यादव: सोलह विकेट। || Number 10, Lucknow se Prince Yadav: 16 wicket.
+punch after=0.5   | [excited] और ग्यारहवाँ, किसी भी टीम से: रबाडा। उनतीस विकेट, सीज़न में सबसे ज़्यादा। || Aur 11th, kisi bhi team se: Rabada. 29 wicket, season mein sabse zyada.
+normal after=0.0  | [challenging] पर तुम्हारा ग्यारहवाँ कौन? कमेंट करो। और फ़ॉलो करो ऑड्स डिकोडेड। || Par tumhara 11th kaun? Comment karo. Aur follow karo Odds Decoded.
