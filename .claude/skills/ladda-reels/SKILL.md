@@ -43,3 +43,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Current content calendar: references/content-calendar.md. Follow and update it.
 - Carousels (owner): make them designed and attractive (arched or circle photo frames, mango-yellow and cream, leaves, big Elsie headlines), and never reuse the same shots as the current reel.
 - Posts (owner): may use elegant internet photos so posts differ from reels. Use only free-for-commercial-use sources (Shopify Burst, Kaboompics, StockSnap), never random search images; never present a stock mango as Ladda's fruit; end a carousel on the owner's own box.
+- Only mangoes (owner): no other fruit may appear in any photo used in a post or reel.
