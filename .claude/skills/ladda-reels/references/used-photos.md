@@ -6,3 +6,5 @@
 - Shopify Burst "sliced-mango-accompanied-by-mint-leaves": rejected (not known to be Alphonso, had blackberries)
 Source tip: flickr.com/search/?text=alphonso%20mango&license=4%2C5%2C9%2C10 (titles, authors, licences are in the page data).
 Zoom into every corner for bananas or other fruit before using a photo.
+## iStock downloads (owner says bought with a premium plan) - used
+- three whole mangoes on white; puri + aamras bowl on round plate; portrait box with pink paper and newspaper; top view basket on white
