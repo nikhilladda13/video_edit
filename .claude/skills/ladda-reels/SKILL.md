@@ -33,3 +33,8 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - The season has not started: no ordering or booking lines until the owner says it has. End with "season coming soon, follow".
 - Use only the owner's sharpest clips and best photos, full screen. No stock footage, no clips with other sellers' names.
 - Never commit the owner's raw photos or videos to the public repository.
+
+## Facts confirmed by the owner (23 Dec 2026)
+- 2027 will be the 7th season in business (owner: "this is our seventh year"). Use "7th year", not the old "5 years".
+- Fruit comes through dealers who hold residue-free, GI and organic certificates (owner's statement). Before using these claims, ask the owner to confirm they have current copies; say they apply to the dealers' fruit and do not invent certificate numbers.
+- Season starts about mid-February. Influencer collabs (tastetrove7, adagi_mani) got 1 lakh+ views; own posts mostly 400-1,800.
