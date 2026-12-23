@@ -38,3 +38,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - 2027 will be the 7th season in business (owner: "this is our seventh year"). Use "7th year", not the old "5 years".
 - Fruit comes through dealers who hold residue-free, GI and organic certificates (owner's statement). Before using these claims, ask the owner to confirm they have current copies; say they apply to the dealers' fruit and do not invent certificate numbers.
 - Season starts about mid-February. Influencer collabs (tastetrove7, adagi_mani) got 1 lakh+ views; own posts mostly 400-1,800.
+- Sales calendar (owner, 23 Dec 2026): season opens mid-February at premium prices; business really starts at Ugadi (buying mangoes for Ugadi is a religious custom) and peaks after, when prices are moderate and middle-class families can afford them. No influencer collaborations before the Ugadi push.
