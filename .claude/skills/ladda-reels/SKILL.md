@@ -41,3 +41,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Sales calendar (owner, 23 Dec 2026): season opens mid-February at premium prices; business really starts at Ugadi (buying mangoes for Ugadi is a religious custom) and peaks after, when prices are moderate and middle-class families can afford them. No influencer collaborations before the Ugadi push.
 - Correction (owner): season starts in February with loyal premium customers who order from the beginning; the main middle-class crowd starts from Holi or Ugadi. Push mass-audience content and collabs from Holi, not before.
 - Current content calendar: references/content-calendar.md. Follow and update it.
+- Carousels (owner): make them designed and attractive (arched or circle photo frames, mango-yellow and cream, leaves, big Elsie headlines), and never reuse the same shots as the current reel.
