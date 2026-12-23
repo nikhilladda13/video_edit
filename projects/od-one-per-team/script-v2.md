@@ -16,6 +16,7 @@ Rule: har position pe us role ka best 2026 performer. Ek team se ek hi khiladi.
 | 9 | Death bowler | Anshul Kamboj | CSK | 13 death-over wkts (most) |
 | 10 | Pace | Prince Yadav | LSG | 16 wkt |
 | 11 | Any team | Kagiso Rabada | GT | 29 wkt (most) |
+| Impact sub | Batter, any team | Virat Kohli | RCB | 675 run, SR 166, death-overs SR 244 |
 
 Cuts: KL Rahul (opener; openers taken, DC slot to Axar), Kohli (RCB slot goes to Bhuvi), Klaasen and Abhishek (SRH slot to Ishan), Patidar, Bumrah (4 wkt).
 
@@ -33,4 +34,5 @@ Cuts: KL Rahul (opener; openers taken, DC slot to Axar), Kohli (RCB slot goes to
 11. Death overs, Chennai se Kamboj: 13 wicket, sabse zyada.
 12. Lucknow se Prince Yadav: 16 wicket.
 13. Aur 11th, kisi bhi team se: Rabada. 29 wicket, season mein sabse zyada.
+13b. Aur impact sub? Wahi... Virat Kohli. 675 run, last 5 over mein strike rate 244.
 14. Kohli bahar sahi hai ya galat? Comment karo. Follow karo Odds Decoded.
