@@ -299,8 +299,8 @@ const Cta: React.FC = () => {
   const row = (side: "rcb" | "mi", top: number, col: string) => (
     <div style={{ position: "absolute", top, left: 60, width: 790, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 8 }}>
       {Array.from({ length: 11 }, (_, i) => (
-        <div key={i} style={{ width: 128, height: 128, borderRadius: 64, overflow: "hidden", border: `4px solid ${col}`, background: col, transform: `scale(${pop(f, a + i * 1.5)})` }}>
-          <Img src={img(`${side}${String(i + 1).padStart(2, "0")}`)} style={{ width: 128, height: 147, objectFit: "cover", objectPosition: "50% 0%" }} />
+        <div key={i} style={{ width: 104, height: 104, borderRadius: 52, overflow: "hidden", border: `4px solid ${col}`, background: col, transform: `scale(${pop(f, a + i * 1.5)})` }}>
+          <Img src={img(`${side}${String(i + 1).padStart(2, "0")}`)} style={{ width: 104, height: 120, objectFit: "cover", objectPosition: "50% 0%" }} />
         </div>
       ))}
     </div>
