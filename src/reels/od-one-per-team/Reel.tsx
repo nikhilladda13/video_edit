@@ -300,7 +300,7 @@ const Caption: React.FC = () => {
   const g = groups.find((x, n) => sec >= W[x.a].start - 0.05 && (n === groups.length - 1 || sec < W[groups[n + 1].a].start - 0.05));
   if (!g || sec > LAST + 0.5 || sec >= 62.99) return null;
   return (
-    <div data-kind="caption" style={{ position: "absolute", top: 1420, left: 60, width: 960, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 40, whiteSpace: "nowrap", zIndex: 50, textShadow: "0 3px 10px rgba(0,0,0,0.45)" }}>
+    <div data-kind="caption" style={{ position: "absolute", top: 1465, left: 60, width: 960, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 40, whiteSpace: "nowrap", zIndex: 50, textShadow: "0 3px 10px rgba(0,0,0,0.45)" }}>
       {W.slice(g.a, g.b + 1).map((w, n) => {
         const c = w.word.replace(/\.\.\.$/, "").replace(/[,!?:]+$/, "").replace(/\.$/, "").toLowerCase();
         return <span key={n} style={{ color: sec >= w.start - 0.03 ? (/^\d/.test(c) ? YEL : WHITE) : "rgba(255,255,255,0.4)", marginRight: 12 }}>{c}</span>;
@@ -311,8 +311,8 @@ const Caption: React.FC = () => {
 
 const Frame: React.FC = () => (
   <>
-    <div style={{ position: "absolute", top: 190, right: 260, fontFamily: FONT, fontWeight: 600, fontSize: 22, color: DIM }}>@odds._.decoded</div>
-    <div style={{ position: "absolute", top: 1490, left: 60, width: 960, textAlign: "center", fontFamily: FONT, fontWeight: 500, fontSize: 18, color: DIM }}>data: cricsheet ipl 2026 · photos: iplt20.com</div>
+    <div style={{ position: "absolute", top: 1545, left: 0, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 26, color: "rgba(255,255,255,0.75)" }}>@odds._.decoded</div>
+    <div style={{ position: "absolute", top: 1585, left: 0, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 500, fontSize: 18, color: DIM }}>data: cricsheet ipl 2026 · photos: iplt20.com</div>
   </>
 );
 
