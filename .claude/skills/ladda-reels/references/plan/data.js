@@ -27,15 +27,14 @@ P('2027-02-16','gifting',`Is baar tohfe mein meetha nahi, aam dijiye. Gift box k
  {theme:'maroon',k:'Gifting',h1:'Tohfa jo',h2:'yaad rahe',sub:'Parivaar, dost aur business partners ke liye'},
  {k:'Aap bataiye',h1:'Kise bhejna',h2:'hai aam?',list:['Mummy-Papa','Behen ke ghar','Office team','Khaas mehmaan'],sub:'WhatsApp: 80731 20480 / 81239 93206'}],'Post only if you are taking gift orders.'),
 P('2027-02-23','aam-treats',`Ek aam, kitne maze! Aapka favourite kaunsa? Comment mein bataiye.`,[
- {k:'Ek aam',h1:'Kitne saare',h2:'maze',photo:'desserts',sub:'Aapka favourite kaunsa?'},
- {theme:'mango',k:'Comment karein',h1:'Aap kis',h2:'team mein?',list:['Aamras','Mango shake','Ice cream','Seedha kaat ke'],sub:'Apna jawab comment mein likhiye'}])];
+ {k:'Ek aam',h1:'Kitne saare',h2:'maze',photo:'desserts',sub:'Aapka favourite kaunsa?'}])];
 exports.tag=tag;
 // reels: date,title,length,cover,hook,lines(voice),shots,caption,note
 const R=(date,title,len,cover,lines,shots,cap,note='')=>({date,title,len,cover,lines,shots,cap,note});
 exports.reels=[
 R('2027-01-08','Saat saal, ek hi vaada','15s','7th season',['Saat saal... ek hi vaada.','Ratnagiri aur Devgad ka Alphonso.','Gulbarga mein, aapke ghar tak.','Season February se. Follow kijiye!'],['Your best cut close-up','Box shot, slow push in','Your branch board or delivery hand-over','Name and "February se" in text'],'Saat saal ka bharosa. Season February se.'),
 R('2027-01-15','Awaaz on karo','12s','Sunke dekho',['(no voice for 6 seconds: real knife sound)','Yeh awaaz... yaad aayi?','Bas thoda sa intezaar.'],['Knife through mango, very close','Scoring the grid','Turning the cheek out','Cubes falling into a bowl'],'Headphones lagaiye. Aam ka season paas hai.','Use real sound from your own clips; no music over the cut.'),
-R('2027-01-22','Cubes ya aamras?','18s','Team Cubes ya Aamras?',['Ek sawaal... ghar mein jhagda ho jayega.','Team cubes?','Ya team aamras?','Comment mein bataiye!'],['Two hands holding a bowl each','Cubes close-up','Aamras pour, slow','Split screen with both names'],'Aap kis team mein? Comment karein.','Needs a fresh aamras-pour clip.'),
+R('2027-01-22','Aankhein band karo','15s','Khushboo!',['Aankhein band karo...','...aur socho woh pehli khushboo.','Sunehra rang. Meetha ras.','February door nahi. Follow kijiye!'],['A closed box in soft window light','Hand lifting one mango','Slow close-up of the skin','Knife going in, very close'],'Woh khushboo yaad hai? Season February se.'),
 R('2027-01-29','Dabba kholte hue','15s','Dabba khula!',['Ruko... pehle dekho.','Jab dabba khulta hai...','...toh poora ghar mehakta hai.','February se. Follow kijiye!'],['Closed box on a table','Hands lifting the lid','Paper pulled back, mangoes revealed','One mango held up to the light'],'Woh pehli khushboo. Season February se.','Use last season box clips; do not call them this season.'),
 R('2027-02-05','Pehle dabbe aa gaye','15s','Aa gaye!',['Jiska intezaar tha...','...woh aa gaya!','Season ke pehle Alphonso.','Order WhatsApp par. Number caption mein.'],['Boxes being unloaded','Opening the first box','First cut','Your face or your team, smiling'],'Pehle dabbe aa gaye! WhatsApp: 80731 20480 / 81239 93206','Film when the first boxes arrive. Move the date if they are late.'),
 R('2027-02-12','Aap tak pahunchne se pehle','20s','Behind the scenes',['Aapke ghar aane se pehle...','...har aam ko dekha jata hai.','Ek... ek... karke.','Phir pyaar se pack.','Ladda’s se.'],['Sorting by hand','Rejecting one, keeping one','Wrapping in paper','Box closed and labelled'],'Har dabbe ke peeche ki mehnat.','Show only what you really do.'),
@@ -44,7 +43,7 @@ R('2027-02-26','Aam wala tohfa','15s','Gift a box',['Mithai toh sab bhejte hain.
 // stories: date, theme, kicker, line1, line2, sticker to add
 const S=(d,t,k,h1,h2,st)=>({date:d,theme:t,k,h1,h2,st});
 exports.stories=[
-S('2026-12-26','mango','Quick poll','Cubes ya','aamras?','Poll: Cubes / Aamras'),
+S('2026-12-26','mango','Sach bataiye','Aam ki yaad','aa rahi hai?','Emoji slider'),
 S('2026-12-28','cream','Stay tuned','Kal kuch','aa raha hai','Countdown: tomorrow 7 PM'),
 S('2026-12-30','maroon','Naya post','Dekha','aapne?','Share the 29 Dec post to this story'),
 S('2027-01-02','cream','Aap bataiye','Pichhle saal ka','best moment?','Question box'),
@@ -55,7 +54,7 @@ S('2027-01-11','cream','This or that','Ratnagiri ya','Devgad?','Poll: Ratnagiri 
 S('2027-01-13','mango','Intezaar meter','Kitna miss','kar rahe ho?','Emoji slider'),
 S('2027-01-16','cream','Save kijiye','Aam kaatne ka','tareeka aa raha','Reminder: Tuesday post'),
 S('2027-01-18','maroon','Quiz','Alphonso ka','doosra naam?','Quiz: Hapus / Kesar / Totapuri (correct: Hapus)'),
-S('2027-01-20','mango','Aap bataiye','Aam ke saath','puri ya roti?','Poll: Puri / Roti'),
+S('2027-01-20','mango','Aap bataiye','Season ka pehla aam','kisko doge?','Question box'),
 S('2027-01-23','cream','Family wala sawaal','Sabse bada aam','lover kaun?','Question box'),
 S('2027-01-25','mango','Kal','Gantantra','Diwas','Countdown: tomorrow'),
 S('2027-01-27','cream','Season paas hai','Ready ho','aap?','Poll: Haan! / Bahut zyada'),

@@ -50,3 +50,5 @@ No music or footage without the right to use it. Read every caption for wrong wo
 5. Carousels are designed and attractive. Check every slide against rules 1-4 before sending.
 - Carousel template (owner asked for one format on all slides): use references/carousel-template.js. Same place on every slide for kicker, two-line headline, arched photo frame, subline, brand footer and page dots. Change only the words and photos.
 - Content plan 29 Dec 2026 to 28 Feb 2027 (posts, reels, stories, captions) and its generator: references/plan/. Posts Tuesday, reels Friday, stories Mon/Wed/Sat. It replaces references/content-calendar.md.
+- Owner (never again): no "cubes or aamras" question or any this-food-or-that-food poll like it, in posts, stories or reels.
+- Stories (owner): no plain text cards. Every story needs a photo or a strong graphic, big type, and its own layout; do not repeat one template.
