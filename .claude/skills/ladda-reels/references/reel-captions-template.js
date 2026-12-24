@@ -5,7 +5,7 @@ const two=(a,z)=>`<div style="top:300px;font-size:76px">${a}</div><div style="to
 const L=(y,s,t)=>`<div style="top:${y}px;font-size:${s}px;left:80px;text-align:left">${t}</div>`;
 const l1=L(290,92,'JUST'),l2=L(400,92,'THE FINEST'),l3=L(510,92,'MANGOES'),l4=L(628,58,'RATNAGIRI · DEVGAD');
 const T={farm:two('FROM THE','FARM'),door:two('TO YOUR','DOOR'),no:`<div style="top:330px;font-size:70px">NO SHORTCUTS<br>NO COMPROMISES.</div>`,l1,l2,l3,l4};
-const end=`<div style="top:0;height:1920px;background:#FFFBEE"></div><div style="top:690px;font:220px/1 E;color:#C4161C;text-shadow:none">Ladda’s</div><div style="top:940px;font:600 46px J;letter-spacing:14px;text-indent:14px;color:#2E5A1E;text-shadow:none">ALPHONSO MANGOES</div><div style="top:1070px;left:420px;width:240px;height:6px;background:#E8A91F"></div><div style="top:1130px;font:600 52px J;color:#7A1012;text-shadow:none">Season February se.<br>Follow kijiye!</div>`;
+const end=`<div style="top:690px;font:220px/1 E;color:#FFFBEE">Ladda’s</div><div style="top:940px;font:600 46px J;letter-spacing:14px;text-indent:14px;color:#FFC629">ALPHONSO MANGOES</div><div style="top:1070px;left:420px;width:240px;height:6px;background:#E8A91F"></div><div style="top:1130px;font:600 54px J;color:#fff">Season February se.<br>Follow kijiye!</div>`;
 (async()=>{const x=await chromium.launch(),p=await x.newPage({viewport:{width:1080,height:1920}});
 for(const [k,v] of Object.entries({...T,end})){await p.setContent(css+v);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:k+'.png',omitBackground:true});}
 await x.close()})();
