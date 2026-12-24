@@ -1,11 +1,12 @@
 # Odds Decoded: India squad vs Zimbabwe v3. Flow follows the user's reference reel; hook from the user. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3).
 # Sources: Wikipedia "Zimbabwean cricket team in India in 2026-27"; CREX (BCCI release); Wikipedia "List of international cricket centuries by Virat Kohli".
 hook after=0.3     | [excited] विराट कोहली वापस इंडिया की जर्सी में... [curious] क्या सौ सेंचुरी का सपना पूरा होता दिख रहा है? || Virat Kohli wapas India ki jersey mein... kya 100 century ka sapna poora hota dikh raha hai?
+punch after=0.3    | [whispers] और एंड में एक बात... [curious] जो पच्चीस साल में पहली बार हो रही है। || Aur end mein ek baat... jo 25 saal mein pehli baar ho rahi hai.
 normal after=0.2   | [excited] इंडिया की स्क्वाड अनाउंस हो गई है... ज़िम्बाब्वे के ख़िलाफ़! || India ki squad announce ho gayi hai... Zimbabwe ke khilaaf!
 punch after=0.25   | [excited] और बड़ी न्यूज़... रोहित शर्मा और विराट कोहली, दोनों इस सीरीज़ में खेलेंगे! || Aur badi news... Rohit Sharma aur Virat Kohli, dono is series mein khelenge!
 punch after=0.25   | [curious] कैप्टन होंगे श्रेयस अय्यर... क्योंकि शुभमन गिल ऑस्ट्रेलिया टेस्ट सीरीज़ की तैयारी में बिज़ी हैं। || Captain honge Shreyas Iyer... kyunki Shubman Gill Australia Test series ki taiyari mein busy hain.
-normal after=0.2   | [confident] वाइस कैप्टन ईशान किशन... और साथ में ऋतुराज, तिलक, कुशाग्र, अक्षर, नीतीश, अर्शदीप, सिराज और कुलदीप। || Vice-captain Ishan Kishan... aur saath mein Ruturaj, Tilak, Kushagra, Axar, Nitish, Arshdeep, Siraj aur Kuldeep.
+normal after=0.2   | [confident] वाइस कैप्टन ईशान किशन... और साथ में ऋतुराज, तिलक, कुशाग्र, अक्षर, नमन धीर, नीतीश, प्रसिद्ध, अर्शदीप, सिराज, गुरनूर बराड़ और कुलदीप। || Vice-captain Ishan Kishan... aur saath mein Ruturaj, Tilak, Kushagra, Axar, Naman Dhir, Nitish, Prasidh, Arshdeep, Siraj, Gurnoor Brar aur Kuldeep.
 punch after=0.25   | [surprised] पर तीसरे वनडे में... कुलदीप और सिराज की जगह हर्ष दुबे और अंशुल कंबोज खेलेंगे! || Par teesre ODI mein... Kuldeep aur Siraj ki jagah Harsh Dubey aur Anshul Kamboj khelenge!
 normal after=0.3   | [confident] मैच होंगे तीन जनवरी को कोलकाता, छह जनवरी को हैदराबाद, और नौ जनवरी को मुंबई में। || Match honge 3 January ko Kolkata, 6 January ko Hyderabad, aur 9 January ko Mumbai mein.
-punch after=0.3    | [amazed] और ज़िम्बाब्वे... लगभग पच्चीस साल बाद इंडिया में बाइलेटरल सीरीज़ खेलने आ रहा है! || Aur Zimbabwe... lagbhag 25 saal baad India mein bilateral series khelne aa raha hai!
+punch after=0.3    | [curious] और वो बात? [amazed] ज़िम्बाब्वे... लगभग पच्चीस साल बाद इंडिया में बाइलेटरल सीरीज़ खेलने आ रहा है! || Aur woh baat? Zimbabwe... lagbhag 25 saal baad India mein bilateral series khelne aa raha hai!
 normal after=0.0   | [curious] आपका फ़ेवरेट प्लेयर कौन है? [playful] कमेंट में बताओ... और ऑड्स डिकोडेड को फ़ॉलो करो! || Aapka favourite player kaun hai? Comment mein batao... aur Odds Decoded ko follow karo!
