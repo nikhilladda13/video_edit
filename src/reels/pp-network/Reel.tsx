@@ -13,7 +13,7 @@ export const t = timing(words);
 export const AUDIO = "reels/pp-network/vo.wav";
 const w = (i: number, s: number) => t.at(i, s * 30);
 const LAST = words[words.length - 1].end;
-const END = Math.round((LAST + 1.3) * 30);
+const END = Math.round((LAST + 0.8) * 30);
 export const durationInFrames = END;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const BG = "#EDEFEA", RED = "#E0352B";
@@ -22,10 +22,10 @@ const pop = (f: number, at: number) => interpolate(f, [at - 3, at + 7], [0, 1], 
 const grow = (f: number, at: number, d = 14) => interpolate(f, [at, at + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 
 const S = {
-  intro: [0, w(8, 2.96)], net: [w(8, 2.96), w(25, 7.61)],
-  n1: [w(25, 7.61), w(43, 15.13)], n2: [w(43, 15.13), w(55, 20.49)], n3: [w(55, 20.49), w(67, 25.69)],
-  n4: [w(67, 25.69), w(83, 32.29)], n5: [w(83, 32.29), w(102, 39.41)], n6: [w(102, 39.41), w(120, 46.63)],
-  count: [w(120, 46.63), w(129, 49.32)], cta: [w(129, 49.32), END],
+  intro: [0, w(8, 2.67)], net: [w(8, 2.67), w(26, 7.90)],
+  n1: [w(26, 7.90), w(45, 16.45)], n2: [w(45, 16.45), w(57, 22.20)], n3: [w(57, 22.20), w(67, 27.46)],
+  n4: [w(67, 27.46), w(82, 33.32)], n5: [w(82, 33.32), w(102, 39.91)], n6: [w(102, 39.91), w(122, 47.38)],
+  count: [w(122, 47.38), w(133, 50.26)], cta: [w(133, 50.26), w(145, 54.08)], cta2: [w(145, 54.08), END],
 } as const;
 
 /* ---------------------------------------------------------------- pieces */
@@ -244,7 +244,7 @@ const Briefcase: React.FC = () => {
         {[[230, 800], [850, 860], [240, 1080], [860, 1100]].map(([x, y], i) => <Coin key={i} x={x} y={y + Math.sin((f + i * 12) / 9) * 8} r={34} k={grow(f, 6 + i * 4)} />)}
       </svg>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1160, display: "flex", justifyContent: "center" }}>
-        <div style={{ transform: `rotate(-4deg) scale(${pop(f, w(6, 2.17))})`, background: LIME, border: `5px solid ${INK}`, borderRadius: 12, padding: "8px 40px", fontFamily: DISPLAY, fontSize: 60 }}>BUSINESS</div>
+        <div style={{ transform: `rotate(-4deg) scale(${pop(f, w(6, 1.97))})`, background: LIME, border: `5px solid ${INK}`, borderRadius: 12, padding: "8px 40px", fontFamily: DISPLAY, fontSize: 60 }}>BUSINESS</div>
       </div>
     </>
   );
@@ -254,7 +254,7 @@ const Guide: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
   const k = pop(f, at);
   return (
-    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 300, top: 510, width: 480, height: 640, background: LIME, border: `6px solid ${INK}`, borderRadius: 18, padding: 36, transform: `rotate(${-4 * k}deg) scale(${0.8 + 0.2 * k})`, opacity: k, boxShadow: `14px 14px 0 ${INK}` }}>
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 300, top: 510, width: 480, height: 640, background: LIME, border: `6px solid ${INK}`, borderRadius: 18, padding: 36, transform: `translateY(${Math.sin((f - at) / 9) * 14}px) rotate(${-4 * k + Math.sin((f - at) / 13) * 3}deg) scale(${0.8 + 0.2 * k + interpolate(f, [at, at + 110], [0, 0.08], clamp)})`, opacity: k, boxShadow: `14px 14px 0 ${INK}` }}>
       <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 20, letterSpacing: 3 }}>PAISA PLOT · FREE GUIDE</div>
       <div style={{ fontFamily: DISPLAY, fontSize: 76, lineHeight: 0.95, marginTop: 30 }}>6 people.<br />1 network.<br />Real leverage.</div>
       <svg width={400} height={220} viewBox="0 0 420 300" style={{ marginTop: 16 }}>
@@ -276,44 +276,44 @@ const Visuals: React.FC = () => (
 
     <SceneBlock name="net" from={S.net[0]} to={S.net[1]}>
       <Header top="PAISON KI DUNIYA MEIN" main="POWERFUL BANNA HAI?" at={S.net[0]} />
-      <Network at={S.net[0]} show={w(17, 5.45)} cy={880} />
-      <Tag at={w(19, 5.96)} text="6 LOG · 1 NETWORK" />
+      <Network at={S.net[0]} show={w(17, 5.49)} cy={880} />
+      <Tag at={w(19, 5.99)} text="6 LOG · 1 NETWORK" />
     </SceneBlock>
 
     <SceneBlock name="n1" from={S.n1[0]} to={S.n1[1]}>
       <Header top="NUMBER 1:" main="CA" at={S.n1[0]} />
-      <Card at={S.n1[0]} n={1}><CalcIcon at={S.n1[0]} notice={w(41, 14.29)} /></Card>
-      <Ticks items={[["TAX", w(28, 8.74)], ["GST", w(29, 9.97)], ["PAISON KA HISAAB", w(33, 11.39)]]} />
+      <Card at={S.n1[0]} n={1}><CalcIcon at={S.n1[0]} notice={w(43, 15.63)} /></Card>
+      <Ticks items={[["TAX", w(29, 9.53)], ["GST", w(30, 10.87)], ["PAISON KA HISAAB", w(34, 12.33)]]} />
     </SceneBlock>
 
     <SceneBlock name="n2" from={S.n2[0]} to={S.n2[1]}>
       <Header top="NUMBER 2:" main="BANKER" at={S.n2[0]} />
       <Card at={S.n2[0]} n={2}><BankIcon at={S.n2[0]} /></Card>
-      <Ticks items={[["LOAN", w(46, 16.76)], ["CREDIT", w(47, 17.32)], ["NAYI SCHEME, SABSE PEHLE", w(50, 18.0)]]} />
+      <Ticks items={[["LOAN", w(48, 18.45)], ["CREDIT", w(49, 19.10)], ["NAYI SCHEME, SABSE PEHLE", w(52, 20.10)]]} />
     </SceneBlock>
 
     <SceneBlock name="n3" from={S.n3[0]} to={S.n3[1]}>
       <Header top="NUMBER 3:" main="LAWYER" at={S.n3[0]} />
-      <Card at={S.n3[0]} n={3}><DealIcon at={S.n3[0]} bad={w(59, 22.69)} sink={w(64, 24.81)} /></Card>
-      <Ticks items={[["AGREEMENT", w(60, 22.97)], ["KAMAI KI SURAKSHA", w(64, 24.81)]]} />
+      <Card at={S.n3[0]} n={3}><DealIcon at={S.n3[0]} bad={w(61, 24.43)} sink={w(66, 26.92)} /></Card>
+      <Ticks items={[["AGREEMENT", w(62, 24.66)], ["KAMAI KI SURAKSHA", w(66, 26.92)]]} />
     </SceneBlock>
 
     <SceneBlock name="n4" from={S.n4[0]} to={S.n4[1]}>
       <Header top="NUMBER 4:" main="INVESTOR" at={S.n4[0]} />
       <Card at={S.n4[0]} n={4}><ChartIcon at={S.n4[0]} /></Card>
-      <Ticks items={[["PAISA KAHAN LAGANA", w(70, 27.67)], ["BUSINESS KO PARAKHNA", w(75, 29.15)]]} />
+      <Ticks items={[["PAISA KAHAN LAGANA", w(70, 29.23)], ["BUSINESS KO PARAKHNA", w(74, 30.41)]]} />
     </SceneBlock>
 
     <SceneBlock name="n5" from={S.n5[0]} to={S.n5[1]}>
       <Header top="NUMBER 5:" main="BUSINESS OWNER" at={S.n5[0]} />
       <Card at={S.n5[0]} n={5}><ShopIcon at={S.n5[0]} /></Card>
-      <Ticks items={[["EXPERIENCE", w(88, 34.95)], ["10 MINUTE KI SALAH", w(93, 36.33)], ["MAHINON KI GALTI BACHI", w(99, 38.4)]]} />
+      <Ticks items={[["EXPERIENCE", w(87, 35.69)], ["10 MINUTE KI SALAH", w(92, 36.87)], ["MAHINON KI GALTI BACHI", w(98, 38.83)]]} />
     </SceneBlock>
 
     <SceneBlock name="n6" from={S.n6[0]} to={S.n6[1]}>
       <Header top="NUMBER 6:" main="SARKARI SYSTEM" at={S.n6[0]} />
       <Card at={S.n6[0]} n={6}><GovIcon at={S.n6[0]} /></Card>
-      <Ticks items={[["LICENSE", w(108, 42.09)], ["PERMISSION", w(109, 42.76)], ["SARKARI SCHEMES", w(112, 44.17)]]} />
+      <Ticks items={[["LICENSE", w(109, 42.96)], ["PERMISSION", w(110, 43.55)], ["SARKARI SCHEMES", w(111, 44.05)]]} />
     </SceneBlock>
 
     <SceneBlock name="count" from={S.count[0]} to={S.count[1]}>
@@ -324,7 +324,12 @@ const Visuals: React.FC = () => (
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
       <Header top="APNA NETWORK" main="BUILD KARO" at={S.cta[0]} />
       <Guide at={S.cta[0] + 2} />
-      <CommentBox at={w(142, 53.26)} />
+    </SceneBlock>
+
+    <SceneBlock name="cta2" from={S.cta2[0]} to={S.cta2[1]}>
+      <Header top="FOLLOW +" main="COMMENT KARO" at={S.cta2[0]} />
+      <FollowBtn at={S.cta2[0] + 2} click={w(147, 54.29)} />
+      <CommentBox at={w(150, 55.17)} />
     </SceneBlock>
   </>
 );
@@ -339,12 +344,29 @@ const Tag: React.FC<{ at: number; text: string }> = ({ at, text }) => {
   );
 };
 
+const FollowBtn: React.FC<{ at: number; click: number }> = ({ at, click }) => {
+  const f = useCurrentFrame();
+  if (f < at - 3) return null;
+  const done = f >= click + 4;
+  const press = interpolate(f, [click, click + 3, click + 7], [1, 0.9, 1], clamp);
+  return (
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 190, top: 540, width: 700, height: 190, display: "flex", alignItems: "center", gap: 28, background: "#FFF", border: `5px solid ${INK}`, borderRadius: 26, padding: "0 30px", opacity: pop(f, at) }}>
+      <div style={{ width: 120, height: 120, borderRadius: 60, background: LIME, border: `5px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 34, lineHeight: 0.9, textAlign: "center" }}>paisa<br />plot.</div>
+      <div style={{ flex: 1 }}>
+        <div style={{ fontFamily: DISPLAY, fontSize: 40 }}>the.paisa.plot</div>
+        <div style={{ marginTop: 12, display: "inline-block", transform: `scale(${press})`, background: done ? "#FFF" : INK, color: done ? INK : LIME, border: `4px solid ${INK}`, borderRadius: 14, padding: "8px 34px", fontFamily: DISPLAY, fontSize: 40 }}>{done ? "Following ✓" : "Follow"}</div>
+      </div>
+      {f >= click - 6 && f < click + 14 ? <div style={{ position: "absolute", left: 360, top: 120, fontSize: 70, transform: `translateY(${interpolate(f, [click - 6, click], [40, 0], clamp)}px)` }}>👆</div> : null}
+    </div>
+  );
+};
+
 const CommentBox: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
   if (f < at - 3) return null;
   const typed = "NETWORK".slice(0, Math.max(0, Math.floor((f - at) / 3)));
   return (
-    <div style={{ position: "absolute", left: 140, top: 1190, width: 800, opacity: pop(f, at), transform: `translateY(${(1 - pop(f, at)) * 40}px)` }}>
+    <div style={{ position: "absolute", left: 140, top: 820, width: 800, opacity: pop(f, at), transform: `translateY(${(1 - pop(f, at)) * 40}px)` }}>
       <div style={{ display: "flex", alignItems: "center", gap: 18, background: "#FFF", border: `5px solid ${INK}`, borderRadius: 999, padding: "16px 30px" }}>
         <span style={{ fontSize: 46 }}>💬</span>
         <span style={{ fontFamily: DISPLAY, fontSize: 56, color: INK }}>{typed}<span style={{ opacity: f % 20 < 10 ? 1 : 0 }}>|</span></span>
@@ -361,13 +383,13 @@ const Sounds: React.FC = () => (
     <Audio src={staticFile("music/pulse.wav")} loop volume={(f) => 0.1 * Math.min(1, f / 8) * Math.min(1, Math.max(0, (END - f) / 30))} />
     {Object.values(S).map(([a], i) => (i ? <Sfx key={i} at={a} name="whoosh" volume={0.35} /> : null))}
     <Sfx at={2} name="impact" volume={0.45} />
-    <Sfx at={w(6, 2.17)} name="pop" volume={0.4} />
-    {[0, 1, 2, 3, 4, 5].map((i) => <Sfx key={i} at={w(17, 5.45) + i * 4 + 6} name="pop" volume={0.25} />)}
-    <Sfx at={w(41, 14.29)} name="glitch" volume={0.35} />
-    <Sfx at={w(59, 22.69)} name="impact" volume={0.45} />
-    <Sfx at={w(121, 46.72)} name="riser" volume={0.25} />
-    <Sfx at={w(142, 53.26)} name="click" volume={0.4} />
-    <Sfx at={w(147, 55.16)} name="ding" volume={0.4} />
+    <Sfx at={w(6, 1.97)} name="pop" volume={0.4} />
+    {[0, 1, 2, 3, 4, 5].map((i) => <Sfx key={i} at={w(17, 5.49) + i * 4 + 6} name="pop" volume={0.25} />)}
+    <Sfx at={w(43, 15.63)} name="glitch" volume={0.35} />
+    <Sfx at={w(61, 24.43)} name="impact" volume={0.45} />
+    <Sfx at={w(123, 47.45)} name="riser" volume={0.25} />
+    <Sfx at={w(150, 55.17)} name="click" volume={0.4} />
+    <Sfx at={w(158, 58.25)} name="ding" volume={0.4} />
   </>
 );
 
