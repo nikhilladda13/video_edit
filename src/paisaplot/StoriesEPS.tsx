@@ -118,7 +118,7 @@ export const StoryEpsOne: React.FC = () => (
     <div style={{ position: "absolute", left: 70, right: 70, top: 345, textAlign: "center" }}>
       <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 40 }}>EPS-95 ki <span style={{ color: LIME }}>minimum</span> pension</div>
       <span style={{ display: "inline-block", marginTop: 16, background: LIME, color: INK, fontFamily: DISPLAY, fontSize: 190, lineHeight: 1, padding: "16px 36px 4px", borderRadius: 22, boxShadow: `12px 12px 0 ${RED}`, transform: "rotate(-2deg)" }}>₹1,000</span>
-      <div style={{ fontFamily: DISPLAY, fontSize: 58, marginTop: 14 }}>MAHINA, SAALON SE 😳</div>
+      <div style={{ fontFamily: DISPLAY, fontSize: 58, marginTop: 14 }}>MAHINA, SAALON SE</div>
     </div>
     <div style={{ position: "absolute", left: 70, right: 70, top: 780 }}>
       <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 28, color: LIME, letterSpacing: 2, marginBottom: 6 }}>SANSAD KI COMMITTEE NE KAHA:</div>
