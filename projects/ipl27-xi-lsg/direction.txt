@@ -1,0 +1,19 @@
+# IPL 2027 Rating series. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). English words in Devanagari; emotion tags per line, no shouting.
+# Facts: projects/ipl27-xi-lsg/script.md. Ratings and the weakness are our opinion (labelled on screen).
+hook after=0.04    | [shocked] उन्नीस पॉइंट सात पाँच करोड़! एक अनकैप्ड प्लेयर पे! सिद्धार्थ जून! || 19.75 crore! Ek uncapped player pe! Siddharth Joon!
+punch after=0.04   | [curious] आईपीएल इतिहास का सबसे महंगा अनकैप्ड! मास्टरस्ट्रोक? या पागलपन? || IPL itihaas ka sabse mehenga uncapped! Masterstroke? Ya pagalpan?
+hook after=0.04    | [whispers] एंड तक रुकना... [mysterious] एक कमज़ोरी है, जो सबको नहीं दिख रही। || End tak rukna... ek kamzori hai, jo sabko nahi dikh rahi.
+cliff after=0.04   | [sad] लखनऊ... आज तक कोई ट्रॉफ़ी नहीं। || Lucknow... aaj tak koi trophy nahi.
+cliff after=0.04   | [disappointed] पिछले सीज़न? चौदह में सिर्फ़ चार जीत... सबसे नीचे, दसवें नंबर पे! || Pichhle season? 14 mein sirf 4 jeet... sabse neeche, 10th number pe!
+hook after=0.04    | [proud] घर... एकाना स्टेडियम! || Ghar... Ekana Stadium!
+hook after=0.03    | [excited] अब देखो टीम! टॉप ऑर्डर: एडन मार्करम, जॉश इंग्लिस... [mysterious] और बाकी दो? बाद में! || Ab dekho team! Top order: Aiden Markram, Josh Inglis... aur baaki do? Baad mein!
+hook after=0.03    | [excited] मिडिल ऑर्डर: कैप्टन निकोलस पूरन, आयुष बडोनी, अब्दुल समद, सैम करन! || Middle order: captain Nicholas Pooran, Ayush Badoni, Abdul Samad, Sam Curran!
+hook after=0.03    | [excited] बॉलिंग: कुलदीप यादव, प्रिंस यादव, मयंक यादव... और इम्पैक्ट में, मोहसिन ख़ान! || Bowling: Kuldeep Yadav, Prince Yadav, Mayank Yadav... aur impact mein Mohsin Khan!
+cliff after=0.03   | [serious] लेकिन... वो कमज़ोरी? [dramatic] टॉप ऑर्डर! || Lekin... wo kamzori? Top order!
+hook after=0.05    | [worried] सिद्धार्थ जून... और उदय सहारन। दोनों अनकैप्ड! बड़े मैच का दबाव कौन झेलेगा? || Siddharth Joon... aur Uday Saharan. Dono uncapped! Bade match ka pressure kaun jhelega?
+cliff after=0.03   | [thoughtful] तो... हमारी रेटिंग! बॉलिंग... आठ! मिडिल ऑर्डर... आठ! [sighs] टॉप ऑर्डर... छह। || Toh, humari rating. Bowling... 8. Middle order... 8. Top order... 6.
+cliff after=0.03   | [suspenseful] और ओवरऑल... || Aur overall...
+punch after=0.04   | [excited] सात... आउट ऑफ़ टेन! || 7 out of 10!
+hook after=0.03    | [curious] अब तुम बताओ... उन्नीस करोड़ का जून, सही या गलत? || Ab tum batao... 19 crore ka Joon, sahi ya galat?
+hook after=0.04    | [friendly] कमेंट में अपनी प्लेइंग इलेवन ज़रूर लिखो! || Comment mein apni Playing 11 zaroor likho!
+hook after=0.1     | [warm] और बाकी तीन टीमों की रेटिंग के लिए... फ़ॉलो करो ऑड्स डिकोडेड! || Aur baaki 3 teams ki rating ke liye... follow karo Odds Decoded!

@@ -33,8 +33,16 @@ import * as r_pp_goldsilver from "./pp-goldsilver/Reel";
 import * as r_pp_1croremath from "./pp-1croremath/Reel";
 import * as r_pp_fdloan from "./pp-fdloan/Reel";
 import * as r_pp_network from "./pp-network/Reel";
+import * as r_pp_copper from "./pp-copper/Reel";
+import * as r_od_wobble from "./od-wobble-seam/Reel";
 import * as r_pp_views from "./pp-views/Reel";
 import * as r_ipl27_xi_gt from "./ipl27-xi-gt/Reel";
+import * as r_ipl27_xi_dc from "./ipl27-xi-dc/Reel";
+import * as r_ipl27_xi_kkr from "./ipl27-xi-kkr/Reel";
+import * as r_ipl27_xi_lsg from "./ipl27-xi-lsg/Reel";
+import * as r_ipl27_xi_rr from "./ipl27-xi-rr/Reel";
+import * as r_ipl27_xi_srh from "./ipl27-xi-srh/Reel";
+import * as r_ipl27_xi_pbks from "./ipl27-xi-pbks/Reel";
 import * as r_od_vaibhav15 from "./od-vaibhav15/Reel";
 import * as r_pp_chai from "./pp-chai/Reel";
 import * as r_pp_2027 from "./pp-2027/Reel";
@@ -99,8 +107,16 @@ export const REELS: ReelEntry[] = [
   { id: "pp-1croremath", Component: r_pp_1croremath.Reel, durationInFrames: r_pp_1croremath.durationInFrames },
   { id: "pp-fdloan", Component: r_pp_fdloan.Reel, durationInFrames: r_pp_fdloan.durationInFrames },
   { id: "pp-network", Component: r_pp_network.Reel, durationInFrames: r_pp_network.durationInFrames },
+  { id: "pp-copper", Component: r_pp_copper.Reel, durationInFrames: r_pp_copper.durationInFrames },
+  { id: "od-wobble-seam", Component: r_od_wobble.Reel, durationInFrames: r_od_wobble.durationInFrames },
   { id: "pp-views", Component: r_pp_views.Reel, durationInFrames: r_pp_views.durationInFrames },
   { id: "ipl27-xi-gt", Component: r_ipl27_xi_gt.Reel, durationInFrames: r_ipl27_xi_gt.durationInFrames },
+  { id: "ipl27-xi-dc", Component: r_ipl27_xi_dc.Reel, durationInFrames: r_ipl27_xi_dc.durationInFrames },
+  { id: "ipl27-xi-kkr", Component: r_ipl27_xi_kkr.Reel, durationInFrames: r_ipl27_xi_kkr.durationInFrames },
+  { id: "ipl27-xi-lsg", Component: r_ipl27_xi_lsg.Reel, durationInFrames: r_ipl27_xi_lsg.durationInFrames },
+  { id: "ipl27-xi-rr", Component: r_ipl27_xi_rr.Reel, durationInFrames: r_ipl27_xi_rr.durationInFrames },
+  { id: "ipl27-xi-srh", Component: r_ipl27_xi_srh.Reel, durationInFrames: r_ipl27_xi_srh.durationInFrames },
+  { id: "ipl27-xi-pbks", Component: r_ipl27_xi_pbks.Reel, durationInFrames: r_ipl27_xi_pbks.durationInFrames },
   { id: "od-vaibhav15", Component: r_od_vaibhav15.Reel, durationInFrames: r_od_vaibhav15.durationInFrames },
   { id: "pp-chai", Component: r_pp_chai.Reel, durationInFrames: r_pp_chai.durationInFrames },
   { id: "pp-2027", Component: r_pp_2027.Reel, durationInFrames: r_pp_2027.durationInFrames },

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Copper Wire Recycling · Paisa Plot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --lime: #D8FF3E; --ink: #121212; --paper: #F2EEE4; --mute: #5A5A55; }
+  body { font-family: "Inter", sans-serif; color: var(--ink); background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 16mm 16mm; position: relative; overflow: hidden; page-break-after: always; background: var(--paper); }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3, .num, .big { font-family: "Bricolage Grotesque", sans-serif; }
+  .kick { font-weight: 700; font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); display: inline-block; }
+  h2 { font-size: 30pt; line-height: 1; letter-spacing: -1px; margin: 6mm 0 3mm; font-weight: 800; }
+  h2 mark { background: var(--lime); padding: 0 6px; }
+  .lead { font-size: 11.5pt; line-height: 1.5; color: var(--mute); max-width: 160mm; }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--mute); border-top: 1px solid #CFC9BA; padding-top: 3mm; }
+  .pill { background: var(--ink); color: var(--lime); font-weight: 700; font-size: 10pt; padding: 5px 14px; border-radius: 999px; display: inline-block; }
+
+  /* cover */
+  .cover { background: var(--lime); }
+  .cover .foot { border-color: rgba(0,0,0,0.2); color: var(--ink); }
+  .cover h1 { font-size: 66pt; line-height: 0.9; letter-spacing: -3px; font-weight: 800; margin-top: 18mm; }
+  .cover .sub { font-size: 15pt; line-height: 1.4; margin-top: 8mm; max-width: 150mm; font-weight: 500; }
+  .net { margin: 12mm auto 0; display: block; }
+  .logo { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 28pt; line-height: 0.9; letter-spacing: -1px; position: absolute; left: 16mm; bottom: 22mm; }
+
+  /* cards */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 6mm; }
+  .card { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4.5mm 5mm; }
+  .card .top { display: flex; align-items: center; gap: 8px; margin-bottom: 2mm; }
+  .card .num { width: 30px; height: 30px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13pt; flex: none; }
+  .card h3 { font-size: 14pt; font-weight: 800; }
+  .card p { font-size: 9.5pt; line-height: 1.45; margin-top: 1.5mm; }
+  .card b { font-weight: 700; }
+  .lbl { font-size: 7.5pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mute); margin-top: 2.5mm; display: block; }
+
+  /* messages */
+  .msg { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4mm 5mm; margin-top: 3.5mm; position: relative; }
+  .msg .who { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 12pt; display: flex; justify-content: space-between; align-items: center; }
+  .msg .who span { font-family: "Inter"; font-weight: 700; font-size: 8pt; letter-spacing: 1px; background: var(--lime); padding: 2px 8px; border-radius: 6px; }
+  .msg q { display: block; font-size: 10pt; line-height: 1.5; margin-top: 2mm; quotes: "“" "”"; }
+
+  /* plan */
+  table { width: 100%; border-collapse: separate; border-spacing: 0 3mm; margin-top: 4mm; }
+  td { background: #fff; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 4mm; vertical-align: top; font-size: 10pt; line-height: 1.5; }
+  td:first-child { border-left: 2px solid var(--ink); border-radius: 12px 0 0 12px; background: var(--lime); width: 32mm; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 14pt; }
+  td:last-child { border-right: 2px solid var(--ink); border-radius: 0 12px 12px 0; }
+  .tick { display: block; padding-left: 22px; position: relative; margin: 1mm 0; }
+  .tick::before { content: ""; position: absolute; left: 0; top: 3px; width: 13px; height: 13px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
+
+  /* rules */
+  .rules { display: grid; gap: 3mm; margin-top: 5mm; }
+  .rule { display: flex; gap: 4mm; align-items: flex-start; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4mm 5mm; }
+  .rule .num { font-size: 22pt; font-weight: 800; line-height: 1; min-width: 12mm; }
+  .rule h3 { font-size: 12.5pt; font-weight: 800; }
+  .rule p { font-size: 9.5pt; line-height: 1.45; margin-top: 1mm; color: #333; }
+  .dont { margin-top: 5mm; background: var(--ink); color: var(--paper); border-radius: 12px; padding: 5mm 6mm; }
+  .dont h3 { color: var(--lime); font-size: 13pt; font-weight: 800; margin-bottom: 2mm; }
+  .dont li { font-size: 9.5pt; line-height: 1.6; margin-left: 5mm; }
+  .end { margin-top: 6mm; text-align: center; }
+  .end .big { font-size: 20pt; font-weight: 800; line-height: 1.1; }
+  .end .big mark { background: var(--lime); padding: 0 6px; }
+  .roomy .rules { gap: 5mm; margin-top: 7mm; }
+  .roomy .rule { padding: 6mm 6mm; }
+  .roomy .rule h3 { font-size: 15pt; }
+  .roomy .rule p { font-size: 11.5pt; margin-top: 1.5mm; }
+  .roomy .rule .num { font-size: 28pt; }
+</style>
+</head>
+<body>
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="kick">Paisa Plot · Free guide <span class="dot"></span></div>
+  <h1>Copper wire<br>recycling.<br>The full model.</h1>
+  <p class="sub">How a copper wire recycling unit works, what it costs to set up, the approvals you need, where the scrap comes from and who buys the copper. A starting checklist, not a promise of profit.</p>
+  <svg class="net" width="460" height="260" viewBox="0 0 460 260">
+    <g font-family="Bricolage Grotesque" font-weight="800" text-anchor="middle">
+      <rect x="10" y="90" width="120" height="80" rx="16" fill="#fff" stroke="#121212" stroke-width="3"/><text x="70" y="137" font-size="20" fill="#121212">SCRAP</text>
+      <rect x="170" y="90" width="120" height="80" rx="16" fill="#121212"/><text x="230" y="128" font-size="18" fill="#D8FF3E">GRANU-</text><text x="230" y="150" font-size="18" fill="#D8FF3E">LATOR</text>
+      <rect x="330" y="30" width="120" height="80" rx="16" fill="#E0823A" stroke="#121212" stroke-width="3"/><text x="390" y="77" font-size="20" fill="#121212">COPPER</text>
+      <rect x="330" y="150" width="120" height="80" rx="16" fill="#fff" stroke="#121212" stroke-width="3"/><text x="390" y="197" font-size="20" fill="#121212">PVC</text>
+      <g stroke="#121212" stroke-width="4" fill="none"><path d="M130 130 L168 130"/><path d="M290 120 L328 75"/><path d="M290 140 L328 185"/></g>
+    </g>
+  </svg>
+  <div class="logo">paisa<br>plot.</div>
+  <div class="foot"><span>@the.paisa.plot</span><span>For education only. Prices are listings, not quotes. Check every rule with your state authority.</span></div>
+</section>
+
+<!-- 2. HOW IT WORKS -->
+<section class="page roomy">
+  <div class="kick">Step 1 <span class="dot"></span></div>
+  <h2>How the <mark>business works</mark></h2>
+  <p class="lead">You buy insulated wire and cable scrap, separate the copper from the plastic with machines, and sell both streams. Your margin is the gap between what you pay for mixed scrap and what clean copper fetches.</p>
+  <div class="rules">
+    <div class="rule"><div class="num">1</div><div><h3>Buy scrap by weight</h3><p>Old house wire, cable offcuts, motor and transformer winding. Weigh everything on a calibrated scale, in front of the seller, and keep a bill.</p></div></div>
+    <div class="rule"><div class="num">2</div><div><h3>Strip or granulate</h3><p>Thick cable goes through a stripping machine. Thin, mixed wire goes into a granulator that chops it and separates copper granules from PVC.</p></div></div>
+    <div class="rule"><div class="num">3</div><div><h3>Sell the copper</h3><p>Brass, utensil and wire makers buy scrap copper because, as the International Copper Association notes, recycled copper performs the same as mined copper.</p></div></div>
+    <div class="rule"><div class="num">4</div><div><h3>Sell the plastic too</h3><p>The separated PVC is a second, smaller income stream for plastic recyclers. Do not dump or burn it.</p></div></div>
+  </div>
+  <div class="foot"><span>@the.paisa.plot</span><span>2 / 5</span></div>
+</section>
+
+<!-- 3. SETUP COST -->
+<section class="page">
+  <div class="kick">Step 2 <span class="dot"></span></div>
+  <h2>What it costs to <mark>set up</mark></h2>
+  <p class="lead">Machine prices below are dealer listings seen online in December 2026. They may exclude GST and freight. Always get written quotes from at least three suppliers and see a machine run before you pay.</p>
+  <table>
+    <tr><td>Machine</td><td><b>Mini copper wire granulator:</b> listed from about ₹3.5 lakh (SML Engineering, IndiaMART).<br><b>300 kg/hour automatic granulator:</b> listed at about ₹14.5 lakh (Satyajeet Machine Tools, IndiaMART).<br><b>Cable stripping machine:</b> for thick cable; price by size.</td></tr>
+    <tr><td>Working capital</td><td>Scrap sellers usually want payment on the spot. Keep enough cash to buy several loads before your first copper sale comes in. This is often the biggest line in your budget.</td></tr>
+    <tr><td>Space and power</td><td>An industrial shed or plot where this activity is allowed, with the electrical connection your machine needs (many granulators need three-phase power). Ask the supplier for the exact load.</td></tr>
+    <tr><td>Extras</td><td>Calibrated weighing scale, storage bags, a dust and noise plan, fire safety, and transport for pickups.</td></tr>
+  </table>
+  <div class="foot"><span>@the.paisa.plot</span><span>3 / 5</span></div>
+</section>
+
+<!-- 4. APPROVALS + SOURCING -->
+<section class="page">
+  <div class="kick">Step 3 <span class="dot"></span></div>
+  <h2>Approvals, scrap and <mark>buyers</mark></h2>
+  <div class="grid">
+    <div class="card"><div class="top"><div class="num">1</div><h3>Udyam (MSME)</h3></div><p>Register your unit on <b>udyamregistration.gov.in</b>. The official portal says registration is free of cost. Ignore agents who charge for it.</p></div>
+    <div class="card"><div class="top"><div class="num">2</div><h3>Pollution Board consent</h3></div><p>Under the Air Act, 1981, an industrial unit needs the State Pollution Control Board's prior consent (Consent to Establish, then Consent to Operate). Ask your state board for the category and conditions.</p></div>
+    <div class="card"><div class="top"><div class="num">3</div><h3>GST and local licences</h3></div><p>GST registration for trading in scrap and copper, plus the trade or factory licence your city or state requires. A local CA can tell you exactly which.</p></div>
+    <div class="card"><div class="top"><div class="num">4</div><h3>Keep clean records</h3></div><p>Bills for every purchase and sale. Never buy cable that looks freshly cut or stolen, such as telecom or railway cable: it can bring police trouble to your door.</p></div>
+  </div>
+  <table>
+    <tr><td>Scrap from</td><td>Kabaadi wale and scrap dealers, electricians and electrical contractors, building demolition contractors, factories with wire offcuts, and motor rewinding shops.</td></tr>
+    <tr><td>Copper to</td><td>Brass and copper product makers, utensil makers, wire and cable manufacturers, and bigger scrap traders. Copper rates move every day with the metal market, so check the day's rate with two or three buyers before you sell.</td></tr>
+  </table>
+  <div class="foot"><span>@the.paisa.plot</span><span>4 / 5</span></div>
+</section>
+
+<!-- 5. RULES -->
+<section class="page">
+  <div class="kick">Step 4 <span class="dot"></span></div>
+  <h2>Five rules before you <mark>start</mark></h2>
+  <div class="rules">
+    <div class="rule"><div class="num">1</div><div><h3>Start small, learn the grades</h3><p>Spend a few weeks with a scrap dealer first. Learn how wire is graded and priced before you buy machines.</p></div></div>
+    <div class="rule"><div class="num">2</div><div><h3>Line up buyers before machines</h3><p>Know who will buy your copper, at what purity and in what quantity, before you invest.</p></div></div>
+    <div class="rule"><div class="num">3</div><div><h3>Track copper prices daily</h3><p>Your margin depends on the copper rate on the day you buy and the day you sell. Do not hold large stock on a guess.</p></div></div>
+    <div class="rule"><div class="num">4</div><div><h3>Never burn wire</h3><p>Burning insulation to get copper is toxic. The National Green Tribunal has taken action against units burning copper scrap. Machines exist so you never have to.</p></div></div>
+    <div class="rule"><div class="num">5</div><div><h3>Get approvals first</h3><p>Running without Pollution Board consent can get the unit sealed. Paperwork first, production second.</p></div></div>
+  </div>
+  <div class="dont"><h3>Sources</h3><ul>
+    <li>International Copper Association: copper recycles without loss of performance; 30%+ of annual copper use comes from recycling</li>
+    <li>IndiaMART listings: SML Engineering (mini granulator ₹3.5 lakh), Satyajeet Machine Tools (300 kg/hr, ₹14.5 lakh)</li>
+    <li>udyamregistration.gov.in: Udyam registration is free · Air Act 1981, Section 21: prior consent of the State Board</li>
+    <li>NGT orders on burning of copper scrap (Mandi Gobindgarh, Punjab; Churu, Rajasthan)</li></ul></div>
+  <div class="end"><p style="margin-top:4mm"><span class="pill">Follow @the.paisa.plot</span></p></div>
+  <div class="foot"><span>@the.paisa.plot</span><span>5 / 5</span></div>
+</section>
+
+</body>
+</html>

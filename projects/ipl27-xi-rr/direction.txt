@@ -1,0 +1,18 @@
+# IPL 2027 Rating series. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). English words in Devanagari; emotion tags per line, no shouting.
+# Facts: projects/ipl27-xi-rr/script.md. Ratings and the weakness are our opinion (labelled on screen).
+hook after=0.04    | [shocked] पंद्रह करोड़... एक बांग्लादेशी तेज़ गेंदबाज़ पे! नाहिद राणा! || 15 crore... ek Bangladeshi fast bowler pe! Nahid Rana!
+punch after=0.04   | [curious] और सात पॉइंट दो करोड़, जेम्स कोल्स पे! मास्टरस्ट्रोक? या गलती? || Aur 7.2 crore, James Coles pe! Masterstroke? Ya galti?
+hook after=0.04    | [whispers] एंड तक रुकना... [mysterious] एक कमज़ोरी है, जो सबको नहीं दिख रही। || End tak rukna... ek kamzori hai, jo sabko nahi dikh rahi.
+hook after=0.04    | [proud] राजस्थान... पहला ही आईपीएल, दो हज़ार आठ... चैंपियन! || Rajasthan... pehla hi IPL, 2008... champion!
+cliff after=0.04   | [sad] और पिछले सीज़न? चौदह में आठ जीत... तीसरे नंबर पे सफ़र ख़त्म। || Aur pichhle season? 14 mein 8 jeet... teesre number pe safar khatam.
+hook after=0.04    | [proud] घर... सवाई मानसिंह स्टेडियम! || Ghar... Sawai Mansingh Stadium!
+hook after=0.03    | [excited] अब देखो टीम! टॉप ऑर्डर: वैभव सूर्यवंशी, यशस्वी जायसवाल, ध्रुव जुरेल, कैप्टन रियान पराग! || Ab dekho team! Top order: Vaibhav Sooryavanshi, Yashasvi Jaiswal, Dhruv Jurel, captain Riyan Parag!
+hook after=0.03    | [excited] ऑलराउंडर: रवींद्र जडेजा! बॉलिंग: जोफ़्रा आर्चर, मोहम्मद शमी, यश पुंजा, नाहिद राणा... और इम्पैक्ट में, बृजेश शर्मा! || All-rounder: Ravindra Jadeja! Bowling: Jofra Archer, Mohammad Shami, Yash Punja, Nahid Rana... aur impact mein Brijesh Sharma!
+cliff after=0.03   | [serious] लेकिन... वो कमज़ोरी? [dramatic] मिडिल ऑर्डर! || Lekin... wo kamzori? Middle order!
+hook after=0.05    | [worried] डोनोवन फ़रेरा... और जेम्स कोल्स। टॉप चार गिरे, तो मैच कौन बचाएगा? || Donovan Ferreira... aur James Coles. Top chaar gire, toh match kaun bachayega?
+cliff after=0.03   | [thoughtful] तो... हमारी रेटिंग! टॉप ऑर्डर... दस! बॉलिंग... नौ! [sighs] मिडिल ऑर्डर... छह। || Toh, humari rating. Top order... 10. Bowling... 9. Middle order... 6.
+cliff after=0.03   | [suspenseful] और ओवरऑल... || Aur overall...
+punch after=0.04   | [excited] आठ... आउट ऑफ़ टेन! || 8 out of 10!
+hook after=0.03    | [curious] अब तुम बताओ... इस बार दूसरी ट्रॉफ़ी? || Ab tum batao... is baar doosri trophy?
+hook after=0.04    | [friendly] कमेंट में अपनी प्लेइंग इलेवन ज़रूर लिखो! || Comment mein apni Playing 11 zaroor likho!
+hook after=0.1     | [warm] और बाकी दो टीमों की रेटिंग के लिए... फ़ॉलो करो ऑड्स डिकोडेड! || Aur baaki 2 teams ki rating ke liye... follow karo Odds Decoded!

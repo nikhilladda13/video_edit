@@ -1,0 +1,19 @@
+# IPL 2027 Rating series. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). English words in Devanagari; emotion tags per line, no shouting.
+# Facts: projects/ipl27-xi-pbks/script.md. Ratings and the weakness are our opinion (labelled on screen).
+hook after=0.04    | [shocked] दो बार फ़ाइनल... और दोनों बार हार! || Do baar final... aur dono baar haar!
+punch after=0.04   | [curious] इस ऑक्शन में ट्रेंट बोल्ट, पाँच पॉइंट दो करोड़। क्या इस बार ट्रॉफ़ी? || Is auction mein Trent Boult, 5.2 crore. Kya is baar trophy?
+hook after=0.04    | [whispers] एंड तक रुकना... [mysterious] एक कमज़ोरी है, जो सबको नहीं दिख रही। || End tak rukna... ek kamzori hai, jo sabko nahi dikh rahi.
+cliff after=0.04   | [sad] पंजाब... दो हज़ार चौदह, फ़ाइनल हार। दो हज़ार पच्चीस... फिर फ़ाइनल हार। || Punjab... 2014, final haar. 2025... phir final haar.
+cliff after=0.04   | [disappointed] पिछले सीज़न? चौदह में सात जीत... पाँचवें नंबर पे, प्लेऑफ़ से बाहर। || Pichhle season? 14 mein 7 jeet... 5th number pe, playoff se bahar.
+hook after=0.04    | [proud] घर... महाराजा यादवेंद्र सिंह स्टेडियम! || Ghar... Maharaja Yadavindra Singh Stadium!
+hook after=0.03    | [excited] अब देखो टीम! टॉप ऑर्डर: प्रियांश आर्य, प्रभसिमरन सिंह, कूपर कॉनली, कैप्टन श्रेयस अय्यर! || Ab dekho team! Top order: Priyansh Arya, Prabhsimran Singh, Cooper Connolly, captain Shreyas Iyer!
+hook after=0.03    | [excited] मिडिल ऑर्डर: हार्दिक पंड्या, मार्कस स्टोइनिस, शशांक सिंह, अज़मतुल्लाह ओमरज़ई! || Middle order: Hardik Pandya, Marcus Stoinis, Shashank Singh, Azmatullah Omarzai!
+hook after=0.03    | [excited] बॉलिंग: ट्रेंट बोल्ट... और इम्पैक्ट में, युज़वेंद्र चहल! || Bowling: Trent Boult... aur impact mein Yuzvendra Chahal!
+cliff after=0.03   | [serious] लेकिन... वो कमज़ोरी? [dramatic] बॉलिंग! || Lekin... wo kamzori? Bowling!
+hook after=0.05    | [worried] हरप्रीत बराड़... और गुरनूर बराड़। बोल्ट के अलावा, डेथ ओवर कौन संभालेगा? || Harpreet Brar... aur Gurnoor Brar. Boult ke alawa, death over kaun sambhalega?
+cliff after=0.03   | [thoughtful] तो... हमारी रेटिंग! बैटिंग... दस! ऑलराउंड... नौ! [sighs] बॉलिंग... छह। || Toh, humari rating. Batting... 10. All-round... 9. Bowling... 6.
+cliff after=0.03   | [suspenseful] और ओवरऑल... || Aur overall...
+punch after=0.04   | [excited] सात... आउट ऑफ़ टेन! || 7 out of 10!
+hook after=0.03    | [curious] अब तुम बताओ... पंजाब की पहली ट्रॉफ़ी, इस बार? || Ab tum batao... Punjab ki pehli trophy, is baar?
+hook after=0.04    | [friendly] कमेंट में अपनी प्लेइंग इलेवन ज़रूर लिखो! || Comment mein apni Playing 11 zaroor likho!
+hook after=0.1     | [warm] सारी दस टीमों की रेटिंग पूरी! पूरी सीरीज़ के लिए... फ़ॉलो करो ऑड्स डिकोडेड! || Saari 10 teams ki rating poori! Poori series ke liye... follow karo Odds Decoded!

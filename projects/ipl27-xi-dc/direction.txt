@@ -1,0 +1,19 @@
+# IPL 2027 Rating series. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). English words in Devanagari; emotion tags per line, no shouting.
+# Facts: projects/ipl27-xi-dc/script.md. Ratings and the weakness are our opinion (labelled on screen).
+hook after=0.04    | [shocked] चौबीस करोड़! एक तेज़ गेंदबाज़ पे! सोनी बेकर! || 24 crore! Ek fast bowler pe! Sonny Baker!
+punch after=0.04   | [curious] मास्टरस्ट्रोक? या सबसे बड़ी गलती? || Masterstroke? Ya sabse badi galti?
+hook after=0.04    | [whispers] एंड तक रुकना... [mysterious] एक कमज़ोरी है, जो सबको नहीं दिख रही। || End tak rukna... ek kamzori hai, jo sabko nahi dikh rahi.
+cliff after=0.04   | [sad] दिल्ली... आज तक एक भी ट्रॉफ़ी नहीं। || Delhi... aaj tak ek bhi trophy nahi.
+cliff after=0.04   | [disappointed] पिछले सीज़न? चौदह में सिर्फ़ सात जीत... छठे नंबर पे। || Pichhle season? 14 mein sirf 7 jeet... chhathe number pe.
+hook after=0.04    | [proud] घर... अरुण जेटली स्टेडियम! || Ghar... Arun Jaitley Stadium!
+hook after=0.03    | [excited] अब देखो टीम! टॉप ऑर्डर: कैप्टन के एल राहुल... [mysterious] और बाकी दो? बाद में! || Ab dekho team! Top order: captain KL Rahul... aur baaki do? Baad mein!
+hook after=0.03    | [excited] मिडिल ऑर्डर: ऋषभ पंत, ट्रिस्टन स्टब्स, डेविड मिलर, आशुतोष शर्मा! || Middle order: Rishabh Pant, Tristan Stubbs, David Miller, Ashutosh Sharma!
+hook after=0.03    | [excited] स्पिन: अक्षर पटेल, विप्रज निगम। पेस: औक़िब नबी, सोनी बेकर... और इम्पैक्ट में, मुकेश कुमार! || Spin: Axar Patel, Vipraj Nigam. Pace: Auqib Nabi, Sonny Baker... aur impact mein Mukesh Kumar!
+cliff after=0.03   | [serious] लेकिन... वो कमज़ोरी? [dramatic] ओपनिंग! || Lekin... wo kamzori? Opening!
+hook after=0.05    | [worried] पॉल वॉल्टर... और समीर रिज़वी। राहुल का ओपनिंग पार्टनर, अब तक पक्का नहीं! || Paul Walter... aur Sameer Rizvi. Rahul ka opening partner, ab tak pakka nahi!
+cliff after=0.03   | [thoughtful] तो... हमारी रेटिंग! मिडिल ऑर्डर... नौ! बॉलिंग... आठ! [sighs] ओपनिंग... छह। || Toh, humari rating. Middle order... 9. Bowling... 8. Opening... 6.
+cliff after=0.03   | [suspenseful] और ओवरऑल... || Aur overall...
+punch after=0.04   | [excited] सात... आउट ऑफ़ टेन! || 7 out of 10!
+hook after=0.03    | [curious] अब तुम बताओ... चौबीस करोड़ का बेकर, सही या गलत? || Ab tum batao... 24 crore ka Baker, sahi ya galat?
+hook after=0.04    | [friendly] कमेंट में अपनी प्लेइंग इलेवन ज़रूर लिखो! || Comment mein apni Playing 11 zaroor likho!
+hook after=0.1     | [warm] और बाकी पाँच टीमों की रेटिंग के लिए... फ़ॉलो करो ऑड्स डिकोडेड! || Aur baaki 5 teams ki rating ke liye... follow karo Odds Decoded!

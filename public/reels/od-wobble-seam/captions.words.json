@@ -1,0 +1,917 @@
+[
+  {
+    "word": "Ek",
+    "start": 0.261,
+    "end": 0.341
+  },
+  {
+    "word": "aisi",
+    "start": 0.384,
+    "end": 0.654
+  },
+  {
+    "word": "ball...",
+    "start": 0.728,
+    "end": 1.244
+  },
+  {
+    "word": "jo",
+    "start": 1.318,
+    "end": 1.429
+  },
+  {
+    "word": "kidhar",
+    "start": 1.447,
+    "end": 1.687
+  },
+  {
+    "word": "mudegi,",
+    "start": 1.724,
+    "end": 2.35
+  },
+  {
+    "word": "ye",
+    "start": 2.387,
+    "end": 2.498
+  },
+  {
+    "word": "batsman",
+    "start": 2.535,
+    "end": 2.866
+  },
+  {
+    "word": "nahi",
+    "start": 2.891,
+    "end": 3.014
+  },
+  {
+    "word": "jaanta.",
+    "start": 3.088,
+    "end": 3.604
+  },
+  {
+    "word": "Aur",
+    "start": 3.739,
+    "end": 3.819
+  },
+  {
+    "word": "khud",
+    "start": 3.825,
+    "end": 3.972
+  },
+  {
+    "word": "bowler",
+    "start": 4.009,
+    "end": 4.267
+  },
+  {
+    "word": "bhi",
+    "start": 4.304,
+    "end": 4.415
+  },
+  {
+    "word": "nahi!",
+    "start": 4.44,
+    "end": 4.636
+  },
+  {
+    "word": "Iska",
+    "start": 4.829,
+    "end": 4.959
+  },
+  {
+    "word": "naam",
+    "start": 4.995,
+    "end": 5.18
+  },
+  {
+    "word": "hai...",
+    "start": 5.253,
+    "end": 5.843
+  },
+  {
+    "word": "wobble",
+    "start": 5.88,
+    "end": 6.212
+  },
+  {
+    "word": "seam!",
+    "start": 6.323,
+    "end": 6.728
+  },
+  {
+    "word": "Normal",
+    "start": 6.931,
+    "end": 7.134
+  },
+  {
+    "word": "swing",
+    "start": 7.171,
+    "end": 7.392
+  },
+  {
+    "word": "mein",
+    "start": 7.41,
+    "end": 7.502
+  },
+  {
+    "word": "bowler",
+    "start": 7.576,
+    "end": 7.871
+  },
+  {
+    "word": "seam",
+    "start": 7.945,
+    "end": 8.166
+  },
+  {
+    "word": "ko",
+    "start": 8.203,
+    "end": 8.313
+  },
+  {
+    "word": "halka",
+    "start": 8.362,
+    "end": 8.608
+  },
+  {
+    "word": "sa",
+    "start": 8.645,
+    "end": 8.756
+  },
+  {
+    "word": "tedha",
+    "start": 8.756,
+    "end": 9.124
+  },
+  {
+    "word": "rakhta",
+    "start": 9.124,
+    "end": 9.468
+  },
+  {
+    "word": "hai.",
+    "start": 9.53,
+    "end": 9.714
+  },
+  {
+    "word": "Batsman",
+    "start": 9.781,
+    "end": 10.083
+  },
+  {
+    "word": "haath",
+    "start": 10.157,
+    "end": 10.378
+  },
+  {
+    "word": "aur",
+    "start": 10.403,
+    "end": 10.483
+  },
+  {
+    "word": "seam",
+    "start": 10.525,
+    "end": 10.673
+  },
+  {
+    "word": "dekhkar",
+    "start": 10.747,
+    "end": 10.968
+  },
+  {
+    "word": "samajh",
+    "start": 11.041,
+    "end": 11.263
+  },
+  {
+    "word": "jaata",
+    "start": 11.3,
+    "end": 11.521
+  },
+  {
+    "word": "hai...",
+    "start": 11.539,
+    "end": 11.779
+  },
+  {
+    "word": "inswing",
+    "start": 11.853,
+    "end": 12.221
+  },
+  {
+    "word": "ya",
+    "start": 12.332,
+    "end": 12.516
+  },
+  {
+    "word": "outswing.",
+    "start": 12.553,
+    "end": 13.032
+  },
+  {
+    "word": "Lekin",
+    "start": 13.143,
+    "end": 13.309
+  },
+  {
+    "word": "wobble",
+    "start": 13.382,
+    "end": 13.677
+  },
+  {
+    "word": "seam",
+    "start": 13.751,
+    "end": 13.899
+  },
+  {
+    "word": "mein...",
+    "start": 13.935,
+    "end": 14.323
+  },
+  {
+    "word": "ungliyan",
+    "start": 14.323,
+    "end": 14.94
+  },
+  {
+    "word": "thodi",
+    "start": 14.94,
+    "end": 15.014
+  },
+  {
+    "word": "phaili",
+    "start": 15.014,
+    "end": 15.235
+  },
+  {
+    "word": "hui,",
+    "start": 15.272,
+    "end": 15.677
+  },
+  {
+    "word": "kalaai",
+    "start": 15.726,
+    "end": 15.972
+  },
+  {
+    "word": "lock!",
+    "start": 16.009,
+    "end": 16.341
+  },
+  {
+    "word": "Ball",
+    "start": 16.618,
+    "end": 16.774
+  },
+  {
+    "word": "hawa",
+    "start": 16.823,
+    "end": 16.922
+  },
+  {
+    "word": "mein",
+    "start": 16.959,
+    "end": 17.069
+  },
+  {
+    "word": "dagmagaati",
+    "start": 17.143,
+    "end": 17.659
+  },
+  {
+    "word": "hai...",
+    "start": 17.677,
+    "end": 18.028
+  },
+  {
+    "word": "seam",
+    "start": 18.065,
+    "end": 18.249
+  },
+  {
+    "word": "ki",
+    "start": 18.286,
+    "end": 18.396
+  },
+  {
+    "word": "koi",
+    "start": 18.433,
+    "end": 18.544
+  },
+  {
+    "word": "disha",
+    "start": 18.581,
+    "end": 18.765
+  },
+  {
+    "word": "hi",
+    "start": 18.802,
+    "end": 18.912
+  },
+  {
+    "word": "nahi!",
+    "start": 18.937,
+    "end": 19.235
+  },
+  {
+    "word": "Aur",
+    "start": 19.429,
+    "end": 19.509
+  },
+  {
+    "word": "pitch",
+    "start": 19.527,
+    "end": 19.748
+  },
+  {
+    "word": "par?",
+    "start": 19.797,
+    "end": 19.97
+  },
+  {
+    "word": "Kabhi",
+    "start": 20.138,
+    "end": 20.43
+  },
+  {
+    "word": "seam",
+    "start": 20.504,
+    "end": 20.725
+  },
+  {
+    "word": "par",
+    "start": 20.774,
+    "end": 20.873
+  },
+  {
+    "word": "giri...",
+    "start": 20.91,
+    "end": 21.61
+  },
+  {
+    "word": "toh",
+    "start": 21.629,
+    "end": 21.709
+  },
+  {
+    "word": "andar",
+    "start": 21.721,
+    "end": 21.979
+  },
+  {
+    "word": "ya",
+    "start": 22.016,
+    "end": 22.126
+  },
+  {
+    "word": "bahar!",
+    "start": 22.163,
+    "end": 22.421
+  },
+  {
+    "word": "Kabhi",
+    "start": 22.698,
+    "end": 22.791
+  },
+  {
+    "word": "chamde",
+    "start": 22.865,
+    "end": 23.159
+  },
+  {
+    "word": "par...",
+    "start": 23.233,
+    "end": 23.657
+  },
+  {
+    "word": "toh",
+    "start": 23.694,
+    "end": 23.805
+  },
+  {
+    "word": "seedhi!",
+    "start": 23.841,
+    "end": 24.275
+  },
+  {
+    "word": "Batsman",
+    "start": 24.459,
+    "end": 24.763
+  },
+  {
+    "word": "ke",
+    "start": 24.837,
+    "end": 24.984
+  },
+  {
+    "word": "paas",
+    "start": 25.021,
+    "end": 25.206
+  },
+  {
+    "word": "padhne",
+    "start": 25.254,
+    "end": 25.574
+  },
+  {
+    "word": "ko...",
+    "start": 25.648,
+    "end": 25.943
+  },
+  {
+    "word": "kuch",
+    "start": 26.109,
+    "end": 26.339
+  },
+  {
+    "word": "bhi",
+    "start": 26.376,
+    "end": 26.487
+  },
+  {
+    "word": "nahi.",
+    "start": 26.512,
+    "end": 26.708
+  },
+  {
+    "word": "2010.",
+    "start": 26.708,
+    "end": 27.279
+  },
+  {
+    "word": "Pakistan",
+    "start": 27.279,
+    "end": 28.155
+  },
+  {
+    "word": "ka",
+    "start": 28.192,
+    "end": 28.376
+  },
+  {
+    "word": "England",
+    "start": 28.413,
+    "end": 28.671
+  },
+  {
+    "word": "tour.",
+    "start": 28.708,
+    "end": 29.159
+  },
+  {
+    "word": "James",
+    "start": 29.233,
+    "end": 29.454
+  },
+  {
+    "word": "Anderson",
+    "start": 29.491,
+    "end": 29.823
+  },
+  {
+    "word": "ne",
+    "start": 29.841,
+    "end": 29.921
+  },
+  {
+    "word": "Mohammad",
+    "start": 29.971,
+    "end": 30.265
+  },
+  {
+    "word": "Asif",
+    "start": 30.339,
+    "end": 30.597
+  },
+  {
+    "word": "ko",
+    "start": 30.616,
+    "end": 30.782
+  },
+  {
+    "word": "ye",
+    "start": 30.818,
+    "end": 30.929
+  },
+  {
+    "word": "ball",
+    "start": 31.003,
+    "end": 31.15
+  },
+  {
+    "word": "daalte",
+    "start": 31.224,
+    "end": 31.519
+  },
+  {
+    "word": "dekha...",
+    "start": 31.556,
+    "end": 32.089
+  },
+  {
+    "word": "aur",
+    "start": 32.147,
+    "end": 32.227
+  },
+  {
+    "word": "poori",
+    "start": 32.283,
+    "end": 32.541
+  },
+  {
+    "word": "garmi",
+    "start": 32.615,
+    "end": 32.91
+  },
+  {
+    "word": "bas",
+    "start": 32.983,
+    "end": 33.131
+  },
+  {
+    "word": "yahi",
+    "start": 33.18,
+    "end": 33.352
+  },
+  {
+    "word": "practice",
+    "start": 33.389,
+    "end": 33.721
+  },
+  {
+    "word": "ki!",
+    "start": 33.794,
+    "end": 34.016
+  },
+  {
+    "word": "Nateeja?",
+    "start": 34.214,
+    "end": 34.735
+  },
+  {
+    "word": "Usi",
+    "start": 34.77,
+    "end": 35.04
+  },
+  {
+    "word": "sardi,",
+    "start": 35.088,
+    "end": 35.482
+  },
+  {
+    "word": "Australia",
+    "start": 35.556,
+    "end": 35.924
+  },
+  {
+    "word": "mein",
+    "start": 35.998,
+    "end": 36.146
+  },
+  {
+    "word": "Ashes...",
+    "start": 36.92,
+    "end": 37.123
+  },
+  {
+    "word": "Anderson",
+    "start": 37.123,
+    "end": 37.325
+  },
+  {
+    "word": "ke",
+    "start": 37.362,
+    "end": 37.473
+  },
+  {
+    "word": "24",
+    "start": 37.473,
+    "end": 37.915
+  },
+  {
+    "word": "wicket!",
+    "start": 37.915,
+    "end": 38.55
+  },
+  {
+    "word": "England",
+    "start": 38.614,
+    "end": 38.847
+  },
+  {
+    "word": "ne",
+    "start": 38.884,
+    "end": 39.068
+  },
+  {
+    "word": "series",
+    "start": 39.105,
+    "end": 39.474
+  },
+  {
+    "word": "jeeti!",
+    "start": 39.492,
+    "end": 39.806
+  },
+  {
+    "word": "Aur",
+    "start": 39.982,
+    "end": 40.062
+  },
+  {
+    "word": "aaj",
+    "start": 40.081,
+    "end": 40.229
+  },
+  {
+    "word": "India",
+    "start": 40.302,
+    "end": 40.597
+  },
+  {
+    "word": "ke",
+    "start": 40.634,
+    "end": 40.745
+  },
+  {
+    "word": "paas",
+    "start": 40.782,
+    "end": 40.966
+  },
+  {
+    "word": "bhi",
+    "start": 41.003,
+    "end": 41.113
+  },
+  {
+    "word": "hai...",
+    "start": 41.15,
+    "end": 41.445
+  },
+  {
+    "word": "Mohammed",
+    "start": 41.537,
+    "end": 41.924
+  },
+  {
+    "word": "Siraj!",
+    "start": 41.961,
+    "end": 42.441
+  },
+  {
+    "word": "Siraj",
+    "start": 42.717,
+    "end": 42.947
+  },
+  {
+    "word": "khud",
+    "start": 42.984,
+    "end": 43.169
+  },
+  {
+    "word": "kehte",
+    "start": 43.224,
+    "end": 43.464
+  },
+  {
+    "word": "hain...",
+    "start": 43.482,
+    "end": 43.906
+  },
+  {
+    "word": "kitni",
+    "start": 43.943,
+    "end": 44.201
+  },
+  {
+    "word": "move",
+    "start": 44.275,
+    "end": 44.496
+  },
+  {
+    "word": "hogi,",
+    "start": 44.551,
+    "end": 44.865
+  },
+  {
+    "word": "na",
+    "start": 44.901,
+    "end": 45.012
+  },
+  {
+    "word": "mujhe",
+    "start": 45.049,
+    "end": 45.381
+  },
+  {
+    "word": "pata,",
+    "start": 45.429,
+    "end": 45.602
+  },
+  {
+    "word": "na",
+    "start": 45.62,
+    "end": 45.7
+  },
+  {
+    "word": "batsman",
+    "start": 45.712,
+    "end": 46.118
+  },
+  {
+    "word": "ko!",
+    "start": 46.192,
+    "end": 46.339
+  },
+  {
+    "word": "Toh",
+    "start": 46.459,
+    "end": 46.625
+  },
+  {
+    "word": "wobble",
+    "start": 46.735,
+    "end": 47.067
+  },
+  {
+    "word": "seam",
+    "start": 47.141,
+    "end": 47.288
+  },
+  {
+    "word": "ka",
+    "start": 47.362,
+    "end": 47.51
+  },
+  {
+    "word": "king",
+    "start": 47.547,
+    "end": 47.657
+  },
+  {
+    "word": "kaun?",
+    "start": 47.731,
+    "end": 48.164
+  },
+  {
+    "word": "Anderson...",
+    "start": 48.201,
+    "end": 49.03
+  },
+  {
+    "word": "ya",
+    "start": 49.206,
+    "end": 49.5
+  },
+  {
+    "word": "Siraj?",
+    "start": 49.611,
+    "end": 50.164
+  },
+  {
+    "word": "Comment",
+    "start": 50.441,
+    "end": 50.613
+  },
+  {
+    "word": "karo!",
+    "start": 50.662,
+    "end": 50.982
+  },
+  {
+    "word": "Ye",
+    "start": 51.12,
+    "end": 51.203
+  },
+  {
+    "word": "video",
+    "start": 51.24,
+    "end": 51.498
+  },
+  {
+    "word": "us",
+    "start": 51.571,
+    "end": 51.719
+  },
+  {
+    "word": "dost",
+    "start": 51.793,
+    "end": 52.014
+  },
+  {
+    "word": "ko",
+    "start": 52.051,
+    "end": 52.161
+  },
+  {
+    "word": "bhejo,",
+    "start": 52.198,
+    "end": 52.604
+  },
+  {
+    "word": "jo",
+    "start": 52.677,
+    "end": 52.899
+  },
+  {
+    "word": "kehta",
+    "start": 52.935,
+    "end": 53.083
+  },
+  {
+    "word": "hai",
+    "start": 53.101,
+    "end": 53.194
+  },
+  {
+    "word": "fast",
+    "start": 53.23,
+    "end": 53.415
+  },
+  {
+    "word": "bowling",
+    "start": 53.488,
+    "end": 53.747
+  },
+  {
+    "word": "mein",
+    "start": 53.765,
+    "end": 53.857
+  },
+  {
+    "word": "kya",
+    "start": 53.894,
+    "end": 54.078
+  },
+  {
+    "word": "hi",
+    "start": 54.115,
+    "end": 54.263
+  },
+  {
+    "word": "rakha",
+    "start": 54.3,
+    "end": 54.446
+  },
+  {
+    "word": "hai.",
+    "start": 54.447,
+    "end": 54.816
+  },
+  {
+    "word": "Aur",
+    "start": 55.086,
+    "end": 55.145
+  },
+  {
+    "word": "aise",
+    "start": 55.145,
+    "end": 55.225
+  },
+  {
+    "word": "hi",
+    "start": 55.24,
+    "end": 55.313
+  },
+  {
+    "word": "cricket",
+    "start": 55.313,
+    "end": 55.553
+  },
+  {
+    "word": "secrets",
+    "start": 55.627,
+    "end": 55.959
+  },
+  {
+    "word": "ke",
+    "start": 55.977,
+    "end": 56.069
+  },
+  {
+    "word": "liye...",
+    "start": 56.069,
+    "end": 56.4
+  },
+  {
+    "word": "follow",
+    "start": 56.53,
+    "end": 56.733
+  },
+  {
+    "word": "karo",
+    "start": 56.806,
+    "end": 57.101
+  },
+  {
+    "word": "Odds",
+    "start": 57.175,
+    "end": 57.396
+  },
+  {
+    "word": "Decoded!",
+    "start": 57.433,
+    "end": 57.986
+  }
+]

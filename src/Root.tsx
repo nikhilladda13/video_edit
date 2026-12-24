@@ -1,3 +1,4 @@
+import { CoverOdWobble } from "./reels/od-wobble-seam/Cover";
 import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
 import { CoverS1P1 } from "./paisaplot/Cover";
 import { NandiMood, NandiNet, NandiWhy, NANDI_MOOD_FRAMES, NANDI_NET_FRAMES, NANDI_WHY_FRAMES } from "./nandi/Nandi";
@@ -6,6 +7,12 @@ import { CoverIpl27XiRcb } from "./reels/ipl27-xi-rcb/Cover";
 import { CoverIpl27XiMi } from "./reels/ipl27-xi-mi/Cover";
 import { CoverIpl27XiCsk } from "./reels/ipl27-xi-csk/Cover";
 import { CoverIpl27XiGt } from "./reels/ipl27-xi-gt/Cover";
+import { CoverIpl27XiDc } from "./reels/ipl27-xi-dc/Reel";
+import { CoverIpl27XiKkr } from "./reels/ipl27-xi-kkr/Reel";
+import { CoverIpl27XiLsg } from "./reels/ipl27-xi-lsg/Reel";
+import { CoverIpl27XiRr } from "./reels/ipl27-xi-rr/Reel";
+import { CoverIpl27XiSrh } from "./reels/ipl27-xi-srh/Reel";
+import { CoverIpl27XiPbks } from "./reels/ipl27-xi-pbks/Reel";
 import { CoverOdBumrahVsBhuvi } from "./reels/od-bumrah-vs-bhuvi/Cover";
 import { CoverOdAbhishek32 } from "./reels/od-abhishek32/Cover";
 import { CoverVaibhav15 } from "./reels/od-vaibhav15/Cover";
@@ -22,7 +29,7 @@ import { StoryMarketWrap } from "./paisaplot/StoryMarket";
 import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
 import { StoryNews1, StoryNews2, StoryNews3, StoryNews4, StoryNews5, StoryNews6 } from "./paisaplot/StoriesNews";
-import { CoverNetworkLime, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime } from "./paisaplot/PageKit";
+import { CoverCopperLime, CoverNetworkLime, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime } from "./paisaplot/PageKit";
 import React from "react";
 import { Composition, Folder } from "remotion";
 import { FPS, HEIGHT, WIDTH } from "./layout";
@@ -110,6 +117,12 @@ export const Root: React.FC = () => (
       <Composition id="odc-ipl27-xi-csk" component={CoverIpl27XiCsk} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-vaibhav15" component={CoverVaibhav15} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-gt" component={CoverIpl27XiGt} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-ipl27-xi-dc" component={CoverIpl27XiDc} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-ipl27-xi-kkr" component={CoverIpl27XiKkr} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-ipl27-xi-lsg" component={CoverIpl27XiLsg} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-ipl27-xi-rr" component={CoverIpl27XiRr} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-ipl27-xi-srh" component={CoverIpl27XiSrh} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-ipl27-xi-pbks" component={CoverIpl27XiPbks} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-abhishek32" component={CoverOdAbhishek32} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-bumrah-vs-bhuvi" component={CoverOdBumrahVsBhuvi} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-mi-polly-world" component={CoverMiPollyWorld} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
@@ -145,6 +158,8 @@ export const Root: React.FC = () => (
       <Composition id="story-news-4" component={StoryNews4} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-5" component={StoryNews5} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-6" component={StoryNews6} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="cover-pp-copper" component={CoverCopperLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-od-wobble-seam" component={CoverOdWobble} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-network" component={CoverNetworkLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-fdloan" component={CoverFdLoanLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-2026-report" component={Cover2026ReportLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />

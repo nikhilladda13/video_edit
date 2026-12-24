@@ -1,0 +1,19 @@
+# IPL 2027 Rating series. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). English words in Devanagari; emotion tags per line, no shouting.
+# Facts: projects/ipl27-xi-kkr/script.md. Ratings and the weakness are our opinion (labelled on screen).
+hook after=0.04    | [shocked] चौदह करोड़... और सीधे कप्तानी! बेन स्टोक्स! || 14 crore... aur seedhe captaincy! Ben Stokes!
+punch after=0.04   | [curious] मास्टरस्ट्रोक? या बड़ा रिस्क? || Masterstroke? Ya bada risk?
+hook after=0.04    | [whispers] एंड तक रुकना... [mysterious] एक कमज़ोरी है, जो सबको नहीं दिख रही। || End tak rukna... ek kamzori hai, jo sabko nahi dikh rahi.
+hook after=0.04    | [proud] केकेआर... तीन बार चैंपियन! दो हज़ार बारह, चौदह, और चौबीस! || KKR... 3 baar champion! 2012, 2014, aur 2024!
+cliff after=0.04   | [sad] लेकिन पिछला सीज़न? चौदह में सिर्फ़ छह जीत... सातवें नंबर पे। || Lekin pichhla season? 14 mein sirf 6 jeet... saatve number pe.
+hook after=0.04    | [proud] घर... ईडन गार्डन्स! || Ghar... Eden Gardens!
+hook after=0.03    | [excited] अब देखो टीम! टॉप ऑर्डर: कैप्टन बेन स्टोक्स, फ़िन ऐलन, अंगकृष रघुवंशी! फिर कैमरन ग्रीन, नेहाल वढेरा! || Ab dekho team! Top order: captain Ben Stokes, Finn Allen, Angkrish Raghuvanshi! Phir Cameron Green, Nehal Wadhera!
+hook after=0.03    | [excited] फ़िनिशिंग: रिंकू सिंह, रमनदीप सिंह। स्पिन: सुनील नरेन, अनुकूल रॉय, वरुण चक्रवर्ती! || Finishing: Rinku Singh, Ramandeep Singh. Spin: Sunil Narine, Anukul Roy, Varun Chakravarthy!
+cliff after=0.03   | [serious] लेकिन... वो कमज़ोरी? [dramatic] पेस! || Lekin... wo kamzori? Pace!
+hook after=0.05    | [worried] हर्षित राणा। और कार्तिक त्यागी। || Harshit Rana. Aur Kartik Tyagi.
+cliff after=0.05   | [serious] एक भी विदेशी स्पेशलिस्ट तेज़ गेंदबाज़ नहीं! || Ek bhi videshi specialist fast bowler nahi!
+cliff after=0.03   | [thoughtful] तो... हमारी रेटिंग! स्पिन... दस! बैटिंग... आठ! [sighs] पेस... पाँच। || Toh, humari rating. Spin... 10. Batting... 8. Pace... 5.
+cliff after=0.03   | [suspenseful] और ओवरऑल... || Aur overall...
+punch after=0.04   | [excited] सात... आउट ऑफ़ टेन! || 7 out of 10!
+hook after=0.03    | [curious] अब तुम बताओ... इस बार चौथी ट्रॉफ़ी? || Ab tum batao... is baar chauthi trophy?
+hook after=0.04    | [friendly] कमेंट में अपनी प्लेइंग इलेवन ज़रूर लिखो! || Comment mein apni Playing 11 zaroor likho!
+hook after=0.1     | [warm] और बाकी चार टीमों की रेटिंग के लिए... फ़ॉलो करो ऑड्स डिकोडेड! || Aur baaki 4 teams ki rating ke liye... follow karo Odds Decoded!

@@ -1,0 +1,18 @@
+# IPL 2027 Rating series. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). English words in Devanagari; emotion tags per line, no shouting.
+# Facts: projects/ipl27-xi-srh/script.md. Ratings and the weakness are our opinion (labelled on screen).
+hook after=0.04    | [shocked] पंद्रह पॉइंट दो पाँच करोड़! एक अनकैप्ड लेग स्पिनर पे! बैलापुडी यशवंत! || 15.25 crore! Ek uncapped leg spinner pe! Bailapudi Yeswanth!
+punch after=0.04   | [curious] आईपीएल इतिहास का दूसरा सबसे महंगा अनकैप्ड! मास्टरस्ट्रोक? या जुआ? || IPL itihaas ka doosra sabse mehenga uncapped! Masterstroke? Ya jua?
+hook after=0.04    | [whispers] एंड तक रुकना... [mysterious] एक कमज़ोरी है, जो सबको नहीं दिख रही। || End tak rukna... ek kamzori hai, jo sabko nahi dikh rahi.
+hook after=0.04    | [proud] हैदराबाद... दो हज़ार सोलह की चैंपियन! || Hyderabad... 2016 ki champion!
+cliff after=0.04   | [sad] पिछले सीज़न? चौदह में नौ जीत... फिर भी, चौथे नंबर पे सफ़र ख़त्म। || Pichhle season? 14 mein 9 jeet... phir bhi, chauthe number pe safar khatam.
+hook after=0.04    | [proud] घर... राजीव गांधी स्टेडियम! || Ghar... Rajiv Gandhi Stadium!
+hook after=0.03    | [excited] अब देखो टीम! टॉप ऑर्डर: अभिषेक शर्मा, शाई होप, ईशान किशन! फिर हेनरिक क्लासेन, सलिल अरोड़ा, नीतीश कुमार रेड्डी! || Ab dekho team! Top order: Abhishek Sharma, Shai Hope, Ishan Kishan! Phir Heinrich Klaasen, Salil Arora, Nitish Kumar Reddy!
+hook after=0.03    | [excited] फ़िनिशिंग: अनिकेत वर्मा। पेस: कैप्टन पैट कमिंस, नेथन एलिस, ख़लील अहमद! || Finishing: Aniket Verma. Pace: captain Pat Cummins, Nathan Ellis, Khaleel Ahmed!
+cliff after=0.03   | [serious] लेकिन... वो कमज़ोरी? [dramatic] स्पिन! || Lekin... wo kamzori? Spin!
+hook after=0.05    | [worried] हर्ष दुबे... और इम्पैक्ट में, यशवंत। धीमी पिच पे विकेट कौन लेगा? || Harsh Dubey... aur impact mein Yeswanth. Dheemi pitch pe wicket kaun lega?
+cliff after=0.03   | [thoughtful] तो... हमारी रेटिंग! बैटिंग... दस! पेस... आठ! [sighs] स्पिन... छह। || Toh, humari rating. Batting... 10. Pace... 8. Spin... 6.
+cliff after=0.03   | [suspenseful] और ओवरऑल... || Aur overall...
+punch after=0.04   | [excited] आठ... आउट ऑफ़ टेन! || 8 out of 10!
+hook after=0.03    | [curious] अब तुम बताओ... इस बार दूसरी ट्रॉफ़ी? || Ab tum batao... is baar doosri trophy?
+hook after=0.04    | [friendly] कमेंट में अपनी प्लेइंग इलेवन ज़रूर लिखो! || Comment mein apni Playing 11 zaroor likho!
+hook after=0.1     | [warm] और आख़िरी टीम की रेटिंग के लिए... फ़ॉलो करो ऑड्स डिकोडेड! || Aur aakhri team ki rating ke liye... follow karo Odds Decoded!
