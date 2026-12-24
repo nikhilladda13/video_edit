@@ -43,6 +43,7 @@ import * as r_od_virat_vs_rohit from "./od-virat-vs-rohit/Reel";
 import * as r_od_rcb_mi_alltime from "./od-rcb-mi-alltime/Reel";
 import * as r_od_one_per_team from "./od-one-per-team/Reel";
 import * as r_od_ind_zim_squad from "./od-ind-zim-squad/Reel";
+import * as r_od_rcb_spin from "./od-rcb-spin/Reel";
 import * as r_od_abhishek32 from "./od-abhishek32/Reel";
 // <new-reel-imports>
 
@@ -105,6 +106,7 @@ export const REELS: ReelEntry[] = [
   { id: "od-rcb-mi-alltime", Component: r_od_rcb_mi_alltime.Reel, durationInFrames: r_od_rcb_mi_alltime.durationInFrames },
   { id: "od-one-per-team", Component: r_od_one_per_team.Reel, durationInFrames: r_od_one_per_team.durationInFrames },
   { id: "od-ind-zim-squad", Component: r_od_ind_zim_squad.Reel, durationInFrames: r_od_ind_zim_squad.durationInFrames },
+  { id: "od-rcb-spin", Component: r_od_rcb_spin.Reel, durationInFrames: r_od_rcb_spin.durationInFrames },
   { id: "od-abhishek32", Component: r_od_abhishek32.Reel, durationInFrames: r_od_abhishek32.durationInFrames },
   // <new-reel-entries>
 ];

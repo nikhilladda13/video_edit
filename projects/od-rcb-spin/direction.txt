@@ -1,0 +1,12 @@
+# Odds Decoded: RCB ki spin. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). Sources in script.md.
+hook after=0.25    | [intrigued] सोचो... back-to-back champion RCB ने auction में pace पे दो करोड़ लगाए... [curious] और spin पे? [surprised] सिर्फ़ तीस लाख! || Socho... back-to-back champion RCB ne auction mein pace pe 2 crore lagaye... aur spin pe? Sirf 30 lakh!
+punch after=0.3    | [mischievously] End तक रुकना... क्योंकि Chinnaswamy का एक नंबर सब बता देगा। || End tak rukna... kyunki Chinnaswamy ka ek number sab bata dega.
+normal after=0.2   | [proud] टीम champion है। Batting... दस में से दस। || Team champion hai. Batting... 10 mein se 10.
+punch after=0.25   | [serious] पर spin? [worried] सिर्फ़ Krunal और Suyash. || Par spin? Sirf Krunal aur Suyash.
+punch after=0.3    | [sighs] और नया spinner? Badal Rawat. Uncapped. तीस लाख। बस। || Aur naya spinner? Badal Rawat. Uncapped. 30 lakh. Bas.
+cliff after=0.35   | [curious] अब वो नंबर... || Ab woh number...
+punch after=0.3    | [serious] Chinnaswamy पे spinners की economy... नौ पॉइंट एक दो। बाक़ी grounds पे... आठ पॉइंट चार छह। [worried] और एक wicket के लिए सैंतीस रन... बाक़ी जगह उनतीस। || Chinnaswamy pe spinners ki economy... 9.12. Baaki grounds pe... 8.46. Aur ek wicket ke liye 37 run... baaki jagah 29.
+punch after=0.35   | [thoughtful] पर रुको... [surprised] इसी spin के साथ RCB ने twenty twenty-six की trophy जीती थी! || Par ruko... isi spin ke saath RCB ne 2026 ki trophy jeeti thi!
+punch after=0.3    | [curious] तो सवाल एक ही है। ये spin चलेगा... या यही hat-trick रोकेगा? || Toh sawaal ek hi hai. Ye spin chalega... ya yahi hat-trick rokega?
+normal after=0.15  | [friendly] Comment करो: A चलेगा, B नहीं चलेगा। [playful] उस RCB fan को भेजो जो कहता है spin की ज़रूरत ही नहीं! || Comment karo: A chalega, B nahi chalega. Us RCB fan ko bhejo jo kehta hai spin ki zaroorat hi nahi!
+normal after=0.0   | [friendly] और follow करो Odds Decoded, अगला नंबर data लाएगा! || Aur follow karo Odds Decoded, agla number data layega!
