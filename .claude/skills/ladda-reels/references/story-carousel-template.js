@@ -20,16 +20,11 @@ const brand=`<div style="position:absolute;left:0;width:1080px;top:52px;text-ali
 const head=(a,c,sub,y)=>`<div style="position:absolute;left:0;width:1080px;top:${y}px;text-align:center;font:104px/1.06 S;color:#FFC629;letter-spacing:1px"><div style="filter:url(#g)">${a}<br>${c}</div></div><div style="position:absolute;left:0;width:1080px;top:${y+240}px;text-align:center;font:40px J;color:#fff">${sub}</div>`;
 const full=(k,pos)=>`<img src="${ph(k)}" style="position:absolute;width:1080px;height:1350px;object-fit:cover;object-position:${pos}"><div style="position:absolute;inset:0;background:linear-gradient(#0009 0,#0000 20%,#0000 50%,#1c0c00d9 76%,#1c0c00f5)"></div>`;
 const S=[
- `<div style="position:absolute;inset:0;background:#B5121B;"></div><svg width="1080" height="1350" style="position:absolute"><path d="M-20 560C120 700 260 640 250 570S150 560 190 660S520 700 1100 520" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 16" opacity=".75"/></svg><div style="position:absolute;inset:0;transform:scale(.9);transform-origin:540px 640px"><div style="position:absolute;left:540px;top:610px;perspective:2600px">
- <div style="position:absolute;transform-style:preserve-3d;transform:rotateX(50deg) rotateZ(24deg)">
-  <div style="position:absolute;left:${-W/2-20}px;top:${-D/2+20}px;width:${W+60}px;height:${D+40}px;background:#2a0003;opacity:.55;filter:blur(36px);transform:translateZ(${-H/2-4}px)"></div>
-  ${face(W,D,`translateZ(${H/2}px)`,'#fffdf8',top)}
-  ${face(W,H,`translateY(${D/2}px) rotateX(-90deg)`,'#E8A000',front)}
-  ${face(D,H,`translateX(${W/2}px) rotateY(90deg) rotateZ(-90deg)`,'#e9e2d4',side)}
- </div></div></div>`+brand+head('Dabbe se pehle,','ek safar.','Konkan se Gulbarga tak.',965),
+ `<img src="${ph('box1')}" style="position:absolute;width:1080px;height:1350px;object-fit:cover">`+brand
+ +`<div style="position:absolute;left:0;width:1080px;top:1082px;text-align:center;font:90px/1.04 S;color:#FFC629"><div style="filter:url(#g)">Dabbe se pehle,<br>ek safar.</div></div><div style="position:absolute;left:0;width:1080px;top:1270px;text-align:center;font:36px J;color:#fff">Konkan se Gulbarga tak.</div>`,
  full('farm','50% 40%')+brand+head('Safar se pehle,','ek baagh.','Ratnagiri aur Devgad.',950),
  full('hand','50% 40%')+brand+head('Baagh ke baad,','parakhne wale haath.','Jinki mehnat har aam mein hai.',950),
- full('crate','50% 45%')+brand+head('Ladda’s','Alphonso.','Season February se. Follow kijiye!',950)+`<div style="position:absolute;left:0;width:1080px;top:1308px;text-align:center;font:17px J;color:#ffffffb0">Orchard photo (edited): Ana Rodríguez Carrington, CC BY 2.0, via Flickr</div>`];
+ full('crate','50% 50%')+brand+head('Ladda’s','Alphonso.','Season February se. Follow kijiye!',950)+`<div style="position:absolute;left:0;width:1080px;top:1308px;text-align:center;font:17px J;color:#ffffffb0">Orchard photo (edited): Ana Rodríguez Carrington, CC BY 2.0, via Flickr</div>`];
 (async()=>{const x=await chromium.launch(),p=await x.newPage({viewport:{width:1080,height:1350}});
 for(let i=0;i<4;i++){await p.setContent(`<style>@font-face{font-family:E;src:url(${b(F+'elsie-swash-caps.woff2','font/woff2')})}@font-face{font-family:J;src:url(${b(F+'jost.woff2','font/woff2')})}@font-face{font-family:S;src:url(${b(F+'st.woff2','font/woff2')})}body{margin:0;width:1080px;height:1350px;overflow:hidden;position:relative}div,i{box-sizing:border-box}</style>${grain}${S[i]}`);
  await p.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(z=>z.decode())]));await p.screenshot({path:`/home/user/laddas-logo/PLAN/story/slide-${i+1}.jpg`,type:'jpeg',quality:94});}
