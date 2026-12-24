@@ -134,7 +134,7 @@ const Bars: React.FC<{ at: number }> = ({ at }) => {
           </div>
         );
       })}
-      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 80, top: 1350, width: 860, fontFamily: MONO, fontWeight: 700, fontSize: 22, color: MUTED, textAlign: "center" }}>₹1 lakh · 31 Dec 2025 → 24 Dec 2026 · data: Yahoo Finance, SBI (FD 6.50%, aaj ka rate) · advice nahi</div>
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 80, top: 1160, width: 860, fontFamily: MONO, fontWeight: 700, fontSize: 22, color: MUTED, textAlign: "center" }}>₹1 lakh · 31 Dec 2025 → 24 Dec 2026 · data: Yahoo Finance, SBI (FD 6.50%, aaj ka rate) · advice nahi</div>
     </>
   );
 };
@@ -212,8 +212,8 @@ const Visuals: React.FC = () => (
       <Frame s="cta" surface="ink" ch={8} label="SCREENSHOT LO 📸" />
       <Headline surface="ink" size={92} top={380} align="left" lines={[[{ t: "₹1 LAKH,", at: -10 }, { t: "2026 MEIN", at: -10, accent: true }]]} />
       <Bars at={S.cta[0] - 40} />
-      <Sticker at={T(108)} text="📤 FD PE HASNE WALE DOST KO BHEJO" top={1165} left={90} rotate={-2} tone="lime" size={38} />
-      <Sticker at={T(116)} text="🔔 FOLLOW @the.paisa.plot · 7 PM" top={1262} left={170} rotate={2} tone="alert" size={32} />
+      <Sticker at={T(108)} text="📤 FD PE HASNE WALE DOST KO BHEJO" top={1290} left={90} rotate={0} tone="lime" size={28} />
+      <Sticker at={T(116)} text="🔔 FOLLOW @the.paisa.plot · 7 PM" top={1350} left={90} rotate={0} tone="alert" size={26} />
     </SceneBlock>
   </>
 );
