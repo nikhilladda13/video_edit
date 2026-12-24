@@ -102,32 +102,33 @@ const Bar: React.FC<{ at: number; y: number; label: string; value: number; max: 
 
 // ---------- scenes ----------
 const Hook: React.FC = () => (
-  <Scene from={0} to={T(18) - 0.05}>
-    <Title at={0} kicker="RCB KI HAT-TRICK YAHIN RUKEGI? 👀" a="₹2 Cr pace." b="₹30 L spin." br />
-    <Bar at={T(5)} y={560} label="🔥 PACE pe kharcha (Tom Curran)" value={200} max={200} text="₹2 CR" color={GOLD} />
-    <Bar at={T(13)} y={760} label="🌀 SPIN pe kharcha" value={30} max={200} text="₹30 L" color={RED} />
-    <Tag at={T(15)} text="SIRF ₹30 LAKH 😳" y={990} />
+  <Scene from={0} to={T(20) - 0.05}>
+    <Title at={0} kicker="RCB FANS 👀" a="₹2 Cr pace." b="₹30 L spin." br />
+    <Bar at={T(1)} y={560} label="🔥 PACE pe kharcha (Tom Curran)" value={200} max={200} text="₹2 CR" color={GOLD} />
+    <Bar at={T(5)} y={760} label="🌀 SPIN pe kharcha" value={30} max={200} text="₹30 L" color={RED} />
+    <Tag at={T(8)} text="SIRF ₹30 LAKH 😳" y={990} />
+    <Tag at={T(12)} text="❓ EK GALTI = HAT-TRICK KHATAM?" y={1110} bg={PANEL} size={40} />
   </Scene>
 );
 const Loop: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <Scene from={T(18) - 0.05} to={T(29) - 0.05}>
-      <Title at={T(18)} kicker="END TAK RUKNA" a="Chinnaswamy ka" b="1 number" br />
-      <div style={{ position: "absolute", left: 340, top: 600, width: 400, height: 300, borderRadius: 26, background: PANEL, border: `6px solid ${GOLD}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: HEAD, fontWeight: 800, fontSize: 220, color: GOLD, transform: `scale(${pop(f, F(T(22)))}) rotate(${Math.sin(f / 6) * 3}deg)`, boxShadow: "0 0 60px rgba(242,193,78,0.35)" }}>?.??</div>
-      <Tag at={T(26)} text="sab bata dega 👇" y={960} bg={PANEL} />
+    <Scene from={T(20) - 0.05} to={T(31) - 0.05}>
+      <Title at={T(20)} kicker="END TAK RUKNA" a="Chinnaswamy ka" b="1 number" br />
+      <div style={{ position: "absolute", left: 340, top: 600, width: 400, height: 300, borderRadius: 26, background: PANEL, border: `6px solid ${GOLD}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: HEAD, fontWeight: 800, fontSize: 220, color: GOLD, transform: `scale(${pop(f, F(T(24)))}) rotate(${Math.sin(f / 6) * 3}deg)`, boxShadow: "0 0 60px rgba(242,193,78,0.35)" }}>?.??</div>
+      <Tag at={T(28)} text="sab bata dega 👇" y={960} bg={PANEL} />
     </Scene>
   );
 };
 const Champ: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <Scene from={T(29) - 0.05} to={T(37) - 0.05}>
-      <Title at={T(29)} kicker="BACK-TO-BACK" a="Champion" b="RCB" />
-      <div style={{ position: "absolute", left: 0, top: 520, width: 1080, textAlign: "center", fontSize: 200, transform: `scale(${pop(f, F(T(29)))})` }}>🏆🏆</div>
-      <Tag at={T(29) + 0.3} text="2025 · 2026" y={770} bg={GOLD} fg={DARK} />
-      {f >= F(T(32)) && (
-        <div data-el="card" data-kind="content" style={{ position: "absolute", left: 0, top: 900, width: 1080, textAlign: "center", transform: `scale(${pop(f, F(T(33)))})` }}>
+    <Scene from={T(31) - 0.05} to={T(39) - 0.05}>
+      <Title at={T(31)} kicker="BACK-TO-BACK" a="Champion" b="RCB" />
+      <div style={{ position: "absolute", left: 0, top: 520, width: 1080, textAlign: "center", fontSize: 200, transform: `scale(${pop(f, F(T(31)))})` }}>🏆🏆</div>
+      <Tag at={T(31) + 0.3} text="2025 · 2026" y={770} bg={GOLD} fg={DARK} />
+      {f >= F(T(34)) && (
+        <div data-el="card" data-kind="content" style={{ position: "absolute", left: 0, top: 900, width: 1080, textAlign: "center", transform: `scale(${pop(f, F(T(35)))})` }}>
           <span style={{ fontFamily: BODY, fontWeight: 800, fontSize: 40, color: WHITE }}>BATTING </span>
           <span style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 130, color: GREEN }}>10/10</span>
           <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 24, color: MUTED }}>humari rating (opinion)</div>
@@ -137,42 +138,42 @@ const Champ: React.FC = () => {
   );
 };
 const Spin: React.FC = () => (
-  <Scene from={T(37) - 0.05} to={T(43) - 0.05}>
-    <Title at={T(37)} kicker="PAR SPIN?" a="Sirf" b="do" />
-    <Face n="07" at={T(38)} x={300} y={500} label="KRUNAL PANDYA" sub="14 wkt · econ 8.42" />
-    <Face n="11" at={T(39)} x={780} y={500} label="SUYASH SHARMA" sub="9 wkt · econ 9.21" />
-    <Tag at={T(40)} text="IPL 2026" y={1010} bg={PANEL} size={34} />
+  <Scene from={T(39) - 0.05} to={T(45) - 0.05}>
+    <Title at={T(39)} kicker="PAR SPIN?" a="Sirf" b="do" />
+    <Face n="07" at={T(40)} x={300} y={500} label="KRUNAL PANDYA" sub="14 wkt · econ 8.42" />
+    <Face n="11" at={T(41)} x={780} y={500} label="SUYASH SHARMA" sub="9 wkt · econ 9.21" />
+    <Tag at={T(42)} text="IPL 2026" y={1010} bg={PANEL} size={34} />
   </Scene>
 );
 const Auction: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <Scene from={T(43) - 0.05} to={T(52) - 0.05}>
-      <Title at={T(43)} kicker="AUCTION 2027" a="Naya" b="spinner?" />
-      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 290, top: 480, width: 500, height: 560, borderRadius: 28, background: PANEL, border: `5px solid ${GOLD}`, textAlign: "center", transform: `scale(${pop(f, F(T(46)))})`, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
+    <Scene from={T(45) - 0.05} to={T(54) - 0.05}>
+      <Title at={T(45)} kicker="AUCTION 2027" a="Naya" b="spinner?" />
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 290, top: 480, width: 500, height: 560, borderRadius: 28, background: PANEL, border: `5px solid ${GOLD}`, textAlign: "center", transform: `scale(${pop(f, F(T(48)))})`, boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
         <svg width={260} height={260} viewBox="0 0 100 100" style={{ marginTop: 30 }}>
           <circle cx={50} cy={36} r={20} fill="rgba(255,255,255,0.28)" />
           <path d="M14 96 C14 66 30 58 50 58 C70 58 86 66 86 96 Z" fill="rgba(255,255,255,0.28)" />
           <text x={50} y={44} textAnchor="middle" fontSize={22} fontWeight={900} fill={GOLD} fontFamily="sans-serif">?</text>
         </svg>
         <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 76, color: WHITE, lineHeight: 1 }}>BADAL RAWAT</div>
-        {f >= F(T(48)) && <div style={{ marginTop: 16 }}><span style={{ fontFamily: BODY, fontWeight: 900, fontSize: 32, color: DARK, background: WHITE, borderRadius: 10, padding: "4px 16px" }}>UNCAPPED</span></div>}
-        {f >= F(T(49)) && <div style={{ marginTop: 14, fontFamily: HEAD, fontWeight: 800, fontSize: 96, color: GOLD, transform: `scale(${pop(f, F(T(49)))})` }}>₹30 L</div>}
+        {f >= F(T(50)) && <div style={{ marginTop: 16 }}><span style={{ fontFamily: BODY, fontWeight: 900, fontSize: 32, color: DARK, background: WHITE, borderRadius: 10, padding: "4px 16px" }}>UNCAPPED</span></div>}
+        {f >= F(T(51)) && <div style={{ marginTop: 14, fontFamily: HEAD, fontWeight: 800, fontSize: 96, color: GOLD, transform: `scale(${pop(f, F(T(51)))})` }}>₹30 L</div>}
       </div>
-      {f >= F(T(51)) && <div style={{ position: "absolute", left: 640, top: 470, transform: `rotate(12deg) scale(${pop(f, F(T(51)))})` }}><span style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 90, color: WHITE, background: RED, border: `5px solid ${WHITE}`, borderRadius: 16, padding: "0 26px" }}>BAS.</span></div>}
+      {f >= F(T(53)) && <div style={{ position: "absolute", left: 640, top: 470, transform: `rotate(12deg) scale(${pop(f, F(T(53)))})` }}><span style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 90, color: WHITE, background: RED, border: `5px solid ${WHITE}`, borderRadius: 16, padding: "0 26px" }}>BAS.</span></div>}
     </Scene>
   );
 };
 const Data: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <Scene from={T(52) - 0.05} to={T(75) - 0.05}>
-      <Title at={T(52)} kicker="AB WOH NUMBER" a="Spinners ki" b="pitai" />
-      {f >= F(T(55)) && <Tag at={T(55)} text="🏟️ CHINNASWAMY vs BAAKI GROUNDS" y={470} bg={PANEL} size={36} />}
-      <Bar at={T(59)} y={580} label="Economy · Chinnaswamy" value={9.12} max={10} text="9.12" color={RED} />
-      <Bar at={T(62)} y={740} label="Economy · baaki grounds" value={8.46} max={10} text="8.46" color={GREEN} />
-      <Bar at={T(66)} y={920} label="1 wicket ke run · Chinnaswamy" value={37} max={40} text="37" color={RED} />
-      <Bar at={T(72)} y={1080} label="1 wicket ke run · baaki grounds" value={29} max={40} text="29" color={GREEN} />
+    <Scene from={T(54) - 0.05} to={T(77) - 0.05}>
+      <Title at={T(54)} kicker="AB WOH NUMBER" a="Spinners ki" b="pitai" />
+      {f >= F(T(57)) && <Tag at={T(57)} text="🏟️ CHINNASWAMY vs BAAKI GROUNDS" y={470} bg={PANEL} size={36} />}
+      <Bar at={T(61)} y={580} label="Economy · Chinnaswamy" value={9.12} max={10} text="9.12" color={RED} />
+      <Bar at={T(64)} y={740} label="Economy · baaki grounds" value={8.46} max={10} text="8.46" color={GREEN} />
+      <Bar at={T(68)} y={920} label="1 wicket ke run · Chinnaswamy" value={37} max={40} text="37" color={RED} />
+      <Bar at={T(74)} y={1080} label="1 wicket ke run · baaki grounds" value={29} max={40} text="29" color={GREEN} />
       <div style={{ position: "absolute", left: 0, top: 1240, width: 1080, textAlign: "center", fontFamily: BODY, fontWeight: 600, fontSize: 22, color: MUTED }}>Cricsheet data, IPL 2023-26 · spinners · our calculation</div>
     </Scene>
   );
@@ -180,29 +181,29 @@ const Data: React.FC = () => {
 const Twist: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <Scene from={T(75) - 0.05} to={T(88) - 0.05}>
-      <Title at={T(75)} kicker="PAR RUKO..." a="Isi spin se" b="trophy!" br />
-      <div style={{ position: "absolute", left: 0, top: 560, width: 1080, textAlign: "center", fontSize: 230, transform: `scale(${pop(f, F(T(81)))}) rotate(${Math.sin(f / 8) * 4}deg)` }}>🏆</div>
-      <Tag at={T(83)} text="IPL 2026 CHAMPION" y={850} bg={GOLD} fg={DARK} />
-      <Face n="07" at={T(85)} x={330} y={960} size={190} label="KRUNAL" />
-      <Face n="11" at={T(85) + 0.2} x={750} y={960} size={190} label="SUYASH" />
+    <Scene from={T(77) - 0.05} to={T(90) - 0.05}>
+      <Title at={T(77)} kicker="PAR RUKO..." a="Isi spin se" b="trophy!" br />
+      <div style={{ position: "absolute", left: 0, top: 560, width: 1080, textAlign: "center", fontSize: 230, transform: `scale(${pop(f, F(T(83)))}) rotate(${Math.sin(f / 8) * 4}deg)` }}>🏆</div>
+      <Tag at={T(85)} text="IPL 2026 CHAMPION" y={850} bg={GOLD} fg={DARK} />
+      <Face n="07" at={T(87)} x={330} y={960} size={190} label="KRUNAL" />
+      <Face n="11" at={T(87) + 0.2} x={750} y={960} size={190} label="SUYASH" />
     </Scene>
   );
 };
 const Ask: React.FC = () => (
-  <Scene from={T(88) - 0.05} to={T(100) - 0.05}>
-    <Title at={T(88)} kicker="SAWAAL EK HI HAI" a="Spin chalega" b="ya doobega?" br />
-    <Tag at={T(95)} text="🅰️ CHALEGA" y={640} bg={GREEN} fg={DARK} size={64} />
-    <Tag at={T(98)} text="🅱️ HAT-TRICK ROKEGA" y={800} bg={RED} size={64} />
+  <Scene from={T(90) - 0.05} to={T(102) - 0.05}>
+    <Title at={T(90)} kicker="SAWAAL EK HI HAI" a="Spin chalega" b="ya doobega?" br />
+    <Tag at={T(97)} text="🅰️ CHALEGA" y={640} bg={GREEN} fg={DARK} size={64} />
+    <Tag at={T(100)} text="🅱️ HAT-TRICK ROKEGA" y={800} bg={RED} size={64} />
   </Scene>
 );
 const Cta: React.FC = () => (
-  <Scene from={T(100) - 0.05} to={END / 30 + 1}>
-    <Title at={T(100)} kicker="COMMENT KARO" a="A ya" b="B?" />
-    <Tag at={T(102)} text="🅰️ CHALEGA" y={500} bg={GREEN} fg={DARK} size={56} />
-    <Tag at={T(104)} text="🅱️ NAHI CHALEGA" y={640} bg={RED} size={56} />
-    <Tag at={T(107)} text="📤 US RCB FAN KO BHEJO" y={820} bg={GOLD} fg={DARK} />
-    <Tag at={T(120)} text="🔔 FOLLOW @odds._.decoded" y={950} bg={PANEL} />
+  <Scene from={T(102) - 0.05} to={END / 30 + 1}>
+    <Title at={T(102)} kicker="COMMENT KARO" a="A ya" b="B?" />
+    <Tag at={T(104)} text="🅰️ CHALEGA" y={500} bg={GREEN} fg={DARK} size={56} />
+    <Tag at={T(106)} text="🅱️ NAHI CHALEGA" y={640} bg={RED} size={56} />
+    <Tag at={T(109)} text="📤 US RCB FAN KO BHEJO" y={820} bg={GOLD} fg={DARK} />
+    <Tag at={T(122)} text="🔔 FOLLOW @odds._.decoded" y={950} bg={PANEL} />
   </Scene>
 );
 
@@ -233,10 +234,10 @@ const Credit: React.FC = () => (
 );
 
 const CUES: [number, "whoosh" | "pop" | "impact" | "ding" | "riser" | "tick"][] = [
-  [0, "impact"], [T(7), "whoosh"], [T(13), "whoosh"], [T(15), "impact"], [T(18), "whoosh"], [T(22), "pop"], [T(29), "whoosh"], [T(33), "ding"],
-  [T(37), "whoosh"], [T(40), "pop"], [T(42), "pop"], [T(43), "whoosh"], [T(46), "pop"], [T(49), "ding"], [T(51), "impact"],
-  [T(52), "riser"], [T(59), "whoosh"], [T(62), "whoosh"], [T(66), "whoosh"], [T(72), "whoosh"], [T(75), "impact"], [T(81), "ding"],
-  [T(88), "whoosh"], [T(95), "pop"], [T(98), "pop"], [T(100), "whoosh"], [T(107), "ding"], [T(120), "pop"],
+  [0, "impact"], [T(1), "whoosh"], [T(5), "whoosh"], [T(8), "impact"], [T(12), "pop"], [T(20), "whoosh"], [T(24), "pop"], [T(31), "whoosh"], [T(35), "ding"],
+  [T(39), "whoosh"], [T(42), "pop"], [T(44), "pop"], [T(45), "whoosh"], [T(48), "pop"], [T(51), "ding"], [T(53), "impact"],
+  [T(54), "riser"], [T(61), "whoosh"], [T(64), "whoosh"], [T(68), "whoosh"], [T(74), "whoosh"], [T(77), "impact"], [T(83), "ding"],
+  [T(90), "whoosh"], [T(97), "pop"], [T(100), "pop"], [T(102), "whoosh"], [T(109), "ding"], [T(122), "pop"],
 ];
 const Sounds: React.FC = () => (
   <>

@@ -1,5 +1,5 @@
 # Odds Decoded: RCB ki spin. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). Sources in script.md.
-hook after=0.25    | [intrigued] सोचो... back-to-back champion RCB ने auction में pace पे दो करोड़ लगाए... [curious] और spin पे? [surprised] सिर्फ़ तीस लाख! || Socho... back-to-back champion RCB ne auction mein pace pe 2 crore lagaye... aur spin pe? Sirf 30 lakh!
+hook after=0.3    | [excited] दो करोड़ pace पे... [surprised] और spin पे सिर्फ़ तीस लाख! [curious] क्या ये एक ग़लती... [serious] RCB की hat-trick रोक सकती है? || 2 crore pace pe... aur spin pe sirf 30 lakh! Kya ye ek galti... RCB ki hat-trick rok sakti hai?
 punch after=0.3    | [mischievously] End तक रुकना... क्योंकि Chinnaswamy का एक नंबर सब बता देगा। || End tak rukna... kyunki Chinnaswamy ka ek number sab bata dega.
 normal after=0.2   | [proud] टीम champion है। Batting... दस में से दस। || Team champion hai. Batting... 10 mein se 10.
 punch after=0.25   | [serious] पर spin? [worried] सिर्फ़ Krunal और Suyash. || Par spin? Sirf Krunal aur Suyash.
