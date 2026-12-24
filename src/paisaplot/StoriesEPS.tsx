@@ -176,3 +176,39 @@ export const StoryEpsPlain: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** English, one story, photo on top, who said it at the bottom. */
+export const StoryEpsEn: React.FC = () => {
+  const P: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+    <div style={{ display: "flex", gap: 18, marginTop: 16 }}>
+      <div style={{ width: 14, height: 14, borderRadius: 7, background: LIME, marginTop: 18, flexShrink: 0 }} />
+      <div style={{ fontFamily: UI, fontWeight: 600, fontSize: 37, lineHeight: 1.32 }}>{children}</div>
+    </div>
+  );
+  const b = (s: string) => <b style={{ color: LIME, fontWeight: 900 }}>{s}</b>;
+  return (
+    <AbsoluteFill style={{ background: INK, color: PAPER, fontFamily: UI }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 680, overflow: "hidden" }}>
+        <Img src={staticFile("news/lok-sabha-eps.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%" }} />
+        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(17,17,17,0.15) 0%, rgba(17,17,17,0) 45%, ${INK} 100%)` }} />
+        <div style={{ position: "absolute", right: 24, top: 236, fontFamily: MONO, fontSize: 20, color: "rgba(255,255,255,0.75)", background: "rgba(0,0,0,0.45)", padding: "4px 10px", borderRadius: 6 }}>Lok Sabha · photo: Moneycontrol</div>
+      </div>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 590 }}>
+        <div style={{ display: "inline-block", background: LIME, color: INK, fontFamily: MONO, fontWeight: 800, fontSize: 28, padding: "6px 16px", borderRadius: 8, letterSpacing: 2 }}>NEWS · 24 DEC 2026</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 90, lineHeight: 1.04, marginTop: 14, textTransform: "uppercase" }}>Panel wants a<br /><span style={{ color: LIME }}>higher PF pension</span></div>
+        <P>Minimum pension under {b("EPS-95")} (the pension part of your PF) is still {b("₹1,000 a month")}.</P>
+        <P>A parliamentary panel says that does not cover basic needs as prices and medical costs rise.</P>
+        <P>It also wants the {b("₹21,000")} salary limit for {b("ESIC")} health cover raised soon.</P>
+        <P>{b("No change yet.")} The government has to decide.</P>
+      </div>
+      <div style={{ position: "absolute", left: 70, right: 70, bottom: 215, borderTop: "2px solid #333", paddingTop: 22 }}>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 24, color: MUTED, letterSpacing: 2 }}>SAID BY</div>
+        <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 34, marginTop: 6 }}>Parliamentary Standing Committee on Labour</div>
+        <div style={{ fontFamily: UI, fontWeight: 600, fontSize: 30, color: "#CFCAC0", marginTop: 4 }}>Chair: Shashank Mani, MP (Deoria)</div>
+        <div style={{ display: "flex", justifyContent: "space-between", marginTop: 16, fontFamily: MONO, fontWeight: 700, fontSize: 22, color: MUTED }}>
+          <span>source: Moneycontrol</span><span style={{ color: PAPER, fontWeight: 800, fontSize: 26 }}>@the.paisa.plot</span>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
