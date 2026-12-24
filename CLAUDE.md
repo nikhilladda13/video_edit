@@ -64,6 +64,7 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 
 ## Scripts and style (user's standing instruction)
 
+- **Reference first (user, 24 Dec 2026).** Our only hits (₹1 roz 1.14 lakh, 52 hafte 2.44 lakh) were remakes of reels the user sent that were already viral. Do not invent topics. Start every reel from a reel that is going viral right now in the niche (sent by the user, or found and shown with its numbers): same idea, flow, hook shape, pacing and length; our own words, data, voice and visuals. Then check watch time and skip rate against that reference.
 - **Topic gate before every script (user, 24 Dec 2026).** Pull the last 7 days of analytics first. Write the next reel in the format that is winning (now: Paisa Plot saving challenges, ₹1 roz 1.14 lakh and 52 hafte 2.44 lakh views). Do not switch format while a series is winning. Every reel must tell the viewer what to DO next (save, start on a date), not recap the past: the 2026 report card recap got 204 views and a 54% skip. Show the user this analytics check next to every script.
 - **Animation styles to try (user, 24 Dec 2026):** `docs/animation-styles.md` (17 looks, with fit per page and a try order). The user wants to keep trying them in reels.
 - **Verify before saying (user, 24 Dec 2026).** Never state a fixture, date, score, squad or any fact from memory, not even in chat. Search or open a source first, and name it. If it cannot be checked, say "not checked". A wrong "5th T20I" (it was a 3-match series) and a wrong "account restricted" guess cost the user trust.
