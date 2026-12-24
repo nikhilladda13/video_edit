@@ -1,0 +1,612 @@
+[
+  {
+    "word": "1",
+    "start": 0.15,
+    "end": 0.371
+  },
+  {
+    "word": "January",
+    "start": 0.371,
+    "end": 0.682
+  },
+  {
+    "word": "2026",
+    "start": 0.682,
+    "end": 1.7
+  },
+  {
+    "word": "ko",
+    "start": 1.991,
+    "end": 2.09
+  },
+  {
+    "word": "₹1",
+    "start": 2.164,
+    "end": 2.206
+  },
+  {
+    "word": "lakh,",
+    "start": 2.206,
+    "end": 2.312
+  },
+  {
+    "word": "5",
+    "start": 2.312,
+    "end": 3.331
+  },
+  {
+    "word": "jagah",
+    "start": 3.331,
+    "end": 3.497
+  },
+  {
+    "word": "lagaye...",
+    "start": 3.546,
+    "end": 4.283
+  },
+  {
+    "word": "aur",
+    "start": 4.346,
+    "end": 4.426
+  },
+  {
+    "word": "sabse",
+    "start": 4.511,
+    "end": 5.178
+  },
+  {
+    "word": "boring",
+    "start": 5.209,
+    "end": 5.4
+  },
+  {
+    "word": "cheez",
+    "start": 5.474,
+    "end": 5.733
+  },
+  {
+    "word": "jeet",
+    "start": 5.752,
+    "end": 6.298
+  },
+  {
+    "word": "gayi!",
+    "start": 6.298,
+    "end": 6.637
+  },
+  {
+    "word": "Aur",
+    "start": 6.637,
+    "end": 6.717
+  },
+  {
+    "word": "end",
+    "start": 6.719,
+    "end": 6.868
+  },
+  {
+    "word": "mein",
+    "start": 6.886,
+    "end": 6.966
+  },
+  {
+    "word": "batata",
+    "start": 6.991,
+    "end": 7.349
+  },
+  {
+    "word": "hoon...",
+    "start": 7.368,
+    "end": 8.025
+  },
+  {
+    "word": "January",
+    "start": 8.084,
+    "end": 8.395
+  },
+  {
+    "word": "ka",
+    "start": 8.432,
+    "end": 8.618
+  },
+  {
+    "word": "hero",
+    "start": 8.647,
+    "end": 8.766
+  },
+  {
+    "word": "kaun",
+    "start": 8.803,
+    "end": 8.988
+  },
+  {
+    "word": "tha.",
+    "start": 9.062,
+    "end": 9.284
+  },
+  {
+    "word": "Number",
+    "start": 9.695,
+    "end": 9.858
+  },
+  {
+    "word": "5,",
+    "start": 9.858,
+    "end": 10.46
+  },
+  {
+    "word": "Bitcoin!",
+    "start": 10.46,
+    "end": 11.682
+  },
+  {
+    "word": "₹1",
+    "start": 11.756,
+    "end": 11.871
+  },
+  {
+    "word": "lakh...",
+    "start": 11.871,
+    "end": 12.275
+  },
+  {
+    "word": "ab",
+    "start": 12.398,
+    "end": 12.645
+  },
+  {
+    "word": "sirf",
+    "start": 12.719,
+    "end": 13.053
+  },
+  {
+    "word": "₹56,700!",
+    "start": 13.053,
+    "end": 14.799
+  },
+  {
+    "word": "4,",
+    "start": 14.799,
+    "end": 14.872
+  },
+  {
+    "word": "Silver.",
+    "start": 14.872,
+    "end": 15.127
+  },
+  {
+    "word": "₹65,500.",
+    "start": 15.127,
+    "end": 17.33
+  },
+  {
+    "word": "3,",
+    "start": 17.401,
+    "end": 17.709
+  },
+  {
+    "word": "Gold.",
+    "start": 17.709,
+    "end": 18.479
+  },
+  {
+    "word": "₹93,500.",
+    "start": 18.58,
+    "end": 19.59
+  },
+  {
+    "word": "Haan,",
+    "start": 19.59,
+    "end": 20.914
+  },
+  {
+    "word": "gold",
+    "start": 21.003,
+    "end": 21.358
+  },
+  {
+    "word": "bhi",
+    "start": 21.395,
+    "end": 21.475
+  },
+  {
+    "word": "neeche!",
+    "start": 21.488,
+    "end": 22.46
+  },
+  {
+    "word": "2,",
+    "start": 22.497,
+    "end": 22.599
+  },
+  {
+    "word": "Nifty.",
+    "start": 22.599,
+    "end": 22.905
+  },
+  {
+    "word": "₹96,700.",
+    "start": 22.905,
+    "end": 25.589
+  },
+  {
+    "word": "Aur",
+    "start": 25.589,
+    "end": 25.669
+  },
+  {
+    "word": "number",
+    "start": 25.682,
+    "end": 25.979
+  },
+  {
+    "word": "1...",
+    "start": 25.979,
+    "end": 26.46
+  },
+  {
+    "word": "FD!",
+    "start": 26.682,
+    "end": 27.868
+  },
+  {
+    "word": "₹1,06,500!",
+    "start": 27.868,
+    "end": 29.766
+  },
+  {
+    "word": "Jispe",
+    "start": 29.766,
+    "end": 30.321
+  },
+  {
+    "word": "sab",
+    "start": 30.358,
+    "end": 30.438
+  },
+  {
+    "word": "haste",
+    "start": 30.451,
+    "end": 30.655
+  },
+  {
+    "word": "the!",
+    "start": 30.692,
+    "end": 30.877
+  },
+  {
+    "word": "Aur",
+    "start": 31.367,
+    "end": 31.436
+  },
+  {
+    "word": "January",
+    "start": 31.436,
+    "end": 31.747
+  },
+  {
+    "word": "ka",
+    "start": 31.784,
+    "end": 31.932
+  },
+  {
+    "word": "hero?",
+    "start": 31.955,
+    "end": 32.451
+  },
+  {
+    "word": "Silver!",
+    "start": 32.525,
+    "end": 33.159
+  },
+  {
+    "word": "29",
+    "start": 33.159,
+    "end": 33.34
+  },
+  {
+    "word": "January",
+    "start": 33.844,
+    "end": 34.155
+  },
+  {
+    "word": "ko",
+    "start": 34.229,
+    "end": 34.377
+  },
+  {
+    "word": "₹1.63",
+    "start": 34.377,
+    "end": 34.476
+  },
+  {
+    "word": "lakh.",
+    "start": 34.476,
+    "end": 34.895
+  },
+  {
+    "word": "Aaj?",
+    "start": 35.881,
+    "end": 36.678
+  },
+  {
+    "word": "₹65,000.",
+    "start": 36.89,
+    "end": 37.914
+  },
+  {
+    "word": "Mahine",
+    "start": 37.914,
+    "end": 38.146
+  },
+  {
+    "word": "ka",
+    "start": 38.22,
+    "end": 38.369
+  },
+  {
+    "word": "hero...",
+    "start": 38.457,
+    "end": 39.035
+  },
+  {
+    "word": "saal",
+    "start": 39.252,
+    "end": 39.72
+  },
+  {
+    "word": "ka",
+    "start": 39.794,
+    "end": 40.054
+  },
+  {
+    "word": "zero.",
+    "start": 40.091,
+    "end": 40.313
+  },
+  {
+    "word": "Jo",
+    "start": 40.702,
+    "end": 40.785
+  },
+  {
+    "word": "tez",
+    "start": 40.822,
+    "end": 41.156
+  },
+  {
+    "word": "upar",
+    "start": 41.193,
+    "end": 41.304
+  },
+  {
+    "word": "jaata",
+    "start": 41.341,
+    "end": 41.6
+  },
+  {
+    "word": "hai,",
+    "start": 41.637,
+    "end": 41.822
+  },
+  {
+    "word": "utna",
+    "start": 41.871,
+    "end": 42.044
+  },
+  {
+    "word": "hi",
+    "start": 42.081,
+    "end": 42.193
+  },
+  {
+    "word": "tez",
+    "start": 42.23,
+    "end": 42.415
+  },
+  {
+    "word": "girta",
+    "start": 42.452,
+    "end": 42.711
+  },
+  {
+    "word": "hai.",
+    "start": 42.748,
+    "end": 42.933
+  },
+  {
+    "word": "Saara",
+    "start": 42.933,
+    "end": 43.739
+  },
+  {
+    "word": "paisa",
+    "start": 43.739,
+    "end": 43.998
+  },
+  {
+    "word": "ek",
+    "start": 44.047,
+    "end": 44.146
+  },
+  {
+    "word": "jagah",
+    "start": 44.202,
+    "end": 44.369
+  },
+  {
+    "word": "mat",
+    "start": 44.418,
+    "end": 44.517
+  },
+  {
+    "word": "rakho.",
+    "start": 44.591,
+    "end": 44.813
+  },
+  {
+    "word": "Chart",
+    "start": 45.267,
+    "end": 45.347
+  },
+  {
+    "word": "ka",
+    "start": 45.387,
+    "end": 45.683
+  },
+  {
+    "word": "screenshot",
+    "start": 45.704,
+    "end": 45.906
+  },
+  {
+    "word": "le",
+    "start": 45.943,
+    "end": 46.054
+  },
+  {
+    "word": "lo.",
+    "start": 46.091,
+    "end": 46.322
+  },
+  {
+    "word": "Tumhara",
+    "start": 46.544,
+    "end": 46.85
+  },
+  {
+    "word": "paisa",
+    "start": 46.887,
+    "end": 47.146
+  },
+  {
+    "word": "kahan",
+    "start": 47.195,
+    "end": 47.369
+  },
+  {
+    "word": "tha?",
+    "start": 47.443,
+    "end": 48.257
+  },
+  {
+    "word": "A",
+    "start": 48.48,
+    "end": 48.683
+  },
+  {
+    "word": "FD,",
+    "start": 48.683,
+    "end": 49.294
+  },
+  {
+    "word": "B",
+    "start": 49.48,
+    "end": 49.665
+  },
+  {
+    "word": "gold,",
+    "start": 49.783,
+    "end": 50.628
+  },
+  {
+    "word": "C",
+    "start": 50.813,
+    "end": 50.998
+  },
+  {
+    "word": "share,",
+    "start": 51.109,
+    "end": 51.961
+  },
+  {
+    "word": "D",
+    "start": 52.109,
+    "end": 52.257
+  },
+  {
+    "word": "crypto.",
+    "start": 52.353,
+    "end": 53.239
+  },
+  {
+    "word": "Comment",
+    "start": 53.281,
+    "end": 53.572
+  },
+  {
+    "word": "karo.",
+    "start": 53.621,
+    "end": 53.869
+  },
+  {
+    "word": "FD",
+    "start": 54.202,
+    "end": 54.282
+  },
+  {
+    "word": "pe",
+    "start": 54.288,
+    "end": 54.399
+  },
+  {
+    "word": "hasne",
+    "start": 54.436,
+    "end": 54.658
+  },
+  {
+    "word": "wale",
+    "start": 54.677,
+    "end": 54.844
+  },
+  {
+    "word": "dost",
+    "start": 54.881,
+    "end": 55.14
+  },
+  {
+    "word": "ko",
+    "start": 55.177,
+    "end": 55.251
+  },
+  {
+    "word": "bhejo.",
+    "start": 55.251,
+    "end": 55.955
+  },
+  {
+    "word": "Aur",
+    "start": 56.004,
+    "end": 56.103
+  },
+  {
+    "word": "follow",
+    "start": 56.134,
+    "end": 56.325
+  },
+  {
+    "word": "karo,",
+    "start": 56.374,
+    "end": 56.844
+  },
+  {
+    "word": "roz",
+    "start": 56.881,
+    "end": 57.066
+  },
+  {
+    "word": "shaam",
+    "start": 57.103,
+    "end": 57.362
+  },
+  {
+    "word": "7",
+    "start": 57.658,
+    "end": 57.708
+  },
+  {
+    "word": "baje.",
+    "start": 57.708,
+    "end": 57.955
+  }
+]

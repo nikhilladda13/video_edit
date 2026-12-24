@@ -198,3 +198,7 @@ export const CoverChaiLime: React.FC = () => (
 export const CoverFinIpoLime: React.FC = () => (
   <SeriesCover kicker="2026 · finance IPO" count="15 IPO" title={["15 IPO.", "sirf 5", "jeete."]} hook={["SBI wala bhi 13% neeche.", "agle IPO se pehle checklist."]} chips={["apply", "ruko"]} pill="checklist inside" />
 );
+
+export const Cover2026ReportLime: React.FC = () => (
+  <SeriesCover kicker="2026 report card" count="₹1 L" title={["₹1 lakh.", "5 jagah.", "FD jeeta?"]} hook={["bitcoin −43%, silver −35%…", "january ka hero kaun?"]} chips={["FD", "crypto"]} pill="screenshot lo" />
+);

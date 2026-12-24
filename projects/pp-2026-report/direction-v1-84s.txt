@@ -1,0 +1,13 @@
+# Paisa Plot: 2026 report card. Voice FZkK3TvQ0pjyDmT8fzIW. Sources in script.md.
+hook after=0.3     | [excited] एक जनवरी दो हज़ार छब्बीस को, एक लाख रुपये लगाए... पाँच अलग जगह। [surprised] और साल के एंड में... सबसे boring चीज़ जीत गई! || 1 January 2026 ko ₹1 lakh lagaye... 5 alag jagah. Aur saal ke end mein... sabse boring cheez jeet gayi!
+cliff after=0.4     | [mischievously] और एंड में बताता हूँ... जनवरी में कौन एक लाख साठ हज़ार पे था। और आज कहाँ है। || Aur end mein batata hoon... January mein kaun ₹1.6 lakh pe tha. Aur aaj kahan hai.
+punch after=0.3       | [dramatic] नंबर पाँच। Bitcoin। एक लाख... अब सिर्फ़ छप्पन हज़ार सात सौ। लगभग आधा! || Number 5. Bitcoin. ₹1 lakh... ab sirf ₹56,700. Lagbhag aadha!
+punch after=0.3       | [serious] नंबर चार। Silver। पैंसठ हज़ार पाँच सौ। || Number 4. Silver. ₹65,500.
+punch after=0.3       | [surprised] नंबर तीन। Gold। तिरानवे हज़ार पाँच सौ। हाँ, gold भी नीचे। || Number 3. Gold. ₹93,500. Haan, gold bhi neeche.
+punch after=0.4       | [serious] नंबर दो। Nifty fifty। छियानवे हज़ार सात सौ। || Number 2. Nifty 50. ₹96,700.
+hook  after=0.5       | [excited] और नंबर एक... FD! एक लाख छह हज़ार पाँच सौ। [laughs] वही FD जिस पे सब हँसते थे। || Aur number 1... FD! ₹1,06,500. Wahi FD jispe sab haste the.
+cliff after=0.5    | [intrigued] अब वो जनवरी वाला? Silver! उन्तीस जनवरी को, एक लाख बन गया था एक लाख तिरसठ हज़ार। आज? पैंसठ हज़ार पाँच सौ। [dramatic] एक महीने का hero... साल का zero। || Ab woh January wala? Silver! 29 January ko ₹1 lakh ban gaya tha ₹1.63 lakh. Aaj? ₹65,500. Ek mahine ka hero... saal ka zero.
+normal after=0.4   | [serious] जो सबसे तेज़ ऊपर जाता है... वो उतना ही तेज़ नीचे आ सकता है। इसलिए सारा पैसा एक जगह मत रखो। || Jo sabse tez upar jaata hai... woh utna hi tez neeche aa sakta hai. Isliye saara paisa ek jagah mat rakho.
+normal after=0.3    | [warm] पूरा chart यहाँ है, screenshot ले लो। || Poora chart yahan hai, screenshot le lo.
+normal after=0.3      | [curious] तुम्हारा पैसा दो हज़ार छब्बीस में कहाँ था? A FD, B gold, C share, D crypto। Comment करो। || Tumhara paisa 2026 mein kahan tha? A FD, B gold, C share, D crypto. Comment karo.
+normal after=0.2      | [playful] उस दोस्त को भेजो जो FD पे हँसता था। और रोज़ शाम सात बजे... पैसे का असली math। Follow करो। || Us dost ko bhejo jo FD pe hasta tha. Aur roz shaam 7 baje... paise ka asli math. Follow karo.
