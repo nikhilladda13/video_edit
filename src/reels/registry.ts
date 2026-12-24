@@ -32,6 +32,7 @@ import * as r_mi_polly from "./mi-polly/Reel";
 import * as r_pp_goldsilver from "./pp-goldsilver/Reel";
 import * as r_pp_1croremath from "./pp-1croremath/Reel";
 import * as r_pp_fdloan from "./pp-fdloan/Reel";
+import * as r_pp_network from "./pp-network/Reel";
 import * as r_pp_views from "./pp-views/Reel";
 import * as r_ipl27_xi_gt from "./ipl27-xi-gt/Reel";
 import * as r_od_vaibhav15 from "./od-vaibhav15/Reel";
@@ -97,6 +98,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-goldsilver", Component: r_pp_goldsilver.Reel, durationInFrames: r_pp_goldsilver.durationInFrames },
   { id: "pp-1croremath", Component: r_pp_1croremath.Reel, durationInFrames: r_pp_1croremath.durationInFrames },
   { id: "pp-fdloan", Component: r_pp_fdloan.Reel, durationInFrames: r_pp_fdloan.durationInFrames },
+  { id: "pp-network", Component: r_pp_network.Reel, durationInFrames: r_pp_network.durationInFrames },
   { id: "pp-views", Component: r_pp_views.Reel, durationInFrames: r_pp_views.durationInFrames },
   { id: "ipl27-xi-gt", Component: r_ipl27_xi_gt.Reel, durationInFrames: r_ipl27_xi_gt.durationInFrames },
   { id: "od-vaibhav15", Component: r_od_vaibhav15.Reel, durationInFrames: r_od_vaibhav15.durationInFrames },
