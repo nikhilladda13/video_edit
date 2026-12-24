@@ -103,7 +103,7 @@ const Bar: React.FC<{ at: number; y: number; label: string; value: number; max: 
 // ---------- scenes ----------
 const Hook: React.FC = () => (
   <Scene from={0} to={T(18) - 0.05}>
-    <Title at={0} kicker="RCB FANS 👀" a="Ye ek galti" b="phir hogi?" br />
+    <Title at={0} kicker="RCB KI HAT-TRICK YAHIN RUKEGI? 👀" a="₹2 Cr pace." b="₹30 L spin." br />
     <Bar at={T(5)} y={560} label="🔥 PACE pe kharcha (Tom Curran)" value={200} max={200} text="₹2 CR" color={GOLD} />
     <Bar at={T(13)} y={760} label="🌀 SPIN pe kharcha" value={30} max={200} text="₹30 L" color={RED} />
     <Tag at={T(15)} text="SIRF ₹30 LAKH 😳" y={990} />
