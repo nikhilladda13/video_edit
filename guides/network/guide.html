@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>6 Log, 1 Network · Paisa Plot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --lime: #D8FF3E; --ink: #121212; --paper: #F2EEE4; --mute: #5A5A55; }
+  body { font-family: "Inter", sans-serif; color: var(--ink); background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 16mm 16mm; position: relative; overflow: hidden; page-break-after: always; background: var(--paper); }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3, .num, .big { font-family: "Bricolage Grotesque", sans-serif; }
+  .kick { font-weight: 700; font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); display: inline-block; }
+  h2 { font-size: 30pt; line-height: 1; letter-spacing: -1px; margin: 6mm 0 3mm; font-weight: 800; }
+  h2 mark { background: var(--lime); padding: 0 6px; }
+  .lead { font-size: 11.5pt; line-height: 1.5; color: var(--mute); max-width: 160mm; }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--mute); border-top: 1px solid #CFC9BA; padding-top: 3mm; }
+  .pill { background: var(--ink); color: var(--lime); font-weight: 700; font-size: 10pt; padding: 5px 14px; border-radius: 999px; display: inline-block; }
+
+  /* cover */
+  .cover { background: var(--lime); }
+  .cover .foot { border-color: rgba(0,0,0,0.2); color: var(--ink); }
+  .cover h1 { font-size: 66pt; line-height: 0.9; letter-spacing: -3px; font-weight: 800; margin-top: 18mm; }
+  .cover .sub { font-size: 15pt; line-height: 1.4; margin-top: 8mm; max-width: 150mm; font-weight: 500; }
+  .net { margin: 12mm auto 0; display: block; }
+  .logo { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 28pt; line-height: 0.9; letter-spacing: -1px; position: absolute; left: 16mm; bottom: 22mm; }
+
+  /* cards */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 6mm; }
+  .card { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4.5mm 5mm; }
+  .card .top { display: flex; align-items: center; gap: 8px; margin-bottom: 2mm; }
+  .card .num { width: 30px; height: 30px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13pt; flex: none; }
+  .card h3 { font-size: 14pt; font-weight: 800; }
+  .card p { font-size: 9.5pt; line-height: 1.45; margin-top: 1.5mm; }
+  .card b { font-weight: 700; }
+  .lbl { font-size: 7.5pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mute); margin-top: 2.5mm; display: block; }
+
+  /* messages */
+  .msg { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4mm 5mm; margin-top: 3.5mm; position: relative; }
+  .msg .who { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 12pt; display: flex; justify-content: space-between; align-items: center; }
+  .msg .who span { font-family: "Inter"; font-weight: 700; font-size: 8pt; letter-spacing: 1px; background: var(--lime); padding: 2px 8px; border-radius: 6px; }
+  .msg q { display: block; font-size: 10pt; line-height: 1.5; margin-top: 2mm; quotes: "“" "”"; }
+
+  /* plan */
+  table { width: 100%; border-collapse: separate; border-spacing: 0 3mm; margin-top: 4mm; }
+  td { background: #fff; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 4mm; vertical-align: top; font-size: 10pt; line-height: 1.5; }
+  td:first-child { border-left: 2px solid var(--ink); border-radius: 12px 0 0 12px; background: var(--lime); width: 32mm; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 14pt; }
+  td:last-child { border-right: 2px solid var(--ink); border-radius: 0 12px 12px 0; }
+  .tick { display: block; padding-left: 22px; position: relative; margin: 1mm 0; }
+  .tick::before { content: ""; position: absolute; left: 0; top: 3px; width: 13px; height: 13px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
+
+  /* rules */
+  .rules { display: grid; gap: 3mm; margin-top: 5mm; }
+  .rule { display: flex; gap: 4mm; align-items: flex-start; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4mm 5mm; }
+  .rule .num { font-size: 22pt; font-weight: 800; line-height: 1; min-width: 12mm; }
+  .rule h3 { font-size: 12.5pt; font-weight: 800; }
+  .rule p { font-size: 9.5pt; line-height: 1.45; margin-top: 1mm; color: #333; }
+  .dont { margin-top: 5mm; background: var(--ink); color: var(--paper); border-radius: 12px; padding: 5mm 6mm; }
+  .dont h3 { color: var(--lime); font-size: 13pt; font-weight: 800; margin-bottom: 2mm; }
+  .dont li { font-size: 9.5pt; line-height: 1.6; margin-left: 5mm; }
+  .end { margin-top: 6mm; text-align: center; }
+  .end .big { font-size: 20pt; font-weight: 800; line-height: 1.1; }
+  .end .big mark { background: var(--lime); padding: 0 6px; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="kick">Paisa Plot · Free guide <span class="dot"></span></div>
+  <h1>6 log.<br>1 network.<br>Asli power.</h1>
+  <p class="sub">Paise ki duniya mein aage badhne ke liye kaun log chahiye, unse kahan milein, aur pehla message kya bhejein. Sab kuch copy-paste karne layak.</p>
+  <svg class="net" width="420" height="300" viewBox="0 0 420 300">
+    <g stroke="#121212" stroke-width="3">
+      <line x1="210" y1="150" x2="210" y2="40"/><line x1="210" y1="150" x2="330" y2="90"/><line x1="210" y1="150" x2="330" y2="220"/>
+      <line x1="210" y1="150" x2="210" y2="265"/><line x1="210" y1="150" x2="90" y2="220"/><line x1="210" y1="150" x2="90" y2="90"/>
+    </g>
+    <g font-family="Bricolage Grotesque" font-weight="800" text-anchor="middle">
+      <circle cx="210" cy="150" r="46" fill="#121212"/><text x="210" y="160" font-size="28" fill="#D8FF3E">YOU</text>
+      <g fill="#fff" stroke="#121212" stroke-width="3">
+        <circle cx="210" cy="40" r="24"/><circle cx="330" cy="90" r="24"/><circle cx="330" cy="220" r="24"/>
+        <circle cx="210" cy="265" r="24"/><circle cx="90" cy="220" r="24"/><circle cx="90" cy="90" r="24"/>
+      </g>
+      <g font-size="20" fill="#121212"><text x="210" y="47">1</text><text x="330" y="97">2</text><text x="330" y="227">3</text><text x="210" y="272">4</text><text x="90" y="227">5</text><text x="90" y="97">6</text></g>
+    </g>
+  </svg>
+  <div class="logo">paisa<br>plot.</div>
+  <div class="foot"><span>@the.paisa.plot</span><span>Shiksha ke liye. Kisi se galat ya gair-kaanooni madad kabhi mat maango.</span></div>
+</section>
+
+<!-- 2. THE 6 PEOPLE -->
+<section class="page">
+  <div class="kick">Step 1 <span class="dot"></span></div>
+  <h2>Yeh <mark>6 log</mark> tumhare phone mein hone chahiye</h2>
+  <p class="lead">Pehle apna goal likho: naukri badalni hai, business shuru karna hai, ya loan chahiye? Goal saaf hoga toh pata chalega kis se pehle milna hai.</p>
+  <div class="grid">
+    <div class="card"><div class="top"><div class="num">1</div><h3>CA (Chartered Accountant)</h3></div>
+      <p>Tax, GST, books aur paisa sambhalna. Ek chhoti galti saal bhar ki kamai notice mein daal sakti hai.</p>
+      <span class="lbl">Kahan milenge</span><p>Apne area ki CA firm, LinkedIn pe "CA + tumhara shehar", business owners se poochho kaun sa CA rakhte hain.</p></div>
+    <div class="card"><div class="top"><div class="num">2</div><h3>Banker</h3></div>
+      <p>Loan, credit limit, FD, business account. Bank ki nayi scheme ki khabar inhe sabse pehle hoti hai.</p>
+      <span class="lbl">Kahan milenge</span><p>Jis branch mein tumhara account hai, wahan ka Relationship Manager ya Branch Manager. Bas mil ke apna kaam batao.</p></div>
+    <div class="card"><div class="top"><div class="num">3</div><h3>Lawyer</h3></div>
+      <p>Agreement, partnership, rent deed, company registration. Ek galat agreement poori kamai le doobta hai.</p>
+      <span class="lbl">Kahan milenge</span><p>District court ke paas ke chambers, startup ya property ka kaam karne wale lawyers, jaan-pehchaan se reference.</p></div>
+    <div class="card"><div class="top"><div class="num">4</div><h3>Investor</h3></div>
+      <p>Paisa kahan lagana hai aur kisi business ko kaise parakhte hain, yeh inse seekhoge.</p>
+      <span class="lbl">Kahan milenge</span><p>Startup meetups, pitch events, LinkedIn pe angel investors, apne shehar ke successful logon ka circle.</p></div>
+    <div class="card"><div class="top"><div class="num">5</div><h3>Business owner</h3></div>
+      <p>Jo khud dukaan ya company chala chuka hai, uski 10 minute ki salah kai mahine ki galti bacha deti hai.</p>
+      <span class="lbl">Kahan milenge</span><p>Local business association, trade market, wholesale bazaar, business meetups (jaise BNI, Rotary type groups).</p></div>
+    <div class="card"><div class="top"><div class="num">6</div><h3>Sarkari system samajhne wala</h3></div>
+      <p>Neta, parshad ya sarkari kaam ka jaankaar. License, permission aur nayi sarkari schemes kaise chalti hain, yeh samjhaate hain.</p>
+      <span class="lbl">Kahan milenge</span><p>Local parshad ka office, public meetings, MSME aur udyog vibhag ke events. Rishta seedha aur saaf rakho.</p></div>
+  </div>
+  <div class="foot"><span>@the.paisa.plot</span><span>2 / 5</span></div>
+</section>
+
+<!-- 3. FIRST MESSAGES -->
+<section class="page">
+  <div class="kick">Step 2 <span class="dot"></span></div>
+  <h2>Pehla message: <mark>copy karo</mark>, naam badlo</h2>
+  <p class="lead">Chhota rakho, izzat se likho, aur pehle hi message mein paisa, naukri ya favour mat maango. Pehle rishta, baad mein kaam.</p>
+  <div class="msg"><div class="who">CA ko <span>LINKEDIN / WHATSAPP</span></div>
+    <q>Namaste [Naam] ji, main [shehar] mein [kaam/business] shuru kar raha hoon. Aapki GST aur tax wali posts padhta hoon, bahut kaam ki hoti hain. Kya kabhi 15 minute mil sakte hain? Main apne setup ke liye sahi shuruaat samajhna chahta hoon.</q></div>
+  <div class="msg"><div class="who">Banker ko <span>BRANCH MEIN MILKE</span></div>
+    <q>Sir, mera account isi branch mein hai. Agle 6 mahine mein main [business/ghar] ke liye loan lena chahta hoon. Abhi se kya taiyaari karoon taaki file aaram se pass ho? Aapka card mil sakta hai?</q></div>
+  <div class="msg"><div class="who">Lawyer ko <span>REFERENCE SE</span></div>
+    <q>Namaste [Naam] ji, [reference ka naam] ne aapka number diya. Main ek partnership/rent agreement sign karne wala hoon. Sign karne se pehle aap ek baar dekh lenge? Aapki fees bata dijiye.</q></div>
+  <div class="msg"><div class="who">Investor ko <span>LINKEDIN</span></div>
+    <q>Hi [Naam], aapne [company/startup] mein jo invest kiya, uske baare mein padha. Main seekhna chahta hoon ki aap kisi business ko kaise parakhte hain. Aapke updates follow karunga, aur kabhi mauka mile toh ek sawaal poochhna chahunga.</q></div>
+  <div class="msg"><div class="who">Business owner ko <span>DUKAAN / EVENT PE</span></div>
+    <q>Bhaiya, aapka kaam [X saal] se chal raha hai, main isi line mein naya hoon. Shuru ke 1 saal mein aapne kaunsi galti ki jo main na karoon? Chai meri taraf se.</q></div>
+  <div class="msg"><div class="who">Parshad / sarkari office mein <span>PUBLIC MEETING</span></div>
+    <q>Namaste ji, main [area] se hoon aur chhota business shuru kar raha hoon. MSME ya local scheme ke baare mein sahi jaankari kahan se milegi? Kaunsa office ya kaunsa form dekhna chahiye?</q></div>
+  <div class="foot"><span>@the.paisa.plot</span><span>3 / 5</span></div>
+</section>
+
+<!-- 4. 30 DAY PLAN -->
+<section class="page">
+  <div class="kick">Step 3 <span class="dot"></span></div>
+  <h2><mark>30 din</mark> ka plan</h2>
+  <p class="lead">Roz sirf 20 minute. Har khaana poora hone pe tick karo.</p>
+  <table>
+    <tr><td>Hafta 1</td><td>
+      <span class="tick">Apna goal ek line mein likho</span>
+      <span class="tick">LinkedIn profile theek karo: photo, kaam, shehar</span>
+      <span class="tick">In 6 tarah ke 20 logon ki list banao (naam + kahan milenge)</span></td></tr>
+    <tr><td>Hafta 2</td><td>
+      <span class="tick">Roz 3-5 logon ko upar wala message bhejo, har message mein naam aur kaam badlo</span>
+      <span class="tick">Apne bank branch jaake RM se milo</span>
+      <span class="tick">Ek CA se 15 minute ki baat fix karo</span></td></tr>
+    <tr><td>Hafta 3</td><td>
+      <span class="tick">Unki posts pe sach mein kaam ka comment karo</span>
+      <span class="tick">Ek business meetup ya local event mein jao</span>
+      <span class="tick">Kisi ek business owner se unki galtiyan poochho</span></td></tr>
+    <tr><td>Hafta 4</td><td>
+      <span class="tick">Jinhone jawab diya, unhe shukriya aur ek chhota update bhejo</span>
+      <span class="tick">Kisi ek ki madad karo: article bhejo, kisi se milwao</span>
+      <span class="tick">List dekho: 6 mein se kitne log ab tumhe naam se jaante hain?</span></td></tr>
+  </table>
+  <div class="foot"><span>@the.paisa.plot</span><span>4 / 5</span></div>
+</section>
+
+<!-- 5. RULES -->
+<section class="page">
+  <div class="kick">Step 4 <span class="dot"></span></div>
+  <h2>Network ke <mark>5 rule</mark></h2>
+  <div class="rules">
+    <div class="rule"><div class="num">1</div><div><h3>Pehle do, phir maango</h3><p>Kaam ki jaankari, ek reference, ek shukriya. Jo pehle deta hai, use log yaad rakhte hain.</p></div></div>
+    <div class="rule"><div class="num">2</div><div><h3>Roz thoda, zabardasti nahi</h3><p>Ek din 50 message mat bhejo. Har hafte thoda, lagaatar.</p></div></div>
+    <div class="rule"><div class="num">3</div><div><h3>Waada karo toh nibhao</h3><p>"Kal bhejta hoon" bola, toh kal bhejo. Bharosa chhoti cheezon se banta hai.</p></div></div>
+    <div class="rule"><div class="num">4</div><div><h3>Kaam na ho tab bhi yaad karo</h3><p>Tyohaar ki wish, unki tarakki pe badhai. Sirf zaroorat pe yaad karoge toh rishta nahi banega.</p></div></div>
+    <div class="rule"><div class="num">5</div><div><h3>Apna kaam tumhara visiting card hai</h3><p>Skill aur imaandaari se hi log tumhe aage refer karenge.</p></div></div>
+  </div>
+  <div class="dont"><h3>Kya kabhi mat karna</h3><ul>
+    <li>Pehle message mein loan, naukri ya paisa maangna</li>
+    <li>Kisi se rishwat, setting ya gair-kaanooni favour ki baat</li>
+    <li>Bina poochhe kisi ka number aage dena</li>
+    <li>Bade naam ke saath photo ko network samajhna</li></ul></div>
+  <div class="end"><div class="big">Network ek din mein nahi banta.<br>Par <mark>aaj ek message</mark> se shuru hota hai.</div>
+    <p style="margin-top:4mm"><span class="pill">Follow @the.paisa.plot · roz shaam 7 baje</span></p></div>
+  <div class="foot"><span>@the.paisa.plot</span><span>5 / 5</span></div>
+</section>
+
+</body>
+</html>
