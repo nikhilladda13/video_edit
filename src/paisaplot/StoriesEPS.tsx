@@ -141,3 +141,38 @@ export const StoryEpsOne: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/** One story, plain words: what happened, who it affects, what next. */
+export const StoryEpsPlain: React.FC = () => {
+  const Sec: React.FC<{ q: string; children: React.ReactNode }> = ({ q, children }) => (
+    <div style={{ marginTop: 26 }}>
+      <div style={{ display: "inline-block", background: LIME, color: INK, fontFamily: DISPLAY, fontSize: 44, padding: "4px 16px 0", borderRadius: 8 }}>{q}</div>
+      <div style={{ marginTop: 12, fontFamily: UI, fontWeight: 700, fontSize: 38, lineHeight: 1.34, color: PAPER }}>{children}</div>
+    </div>
+  );
+  const b = (s: string) => <b style={{ color: LIME, fontWeight: 900 }}>{s}</b>;
+  return (
+    <AbsoluteFill style={{ background: INK, color: PAPER, fontFamily: UI }}>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 230 }}>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 28, color: MUTED, letterSpacing: 2 }}>AAJ KI NEWS · 24 DEC 2026</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 92, lineHeight: 1.05, marginTop: 10, textTransform: "uppercase" }}>PF wali pension<br /><span style={{ color: LIME }}>badh sakti hai</span></div>
+        <Sec q="KYA HUA?">
+          Retire hone ke baad PF se jo pension milti hai, wo kam se kam sirf {b("₹1,000 mahina")} hai. Aaj Sansad ki ek committee ne sarkar se kaha: itne mein guzara nahi hota, ise {b("badhao")}.
+        </Sec>
+        <Sec q="KISKO FARK PADEGA?">
+          Private naukri wale jinki salary se {b("PF katta hai")}, aur wo retired log jo abhi yeh pension le rahe hain.
+        </Sec>
+        <Sec q="AUR KYA KAHA?">
+          Sarkari ilaaj wali scheme {b("ESIC")} abhi sirf {b("₹21,000")} tak salary walon ko milti hai. Committee chahti hai yeh limit badhe, taaki zyada log cover hon.
+        </Sec>
+        <Sec q="AAGE KYA?">
+          Abhi sirf {b("salah")} hai. Pension tabhi badhegi jab {b("sarkar faisla")} karegi.
+        </Sec>
+      </div>
+      <div style={{ position: "absolute", left: 70, right: 70, bottom: 250, textAlign: "center", fontFamily: MONO, fontWeight: 700, fontSize: 22, color: MUTED }}>
+        source: Moneycontrol, 24 Dec 2026 · Sansad ki Labour committee report (EPS-95 scheme)
+        <div style={{ marginTop: 8, fontSize: 28, color: PAPER, fontWeight: 800 }}>@the.paisa.plot</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
