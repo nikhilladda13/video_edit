@@ -19,7 +19,7 @@ const END = Math.round((LAST + 1.2) * 30);
 export const durationInFrames = END;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const back = Easing.out(Easing.back(1.8));
-const pop = (f: number, at: number) => interpolate(f, [at, at + 8], [0, 1], { ...clamp, easing: back });
+const pop = (f: number, at: number) => interpolate(f, [at - 4, at + 6], [0, 1], { ...clamp, easing: back });
 const RED = "#E0352B", GREEN = "#1F9D55", GOLD = "#F2B705";
 
 // cast
@@ -133,7 +133,7 @@ const BuildingBG: React.FC<{ from: number; sign?: string; owner?: boolean }> = (
 /* ------------------------------------------------------------------ cards */
 const Paper: React.FC<{ at: number; x: number; y: number; w?: number; rot?: number; title: string; children: React.ReactNode; tone?: string }> = ({ at, x, y, w: wd = 620, rot = 0, title, children, tone = "#FFFFFF" }) => {
   const f = useCurrentFrame();
-  if (f < at) return null;
+  if (f < at - 4) return null;
   const k = pop(f, at);
   return (
     <div data-el="card" data-kind="content" style={{ position: "absolute", left: x, top: y, width: wd, transform: `translateY(${(1 - k) * 60}px) rotate(${rot}deg) scale(${0.8 + 0.2 * k})`, opacity: k, background: tone, border: `6px solid ${INK}`, borderRadius: 18, boxShadow: `10px 10px 0 rgba(0,0,0,0.28)`, padding: "22px 30px 26px" }}>
@@ -160,7 +160,7 @@ const Stamp: React.FC<{ at: number; text: string; x: number; y: number; c?: stri
 };
 const Slam: React.FC<{ at: number; text: string; top: number; size?: number; sub?: string; bg?: string; color?: string }> = ({ at, text, top, size = 150, sub, bg = LIME, color = INK }) => {
   const f = useCurrentFrame();
-  if (f < at) return null;
+  if (f < at - 4) return null;
   const s = pop(f, at);
   return (
     <div data-el="number" data-kind="content" style={{ position: "absolute", left: 90, width: 870, top, display: "flex", justifyContent: "center", transform: `scale(${1.3 - 0.3 * s}) rotate(${-2 * s}deg)`, opacity: Math.min(1, s * 1.5) }}>
@@ -175,7 +175,7 @@ const Slam: React.FC<{ at: number; text: string; top: number; size?: number; sub
 };
 const Bubble: React.FC<{ at: number; text: string; x: number; y: number; tone?: string; size?: number; tailLeft?: boolean }> = ({ at, text, x, y, tone = "#FFFFFF", size = 58, tailLeft = true }) => {
   const f = useCurrentFrame();
-  if (f < at) return null;
+  if (f < at - 4) return null;
   const k = pop(f, at);
   return (
     <div style={{ position: "absolute", left: x, top: y, transform: `scale(${k})`, transformOrigin: tailLeft ? "0% 100%" : "100% 100%", background: tone, border: `6px solid ${INK}`, borderRadius: 30, padding: "14px 28px 18px", fontFamily: DISPLAY, fontSize: size, lineHeight: 1.05, color: INK, boxShadow: `8px 8px 0 ${INK}`, whiteSpace: "pre", textAlign: "center" }}>
@@ -188,7 +188,7 @@ const Bubble: React.FC<{ at: number; text: string; x: number; y: number; tone?: 
 /** 12-month interest grid; months tick PAID one by one. */
 const MonthGrid: React.FC<{ at: number; to: number }> = ({ at, to }) => {
   const f = useCurrentFrame();
-  if (f < at) return null;
+  if (f < at - 4) return null;
   const n = Math.floor(interpolate(f, [at + 6, to], [0, 12], clamp));
   return (
     <div data-el="card" data-kind="content" style={{ position: "absolute", left: 120, top: 430, width: 840, background: "#FFFFFF", border: `6px solid ${INK}`, borderRadius: 22, padding: 26, opacity: pop(f, at), boxShadow: "10px 10px 0 rgba(0,0,0,0.28)" }}>
@@ -214,7 +214,7 @@ const MonthGrid: React.FC<{ at: number; to: number }> = ({ at, to }) => {
 /** Credit score gauge, needle sweeps to ~760. */
 const Gauge: React.FC<{ at: number; to: number }> = ({ at, to }) => {
   const f = useCurrentFrame();
-  if (f < at) return null;
+  if (f < at - 4) return null;
   const v = interpolate(f, [at + 6, to], [300, 762], { ...clamp, easing: Easing.out(Easing.cubic) });
   const a = Math.PI * (1 - (v - 300) / 600);
   const R = 300, cx = 540, cy = 980;
@@ -243,7 +243,7 @@ const Gauge: React.FC<{ at: number; to: number }> = ({ at, to }) => {
 /** Rent vs EMI bars growing every 5 years. */
 const RentGrow: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
-  if (f < at) return null;
+  if (f < at - 4) return null;
   const data = [{ y: "Saal 1-5", r: 105000 }, { y: "Saal 6-10", r: 126000 }, { y: "Saal 11-15", r: 151200 }];
   const emi = 104000, max = 160000;
   return (
@@ -327,7 +327,7 @@ const Visuals: React.FC = () => (
 
     {/* 3. Shop */}
     <SceneBlock name="shop" from={S.shop[0]} to={S.shop[1]}>
-      <ShopBG from={S.shop[0]} />
+      <ShopBG from={S.shop[0] - 10} />
       <div style={{ position: "absolute", left: 140, top: 420, width: 800, textAlign: "center", background: "#C8102E", color: "#FFF", border: `6px solid ${INK}`, borderRadius: 14, fontFamily: DISPLAY, fontSize: 84, padding: "6px 0" }}>MOHAN HARDWARE</div>
       <Person {...MOHAN} x={360} feet={1400} h={600} pose="hold" box walk={[S.shop[0], S.shop[0] + 24]} walkFrom={-100} />
       <Person shirt="#9A6B3C" hair="curly" x={780} feet={1400} h={560} pose="hold" box at={S.shop[0] + 8} />
@@ -364,7 +364,7 @@ const Visuals: React.FC = () => (
 
     {/* 7. Bazaar gossip */}
     <SceneBlock name="bazaar" from={S.bazaar[0]} to={S.bazaar[1]}>
-      <StreetBG from={S.bazaar[0]} />
+      <StreetBG from={S.bazaar[0] - 10} />
       <Person shirt="#C7553A" hair="short" x={280} feet={1420} h={560} pose="point" mouth="o" />
       <Person shirt="#3B5C8C" hair="bun" x={790} feet={1420} h={540} pose="think" mouth="o" flip />
       <Bubble at={w(75, 840)} text={"MOHAN KI DUKAAN\nDOOB RAHI HAI? 😳"} x={90} y={560} size={52} />
@@ -399,7 +399,7 @@ const Visuals: React.FC = () => (
 
     {/* 11. Stranger to the bank */}
     <SceneBlock name="stranger" from={S.stranger[0]} to={S.stranger[1]}>
-      <ShopBG from={S.stranger[0]} />
+      <ShopBG from={S.stranger[0] - 10} />
       <div style={{ position: "absolute", left: 140, top: 420, width: 800, textAlign: "center", background: "#C8102E", color: "#FFF", border: `6px solid ${INK}`, borderRadius: 14, fontFamily: DISPLAY, fontSize: 70, padding: "6px 0" }}>₹ KARODON KA DHANDHA</div>
       {[180, 400, 680, 900].map((x, i) => <Person key={i} shirt={["#C7553A", "#3B5C8C", "#7A8F3B", "#9A6B3C"][i]} hair={i % 2 ? "bun" : "short"} x={x} feet={1400} h={420} pose="hold" box at={S.stranger[0] + i * 4} />)}
       <Paper at={w(162, 1719)} x={180} y={600} w={720} title="BANK KI NAZAR MEIN · MOHAN">
