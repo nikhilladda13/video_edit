@@ -104,115 +104,108 @@ const InFlag: React.FC<{ w: number }> = ({ w }) => {
 // ---------- scenes ----------
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
+  const c = F(T(8));
   return (
-    <Scene from={0} to={T(11) - 0.05}>
+    <Scene from={0} to={T(17) - 0.05}>
       <Title at={0} kicker="BREAKING 🚨" a="Virat" b="wapas!" />
-      <Face k="virat-kohli" at={-1} x={540} y={520} size={460} label="VIRAT KOHLI" />
-      {f >= F(T(8)) && <div style={{ position: "absolute", left: 540, top: 470, transform: `rotate(10deg) scale(${pop(f, F(T(8)))})` }}><span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 58, color: NAVY, background: GOLD, borderRadius: 14, padding: "8px 20px", border: `4px solid ${WHITE}` }}>CAPTAIN? ❌</span></div>}
-    </Scene>
-  );
-};
-const Tease: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <Scene from={T(11) - 0.05} to={T(25) - 0.05}>
-      <Title at={T(11)} kicker="END MEIN EK BAAT" a="25 saal mein" b="pehli baar" br />
-      <div style={{ position: "absolute", left: 390, top: 560, width: 300, height: 300, borderRadius: 150, background: "rgba(255,255,255,0.1)", border: `6px dashed ${GOLD}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 200, color: GOLD, transform: `scale(${pop(f, F(T(14)))}) rotate(${Math.sin(f / 5) * 4}deg)` }}>?</div>
-      <Tag at={T(20)} text="ANT TAK DEKHO 👇" y={960} color={RED} />
+      <Face k="virat-kohli" at={-1} x={540} y={470} size={420} label="VIRAT KOHLI" />
+      {f >= c && (
+        <div data-el="card" data-kind="content" style={{ position: "absolute", left: 0, top: 1000, width: 1080, textAlign: "center", transform: `scale(${pop(f, c)})` }}>
+          <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 92, color: GOLD, textShadow: "0 6px 20px rgba(0,0,0,0.4)" }}>{Math.round(interpolate(f, [c, c + 30], [0, 88], clamp))}</span>
+          <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 60, color: WHITE }}> / 100 💯?</span>
+          <div style={{ margin: "14px auto 0", width: 640, height: 26, borderRadius: 13, background: "rgba(255,255,255,0.2)", border: `3px solid ${WHITE}`, overflow: "hidden" }}>
+            <div style={{ width: `${interpolate(f, [c, c + 30], [0, 88], clamp)}%`, height: "100%", background: GOLD }} />
+          </div>
+          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30, color: "rgba(255,255,255,0.85)", marginTop: 12 }}>international centuries</div>
+        </div>
+      )}
     </Scene>
   );
 };
 const Squad: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <Scene from={T(25) - 0.05} to={T(39) - 0.05}>
-      <Title at={T(25)} kicker="3 ODI SERIES · JAN 2027" a="India" b="vs Zimbabwe" />
-      <div style={{ position: "absolute", left: 0, top: 470, width: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 40, transform: `scale(${pop(f, F(T(25)))})` }}>
+    <Scene from={T(17) - 0.05} to={T(40) - 0.05}>
+      <Title at={T(17)} kicker="3 ODI SERIES · JAN 2027" a="India" b="vs Zimbabwe" />
+      <div style={{ position: "absolute", left: 0, top: 470, width: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 40, transform: `scale(${pop(f, F(T(17)))})` }}>
         <InFlag w={220} />
         <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: GOLD }}>VS</div>
         <ZimFlag w={260} />
       </div>
-      {f < F(T(34)) && <Tag at={T(31)} text="SQUAD ANNOUNCED ✅" y={760} />}
-      {f >= F(T(34)) && (
+      {f < F(T(27)) && <Tag at={T(20)} text="SQUAD ANNOUNCED ✅" y={760} />}
+      {f >= F(T(27)) && (
         <>
-          <Face k="rohit-sharma" at={T(34)} x={330} y={700} size={290} label="ROHIT SHARMA" />
-          <Face k="virat-kohli" at={T(36)} x={750} y={700} size={290} label="VIRAT KOHLI" />
-          <Tag at={T(37)} text="DONO ANDAR ✅" y={1110} />
+          <Tag at={T(27)} text="🚨 BADI NEWS" y={700} color={RED} />
+          <Face k="rohit-sharma" at={T(30)} x={330} y={800} size={290} label="ROHIT SHARMA" />
+          <Face k="virat-kohli" at={T(33)} x={750} y={800} size={290} label="VIRAT KOHLI" />
+          <Tag at={T(35)} text="DONO KHELENGE ✅" y={1200} />
         </>
       )}
     </Scene>
   );
 };
 const Captain: React.FC = () => (
-  <Scene from={T(39) - 0.05} to={T(45) - 0.05}>
-    <Title at={T(39)} kicker="ODI SERIES" a="Naya" b="captain" />
-    <Face k="shreyas-iyer" at={T(40)} x={330} y={520} size={290} label="SHREYAS IYER" badge="C" />
-    <Face k="ishan-kishan" at={T(42)} x={750} y={520} size={290} label="ISHAN KISHAN" badge="VC" />
-  </Scene>
-);
-const Missing: React.FC = () => (
-  <Scene from={T(45) - 0.05} to={T(58) - 0.05}>
-    <Title at={T(45)} kicker="KAUN NAHI KHELEGA?" a="Gill +" b="KL bahar" />
-    <Face k="shubman-gill" at={T(45)} x={330} y={520} size={290} label="SHUBMAN GILL" gray ring={RED} />
-    <Face k="kl-rahul" at={T(47)} x={750} y={520} size={290} label="KL RAHUL" gray ring={RED} />
-    <Tag at={T(51)} text="🏏 BGT SE PEHLE TEST CAMP" y={950} color={NAVY} />
+  <Scene from={T(40) - 0.05} to={T(55) - 0.05}>
+    <Title at={T(40)} kicker="ODI SERIES" a="Captain:" b="Shreyas" />
+    <Face k="shreyas-iyer" at={T(42)} x={330} y={520} size={290} label="SHREYAS IYER" badge="C" />
+    <Face k="shubman-gill" at={T(45)} x={750} y={520} size={290} label="SHUBMAN GILL" gray ring={RED} />
+    <Tag at={T(47)} text="🇦🇺 AUS TEST SERIES KI TAIYARI" y={950} color={NAVY} />
   </Scene>
 );
 
 type Sec = { from: number; to: number; head: string; icon: string; names: [string, number, string?][] };
 const SECS: Sec[] = [
-  { from: T(58), to: T(67), head: "BATTING + KEEPER", icon: "🏏", names: [["Ruturaj Gaikwad", T(59)], ["Tilak Varma", T(62)], ["Ishan Kishan", T(64), "VC · WK"], ["Kumar Kushagra", T(65), "WK"]] },
-  { from: T(67), to: T(76), head: "ALL-ROUNDERS", icon: "⚡", names: [["Axar Patel", T(68)], ["Naman Dhir", T(70)], ["Nitish Kumar Reddy", T(73)]] },
-  { from: T(76), to: T(85), head: "BOWLING", icon: "🔥", names: [["Prasidh Krishna", T(77)], ["Arshdeep Singh", T(79)], ["Mohammed Siraj", T(80), "1-2 ODI"], ["Gurnoor Brar", T(81)], ["Kuldeep Yadav", T(84), "1-2 ODI"]] },
+  { from: T(55), to: T(64), head: "BATTING + KEEPER", icon: "🏏", names: [["Ishan Kishan", T(56), "VC · WK"], ["Ruturaj Gaikwad", T(61)], ["Tilak Varma", T(62)], ["Kumar Kushagra", T(63), "WK"]] },
+  { from: T(64), to: T(66), head: "ALL-ROUNDERS", icon: "⚡", names: [["Axar Patel", T(64)], ["Nitish Kumar Reddy", T(65)], ["Naman Dhir", T(65) + 0.3]] },
+  { from: T(66), to: T(70), head: "BOWLING", icon: "🔥", names: [["Arshdeep Singh", T(66)], ["Mohammed Siraj", T(67), "1-2 ODI"], ["Kuldeep Yadav", T(69), "1-2 ODI"], ["Prasidh Krishna", T(69) + 0.3], ["Gurnoor Brar", T(69) + 0.5]] },
 ];
 const Rest: React.FC = () => {
   const f = useCurrentFrame();
   const s = f / 30;
-  const sec = SECS.find((x) => s >= x.from - 0.05 && s < x.to - 0.05) ?? SECS[0];
+  const sec = SECS.find((x) => s >= x.from - 0.05 && s < x.to - 0.05) ?? SECS[SECS.length - 1];
   return (
-    <Scene from={T(58) - 0.05} to={T(85) - 0.05}>
-      <Title at={T(58)} kicker="TEAM INDIA" a="Baaki" b="squad" />
+    <Scene from={T(55) - 0.05} to={T(70) - 0.05}>
+      <Title at={T(55)} kicker="TEAM INDIA" a="Poori" b="squad" />
       <div key={sec.head} style={{ position: "absolute", left: 0, top: 440, width: 1080, textAlign: "center", transform: `scale(${pop(f, F(sec.from))})` }}>
         <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 38, color: NAVY, background: GOLD, borderRadius: 12, padding: "6px 24px" }}>{sec.icon} {sec.head}</span>
       </div>
       <div data-el="card" data-kind="content" style={{ position: "absolute", left: 150, top: 540, width: 780 }}>
-        {sec.names.map(([n, at, tag], i) => f >= F(at) - 2 && (
+        {sec.names.map(([n, at, tag]) => f >= F(at) - 2 && (
           <div key={n} style={{ display: "flex", alignItems: "center", gap: 18, height: 112, marginBottom: 18, padding: "0 24px", borderRadius: 18, background: PILL, border: `4px solid ${WHITE}`, transform: `translateX(${(1 - ease(f, F(at) - 2, 7)) * -80}px)`, opacity: ease(f, F(at) - 2, 5), boxShadow: "0 8px 20px rgba(0,0,0,0.3)" }}>
             {PILLPIC[n] ? <Img src={staticFile(`players/${PILLPIC[n]}.png`)} style={{ width: 80, height: 80, borderRadius: 40, objectFit: "cover", objectPosition: "50% 20%", border: `3px solid ${GOLD}` }} /> : <div style={{ width: 80, height: 80, borderRadius: 40, background: GOLD, color: NAVY, fontFamily: FONT, fontWeight: 900, fontSize: 30, display: "flex", alignItems: "center", justifyContent: "center" }}>{n.split(" ").map((p) => p[0]).join("").slice(0, 2)}</div>}
             <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 48, color: WHITE, flex: 1 }}>{n}</div>
             {tag && <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 22, color: NAVY, background: WHITE, borderRadius: 8, padding: "4px 10px" }}>{tag}</div>}
-            <div style={{ display: "none" }}>{i}</div>
           </div>
         ))}
       </div>
     </Scene>
   );
 };
-const Swap: React.FC<{ at: number; out: string; inn: string; y: number }> = ({ at, out, inn, y }) => {
+const Swap: React.FC<{ at: number; inAt: number; out: string; inn: string; y: number }> = ({ at, inAt, out, inn, y }) => {
   const f = useCurrentFrame();
   if (f < F(at)) return null;
   return (
     <div data-el="card" data-kind="content" style={{ position: "absolute", left: 0, top: y, width: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 22, transform: `scale(${pop(f, F(at))})` }}>
       <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 42, color: WHITE, background: RED, border: `4px solid ${WHITE}`, borderRadius: 14, padding: "10px 22px", textDecoration: "line-through" }}>{out}</span>
-      <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 60, color: GOLD }}>→</span>
-      <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 42, color: WHITE, background: GREEN, border: `4px solid ${WHITE}`, borderRadius: 14, padding: "10px 22px", opacity: ease(f, F(at) + 10) }}>✅ {inn}</span>
+      <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 60, color: GOLD, opacity: ease(f, F(inAt)) }}>→</span>
+      <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 42, color: WHITE, background: GREEN, border: `4px solid ${WHITE}`, borderRadius: 14, padding: "10px 22px", opacity: ease(f, F(inAt)), transform: `scale(${0.6 + 0.4 * pop(f, F(inAt))})` }}>✅ {inn}</span>
     </div>
   );
 };
 const Changes: React.FC = () => (
-  <Scene from={T(85) - 0.05} to={T(101) - 0.05}>
-    <Title at={T(85)} kicker="SIRF TEESRA ODI" a="2" b="badlaav" />
-    <Tag at={T(86)} text="3RD ODI · 9 JAN · MUMBAI" y={470} color={WHITE} fg={NAVY} />
-    <Swap at={T(91)} out="KULDEEP" inn="HARSH DUBEY" y={640} />
-    <Swap at={T(96)} out="SIRAJ" inn="ANSHUL KAMBOJ" y={800} />
+  <Scene from={T(70) - 0.05} to={T(85) - 0.05}>
+    <Title at={T(70)} kicker="SIRF TEESRA ODI" a="2" b="badlaav" />
+    <Tag at={T(71)} text="3RD ODI · 9 JAN · MUMBAI" y={470} color={WHITE} fg={NAVY} />
+    <Swap at={T(74)} inAt={T(79)} out="KULDEEP" inn="HARSH DUBEY" y={640} />
+    <Swap at={T(76)} inAt={T(82)} out="SIRAJ" inn="ANSHUL KAMBOJ" y={800} />
   </Scene>
 );
-const DATES: [string, string, string, string, number][] = [["3", "1ST ODI", "KOLKATA", "Eden Gardens", T(102)], ["6", "2ND ODI", "HYDERABAD", "Rajiv Gandhi Stadium", T(105)], ["9", "3RD ODI", "MUMBAI", "Wankhede", T(108)]];
+const DATES: [string, string, string, string, number][] = [["3", "1ST ODI", "KOLKATA", "Eden Gardens", T(87)], ["6", "2ND ODI", "HYDERABAD", "Rajiv Gandhi Stadium", T(91)], ["9", "3RD ODI", "MUMBAI", "Wankhede", T(96)]];
 const Schedule: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <Scene from={T(101) - 0.05} to={T(111) - 0.05}>
-      <Title at={T(101)} kicker="SCHEDULE" a="3 ODI," b="3 shehar" />
+    <Scene from={T(85) - 0.05} to={T(101) - 0.05}>
+      <Title at={T(85)} kicker="SCHEDULE" a="3 ODI," b="3 shehar" />
       {DATES.map(([d, n, c, v, at], i) => f >= F(at) - 3 && (
         <div key={c} data-el="card" data-kind="content" style={{ position: "absolute", left: 160, top: 460 + i * 190, width: 760, height: 160, borderRadius: 22, background: WHITE, display: "flex", alignItems: "center", gap: 28, padding: "0 28px", boxSizing: "border-box", transform: `scale(${pop(f, F(at) - 3)})`, boxShadow: "0 10px 30px rgba(0,0,0,0.35)" }}>
           <div style={{ width: 110, height: 116, borderRadius: 16, background: GOLD, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, color: NAVY }}><div style={{ fontSize: 60, lineHeight: 1 }}>{d}</div><div style={{ fontSize: 22 }}>JAN</div></div>
@@ -224,31 +217,25 @@ const Schedule: React.FC = () => {
 };
 const Reveal: React.FC = () => {
   const f = useCurrentFrame();
-  const r = F(T(114));
+  const r = F(T(104));
   return (
-    <Scene from={T(111) - 0.05} to={T(127) - 0.05}>
-      <Title at={T(111)} kicker="ZIMBABWE KA INDIA TOUR" a={f >= r ? "25 saal" : "Woh"} b={f >= r ? "baad!" : "baat?"} />
-      <div style={{ position: "absolute", left: 0, top: 470, width: 1080, display: "flex", justifyContent: "center", transform: `scale(${pop(f, F(T(111)))})` }}><ZimFlag w={300} /></div>
-      {f < r ? (
-        <div style={{ position: "absolute", left: 0, top: 660, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 240, color: GOLD }}>?</div>
-      ) : (
-        <>
-          <div style={{ position: "absolute", left: 0, top: 650, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 260, lineHeight: 1, color: GOLD, textShadow: "0 10px 40px rgba(0,0,0,0.4)", transform: `scale(${pop(f, r, 10)})` }}>{Math.round(interpolate(f, [r, r + 20], [0, 25], clamp))}</div>
-          <Tag at={T(115)} text="SAAL BAAD! 😮" y={940} color={GOLD} fg={NAVY} />
-          <Tag at={T(118)} text="Last bilateral tour of India: 2002" y={1060} color={NAVY} />
-        </>
-      )}
+    <Scene from={T(101) - 0.05} to={T(115) - 0.05}>
+      <Title at={T(101)} kicker="ZIMBABWE KA INDIA TOUR" a="25 saal" b="baad!" />
+      <div style={{ position: "absolute", left: 0, top: 470, width: 1080, display: "flex", justifyContent: "center", transform: `scale(${pop(f, F(T(101)))})` }}><ZimFlag w={300} /></div>
+      <div style={{ position: "absolute", left: 0, top: 650, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 260, lineHeight: 1, color: GOLD, textShadow: "0 10px 40px rgba(0,0,0,0.4)", transform: `scale(${f >= r ? pop(f, r, 10) : 0.85})`, opacity: f >= r ? 1 : 0.35 }}>{f >= r ? Math.round(interpolate(f, [r, r + 20], [0, 25], clamp)) : "?"}</div>
+      <Tag at={T(106)} text="SAAL BAAD! 😮" y={940} color={GOLD} fg={NAVY} />
+      <Tag at={T(109)} text="Last bilateral tour of India: 2002" y={1060} color={NAVY} />
     </Scene>
   );
 };
 const Cta: React.FC = () => (
-  <Scene from={T(127) - 0.05} to={END / 30 + 1}>
-    <Title at={T(127)} kicker="AAPKA" a="Favourite" b="kaun?" />
-    <Face k="rohit-sharma" at={T(127)} x={260} y={500} size={230} label="ROHIT" />
-    <Face k="virat-kohli" at={T(128)} x={540} y={500} size={230} label="VIRAT" />
-    <Face k="shreyas-iyer" at={T(130)} x={820} y={500} size={230} label="SHREYAS" />
-    <Tag at={T(133)} text="💬 COMMENT KARO" y={880} color={GOLD} fg={NAVY} />
-    <Tag at={T(136)} text="🔔 FOLLOW @odds._.decoded" y={990} color={RED} />
+  <Scene from={T(115) - 0.05} to={END / 30 + 1}>
+    <Title at={T(115)} kicker="AAPKA" a="Favourite" b="kaun?" />
+    <Face k="rohit-sharma" at={T(115)} x={260} y={500} size={230} label="ROHIT" />
+    <Face k="virat-kohli" at={T(116)} x={540} y={500} size={230} label="VIRAT" />
+    <Face k="shreyas-iyer" at={T(117)} x={820} y={500} size={230} label="SHREYAS" />
+    <Tag at={T(120)} text="💬 COMMENT KARO" y={880} color={GOLD} fg={NAVY} />
+    <Tag at={T(124)} text="🔔 FOLLOW @odds._.decoded" y={990} color={RED} />
   </Scene>
 );
 
@@ -279,9 +266,10 @@ const Credit: React.FC = () => (
 );
 
 const CUES: [number, "whoosh" | "pop" | "impact" | "ding" | "riser"][] = [
-  [0, "impact"], [T(8), "pop"], [T(11), "whoosh"], [T(14), "pop"], [T(25), "whoosh"], [T(31), "ding"], [T(34), "pop"], [T(36), "pop"], [T(39), "whoosh"], [T(40), "pop"], [T(43), "pop"],
-  [T(45), "whoosh"], [T(51), "pop"], [T(58), "whoosh"], [T(67), "whoosh"], [T(76), "whoosh"], [T(85), "whoosh"], [T(91), "pop"], [T(96), "pop"], [T(101), "whoosh"], [T(102), "pop"], [T(105), "pop"], [T(108), "pop"],
-  [T(111), "riser"], [T(114), "impact"], [T(127), "whoosh"], [T(133), "ding"],
+  [0, "impact"], [T(8), "riser"], [T(17), "whoosh"], [T(20), "ding"], [T(27), "impact"], [T(30), "pop"], [T(33), "pop"], [T(35), "ding"],
+  [T(40), "whoosh"], [T(42), "pop"], [T(45), "pop"], [T(55), "whoosh"], [T(56), "pop"], [T(64), "whoosh"], [T(66), "whoosh"],
+  [T(70), "whoosh"], [T(74), "pop"], [T(76), "pop"], [T(79), "ding"], [T(82), "ding"], [T(85), "whoosh"], [T(87), "pop"], [T(91), "pop"], [T(96), "pop"],
+  [T(101), "riser"], [T(104), "impact"], [T(115), "whoosh"], [T(120), "ding"],
 ];
 const Sounds: React.FC = () => (
   <>
@@ -295,10 +283,8 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <Stage />
     <PitchPlay />
     <Hook />
-    <Tease />
     <Squad />
     <Captain />
-    <Missing />
     <Rest />
     <Changes />
     <Schedule />

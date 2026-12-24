@@ -1,0 +1,3 @@
+# New hook for od-ind-zim-squad. Source: Wikipedia "List of international cricket centuries by Virat Kohli" (88: 30 Test, 57 ODI, 1 T20I; 136 on 13 Dec 2026, 107* on 19 Dec 2026, both vs SL).
+hook after=0.08   | [excited] विराट कोहली वापस इंडिया की जर्सी में... [curious] क्या सौ सेंचुरी का सपना पूरा होता दिख रहा है? || Virat Kohli wapas India ki jersey mein... kya 100 century ka sapna poora hota dikh raha hai?
+punch after=0.06  | [confident] अट्ठासी हो गईं... पिछले दो वनडे में दो सेंचुरी! [mischievously] और एंड में एक बात... जो पच्चीस साल में पहली बार हो रही है। || 88 ho gayi... pichhle 2 ODI mein 2 century! Aur end mein ek baat... jo 25 saal mein pehli baar ho rahi hai.
