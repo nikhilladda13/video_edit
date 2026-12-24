@@ -22,7 +22,7 @@ import { StoryMarketWrap } from "./paisaplot/StoryMarket";
 import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
 import { StoryNews1, StoryNews2, StoryNews3, StoryNews4, StoryNews5, StoryNews6 } from "./paisaplot/StoriesNews";
-import { Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime } from "./paisaplot/PageKit";
+import { CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime } from "./paisaplot/PageKit";
 import React from "react";
 import { Composition, Folder } from "remotion";
 import { FPS, HEIGHT, WIDTH } from "./layout";
@@ -145,6 +145,7 @@ export const Root: React.FC = () => (
       <Composition id="story-news-4" component={StoryNews4} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-5" component={StoryNews5} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-6" component={StoryNews6} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="cover-pp-fdloan" component={CoverFdLoanLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-2026-report" component={Cover2026ReportLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-52hafte" component={Cover52HafteLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-fin-ipo" component={CoverFinIpoLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
