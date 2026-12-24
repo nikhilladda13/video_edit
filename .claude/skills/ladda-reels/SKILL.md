@@ -53,3 +53,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Owner (never again): no "cubes or aamras" question or any this-food-or-that-food poll like it, in posts, stories or reels.
 - Stories (owner): no plain text cards. Every story needs a photo or a strong graphic, big type, and its own layout; do not repeat one template.
 - Design bar (owner): premium, never "roadside". Cut fruit out with rembg isnet-general-use (references/cutout.py), never colour thresholds; zoom in on the edges before sending. No sunbursts or flat yellow strips. One bold headline, deep maroon and gold, space around the fruit (references/poster-template.js). Show one finished piece for approval before making more.
+- Read references/brand-note.md before any design.
