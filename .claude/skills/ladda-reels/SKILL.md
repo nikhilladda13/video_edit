@@ -56,3 +56,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Read references/brand-note.md before any design.
 - Owner's chosen style reference: instagram.com/p/DXuLevaEfif (mangopointindia). One solid brand colour, brand name large at top, a neat product box mock-up below, very little text. Template: references/box-post-template.js. Do not copy their logo or art.
 - Studied all four slides of the owner's reference: a story told backwards (before the box a journey, before that a farm, before that the people, then the brand). Full-bleed warm photos, big condensed distressed yellow headline at the bottom, brand at top, one line per slide. Template: references/story-carousel-template.js.
+- Owner may ask for their own basket-in-hand photo on a post: that request overrides the internet-photos-only rule for it. Remove the old round logo sticker first. Do not reuse that photo elsewhere.
