@@ -17,6 +17,7 @@ import { SquadPost } from "./reels/ipl27-squads/Squad";
 import { SquadPostV2 } from "./reels/ipl27-squads/SquadV2";
 import { RefBranded } from "./reels/ipl27-squads/RefBranded";
 import { Samples52 } from "./reels/pp-52hafte/Samples";
+import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
 import { StoryNews1, StoryNews2, StoryNews3, StoryNews4, StoryNews5, StoryNews6 } from "./paisaplot/StoriesNews";
 import { Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime } from "./paisaplot/PageKit";
 import React from "react";
@@ -117,6 +118,14 @@ export const Root: React.FC = () => (
       <Composition id="cover-pp-1croremath" component={CoverCroreLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-views" component={CoverViewsLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="samples-pp-52hafte" component={Samples52} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{ v: "A" as "A" | "B" | "C" | "D" }} />
+      <Composition id="story-rules-1" component={StoryRules1} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-rules-2" component={StoryRules2} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-rules-3" component={StoryRules3} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-rules-4" component={StoryRules4} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-rules-5" component={StoryRules5} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-rules-6" component={StoryRules6} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-rules-7" component={StoryRules7} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-rules-8" component={StoryRules8} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-1" component={StoryNews1} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-2" component={StoryNews2} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-3" component={StoryNews3} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
