@@ -35,6 +35,8 @@ export type PersonProps = {
   hair?: Hair;
   hairColor?: string;
   glasses?: boolean;
+  suit?: string; // jacket colour: formal suit with white shirt and tie
+  tie?: string;
   pose?: Pose;
   mouth?: Mouth;
   flip?: boolean;
@@ -48,7 +50,7 @@ export type PersonProps = {
 
 export const Person: React.FC<PersonProps> = ({
   x, feet, h = 520, at, out, shirt = "#2B3A55", pants = "#22252B", skin = "#E9B98F", hair = "short", hairColor = "#1F1A17",
-  glasses, pose = "stand", mouth = "smile", flip, walkFrom, walk, box, tag, bubble, worried,
+  glasses, suit, tie = "#C8102E", pose = "stand", mouth = "smile", flip, walkFrom, walk, box, tag, bubble, worried,
 }) => {
   const f = useCurrentFrame();
   if (at !== undefined && f < at) return null;
@@ -67,7 +69,7 @@ export const Person: React.FC<PersonProps> = ({
   const sleeve = (arm: Arm, sx: number, dx = 0) => (
     <g>
       <polyline points={`${sx},140 ${arm[0]},${arm[1]} ${arm[2] + dx},${arm[3]}`} fill="none" stroke={ink} strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" />
-      <polyline points={`${sx},140 ${arm[0]},${arm[1]} ${arm[2] + dx},${arm[3]}`} fill="none" stroke={shirt} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points={`${sx},140 ${arm[0]},${arm[1]} ${arm[2] + dx},${arm[3]}`} fill="none" stroke={suit ?? shirt} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" />
       <circle cx={arm[2] + dx} cy={arm[3]} r={11} fill={skin} stroke={ink} strokeWidth={4} />
     </g>
   );
@@ -135,8 +137,21 @@ export const Person: React.FC<PersonProps> = ({
           {leg(116, 120, walking ? -swing : 0)}
           {pose !== "cross" && pose !== "hold" ? sleeve(a.l, 64) : null}
           <rect x={90} y={100} width={20} height={20} fill={skin} stroke={ink} strokeWidth={4} />
-          <path d="M58,134 Q58,116 80,113 L120,113 Q142,116 142,134 L146,266 L54,266 Z" fill={shirt} stroke={ink} strokeWidth={5} strokeLinejoin="round" />
-          <path d="M88,113 L100,132 L112,113" fill="none" stroke={ink} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M58,134 Q58,116 80,113 L120,113 Q142,116 142,134 L146,266 L54,266 Z" fill={suit ?? shirt} stroke={ink} strokeWidth={5} strokeLinejoin="round" />
+          {suit ? (
+            <g stroke={ink} strokeLinejoin="round">
+              <path d="M82,113 L100,184 L118,113 Z" fill="#FFFFFF" strokeWidth={4} />
+              <path d="M95,117 L105,117 L102,127 L98,127 Z" fill={tie} strokeWidth={3} />
+              <path d="M98,127 L102,127 L107,168 L100,180 L93,168 Z" fill={tie} strokeWidth={3} />
+              <path d="M82,113 L94,150 L86,156 L100,192" fill="none" strokeWidth={4} />
+              <path d="M118,113 L106,150 L114,156 L100,192" fill="none" strokeWidth={4} />
+              <circle cx={100} cy={212} r={4} fill={ink} />
+              <circle cx={100} cy={236} r={4} fill={ink} />
+              <path d="M118,176 L134,176" fill="none" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" />
+            </g>
+          ) : (
+            <path d="M88,113 L100,132 L112,113" fill="none" stroke={ink} strokeWidth={4} strokeLinejoin="round" />
+          )}
           {pose !== "cross" && pose !== "hold" ? sleeve(a.r, 136, wave) : null}
           <circle cx={61} cy={76} r={9} fill={skin} stroke={ink} strokeWidth={4} />
           <circle cx={139} cy={76} r={9} fill={skin} stroke={ink} strokeWidth={4} />
@@ -168,7 +183,7 @@ export const Person: React.FC<PersonProps> = ({
           {pose === "cross" ? (
             <g>
               <path d="M62,190 Q100,212 138,190" fill="none" stroke={ink} strokeWidth={30} strokeLinecap="round" />
-              <path d="M62,190 Q100,212 138,190" fill="none" stroke={shirt} strokeWidth={22} strokeLinecap="round" />
+              <path d="M62,190 Q100,212 138,190" fill="none" stroke={suit ?? shirt} strokeWidth={22} strokeLinecap="round" />
             </g>
           ) : null}
           {pose === "hold" ? (

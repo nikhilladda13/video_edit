@@ -28,7 +28,7 @@ const S = {
   chart: [T(89), T(94)], ask: [T(94), T(108)], cta: [T(108), END],
 } as const;
 const CH = 8;
-const PRIYA = { shirt: "#E8564A", pants: "#2C3E66", hair: "long" as const };
+const ROHAN = { shirt: "#FFFFFF", suit: "#1F2A44", tie: "#C8102E", pants: "#1F2A44", skin: "#C68A5E", hair: "short" as const, glasses: true };
 const Frame: React.FC<{ s: keyof typeof S; surface: Surface; ch: number; label: string }> = ({ s, surface, ch, label }) => (
   <PlotFrame surface={surface} chapter={ch} chapters={CH} label={label} from={S[s][0]} total={S[s][1] - S[s][0]} />
 );
@@ -41,7 +41,7 @@ const ROWS: Row[] = [
   { rank: 2, name: "NIFTY 50", badge: "N", bc: "#3A6FD8", val: 96700, pct: "−3.3%", grade: "C", at: T(43), land: T(45) },
   { rank: 1, name: "FD", badge: "FD", bc: GREEN, val: 106500, pct: "+6.5%", grade: "A+", at: T(46), land: T(50) },
 ];
-const rowTop = (rank: number) => 520 + (rank - 1) * 150;
+const rowTop = (rank: number) => 520 + (rank - 1) * 148;
 
 const Badge: React.FC<{ t: string; c: string; size?: number }> = ({ t, c, size = 92 }) => (
   <div style={{ width: size, height: size, borderRadius: size, background: c, border: `4px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: size * 0.42, color: INK, flexShrink: 0 }}>{t}</div>
@@ -77,13 +77,13 @@ const Split: React.FC = () => {
   const at = T(6);
   return (
     <>
-      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 140, width: 800, top: 560, textAlign: "center", transform: `scale(${pop(f, T(4))})` }}>
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 140, width: 800, top: 660, textAlign: "center", transform: `scale(${pop(f, T(4))})` }}>
         <span style={{ display: "inline-block", background: LIME, color: INK, fontFamily: DISPLAY, fontSize: 150, padding: "0 30px", border: `6px solid ${INK}`, borderRadius: 18, boxShadow: `12px 12px 0 ${INK}` }}>₹1,00,000</span>
       </div>
       {ROWS.slice().reverse().map((r, i) => {
         const a = at + i * 3;
         if (f < a) return null;
-        return <div key={r.name} data-el="card" data-kind="content" style={{ position: "absolute", left: 105 + i * 166, top: 820, transform: `scale(${pop(f, a)}) translateY(${interpolate(f, [a, a + 8], [-120, 0], clamp)}px)` }}><Badge t={r.badge} c={r.bc} size={130} /></div>;
+        return <div key={r.name} data-el="card" data-kind="content" style={{ position: "absolute", left: 105 + i * 166, top: 910, transform: `scale(${pop(f, a)}) translateY(${interpolate(f, [a, a + 8], [-120, 0], clamp)}px)` }}><Badge t={r.badge} c={r.bc} size={130} /></div>;
       })}
     </>
   );
@@ -101,7 +101,7 @@ const SilverChart: React.FC<{ at: number; peakAt: number; nowAt: number }> = ({ 
   const pk = PTS.reduce((a, b) => (b[1] > a[1] ? b : a));
   const last = PTS[PTS.length - 1];
   return (
-    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 80, top: 520, width: 860, height: 640 }}>
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 80, top: 530, width: 860, height: 640 }}>
       <svg width={860} height={640} viewBox="80 520 860 640" style={{ position: "absolute", left: 0, top: 0, overflow: "hidden" }}>
         <rect x={X0 - 20} y={Y0 - 30} width={W + 40} height={H + 80} rx={18} fill={WHITE} stroke={INK} strokeWidth={5} />
         <line x1={X0} x2={X0 + W} y1={y(100000)} y2={y(100000)} stroke={MUTED} strokeWidth={3} strokeDasharray="12 10" />
@@ -126,7 +126,7 @@ const Bars: React.FC<{ at: number }> = ({ at }) => {
         const a = at + i * 3, k = interpolate(f, [a, a + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
         const up = r.val >= 100000, w = (r.val / 110000) * 470 * k;
         return (
-          <div key={r.name} data-el="card" data-kind="content" style={{ position: "absolute", left: 80, top: 470 + i * 130, width: 860, height: 110, display: "flex", alignItems: "center", gap: 16, opacity: k }}>
+          <div key={r.name} data-el="card" data-kind="content" style={{ position: "absolute", left: 80, top: 500 + i * 128, width: 860, height: 110, display: "flex", alignItems: "center", gap: 16, opacity: k }}>
             <Badge t={r.badge} c={r.bc} size={84} />
             <div style={{ width: 150, fontFamily: DISPLAY, fontSize: 40, color: PAPER }}>{r.name}</div>
             <div style={{ width: w, height: 64, background: up ? LIME : ALERT, border: `4px solid ${PAPER}`, borderRadius: 10 }} />
@@ -153,10 +153,10 @@ const Visuals: React.FC = () => (
   <>
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
       <Frame s="hook" surface="paper" ch={1} label="2026 REPORT CARD" />
-      <Headline surface="paper" size={110} top={300} align="left" lines={[[{ t: "₹1 LAKH", at: -10 }, { t: "5 JAGAH", at: -10, accent: true }], [{ t: "1 SAAL.", at: -10 }]]} />
+      <Headline surface="paper" size={110} top={380} align="left" lines={[[{ t: "₹1 LAKH", at: -10 }, { t: "5 JAGAH", at: -10, accent: true }], [{ t: "1 SAAL.", at: -10 }]]} />
       <Split />
-      <Sticker at={T(10)} text="SABSE BORING JEETA? 😳" top={1050} left={110} rotate={-3} tone="alert" size={52} />
-      <Person {...PRIYA} x={830} feet={1400} h={330} pose="shrug" mouth="o" at={0} />
+      <Sticker at={T(10)} text="SABSE BORING JEETA? 😳" top={1120} left={90} rotate={-3} tone="alert" size={50} />
+      <Person {...ROHAN} x={870} feet={1410} h={300} pose="shrug" mouth="o" at={0} />
     </SceneBlock>
 
     <SceneBlock name="loop" from={S.loop[0]} to={S.loop[1]}>
@@ -170,14 +170,14 @@ const Visuals: React.FC = () => (
 
     <SceneBlock name="card" from={S.card[0]} to={S.card[1]}>
       <Frame s="card" surface="paper" ch={3} label="RESULT" />
-      <Headline surface="paper" size={96} top={320} align="left" lines={[[{ t: "2026 KA", at: S.card[0] + 1 }, { t: "RESULT", at: S.card[0] + 1, accent: true }]]} />
+      <Headline surface="paper" size={96} top={380} align="left" lines={[[{ t: "2026 KA", at: S.card[0] + 1 }, { t: "RESULT", at: S.card[0] + 1, accent: true }]]} />
       {ROWS.map((r) => <ReportRow key={r.name} r={r} />)}
       <Sticker at={T(51)} text="JISPE SAB HASTE THE 😂" top={1290} left={150} rotate={-3} tone="lime" size={48} />
     </SceneBlock>
 
     <SceneBlock name="twist" from={S.twist[0]} to={S.twist[1]}>
       <Frame s="twist" surface="paper" ch={4} label="JANUARY KA HERO" />
-      <Headline surface="paper" size={104} top={320} align="left" lines={[[{ t: "SILVER", at: S.twist[0] + 1, accent: true }, { t: "KI KAHANI", at: S.twist[0] + 1 }]]} />
+      <Headline surface="paper" size={104} top={380} align="left" lines={[[{ t: "SILVER", at: S.twist[0] + 1, accent: true }, { t: "KI KAHANI", at: S.twist[0] + 1 }]]} />
       <SilverChart at={S.twist[0] + 4} peakAt={T(63)} nowAt={T(66)} />
       <Sticker at={T(69)} text="MAHINE KA HERO..." top={1220} left={90} rotate={-3} tone="lime" size={46} />
       <Sticker at={T(72)} text="SAAL KA ZERO 💀" top={1300} left={480} rotate={3} tone="alert" size={50} />
@@ -186,31 +186,31 @@ const Visuals: React.FC = () => (
     <SceneBlock name="lesson" from={S.lesson[0]} to={S.lesson[1]}>
       <Frame s="lesson" surface="paper" ch={5} label="SABAK" />
       <StageBG from={S.lesson[0]} />
-      <Headline surface="paper" size={100} top={320} align="left" lines={[[{ t: "TEZ UPAR", at: T(73) }, { t: "=", at: T(78) }], [{ t: "TEZ NEECHE", at: T(80), accent: true }]]} />
-      <Sticker at={T(83)} text="❌ SAARA PAISA EK JAGAH" top={640} left={100} rotate={-2} tone="alert" size={50} />
-      <Sticker at={T(87)} text="✅ THODA THODA, ALAG JAGAH" top={760} left={100} rotate={2} tone="lime" size={50} />
-      <Person {...PRIYA} x={540} feet={1400} h={460} pose="point" mouth="smile" at={S.lesson[0]} />
+      <Headline surface="paper" size={100} top={380} align="left" lines={[[{ t: "TEZ UPAR", at: T(73) }, { t: "=", at: T(78) }], [{ t: "TEZ NEECHE", at: T(80), accent: true }]]} />
+      <Sticker at={T(83)} text="❌ SAARA PAISA EK JAGAH" top={690} left={100} rotate={-2} tone="alert" size={50} />
+      <Sticker at={T(87)} text="✅ THODA THODA, ALAG JAGAH" top={810} left={100} rotate={2} tone="lime" size={50} />
+      <Person {...ROHAN} x={540} feet={1410} h={420} pose="point" mouth="smile" at={S.lesson[0]} />
     </SceneBlock>
 
     <SceneBlock name="chart" from={S.chart[0]} to={S.chart[1]}>
       <Frame s="chart" surface="ink" ch={6} label="SCREENSHOT LO 📸" />
-      <Headline surface="ink" size={92} top={320} align="left" lines={[[{ t: "₹1 LAKH,", at: S.chart[0] + 1 }, { t: "2026 MEIN", at: S.chart[0] + 1, accent: true }]]} />
+      <Headline surface="ink" size={92} top={380} align="left" lines={[[{ t: "₹1 LAKH,", at: S.chart[0] + 1 }, { t: "2026 MEIN", at: S.chart[0] + 1, accent: true }]]} />
       <Bars at={S.chart[0]} />
     </SceneBlock>
 
     <SceneBlock name="ask" from={S.ask[0]} to={S.ask[1]}>
       <Frame s="ask" surface="paper" ch={7} label="TUMHARI BAARI" />
-      <Headline surface="paper" size={100} top={320} align="left" lines={[[{ t: "TUMHARA PAISA", at: T(94) }], [{ t: "KAHAN THA?", at: T(96), accent: true }]]} />
-      <Opt at={T(98)} k="A" l="FD" top={600} left={90} />
-      <Opt at={T(100)} k="B" l="GOLD" top={600} left={540} />
-      <Opt at={T(102)} k="C" l="SHARE" top={800} left={90} />
-      <Opt at={T(104)} k="D" l="CRYPTO" top={800} left={540} />
-      <Sticker at={T(106)} text="COMMENT KARO ↓" top={1040} left={300} rotate={-3} tone="alert" size={50} />
+      <Headline surface="paper" size={100} top={380} align="left" lines={[[{ t: "TUMHARA PAISA", at: T(94) }], [{ t: "KAHAN THA?", at: T(96), accent: true }]]} />
+      <Opt at={T(98)} k="A" l="FD" top={650} left={90} />
+      <Opt at={T(100)} k="B" l="GOLD" top={650} left={540} />
+      <Opt at={T(102)} k="C" l="SHARE" top={850} left={90} />
+      <Opt at={T(104)} k="D" l="CRYPTO" top={850} left={540} />
+      <Sticker at={T(106)} text="COMMENT KARO ↓" top={1080} left={300} rotate={-3} tone="alert" size={50} />
     </SceneBlock>
 
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
       <Frame s="cta" surface="ink" ch={8} label="SCREENSHOT LO 📸" />
-      <Headline surface="ink" size={92} top={320} align="left" lines={[[{ t: "₹1 LAKH,", at: -10 }, { t: "2026 MEIN", at: -10, accent: true }]]} />
+      <Headline surface="ink" size={92} top={380} align="left" lines={[[{ t: "₹1 LAKH,", at: -10 }, { t: "2026 MEIN", at: -10, accent: true }]]} />
       <Bars at={S.cta[0] - 40} />
       <Sticker at={T(108)} text="📤 FD PE HASNE WALE DOST KO BHEJO" top={1165} left={90} rotate={-2} tone="lime" size={38} />
       <Sticker at={T(116)} text="🔔 FOLLOW @the.paisa.plot · 7 PM" top={1262} left={170} rotate={2} tone="alert" size={32} />
