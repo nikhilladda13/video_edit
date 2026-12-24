@@ -18,6 +18,7 @@ import { SquadPostV2 } from "./reels/ipl27-squads/SquadV2";
 import { RefBranded } from "./reels/ipl27-squads/RefBranded";
 import { Samples52 } from "./reels/pp-52hafte/Samples";
 import { StoryEps1, StoryEps2, StoryEps3, StoryEps4, StoryEps5, StoryEpsOne, StoryEpsPlain, StoryEpsEn } from "./paisaplot/StoriesEPS";
+import { StoryMarketWrap } from "./paisaplot/StoryMarket";
 import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
 import { StoryNews1, StoryNews2, StoryNews3, StoryNews4, StoryNews5, StoryNews6 } from "./paisaplot/StoriesNews";
@@ -128,6 +129,7 @@ export const Root: React.FC = () => (
       <Composition id="story-eps-3" component={StoryEps3} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-eps-4" component={StoryEps4} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-eps-5" component={StoryEps5} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-market" component={StoryMarketWrap} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-breaking-fraud" component={StoryBreakingFraud} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-rules-1" component={StoryRules1} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-rules-2" component={StoryRules2} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />

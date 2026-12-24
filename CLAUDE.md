@@ -64,7 +64,7 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 
 ## Scripts and style (user's standing instruction)
 
-- **Instagram stories (user, 24 Dec 2026): information only.** Keep followers updated with the news. No poll, quiz, emoji slider or other engagement stickers, and do not suggest them. One single story card per news unless asked otherwise. Format (user, 24 Dec 2026): English, the article made concise (headline + 3-4 short points), 1-2 real photos, and at the bottom "SAID BY" with the name of who said it, plus source and handle. Template: `StoryEpsEn` in `src/paisaplot/StoriesEPS.tsx`.
+- **Instagram stories (user, 24 Dec 2026): information only.** Keep followers updated with the news. No poll, quiz, emoji slider or other engagement stickers, and do not suggest them. One single story card per news unless asked otherwise. Format (user, 24 Dec 2026): English, the article made concise (headline + 3-4 short points), 1-2 real photos, and at the bottom "SAID BY" with the name of who said it, plus source and handle. Template: `StoryEpsEn` in `src/paisaplot/StoriesEPS.tsx`. Daily market close: `StoryMarketWrap` in `src/paisaplot/StoryMarket.tsx` (swap the DATA object). Export stories as PNG (`--image-format=png`), never compressed JPG (user saw blur).
 
 - **Before every reel, go through `docs/reel-checklist.md` AND `docs/creator-9-skills.md`** (the user's 9 creator skills guide, saved permanently on 22 Dec 2026; show its PASS/FIX list with every script) (all the user's corrections and reference-reel tips in one place). The user asked that every reel remembers all of them.
 - Every new reel script uses `docs/hook-guide.txt` (hook templates + Hook Broadening method) and the story loop in `docs/story-loop.md`.
