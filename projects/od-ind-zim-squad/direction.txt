@@ -1,0 +1,14 @@
+# Odds Decoded: India squad vs Zimbabwe, 3 ODI, Jan 2027. Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). Sources: Wikipedia + CREX (BCCI release), see script.md.
+hook after=0.05    | [excited] विराट कोहली वापस इंडिया की जर्सी में... [mischievously] पर कैप्टन कोई और! || Virat Kohli wapas India ki jersey mein... par captain koi aur!
+punch after=0.06   | [curious] और एंड में एक बात... जो पच्चीस साल में पहली बार हो रही है। || Aur end mein ek baat... jo 25 saal mein pehli baar ho rahi hai.
+normal after=0.05  | [confident] ज़िम्बाब्वे के ख़िलाफ़ तीन वनडे की स्क्वाड आ गई। रोहित और विराट... दोनों अंदर! || Zimbabwe ke khilaaf 3 ODI ki squad aa gayi. Rohit aur Virat... dono andar!
+punch after=0.06   | [proud] कैप्टन: श्रेयस अय्यर। वाइस कैप्टन: ईशान किशन। || Captain: Shreyas Iyer. Vice-captain: Ishan Kishan.
+normal after=0.05  | [serious] गिल और केएल राहुल नहीं खेलेंगे... बॉर्डर गावस्कर ट्रॉफ़ी से पहले कैंप में हैं। || Gill aur KL Rahul nahi khelenge... Border-Gavaskar Trophy se pehle camp mein hain.
+normal after=0.05  | [confident] बैटिंग: ऋतुराज गायकवाड़ और तिलक वर्मा। कीपर: कुमार कुशाग्र। || Batting: Ruturaj Gaikwad aur Tilak Varma. Keeper: Kumar Kushagra.
+normal after=0.05  | [confident] ऑलराउंडर: अक्षर पटेल, नमन धीर और नीतीश कुमार रेड्डी। || All-rounder: Axar Patel, Naman Dhir aur Nitish Kumar Reddy.
+normal after=0.05  | [confident] बॉलिंग: प्रसिद्ध कृष्णा, अर्शदीप, सिराज, गुरनूर बराड़ और कुलदीप। || Bowling: Prasidh Krishna, Arshdeep, Siraj, Gurnoor Brar aur Kuldeep.
+punch after=0.06   | [surprised] पर तीसरे वनडे में दो बदलाव: कुलदीप की जगह हर्ष दुबे, सिराज की जगह अंशुल कंबोज। || Par teesre ODI mein 2 badlaav: Kuldeep ki jagah Harsh Dubey, Siraj ki jagah Anshul Kamboj.
+normal after=0.05  | [confident] मैच: तीन जनवरी कोलकाता, छह जनवरी हैदराबाद, नौ जनवरी मुंबई। || Match: 3 January Kolkata, 6 January Hyderabad, 9 January Mumbai.
+cliff after=0.06   | [curious] और वो बात? || Aur woh baat?
+punch after=0.06   | [amazed] ज़िम्बाब्वे दो हज़ार दो के बाद... पहली बार इंडिया में सीरीज़ खेलने आ रहा है! || Zimbabwe 2002 ke baad... pehli baar India mein series khelne aa raha hai!
+normal after=0.0   | [playful] इस स्क्वाड में तुम्हारा फ़ेवरेट कौन? कमेंट करो, और फ़ॉलो करो ऑड्स डिकोडेड! || Is squad mein tumhara favourite kaun? Comment karo, aur follow karo Odds Decoded!

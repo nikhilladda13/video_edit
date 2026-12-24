@@ -1,0 +1,702 @@
+[
+  {
+    "word": "Virat",
+    "start": 0.222,
+    "end": 0.55
+  },
+  {
+    "word": "Kohli",
+    "start": 0.63,
+    "end": 1.03
+  },
+  {
+    "word": "wapas",
+    "start": 1.07,
+    "end": 1.59
+  },
+  {
+    "word": "India",
+    "start": 1.67,
+    "end": 1.91
+  },
+  {
+    "word": "ki",
+    "start": 1.99,
+    "end": 2.07
+  },
+  {
+    "word": "jersey",
+    "start": 2.15,
+    "end": 2.47
+  },
+  {
+    "word": "mein...",
+    "start": 2.51,
+    "end": 2.95
+  },
+  {
+    "word": "par",
+    "start": 3.022,
+    "end": 3.102
+  },
+  {
+    "word": "captain",
+    "start": 3.15,
+    "end": 3.67
+  },
+  {
+    "word": "koi",
+    "start": 3.75,
+    "end": 3.99
+  },
+  {
+    "word": "aur!",
+    "start": 4.043,
+    "end": 4.23
+  },
+  {
+    "word": "Aur",
+    "start": 4.374,
+    "end": 4.454
+  },
+  {
+    "word": "end",
+    "start": 4.49,
+    "end": 4.73
+  },
+  {
+    "word": "mein",
+    "start": 4.77,
+    "end": 4.89
+  },
+  {
+    "word": "ek",
+    "start": 4.997,
+    "end": 5.21
+  },
+  {
+    "word": "baat...",
+    "start": 5.29,
+    "end": 6.0
+  },
+  {
+    "word": "jo",
+    "start": 6.04,
+    "end": 6.2
+  },
+  {
+    "word": "25",
+    "start": 6.2,
+    "end": 6.66
+  },
+  {
+    "word": "saal",
+    "start": 6.66,
+    "end": 6.8
+  },
+  {
+    "word": "mein",
+    "start": 6.88,
+    "end": 7.04
+  },
+  {
+    "word": "pehli",
+    "start": 7.12,
+    "end": 7.44
+  },
+  {
+    "word": "baar",
+    "start": 7.48,
+    "end": 7.6
+  },
+  {
+    "word": "ho",
+    "start": 7.64,
+    "end": 7.76
+  },
+  {
+    "word": "rahi",
+    "start": 7.813,
+    "end": 7.96
+  },
+  {
+    "word": "hai.",
+    "start": 7.98,
+    "end": 8.16
+  },
+  {
+    "word": "Zimbabwe",
+    "start": 8.292,
+    "end": 8.7
+  },
+  {
+    "word": "ke",
+    "start": 8.74,
+    "end": 8.86
+  },
+  {
+    "word": "khilaaf",
+    "start": 8.9,
+    "end": 9.18
+  },
+  {
+    "word": "3",
+    "start": 9.18,
+    "end": 9.26
+  },
+  {
+    "word": "ODI",
+    "start": 9.26,
+    "end": 9.78
+  },
+  {
+    "word": "ki",
+    "start": 9.78,
+    "end": 9.9
+  },
+  {
+    "word": "squad",
+    "start": 9.92,
+    "end": 10.3
+  },
+  {
+    "word": "aa",
+    "start": 10.3,
+    "end": 10.38
+  },
+  {
+    "word": "gayi.",
+    "start": 10.38,
+    "end": 10.4
+  },
+  {
+    "word": "Rohit",
+    "start": 10.4,
+    "end": 11.1
+  },
+  {
+    "word": "aur",
+    "start": 11.127,
+    "end": 11.207
+  },
+  {
+    "word": "Virat...",
+    "start": 11.22,
+    "end": 11.9
+  },
+  {
+    "word": "dono",
+    "start": 11.94,
+    "end": 12.14
+  },
+  {
+    "word": "andar!",
+    "start": 12.18,
+    "end": 12.54
+  },
+  {
+    "word": "Captain:",
+    "start": 12.66,
+    "end": 13.15
+  },
+  {
+    "word": "Shreyas",
+    "start": 13.19,
+    "end": 13.55
+  },
+  {
+    "word": "Iyer.",
+    "start": 13.59,
+    "end": 14.27
+  },
+  {
+    "word": "Vice-captain:",
+    "start": 14.31,
+    "end": 15.15
+  },
+  {
+    "word": "Ishan",
+    "start": 15.19,
+    "end": 15.47
+  },
+  {
+    "word": "Kishan.",
+    "start": 15.51,
+    "end": 15.95
+  },
+  {
+    "word": "Gill",
+    "start": 16.08,
+    "end": 16.33
+  },
+  {
+    "word": "aur",
+    "start": 16.41,
+    "end": 16.57
+  },
+  {
+    "word": "KL",
+    "start": 16.65,
+    "end": 16.89
+  },
+  {
+    "word": "Rahul",
+    "start": 16.97,
+    "end": 17.29
+  },
+  {
+    "word": "nahi",
+    "start": 17.37,
+    "end": 17.61
+  },
+  {
+    "word": "khelenge...",
+    "start": 17.65,
+    "end": 18.49
+  },
+  {
+    "word": "Border-Gavaskar",
+    "start": 18.53,
+    "end": 19.21
+  },
+  {
+    "word": "Trophy",
+    "start": 19.25,
+    "end": 19.61
+  },
+  {
+    "word": "se",
+    "start": 19.65,
+    "end": 19.77
+  },
+  {
+    "word": "pehle",
+    "start": 19.83,
+    "end": 20.09
+  },
+  {
+    "word": "camp",
+    "start": 20.17,
+    "end": 20.49
+  },
+  {
+    "word": "mein",
+    "start": 20.53,
+    "end": 20.65
+  },
+  {
+    "word": "hain.",
+    "start": 20.69,
+    "end": 20.81
+  },
+  {
+    "word": "Batting:",
+    "start": 20.932,
+    "end": 21.5
+  },
+  {
+    "word": "Ruturaj",
+    "start": 21.54,
+    "end": 21.9
+  },
+  {
+    "word": "Gaikwad",
+    "start": 21.98,
+    "end": 22.46
+  },
+  {
+    "word": "aur",
+    "start": 22.513,
+    "end": 22.62
+  },
+  {
+    "word": "Tilak",
+    "start": 22.66,
+    "end": 22.94
+  },
+  {
+    "word": "Varma.",
+    "start": 22.967,
+    "end": 23.5
+  },
+  {
+    "word": "Keeper:",
+    "start": 23.54,
+    "end": 23.98
+  },
+  {
+    "word": "Kumar",
+    "start": 24.1,
+    "end": 24.38
+  },
+  {
+    "word": "Kushagra.",
+    "start": 24.46,
+    "end": 25.1
+  },
+  {
+    "word": "All-rounder:",
+    "start": 25.222,
+    "end": 25.91
+  },
+  {
+    "word": "Axar",
+    "start": 25.977,
+    "end": 26.27
+  },
+  {
+    "word": "Patel,",
+    "start": 26.35,
+    "end": 26.83
+  },
+  {
+    "word": "Naman",
+    "start": 26.91,
+    "end": 27.15
+  },
+  {
+    "word": "Dhir",
+    "start": 27.23,
+    "end": 27.55
+  },
+  {
+    "word": "aur",
+    "start": 27.603,
+    "end": 27.71
+  },
+  {
+    "word": "Nitish",
+    "start": 27.75,
+    "end": 28.11
+  },
+  {
+    "word": "Kumar",
+    "start": 28.15,
+    "end": 28.43
+  },
+  {
+    "word": "Reddy.",
+    "start": 28.47,
+    "end": 28.97
+  },
+  {
+    "word": "Bowling:",
+    "start": 29.092,
+    "end": 29.42
+  },
+  {
+    "word": "Prasidh",
+    "start": 29.58,
+    "end": 30.06
+  },
+  {
+    "word": "Krishna,",
+    "start": 30.1,
+    "end": 30.62
+  },
+  {
+    "word": "Arshdeep,",
+    "start": 30.673,
+    "end": 31.34
+  },
+  {
+    "word": "Siraj,",
+    "start": 31.38,
+    "end": 31.98
+  },
+  {
+    "word": "Gurnoor",
+    "start": 32.02,
+    "end": 32.38
+  },
+  {
+    "word": "Brar",
+    "start": 32.433,
+    "end": 32.86
+  },
+  {
+    "word": "aur",
+    "start": 32.913,
+    "end": 33.02
+  },
+  {
+    "word": "Kuldeep.",
+    "start": 33.06,
+    "end": 33.65
+  },
+  {
+    "word": "Par",
+    "start": 33.849,
+    "end": 33.929
+  },
+  {
+    "word": "teesre",
+    "start": 33.94,
+    "end": 34.207
+  },
+  {
+    "word": "ODI",
+    "start": 34.207,
+    "end": 34.34
+  },
+  {
+    "word": "mein",
+    "start": 34.7,
+    "end": 35.06
+  },
+  {
+    "word": "2",
+    "start": 35.12,
+    "end": 35.184
+  },
+  {
+    "word": "badlaav:",
+    "start": 35.184,
+    "end": 35.7
+  },
+  {
+    "word": "Kuldeep",
+    "start": 35.78,
+    "end": 36.18
+  },
+  {
+    "word": "ki",
+    "start": 36.22,
+    "end": 36.42
+  },
+  {
+    "word": "jagah",
+    "start": 36.46,
+    "end": 36.58
+  },
+  {
+    "word": "Harsh",
+    "start": 36.607,
+    "end": 36.82
+  },
+  {
+    "word": "Dubey,",
+    "start": 36.86,
+    "end": 37.46
+  },
+  {
+    "word": "Siraj",
+    "start": 37.5,
+    "end": 37.78
+  },
+  {
+    "word": "ki",
+    "start": 37.82,
+    "end": 37.94
+  },
+  {
+    "word": "jagah",
+    "start": 38.0,
+    "end": 38.18
+  },
+  {
+    "word": "Anshul",
+    "start": 38.26,
+    "end": 38.58
+  },
+  {
+    "word": "Kamboj.",
+    "start": 38.66,
+    "end": 39.22
+  },
+  {
+    "word": "Match:",
+    "start": 39.44,
+    "end": 39.6
+  },
+  {
+    "word": "3",
+    "start": 39.6,
+    "end": 40.154
+  },
+  {
+    "word": "January",
+    "start": 40.154,
+    "end": 40.49
+  },
+  {
+    "word": "Kolkata,",
+    "start": 40.53,
+    "end": 41.348
+  },
+  {
+    "word": "6",
+    "start": 41.348,
+    "end": 41.45
+  },
+  {
+    "word": "January",
+    "start": 41.85,
+    "end": 42.011
+  },
+  {
+    "word": "Hyderabad,",
+    "start": 42.09,
+    "end": 43.33
+  },
+  {
+    "word": "9",
+    "start": 43.33,
+    "end": 43.37
+  },
+  {
+    "word": "January",
+    "start": 43.37,
+    "end": 43.61
+  },
+  {
+    "word": "Mumbai.",
+    "start": 43.65,
+    "end": 44.17
+  },
+  {
+    "word": "Aur",
+    "start": 44.38,
+    "end": 44.46
+  },
+  {
+    "word": "woh",
+    "start": 44.5,
+    "end": 44.62
+  },
+  {
+    "word": "baat?",
+    "start": 44.7,
+    "end": 45.09
+  },
+  {
+    "word": "Zimbabwe",
+    "start": 45.3,
+    "end": 46.19
+  },
+  {
+    "word": "2002",
+    "start": 46.19,
+    "end": 46.87
+  },
+  {
+    "word": "ke",
+    "start": 46.87,
+    "end": 46.99
+  },
+  {
+    "word": "baad...",
+    "start": 47.07,
+    "end": 47.67
+  },
+  {
+    "word": "pehli",
+    "start": 47.73,
+    "end": 47.99
+  },
+  {
+    "word": "baar",
+    "start": 48.07,
+    "end": 48.31
+  },
+  {
+    "word": "India",
+    "start": 48.35,
+    "end": 48.63
+  },
+  {
+    "word": "mein",
+    "start": 48.67,
+    "end": 48.79
+  },
+  {
+    "word": "series",
+    "start": 48.83,
+    "end": 49.19
+  },
+  {
+    "word": "khelne",
+    "start": 49.23,
+    "end": 49.59
+  },
+  {
+    "word": "aa",
+    "start": 49.643,
+    "end": 49.679
+  },
+  {
+    "word": "raha",
+    "start": 49.679,
+    "end": 49.759
+  },
+  {
+    "word": "hai!",
+    "start": 49.79,
+    "end": 49.99
+  },
+  {
+    "word": "Is",
+    "start": 50.119,
+    "end": 50.17
+  },
+  {
+    "word": "squad",
+    "start": 50.17,
+    "end": 50.45
+  },
+  {
+    "word": "mein",
+    "start": 50.49,
+    "end": 50.61
+  },
+  {
+    "word": "tumhara",
+    "start": 50.65,
+    "end": 51.01
+  },
+  {
+    "word": "favourite",
+    "start": 51.05,
+    "end": 51.41
+  },
+  {
+    "word": "kaun?",
+    "start": 51.45,
+    "end": 51.81
+  },
+  {
+    "word": "Comment",
+    "start": 51.863,
+    "end": 52.13
+  },
+  {
+    "word": "karo,",
+    "start": 52.183,
+    "end": 52.53
+  },
+  {
+    "word": "aur",
+    "start": 52.583,
+    "end": 52.69
+  },
+  {
+    "word": "follow",
+    "start": 52.71,
+    "end": 52.93
+  },
+  {
+    "word": "karo",
+    "start": 53.01,
+    "end": 53.33
+  },
+  {
+    "word": "Odds",
+    "start": 53.41,
+    "end": 53.65
+  },
+  {
+    "word": "Decoded!",
+    "start": 53.69,
+    "end": 54.21
+  }
+]
