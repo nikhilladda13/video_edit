@@ -50,11 +50,11 @@ const Scene: React.FC<{ from: number; to: number; children: React.ReactNode }> =
   const a = from === 0 ? 1 : ease(f, F(from), 4);
   return <AbsoluteFill style={{ opacity: Math.min(a, 1 - ease(f, F(to) - 3, 3)) }}>{children}</AbsoluteFill>;
 };
-const Title: React.FC<{ at: number; kicker: string; a: string; b?: string; br?: boolean }> = ({ at, kicker, a, b, br }) => {
+const Title: React.FC<{ at: number; kicker: string; a: string; b?: string; br?: boolean; ks?: number }> = ({ at, kicker, a, b, br, ks = 30 }) => {
   const f = useCurrentFrame();
   return (
     <div data-el="headline" data-kind="content" style={{ position: "absolute", left: 100, top: 250, width: 860, textAlign: "center", opacity: at <= 0 ? 1 : ease(f, F(at), 5), transform: `scale(${at <= 0 ? 1 : 0.7 + 0.3 * pop(f, F(at), 9)})` }}>
-      <div style={{ fontFamily: BODY, fontWeight: 800, fontSize: 30, letterSpacing: 5, color: GOLD }}>{kicker}</div>
+      <div style={{ fontFamily: BODY, fontWeight: 800, fontSize: ks, letterSpacing: ks > 30 ? 2 : 5, color: GOLD }}>{kicker}</div>
       <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 100, lineHeight: 0.95, color: WHITE, textTransform: "uppercase", marginTop: 8, textShadow: "0 8px 24px rgba(0,0,0,0.5)" }}>
         {a}{br ? <br /> : " "}{b && <span style={{ color: RED }}>{b}</span>}
       </div>
@@ -112,7 +112,7 @@ const Hook: React.FC = () => {
   );
   return (
     <Scene from={0} to={T(10) - 0.05}>
-      <Title at={0} kicker="RCB FANS 👀" a="Kya ye ek galti" b="hat-trick rokegi?" br />
+      <Title at={0} kicker="PACE ₹2.3 CR | SPIN ₹30 L" ks={46} a="Kya ye ek galti" b="hat-trick rokegi?" br />
       <div data-el="card" data-kind="content" style={{ position: "absolute", left: 110, top: 560, width: 840, display: "flex", justifyContent: "space-between" }}>
         {slot(0, "2025", 0)}
         {slot(1, "2026", 0)}
@@ -151,7 +151,7 @@ const Champ: React.FC = () => {
 };
 const Spin: React.FC = () => (
   <Scene from={T(29) - 0.05} to={T(35) - 0.05}>
-    <Title at={T(29)} kicker="PAR SPIN?" a="Sirf" b="do" />
+    <Title at={T(29)} kicker="PROVEN SPIN?" a="Sirf" b="do" />
     <Face n="07" at={T(30)} x={300} y={500} label="KRUNAL PANDYA" sub="14 wkt · econ 8.42" />
     <Face n="11" at={T(31)} x={780} y={500} label="SUYASH SHARMA" sub="9 wkt · econ 9.21" />
     <Tag at={T(32)} text="IPL 2026" y={1010} bg={PANEL} size={34} />
