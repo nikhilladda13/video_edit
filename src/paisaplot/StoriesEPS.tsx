@@ -110,3 +110,34 @@ export const StoryEps5: React.FC = () => (
     <Line t="Faisla aate hi update yahin 🔔" size={38} c={MUTED} center />
   </Shell>
 );
+
+/** All in one story. */
+export const StoryEpsOne: React.FC = () => (
+  <AbsoluteFill style={{ background: `radial-gradient(ellipse 760px 900px at 50% 36%, #262626, ${INK} 75%)`, color: PAPER, fontFamily: UI, overflow: "hidden" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 215, background: RED, padding: "14px 0", textAlign: "center", fontFamily: DISPLAY, fontSize: 50, letterSpacing: 3, transform: "rotate(-2deg) scale(1.06)" }}>🚨 AAJ KI NEWS · PF PENSION</div>
+    <div style={{ position: "absolute", left: 70, right: 70, top: 345, textAlign: "center" }}>
+      <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 40 }}>EPS-95 ki <span style={{ color: LIME }}>minimum</span> pension</div>
+      <span style={{ display: "inline-block", marginTop: 16, background: LIME, color: INK, fontFamily: DISPLAY, fontSize: 190, lineHeight: 1, padding: "16px 36px 4px", borderRadius: 22, boxShadow: `12px 12px 0 ${RED}`, transform: "rotate(-2deg)" }}>₹1,000</span>
+      <div style={{ fontFamily: DISPLAY, fontSize: 58, marginTop: 14 }}>MAHINA, SAALON SE 😳</div>
+    </div>
+    <div style={{ position: "absolute", left: 70, right: 70, top: 780 }}>
+      <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 28, color: LIME, letterSpacing: 2, marginBottom: 6 }}>SANSAD KI COMMITTEE NE KAHA:</div>
+      {[
+        ["💸", <>Pension <span style={{ color: LIME }}>badhao</span>, mehngai mein guzara nahi</>],
+        ["🏥", <>ESIC ki <span style={{ color: LIME }}>₹21,000</span> salary limit jaldi badhao</>],
+      ].map(([e, t], i) => (
+        <div key={i} style={{ display: "flex", gap: 18, alignItems: "center", marginTop: 14, padding: "18px 24px", borderRadius: 18, background: "#1E1E1E", border: "4px solid #3A3A3A" }}>
+          <span style={{ fontSize: 48 }}>{e}</span><span style={{ fontWeight: 800, fontSize: 38, lineHeight: 1.25 }}>{t}</span>
+        </div>
+      ))}
+      <div style={{ marginTop: 22, padding: "18px 24px", borderRadius: 18, background: LIME, color: INK, display: "flex", gap: 16, alignItems: "center" }}>
+        <span style={{ fontSize: 46 }}>⚠️</span>
+        <span style={{ fontWeight: 900, fontSize: 38, lineHeight: 1.25 }}>Abhi kuch nahi badla. Sirf salah hai, faisla sarkar karegi.</span>
+      </div>
+    </div>
+    <div style={{ position: "absolute", left: 70, right: 70, bottom: 290, textAlign: "center", fontFamily: MONO, fontWeight: 700, fontSize: 22, color: MUTED }}>
+      source: Moneycontrol, 24 Dec 2026 · Sansad ki Labour committee report
+      <div style={{ marginTop: 8, fontSize: 28, color: PAPER, fontWeight: 800 }}>@the.paisa.plot</div>
+    </div>
+  </AbsoluteFill>
+);
