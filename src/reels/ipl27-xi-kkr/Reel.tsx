@@ -40,5 +40,5 @@ export const durationInFrames = built.durationInFrames;
 const COL = { bg: ["#1A0B33", "#3A1D6E", "#5B2F9E", "#6E3DB8"], gold: "#F2C14E", gold2: "#FBE3A1", dark: "#1A0B33", panel: "rgba(26,11,51,0.75)", shade: "#0B0418", photoBg: "radial-gradient(circle at 50% 38%, #7A4FC4 0%, #4A2588 55%, #1F0E40 100%)" };
 export const CoverIpl27XiKkr: React.FC = () => (
   <RatingCover c={{ part: 6, logo: "logos/kkr.svg", bg: [COL.bg[0], COL.bg[1], COL.bg[2]], gold: COL.gold, gold2: COL.gold2, photoBg: COL.photoBg,
-    photos: ["players/kkr/04.png", "players/kkr/01.png", "players/kkr/06.png"], title: "₹14 CR + CAPTAINCY!", sub: <>STOKES: MASTERSTROKE? YA <span style={{ color: "#FF8A9A" }}>BADA RISK?</span></> }} />
+    photos: ["players/kkr/04.png", "players/kkr/01.png", "players/kkr/06.png"], title: "₹14 CR + CAPTAINCY!", sub: <>MASTERSTROKE? YA <span style={{ color: "#FF8A9A" }}>BADA RISK?</span></> }} />
 );

@@ -40,5 +40,5 @@ export const durationInFrames = built.durationInFrames;
 const COL = { bg: ["#14093A", "#2A1A7A", "#3B2AA8", "#E0458E"], gold: "#FF5FA8", gold2: "#FFC4E0", dark: "#14093A", panel: "rgba(20,9,58,0.75)", shade: "#09041C", photoBg: "radial-gradient(circle at 50% 38%, #5B4AD0 0%, #2E1F8C 55%, #140A44 100%)" };
 export const CoverIpl27XiRr: React.FC = () => (
   <RatingCover c={{ part: 8, logo: "logos/rr.svg", bg: [COL.bg[0], COL.bg[1], COL.bg[2]], gold: COL.gold, gold2: COL.gold2, photoBg: COL.photoBg,
-    photos: ["players/rr/02.png", "players/rr/01.png", "players/rr/08.png"], title: "₹15 CR + ₹7.2 CR!", sub: <>NAHID & COLES: MASTERSTROKE? YA <span style={{ color: "#FF8A9A" }}>GALTI?</span></> }} />
+    photos: ["players/rr/02.png", "players/rr/11.png", "players/rr/08.png"], title: "₹15 CR + ₹7.2 CR!", sub: <>MASTERSTROKE? YA <span style={{ color: "#FF8A9A" }}>GALTI?</span></> }} />
 );
