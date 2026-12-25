@@ -1,0 +1,4 @@
+# DC v2 hook (user, 25 Dec): 19 saal 0 trophy + Pant ghar wapsi + KL Rahul captain. Facts: Wikipedia Rishabh Pant (traded LSG->DC 23 Jun 2026, ₹27 Cr -> ₹15 Cr), Delhi Capitals (seasons 2008-2026, no title; KL Rahul replaces Axar as captain, Cricinfo Dec 2026).
+hook after=0.05    | [dramatic] उन्नीस साल... [sad] ज़ीरो ट्रॉफ़ी! [curious] क्या ये अब टूटेगा? || 19 saal... 0 trophy! Kya ye ab tootega?
+punch after=0.05   | [excited] दो कप्तान एक साथ! ऋषभ पंत की... घर वापसी! [proud] और के एल राहुल बने नए कप्तान! || 2 captain ek saath! Rishabh Pant ki... ghar wapsi! Aur KL Rahul bane naye kaptaan!
+cliff after=0.06   | [excited] ऊपर से चौबीस करोड़ का सोनी बेकर! [curious] तो क्या इस बार... दिल्ली की बारी? || Upar se 24 crore ka Sonny Baker! Toh kya is baar... Delhi ki baari?

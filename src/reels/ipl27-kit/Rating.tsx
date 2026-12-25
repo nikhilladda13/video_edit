@@ -30,7 +30,7 @@ export type Cfg = {
   colors: { bg: [string, string, string, string]; gold: string; gold2: string; dark: string; panel: string; shade: string; photoBg: string };
   /** scene starts */
   scenes: { facts: Cue; home: Cue; xi: Cue; weak: Cue; rating: Cue; cta: Cue };
-  hook: { label: string; big: string; bigCue: Cue; sub: string; photo?: number; line2: string; line2Cue: Cue; a: string; aEmoji: string; aCue: Cue; b: string; bEmoji: string; bCue: Cue; loopCue: Cue; loop2Cue: Cue };
+  hook: { label: string; big: string; bigCue: Cue; sub: string; photo?: number; line2: string; line2Cue: Cue; a: string; aEmoji: string; aCue: Cue; b: string; bEmoji: string; bCue: Cue; loopCue: Cue; loop2Cue: Cue; join?: string; loopTitle?: string; loopSub?: string; loopEmoji?: string; bigEmoji?: string; duo?: { a: { n: number; name: string; tag: string; emoji: string }; b: { n: number; name: string; tag: string; emoji: string }; zero: string } };
   facts: { title: string; chips: { text: string; label: string; lost?: boolean; cue: Cue }[]; tagline: string; taglineCue: Cue; wins: string; winsCue: Cue; badge: string; badgeCue: Cue; bad?: { top: string; big: string; cue: Cue } };
   home: { lines: [string, string]; cues: [Cue, Cue] };
   xi: Player[];
@@ -203,7 +203,7 @@ export const makeRating = (cfg: Cfg, words: Word[], audio: string) => {
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 26, color: GOLD2, letterSpacing: 1, whiteSpace: "nowrap" }}>{H.label}</div>
-              <Emoji name="money-wings" size={54} still />
+              <Emoji name={H.bigEmoji ?? "money-wings"} size={54} still />
             </div>
             <div style={{ ...HEAD, fontSize: H.photo ? 118 : 132, color: GOLD2, lineHeight: 1, textShadow: `0 0 34px ${GOLD}88`, opacity: kn, transform: `translateY(${(1 - kn) * 24}px)`, whiteSpace: "nowrap" }}>{H.big}</div>
             <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 40, color: WHITE, opacity: kn, whiteSpace: "nowrap" }}>{H.sub}</div>
@@ -212,16 +212,71 @@ export const makeRating = (cfg: Cfg, words: Word[], audio: string) => {
         </div>
         <div style={{ position: "absolute", top: 760, left: 60, width: 900, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: loop1 }}>
           {choice(aAt, H.aEmoji, H.a, -3)}
-          <div style={{ ...HEAD, fontSize: 56, color: GOLD2 }}>YA</div>
+          <div style={{ ...HEAD, fontSize: 56, color: GOLD2 }}>{H.join ?? "YA"}</div>
           {choice(bAt, H.bEmoji, H.b, 3)}
         </div>
         <div style={{ position: "absolute", top: 1060, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: loop2, transform: `translateY(${(1 - loop2) * 30}px)` }}>
           <div data-el="pill" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 16, padding: "18px 34px", borderRadius: 26, background: SHADE, border: `3px solid ${RED}`,
             boxShadow: `0 0 ${30 + 20 * Math.sin(f / 4)}px ${RED}AA` }}>
-            <Emoji name="eyes" size={64} />
+            <Emoji name={H.loopEmoji ?? "eyes"} size={64} />
             <div>
-              <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 40, color: WHITE, lineHeight: 1.05 }}>END TAK RUKNA...</div>
-              <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 30, color: "#FF8A9A", opacity: loopSub }}>1 KAMZORI jo sabko nahi dikh rahi</div>
+              <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 40, color: WHITE, lineHeight: 1.05 }}>{H.loopTitle ?? "END TAK RUKNA..."}</div>
+              <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 30, color: "#FF8A9A", opacity: loopSub }}>{H.loopSub ?? "1 KAMZORI jo sabko nahi dikh rahi"}</div>
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  };
+
+
+  /** Alternative first slide: team logo, giant number, two player photos side by side. */
+  const DuoHook: React.FC = () => {
+    const f = useCurrentFrame();
+    const D = H.duo!;
+    const kl = useK(-6, 8);
+    const bigAt = W(H.bigCue), l2At = W(H.line2Cue), aAt = W(H.aCue), bAt = W(H.bCue), loopAt = W(H.loopCue);
+    const kz = useK(bigAt + 8, 6), k2 = useK(l2At, 8), kp = useK(loopAt, 8), kps = useK(W(H.loop2Cue), 6);
+    const card = (p: typeof D.a, at: number, left: number, tilt: number) => {
+      if (f < at - 2) return null;
+      const k = interpolate(f, [at - 2, at + 4, at + 9], [0, 1.12, 1], clamp);
+      return (
+        <div data-el="card" data-kind="content" style={{ position: "absolute", top: 830, left, width: 390, height: 420, borderRadius: 28, overflow: "hidden", border: `5px solid ${GOLD2}`,
+          background: C.photoBg, transform: `scale(${k}) rotate(${tilt}deg)`, boxShadow: `0 0 50px ${GOLD}88` }}>
+          <Img src={staticFile(tile(p.n))} style={{ position: "absolute", left: 0, top: 30, width: "100%", height: 330, objectFit: "cover", objectPosition: "50% 0%" }} />
+          <div style={{ position: "absolute", top: 12, left: 12, right: 12, display: "flex", justifyContent: "center" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 16px", borderRadius: 16, background: GOLD, fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 28, color: WHITE, whiteSpace: "nowrap" }}>
+              <Emoji name={p.emoji} size={34} still />{p.tag}
+            </div>
+          </div>
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 80, background: SHADE, display: "flex", alignItems: "center", justifyContent: "center", ...HEAD, fontSize: 44, color: WHITE, whiteSpace: "nowrap" }}>{p.name}</div>
+        </div>
+      );
+    };
+    return (
+      <>
+        <div style={{ position: "absolute", top: 305, left: 60, width: 900, display: "flex", justifyContent: "center", alignItems: "center", gap: 26, opacity: kl, transform: `translateY(${(1 - kl) * -30}px)` }}>
+          <div style={{ width: 130, height: 130, borderRadius: 65, background: cfg.logoDark ? "#1B1446" : WHITE, border: `5px solid ${GOLD}`, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 40px ${GOLD}AA` }}>
+            <Img src={staticFile(cfg.logo)} style={{ width: 100, height: 100, objectFit: "contain" }} />
+          </div>
+          <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: GOLD2, lineHeight: 1.1 }}>{H.label.split(" · ").map((x, i) => <div key={i}>{x}</div>)}</div>
+        </div>
+        <div data-el="headline" data-kind="content" style={{ position: "absolute", top: 450, left: 60, width: 900, textAlign: "center", ...HEAD, fontSize: 200, lineHeight: 1, color: GOLD2, textShadow: `0 0 50px ${GOLD}, 0 10px 0 #000`,
+          opacity: f >= bigAt - 3 ? 1 : 0, transform: `scale(${pop(f, bigAt)})` }}>{H.big}</div>
+        <div style={{ position: "absolute", top: 655, left: 60, width: 900, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, opacity: kz, transform: `scale(${pop(f, bigAt + 8)})` }}>
+          <Emoji name={H.bigEmoji ?? "trophy"} size={78} still />
+          <span style={{ ...HEAD, fontSize: 80, color: RED, textShadow: "0 6px 0 #000" }}>{D.zero}</span>
+        </div>
+        <div style={{ position: "absolute", top: 750, left: 60, width: 900, textAlign: "center", fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 52, color: WHITE, opacity: k2 * (f >= aAt - 2 ? 0 : 1), transform: `translateY(${(1 - k2) * 20}px)` }}>{H.line2}</div>
+        {card(D.a, aAt, 60, -3)}
+        {f >= bAt - 2 ? <div style={{ position: "absolute", top: 980, left: 445, width: 110, textAlign: "center", ...HEAD, fontSize: 110, color: GOLD2, textShadow: `0 0 30px ${GOLD}` }}>+</div> : null}
+        {card(D.b, bAt, 550, 3)}
+        <div style={{ position: "absolute", top: 1275, left: 60, right: 120, display: "flex", justifyContent: "center", opacity: kp, transform: `translateY(${(1 - kp) * 30}px)` }}>
+          <div data-el="pill" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 28px", borderRadius: 24, background: SHADE, border: `3px solid ${RED}`, boxShadow: `0 0 ${30 + 20 * Math.sin(f / 4)}px ${RED}AA` }}>
+            <Emoji name={H.loopEmoji ?? "fire"} size={56} />
+            <div>
+              <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 900, fontSize: 36, color: WHITE, lineHeight: 1.05 }}>{H.loopTitle}</div>
+              <div style={{ fontFamily: MONT, fontStyle: "italic", fontWeight: 800, fontSize: 28, color: "#FF8A9A", opacity: kps }}>{H.loopSub}</div>
             </div>
           </div>
         </div>
@@ -462,7 +517,7 @@ export const makeRating = (cfg: Cfg, words: Word[], audio: string) => {
       <Footer />
       <MusicBed src="music/anthem-rcb.wav" volume={0.19} total={durationInFrames} />
       <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
-        <Hook />
+        {H.duo ? <DuoHook /> : <Hook />}
         <Sfx at={0} name="impact" />
         <Sfx at={W(H.bigCue)} name="boom" />
         <Sfx at={W(H.line2Cue)} name="whoosh" />

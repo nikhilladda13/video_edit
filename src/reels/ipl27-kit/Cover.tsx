@@ -12,6 +12,8 @@ export type CoverCfg = {
   part: number; logo: string; bg: [string, string, string]; gold: string; gold2: string; photoBg: string;
   /** three photos: left, centre (star), right */
   photos: [string, string, string]; title: string; sub: React.ReactNode;
+  /** bottom teaser line; default is the weakness teaser */
+  tease?: string;
 };
 
 export const RatingCover: React.FC<{ c: CoverCfg }> = ({ c }) => {
@@ -54,7 +56,7 @@ export const RatingCover: React.FC<{ c: CoverCfg }> = ({ c }) => {
       <div style={{ position: "absolute", top: 1545, left: 0, right: 0, display: "flex", justifyContent: "center", zIndex: 3 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 28px", borderRadius: 18, background: RED }}>
           <Img src={staticFile("emoji/eyes.png")} style={{ width: 44, height: 44 }} />
-          <span style={{ fontFamily: BODY, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: "#fff" }}>1 KAMZORI jo sabko nahi dikh rahi</span>
+          <span style={{ fontFamily: BODY, fontStyle: "italic", fontWeight: 900, fontSize: 34, color: "#fff" }}>{c.tease ?? "1 KAMZORI jo sabko nahi dikh rahi"}</span>
         </div>
       </div>
       <div style={{ position: "absolute", top: 1650, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 14 }}>
