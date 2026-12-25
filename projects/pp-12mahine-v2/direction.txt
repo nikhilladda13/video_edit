@@ -1,0 +1,12 @@
+# Paisa Plot 12 mahine v2 (user edits 25 Dec): Jan-Mar counting cut, new ending. Audio spliced from pp-12mahine take + 1 new line (no re-record).
+hook after=0.05    | [excited] हर महीने सिर्फ़ एक हज़ार बढ़ाओ... और दो हज़ार सत्ताईस में, अठहत्तर हज़ार! || Har mahine sirf ₹1,000 badhao... 2027 mein ₹78,000!
+cliff after=0.06   | [serious] पर दिसंबर तुमसे ये चैलेंज छुड़वा देगा। एंड तक रुकना। || Par December tumse yeh challenge chhudwa dega. End tak rukna.
+cliff after=0.06   | [surprised] फिर आया दिसंबर। शादियाँ, गिफ़्ट्स, पार्टी... || Phir aaya December. Shaadiyaan, gifts, party...
+punch after=0.06   | [shocked] और उसी महीने की किस्त: बारह हज़ार! || Aur usi mahine ki kist: ₹12,000!
+punch after=0.06   | [sad] प्रिया ने वहीं हार मान ली। || Priya ne wahin haar maan li.
+normal after=0.05  | [curious] उल्टा चलो? बारह हज़ार जनवरी में, जब नए साल का जोश है। || Ulta chalo? ₹12,000 January mein, jab naye saal ka josh hai.
+punch after=0.06   | [mischievously] असली जुगाड़: चार्ट। बारह खाने, एक हज़ार से बारह हज़ार तक। || Asli jugaad: chart. 12 khaane, ₹1,000 se ₹12,000 tak.
+normal after=0.05  | [confident] हर महीने कोई भी एक खाना काटो। || Har mahine koi bhi ek khaana kaato.
+normal after=0.05  | [playful] टाइट महीना? एक हज़ार। बोनस आया? बारह हज़ार। || Tight mahina? ₹1,000. Bonus aaya? ₹12,000.
+punch after=0.06   | [satisfied] इस बार प्रिया दिसंबर से नहीं डरती। || Is baar Priya December se nahi darti.
+normal after=0.05  | [excited] ए, बी या सी? कमेंट में बताओ। चार्ट का स्क्रीनशॉट ले लो! || A, B ya C? Comment mein batao. Chart ka screenshot le lo!
