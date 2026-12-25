@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from free_tts import use_env_ca_bundle  # noqa: E402
-from elevenlabs_tts import STYLE_SETTINGS as STYLE_11, load_env, speak as speak_11  # noqa: E402
+from elevenlabs_tts import STYLE_SETTINGS as STYLE_11, is_cached, load_env, speak as speak_11  # noqa: E402
 
 SR = 24000
 STYLES = {
@@ -149,6 +149,7 @@ def main():
     ap.add_argument("--voice", default=None, help="Edge voice name, or ElevenLabs voice ID (default from ELEVENLABS_VOICE_ID)")
     ap.add_argument("--model", default=None, help="ElevenLabs model (default eleven_multilingual_v2)")
     ap.add_argument("--boost", type=int, default=0, help="add this many percent to every line's rate")
+    ap.add_argument("--dry-run", action="store_true", help="ElevenLabs: only print which lines are new and the credits they cost")
     ap.add_argument("--max-gap", type=float, default=0.32, help="longest pause the voice may keep inside one line")
     a = ap.parse_args()
     use_env_ca_bundle()
@@ -160,6 +161,19 @@ def main():
     else:
         a.voice = a.voice or "hi-IN-SwaraNeural"
     rows = parse(a.script)
+    if a.provider == "elevenlabs":
+        says = [v for k, v in rows if k == "say"]
+        new = []
+        for j, v in enumerate(says):
+            sp = v["speed"] if v["speed"] is not None else (STYLE_11[v["style"]]["speed"] * (1 + a.boost / 100) if v["style"] in STYLE_11 else None)
+            if not is_cached(a.voice, text=v["text"], style=v["style"], model=a.model, speed=sp,
+                             previous_text=says[j - 1]["text"] if j else None, next_text=says[j + 1]["text"] if j + 1 < len(says) else None):
+                new.append(v["text"])
+        print(f"ElevenLabs: {len(new)} of {len(says)} lines are new, about {sum(len(t) for t in new)} credits; the rest come from the cache.")
+        for t in new:
+            print("  new:", t[:70])
+        if a.dry_run:
+            return
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     pcm = bytearray(int(0.15 * SR) * 2)  # small lead-in
     words, texts, caps = [], [], []

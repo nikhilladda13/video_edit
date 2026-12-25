@@ -52,6 +52,7 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
   `tools/.venv/bin/python tools/voice/directed.py --provider elevenlabs --voice <voice id> --script projects/<id>/direction.txt --out-dir public/reels/<id> --project-dir projects/<id>`.
   The key comes from ELEVENLABS_API_KEY (environment secret or `.env`); never print, commit or hard-code it.
   Free voices (Edge, Kokoro, own recording) stay as the fallback when credits run out. Add no other paid service.
+- **Save ElevenLabs credits (user, 25 Dec 2026: credits ran out from too many re-takes).** Record only after the script is approved and checked (names, numbers, Devanagari spelling, under 60 s by `beats.py`). Run with `--dry-run` first and tell the user the credit cost. Every line is cached in `tools/voice/cache/` (committed), so a fix re-records only the lines that changed: never delete the cache, never re-record a whole reel for a one-line change, and fix length with tempo (atempo), not a re-take. Use `ELEVENLABS_FRESH=1` only when the user asks for a new take. Never switch to a free voice without the user's OK.
 - Never put API keys in files. Settings come from the environment or `.env` (see `.env.example`). Never print secrets.
 - Never skip the script approval gate. Research and write the script, show it, wait for a yes.
 - Facts need sources. No number or claim goes into the script without a source you actually opened; otherwise cut it or say it is an opinion.

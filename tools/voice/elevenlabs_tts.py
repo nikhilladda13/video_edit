@@ -3,7 +3,7 @@
 The key is read from ELEVENLABS_API_KEY (environment, or the project's .env, loaded here).
 It is never written to files or printed. Word timings come from the /with-timestamps endpoint.
 """
-import base64, json, os, re, time, urllib.error, urllib.request
+import base64, hashlib, json, os, re, time, urllib.error, urllib.request
 from pathlib import Path
 
 API = "https://api.elevenlabs.io/v1"
@@ -46,8 +46,12 @@ def api_key():
     return key
 
 
-def speak(text, voice_id, style="normal", model=None, speed=None, previous_text=None, next_text=None):
-    """Return (mp3_bytes, words) where words = [{word, start, end}] in seconds."""
+# Every line ElevenLabs makes is kept in tools/voice/cache (committed), keyed by text + voice + model + settings.
+# Re-running a script only pays for lines that changed. ELEVENLABS_FRESH=1 forces new takes.
+CACHE = Path(__file__).parent / "cache"
+
+
+def build_body(text, style="normal", model=None, speed=None, previous_text=None, next_text=None):
     settings = dict(STYLE_SETTINGS.get(style, STYLE_SETTINGS["normal"]))
     if speed is not None:
         settings["speed"] = max(0.7, min(1.2, speed))
@@ -60,6 +64,32 @@ def speak(text, voice_id, style="normal", model=None, speed=None, previous_text=
         body["previous_text"] = previous_text
     if next_text and not v3:
         body["next_text"] = next_text
+    return body
+
+
+def cache_path(body, voice_id):
+    k = hashlib.sha256(json.dumps([voice_id, body], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:24]
+    return CACHE / f"{k}.json"
+
+
+def is_cached(voice_id, **kw):
+    return cache_path(build_body(**kw), voice_id).exists() and not os.environ.get("ELEVENLABS_FRESH")
+
+
+def speak(text, voice_id, style="normal", model=None, speed=None, previous_text=None, next_text=None):
+    """Return (mp3_bytes, words) where words = [{word, start, end}] in seconds."""
+    body = build_body(text, style, model, speed, previous_text, next_text)
+    cp = cache_path(body, voice_id)
+    if cp.exists() and not os.environ.get("ELEVENLABS_FRESH"):
+        d = json.loads(cp.read_text())
+    else:
+        d = _request(body, voice_id)
+        CACHE.mkdir(exist_ok=True)
+        cp.write_text(json.dumps({"audio_base64": d["audio_base64"], "alignment": d.get("alignment") or d.get("normalized_alignment")}))
+    return _parse(d)
+
+
+def _request(body, voice_id):
     req = urllib.request.Request(
         f"{API}/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128",
         data=json.dumps(body).encode("utf-8"),
@@ -78,6 +108,10 @@ def speak(text, voice_id, style="normal", model=None, speed=None, previous_text=
                 time.sleep(3 * (attempt + 1))
                 continue
             raise SystemExit(f"ElevenLabs error {e.code}: {msg}")
+    return d
+
+
+def _parse(d):
     audio = base64.b64decode(d["audio_base64"])
     al = d.get("alignment") or d.get("normalized_alignment") or {}
     chars, st, en = al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", [])
