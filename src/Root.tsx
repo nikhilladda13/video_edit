@@ -1,3 +1,4 @@
+import { Chart2027DM } from "./paisaplot/Chart2027";
 import { CoverOdWobble } from "./reels/od-wobble-seam/Cover";
 import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
 import { CoverS1P1 } from "./paisaplot/Cover";
@@ -158,6 +159,7 @@ export const Root: React.FC = () => (
       <Composition id="story-news-4" component={StoryNews4} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-5" component={StoryNews5} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-6" component={StoryNews6} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="dm-pp-2027-chart" component={Chart2027DM} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-copper" component={CoverCopperLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-wobble-seam" component={CoverOdWobble} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-network" component={CoverNetworkLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
