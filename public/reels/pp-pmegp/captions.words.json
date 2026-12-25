@@ -1,0 +1,602 @@
+[
+  {
+    "word": "₹10",
+    "start": 0.15,
+    "end": 0.462
+  },
+  {
+    "word": "lakh",
+    "start": 0.462,
+    "end": 0.742
+  },
+  {
+    "word": "ka",
+    "start": 0.782,
+    "end": 0.902
+  },
+  {
+    "word": "loan...",
+    "start": 0.942,
+    "end": 1.622
+  },
+  {
+    "word": "sarkar",
+    "start": 1.702,
+    "end": 2.022
+  },
+  {
+    "word": "aapko",
+    "start": 2.082,
+    "end": 2.302
+  },
+  {
+    "word": "de",
+    "start": 2.322,
+    "end": 2.422
+  },
+  {
+    "word": "rahi",
+    "start": 2.449,
+    "end": 2.582
+  },
+  {
+    "word": "hai!",
+    "start": 2.622,
+    "end": 2.822
+  },
+  {
+    "word": "Aur",
+    "start": 3.005,
+    "end": 3.085
+  },
+  {
+    "word": "sirf...",
+    "start": 3.152,
+    "end": 4.202
+  },
+  {
+    "word": "₹6.5",
+    "start": 4.202,
+    "end": 5.002
+  },
+  {
+    "word": "lakh",
+    "start": 5.002,
+    "end": 5.242
+  },
+  {
+    "word": "wapas",
+    "start": 5.482,
+    "end": 5.802
+  },
+  {
+    "word": "karne",
+    "start": 5.862,
+    "end": 6.122
+  },
+  {
+    "word": "hain!",
+    "start": 6.142,
+    "end": 6.282
+  },
+  {
+    "word": "Woh",
+    "start": 6.434,
+    "end": 6.522
+  },
+  {
+    "word": "bhi",
+    "start": 6.602,
+    "end": 6.762
+  },
+  {
+    "word": "aasaan",
+    "start": 6.922,
+    "end": 7.402
+  },
+  {
+    "word": "kiston",
+    "start": 7.442,
+    "end": 7.722
+  },
+  {
+    "word": "mein.",
+    "start": 7.762,
+    "end": 8.282
+  },
+  {
+    "word": "Aur",
+    "start": 8.335,
+    "end": 8.442
+  },
+  {
+    "word": "bina",
+    "start": 8.522,
+    "end": 8.762
+  },
+  {
+    "word": "kisi",
+    "start": 8.802,
+    "end": 8.962
+  },
+  {
+    "word": "guarantee",
+    "start": 8.982,
+    "end": 9.402
+  },
+  {
+    "word": "ke!",
+    "start": 9.442,
+    "end": 9.642
+  },
+  {
+    "word": "Ghar",
+    "start": 9.852,
+    "end": 9.932
+  },
+  {
+    "word": "baithe",
+    "start": 9.985,
+    "end": 10.385
+  },
+  {
+    "word": "eligibility",
+    "start": 10.438,
+    "end": 11.025
+  },
+  {
+    "word": "check",
+    "start": 11.105,
+    "end": 11.345
+  },
+  {
+    "word": "karo...",
+    "start": 11.398,
+    "end": 12.075
+  },
+  {
+    "word": "Google",
+    "start": 12.115,
+    "end": 12.395
+  },
+  {
+    "word": "par",
+    "start": 12.475,
+    "end": 12.635
+  },
+  {
+    "word": "JanSamarth",
+    "start": 12.715,
+    "end": 13.195
+  },
+  {
+    "word": "Portal",
+    "start": 13.235,
+    "end": 13.515
+  },
+  {
+    "word": "likho.",
+    "start": 13.555,
+    "end": 13.935
+  },
+  {
+    "word": "Neeche",
+    "start": 14.055,
+    "end": 14.625
+  },
+  {
+    "word": "aao,",
+    "start": 14.705,
+    "end": 14.776
+  },
+  {
+    "word": "Check",
+    "start": 14.776,
+    "end": 14.865
+  },
+  {
+    "word": "Eligibility",
+    "start": 14.918,
+    "end": 15.425
+  },
+  {
+    "word": "par",
+    "start": 15.452,
+    "end": 15.532
+  },
+  {
+    "word": "click",
+    "start": 15.545,
+    "end": 15.745
+  },
+  {
+    "word": "karo.",
+    "start": 15.825,
+    "end": 16.065
+  },
+  {
+    "word": "Other",
+    "start": 16.065,
+    "end": 16.585
+  },
+  {
+    "word": "Business...",
+    "start": 16.585,
+    "end": 17.625
+  },
+  {
+    "word": "New...",
+    "start": 17.625,
+    "end": 18.5
+  },
+  {
+    "word": "Yes...",
+    "start": 18.78,
+    "end": 19.965
+  },
+  {
+    "word": "Yes.",
+    "start": 20.045,
+    "end": 20.705
+  },
+  {
+    "word": "EDP",
+    "start": 20.745,
+    "end": 20.945
+  },
+  {
+    "word": "training",
+    "start": 20.985,
+    "end": 21.345
+  },
+  {
+    "word": "ko",
+    "start": 21.385,
+    "end": 21.505
+  },
+  {
+    "word": "Yes",
+    "start": 21.585,
+    "end": 21.825
+  },
+  {
+    "word": "karna",
+    "start": 21.885,
+    "end": 22.145
+  },
+  {
+    "word": "bahut",
+    "start": 22.198,
+    "end": 22.385
+  },
+  {
+    "word": "zaroori",
+    "start": 22.425,
+    "end": 22.785
+  },
+  {
+    "word": "hai.",
+    "start": 22.825,
+    "end": 23.385
+  },
+  {
+    "word": "Yeh",
+    "start": 23.425,
+    "end": 23.545
+  },
+  {
+    "word": "dhyaan",
+    "start": 23.585,
+    "end": 23.785
+  },
+  {
+    "word": "rakhna!",
+    "start": 23.865,
+    "end": 24.185
+  },
+  {
+    "word": "Type",
+    "start": 24.335,
+    "end": 24.585
+  },
+  {
+    "word": "of",
+    "start": 24.638,
+    "end": 24.865
+  },
+  {
+    "word": "Applicant",
+    "start": 24.905,
+    "end": 25.305
+  },
+  {
+    "word": "mein...",
+    "start": 25.385,
+    "end": 25.865
+  },
+  {
+    "word": "Individual.",
+    "start": 26.145,
+    "end": 27.225
+  },
+  {
+    "word": "Project",
+    "start": 27.325,
+    "end": 27.585
+  },
+  {
+    "word": "cost",
+    "start": 27.625,
+    "end": 27.825
+  },
+  {
+    "word": "main",
+    "start": 27.845,
+    "end": 27.925
+  },
+  {
+    "word": "daal",
+    "start": 27.985,
+    "end": 28.145
+  },
+  {
+    "word": "raha",
+    "start": 28.172,
+    "end": 28.305
+  },
+  {
+    "word": "hoon",
+    "start": 28.325,
+    "end": 28.405
+  },
+  {
+    "word": "₹10",
+    "start": 28.405,
+    "end": 28.705
+  },
+  {
+    "word": "lakh.",
+    "start": 28.705,
+    "end": 29.585
+  },
+  {
+    "word": "₹2",
+    "start": 29.625,
+    "end": 29.665
+  },
+  {
+    "word": "lakh",
+    "start": 29.665,
+    "end": 29.745
+  },
+  {
+    "word": "main",
+    "start": 29.785,
+    "end": 29.905
+  },
+  {
+    "word": "khud",
+    "start": 29.945,
+    "end": 30.065
+  },
+  {
+    "word": "lagaunga...",
+    "start": 30.118,
+    "end": 30.545
+  },
+  {
+    "word": "aur",
+    "start": 30.732,
+    "end": 31.105
+  },
+  {
+    "word": "₹8",
+    "start": 31.465,
+    "end": 31.532
+  },
+  {
+    "word": "lakh",
+    "start": 31.532,
+    "end": 31.665
+  },
+  {
+    "word": "ka",
+    "start": 31.685,
+    "end": 31.765
+  },
+  {
+    "word": "loan.",
+    "start": 31.785,
+    "end": 32.065
+  },
+  {
+    "word": "Eligibility",
+    "start": 32.248,
+    "end": 32.755
+  },
+  {
+    "word": "check",
+    "start": 32.795,
+    "end": 32.915
+  },
+  {
+    "word": "karo,",
+    "start": 32.968,
+    "end": 33.475
+  },
+  {
+    "word": "neeche",
+    "start": 33.515,
+    "end": 33.795
+  },
+  {
+    "word": "scroll",
+    "start": 33.815,
+    "end": 34.035
+  },
+  {
+    "word": "karo,",
+    "start": 34.115,
+    "end": 34.675
+  },
+  {
+    "word": "aur",
+    "start": 34.755,
+    "end": 34.915
+  },
+  {
+    "word": "login",
+    "start": 35.075,
+    "end": 35.475
+  },
+  {
+    "word": "karo.",
+    "start": 35.555,
+    "end": 35.875
+  },
+  {
+    "word": "Form",
+    "start": 35.971,
+    "end": 36.075
+  },
+  {
+    "word": "bharo,",
+    "start": 36.155,
+    "end": 36.555
+  },
+  {
+    "word": "saare",
+    "start": 36.595,
+    "end": 36.875
+  },
+  {
+    "word": "documents",
+    "start": 36.915,
+    "end": 37.195
+  },
+  {
+    "word": "lagao,",
+    "start": 37.248,
+    "end": 37.835
+  },
+  {
+    "word": "aur",
+    "start": 37.888,
+    "end": 37.995
+  },
+  {
+    "word": "submit!",
+    "start": 38.102,
+    "end": 38.525
+  },
+  {
+    "word": "Aur",
+    "start": 38.708,
+    "end": 38.788
+  },
+  {
+    "word": "jaise",
+    "start": 38.815,
+    "end": 39.095
+  },
+  {
+    "word": "hi",
+    "start": 39.115,
+    "end": 39.215
+  },
+  {
+    "word": "approval",
+    "start": 39.242,
+    "end": 39.38
+  },
+  {
+    "word": "aayega...",
+    "start": 39.38,
+    "end": 39.535
+  },
+  {
+    "word": "aapke",
+    "start": 39.588,
+    "end": 40.845
+  },
+  {
+    "word": "account",
+    "start": 40.858,
+    "end": 41.045
+  },
+  {
+    "word": "mein",
+    "start": 41.085,
+    "end": 41.205
+  },
+  {
+    "word": "paise",
+    "start": 41.285,
+    "end": 41.685
+  },
+  {
+    "word": "aa",
+    "start": 41.725,
+    "end": 41.813
+  },
+  {
+    "word": "jayenge!",
+    "start": 41.813,
+    "end": 42.165
+  },
+  {
+    "word": "Step-by-step",
+    "start": 42.525,
+    "end": 42.885
+  },
+  {
+    "word": "guide",
+    "start": 42.925,
+    "end": 43.125
+  },
+  {
+    "word": "chahiye?",
+    "start": 43.165,
+    "end": 43.76
+  },
+  {
+    "word": "Comment",
+    "start": 43.76,
+    "end": 44.155
+  },
+  {
+    "word": "karo",
+    "start": 44.208,
+    "end": 44.395
+  },
+  {
+    "word": "\"PDF\"...",
+    "start": 44.475,
+    "end": 44.835
+  },
+  {
+    "word": "main",
+    "start": 44.895,
+    "end": 45.835
+  },
+  {
+    "word": "DM",
+    "start": 45.995,
+    "end": 46.315
+  },
+  {
+    "word": "mein",
+    "start": 46.355,
+    "end": 46.475
+  },
+  {
+    "word": "bhej",
+    "start": 46.515,
+    "end": 46.715
+  },
+  {
+    "word": "dunga.",
+    "start": 46.735,
+    "end": 47.115
+  }
+]

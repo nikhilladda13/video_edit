@@ -48,6 +48,7 @@ import * as r_pp_chai from "./pp-chai/Reel";
 import * as r_pp_2027 from "./pp-2027/Reel";
 import * as r_pp_52hafte from "./pp-52hafte/Reel";
 import * as r_pp_12mahine from "./pp-12mahine/Reel";
+import * as r_pp_pmegp from "./pp-pmegp/Reel";
 import * as r_pp_2026_report from "./pp-2026-report/Reel";
 import * as r_pp_fin_ipo from "./pp-fin-ipo/Reel";
 import * as r_od_bumrah_vs_bhuvi from "./od-bumrah-vs-bhuvi/Reel";
@@ -122,6 +123,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-chai", Component: r_pp_chai.Reel, durationInFrames: r_pp_chai.durationInFrames },
   { id: "pp-2027", Component: r_pp_2027.Reel, durationInFrames: r_pp_2027.durationInFrames },
   { id: "pp-52hafte", Component: r_pp_52hafte.Reel, durationInFrames: r_pp_52hafte.durationInFrames },
+  { id: "pp-pmegp", Component: r_pp_pmegp.Reel, durationInFrames: r_pp_pmegp.durationInFrames },
   { id: "pp-12mahine", Component: r_pp_12mahine.Reel, durationInFrames: r_pp_12mahine.durationInFrames },
   { id: "pp-2026-report", Component: r_pp_2026_report.Reel, durationInFrames: r_pp_2026_report.durationInFrames },
   { id: "pp-fin-ipo", Component: r_pp_fin_ipo.Reel, durationInFrames: r_pp_fin_ipo.durationInFrames },

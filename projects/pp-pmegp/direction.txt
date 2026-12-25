@@ -1,0 +1,14 @@
+# Paisa Plot: ₹10 lakh PMEGP loan (remake of user's reference: same hook, same steps, filler cut to fit 60 s; "15 saalon" -> "aasaan kiston" because bank pages say up to 7 years). Voice FZkK3TvQ0pjyDmT8fzIW, eleven_v3.
+hook after=0.05    | [excited] दस लाख का लोन... सरकार आपको दे रही है! || ₹10 lakh ka loan... sarkar aapko de rahi hai!
+punch after=0.08   | [happy] और सिर्फ़... साढ़े छह लाख रुपये वापस करने हैं! || Aur sirf... ₹6.5 lakh wapas karne hain!
+fast after=0.05    | [excited] वो भी आसान किस्तों में। और बिना किसी गारंटी के! || Woh bhi aasaan kiston mein. Aur bina kisi guarantee ke!
+normal after=0.05  | [curious] घर बैठे एलिजिबिलिटी चेक करो... गूगल पर जनसमर्थ पोर्टल लिखो। || Ghar baithe eligibility check karo... Google par JanSamarth Portal likho.
+fast after=0.04    | [eager] नीचे आओ, चेक एलिजिबिलिटी पर क्लिक करो। || Neeche aao, Check Eligibility par click karo.
+fast after=0.05    | [confident] अदर बिज़नेस... न्यू... यस... यस। || Other Business... New... Yes... Yes.
+cliff after=0.08   | [serious] ई डी पी ट्रेनिंग को यस करना बहुत ज़रूरी है। ये ध्यान रखना! || EDP training ko Yes karna bahut zaroori hai. Yeh dhyaan rakhna!
+fast after=0.04    | [eager] टाइप ऑफ़ एप्लिकेंट में... इंडिविजुअल। || Type of Applicant mein... Individual.
+normal after=0.05  | [confident] प्रोजेक्ट कॉस्ट मैं डाल रहा हूँ दस लाख। दो लाख मैं ख़ुद लगाऊँगा... और आठ लाख का लोन। || Project cost main daal raha hoon ₹10 lakh. ₹2 lakh main khud lagaunga... aur ₹8 lakh ka loan.
+fast after=0.04    | [eager] एलिजिबिलिटी चेक करो, नीचे स्क्रॉल करो, और लॉगिन करो। || Eligibility check karo, neeche scroll karo, aur login karo.
+fast after=0.05    | [eager] फ़ॉर्म भरो, सारे डॉक्युमेंट्स लगाओ, और सबमिट! || Form bharo, saare documents lagao, aur submit!
+punch after=0.08   | [happy] और जैसे ही अप्रूवल आएगा... आपके अकाउंट में पैसे आ जाएँगे! || Aur jaise hi approval aayega... aapke account mein paise aa jayenge!
+normal after=0.05  | [warm] स्टेप बाय स्टेप गाइड चाहिए? कमेंट करो पी डी एफ़... मैं डी एम में भेज दूँगा। || Step-by-step guide chahiye? Comment karo "PDF"... main DM mein bhej dunga.
