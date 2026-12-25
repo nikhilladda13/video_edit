@@ -27,7 +27,7 @@ import { RefBranded } from "./reels/ipl27-squads/RefBranded";
 import { Samples52 } from "./reels/pp-52hafte/Samples";
 import { StoryEps1, StoryEps2, StoryEps3, StoryEps4, StoryEps5, StoryEpsOne, StoryEpsPlain, StoryEpsEn } from "./paisaplot/StoriesEPS";
 import { StoryUpiSms } from "./paisaplot/StorySms";
-import { StoryMC } from "./paisaplot/StoriesMC";
+import { StoryMC, StoryMCCover, StoryMCAsk } from "./paisaplot/StoriesMC";
 import { StoryMarketWrap } from "./paisaplot/StoryMarket";
 import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
@@ -139,7 +139,9 @@ export const Root: React.FC = () => (
       <Composition id="samples-pp-52hafte" component={Samples52} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{ v: "A" as "A" | "B" | "C" | "D" }} />
       <Composition id="story-eps-en" component={StoryEpsEn} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-upi-sms" component={StoryUpiSms} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
-      {[0, 1, 2, 3, 4].map((i) => <Composition key={i} id={`story-mc25-${i + 1}`} component={StoryMC} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{ i }} />)}
+      <Composition id="story-mc25-00" component={StoryMCCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-mc25-99" component={StoryMCAsk} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      {Array.from({ length: 12 }, (_, i) => i).map((i) => <Composition key={i} id={`story-mc25-${String(i + 1).padStart(2, "0")}`} component={StoryMC} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{ i }} />)}
       <Composition id="story-eps-plain" component={StoryEpsPlain} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-eps-one" component={StoryEpsOne} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-eps-1" component={StoryEps1} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
