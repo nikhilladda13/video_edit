@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>₹10 Lakh PMEGP Loan Guide · Paisa Plot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --lime: #D8FF3E; --ink: #121212; --paper: #F2EEE4; --mute: #5A5A55; }
+  body { font-family: "Inter", sans-serif; color: var(--ink); background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 16mm 16mm; position: relative; overflow: hidden; page-break-after: always; background: var(--paper); }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3, .num, .big { font-family: "Bricolage Grotesque", sans-serif; }
+  .kick { font-weight: 700; font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); display: inline-block; }
+  h2 { font-size: 30pt; line-height: 1; letter-spacing: -1px; margin: 6mm 0 3mm; font-weight: 800; }
+  h2 mark { background: var(--lime); padding: 0 6px; }
+  .lead { font-size: 11.5pt; line-height: 1.5; color: var(--mute); max-width: 160mm; }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--mute); border-top: 1px solid #CFC9BA; padding-top: 3mm; }
+  .pill { background: var(--ink); color: var(--lime); font-weight: 700; font-size: 10pt; padding: 5px 14px; border-radius: 999px; display: inline-block; }
+
+  /* cover */
+  .cover { background: var(--lime); }
+  .cover .foot { border-color: rgba(0,0,0,0.2); color: var(--ink); }
+  .cover h1 { font-size: 66pt; line-height: 0.9; letter-spacing: -3px; font-weight: 800; margin-top: 18mm; }
+  .cover .sub { font-size: 15pt; line-height: 1.4; margin-top: 8mm; max-width: 150mm; font-weight: 500; }
+  .net { margin: 12mm auto 0; display: block; }
+  .logo { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 28pt; line-height: 0.9; letter-spacing: -1px; position: absolute; left: 16mm; bottom: 22mm; }
+
+  /* cards */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 6mm; }
+  .card { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4.5mm 5mm; }
+  .card .top { display: flex; align-items: center; gap: 8px; margin-bottom: 2mm; }
+  .card .num { width: 30px; height: 30px; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13pt; flex: none; }
+  .card h3 { font-size: 14pt; font-weight: 800; }
+  .card p { font-size: 9.5pt; line-height: 1.45; margin-top: 1.5mm; }
+  .card b { font-weight: 700; }
+  .lbl { font-size: 7.5pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mute); margin-top: 2.5mm; display: block; }
+
+  /* messages */
+  .msg { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4mm 5mm; margin-top: 3.5mm; position: relative; }
+  .msg .who { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 12pt; display: flex; justify-content: space-between; align-items: center; }
+  .msg .who span { font-family: "Inter"; font-weight: 700; font-size: 8pt; letter-spacing: 1px; background: var(--lime); padding: 2px 8px; border-radius: 6px; }
+  .msg q { display: block; font-size: 10pt; line-height: 1.5; margin-top: 2mm; quotes: "“" "”"; }
+
+  /* plan */
+  table { width: 100%; border-collapse: separate; border-spacing: 0 3mm; margin-top: 4mm; }
+  td { background: #fff; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 4mm; vertical-align: top; font-size: 10pt; line-height: 1.5; }
+  td:first-child { border-left: 2px solid var(--ink); border-radius: 12px 0 0 12px; background: var(--lime); width: 32mm; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 14pt; }
+  td:last-child { border-right: 2px solid var(--ink); border-radius: 0 12px 12px 0; }
+  .tick { display: block; padding-left: 22px; position: relative; margin: 1mm 0; }
+  .tick::before { content: ""; position: absolute; left: 0; top: 3px; width: 13px; height: 13px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
+
+  /* rules */
+  .rules { display: grid; gap: 3mm; margin-top: 5mm; }
+  .rule { display: flex; gap: 4mm; align-items: flex-start; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4mm 5mm; }
+  .rule .num { font-size: 22pt; font-weight: 800; line-height: 1; min-width: 12mm; }
+  .rule h3 { font-size: 12.5pt; font-weight: 800; }
+  .rule p { font-size: 9.5pt; line-height: 1.45; margin-top: 1mm; color: #333; }
+  .dont { margin-top: 5mm; background: var(--ink); color: var(--paper); border-radius: 12px; padding: 5mm 6mm; }
+  .dont h3 { color: var(--lime); font-size: 13pt; font-weight: 800; margin-bottom: 2mm; }
+  .dont li { font-size: 9.5pt; line-height: 1.6; margin-left: 5mm; }
+  .end { margin-top: 6mm; text-align: center; }
+  .end .big { font-size: 20pt; font-weight: 800; line-height: 1.1; }
+  .end .big mark { background: var(--lime); padding: 0 6px; }
+  .roomy .rules { gap: 5mm; margin-top: 7mm; }
+  .roomy .rule { padding: 6mm 6mm; }
+  .roomy .rule h3 { font-size: 15pt; }
+  .roomy .rule p { font-size: 11.5pt; margin-top: 1.5mm; }
+  .roomy .rule .num { font-size: 28pt; }
+
+  td, td:first-child, td:last-child { background: #fff; border: 1px solid #CFC9BA; border-radius: 0; width: auto; font-family: "Inter"; font-weight: 500; font-size: 10pt; padding: 2.2mm 3mm; line-height: 1.35; }
+  ul.tick::before, .tick::before { content: none; }
+  table { width: 100%; border-collapse: collapse; border-spacing: 0; margin-top: 5mm; font-size: 10.5pt; background: #fff; border: 2px solid var(--ink); }
+  th, td { border: 1px solid #CFC9BA; padding: 2.6mm 3mm; text-align: left; vertical-align: top; }
+  th { background: var(--ink); color: var(--lime); font-weight: 700; }
+  td.n { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 12pt; }
+  .warn { background: #FF4D2E; color: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 5mm 6mm; margin-top: 8mm; box-shadow: 5px 5px 0 var(--ink); }
+  .warn .wt { font-size: 13pt; display: block; margin-bottom: 2mm; font-weight: 800; }
+  .warn p { font-size: 10.5pt; line-height: 1.45; }
+  .note { background: #fff; border: 2px dashed var(--ink); border-radius: 12px; padding: 4mm 5mm; margin-top: 5mm; font-size: 10pt; line-height: 1.45; }
+  ol.steps { list-style: none; margin-top: 5mm; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 2.6mm 0 2.6mm 14mm; border-bottom: 1px solid #CFC9BA; font-size: 10.5pt; line-height: 1.45; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 2mm; width: 9mm; height: 9mm; border-radius: 50%; background: var(--lime); border: 2px solid var(--ink); font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 12pt; display: flex; align-items: center; justify-content: center; }
+  ol.steps li b { font-size: 11pt; }
+  ul.tick { list-style: none; margin-top: 4mm; }
+  ul.tick li { padding: 1.8mm 0 1.8mm 9mm; position: relative; font-size: 10.5pt; line-height: 1.4; border-bottom: 1px solid #E2DDD0; }
+  ul.tick li::before { content: "☐"; position: absolute; left: 0; font-size: 13pt; top: 0.8mm; }
+  ul.x li::before { content: "✕"; color: #FF4D2E; font-weight: 800; }
+  .url { font-family: monospace; font-weight: 700; background: var(--lime); padding: 0 4px; }
+  .src { font-size: 8.6pt; line-height: 1.5; color: var(--mute); margin-top: 3mm; }
+  h3 { font-size: 15pt; margin-top: 7mm; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="kick"><span class="dot"></span>Free guide · Sarkari scheme</div>
+  <h1>₹10 lakh<br>business loan<br>with up to 35%<br>subsidy.</h1>
+  <p class="sub">PMEGP (Prime Minister's Employment Generation Programme), explained step by step: who qualifies, how much you pay, documents, the official websites and the full procedure.</p>
+  <div class="warn">
+    <span class="wt">⚠ Read this first: scheme status (25 Dec 2026)</span>
+    <p>PMEGP was approved up to <b>31 March 2026</b>. In a Rajya Sabha answer (Aug 2026) the MSME Ministry said a committee has met on continuing it for 5 more years; approval is pending. Several reports from Oct–Dec 2026 say the portal shows <i>"Fresh application submission under PMEGP is presently unavailable"</i>. Before you spend money on a project report, open <span class="url">pmegp.msme.gov.in</span> and check that new applications are open. Use this guide to get ready so you can apply on day one.</p>
+  </div>
+  <div class="logo">paisa<br>plot.</div>
+  <div class="foot"><span>Paisa Plot · PMEGP loan guide · checked 25 Dec 2026</span><span>Follow @the.paisa.plot · 1/6</span></div>
+</section>
+
+<section class="page">
+  <div class="kick"><span class="dot"></span>01 · The money</div>
+  <h2>How much you pay, how much <mark>sarkar pays</mark></h2>
+  <p class="lead">The bank gives the loan. The government pays part of your project cost as "margin money subsidy". Your share and the subsidy depend on your category and where the unit is (village = rural, municipality = urban).</p>
+  <table>
+    <tr><th>Category</th><th>Your own money</th><th>Subsidy: urban</th><th>Subsidy: rural</th></tr>
+    <tr><td>General</td><td class="n">10%</td><td class="n">15%</td><td class="n">25%</td></tr>
+    <tr><td>Special*</td><td class="n">5%</td><td class="n">25%</td><td class="n">35%</td></tr>
+  </table>
+  <p class="src">*Special = SC, ST, OBC, minorities, women, ex-servicemen, differently abled, and units in NER, hill and border areas.</p>
+  <h3>On a ₹10 lakh project</h3>
+  <table>
+    <tr><th>You are…</th><th>You put in</th><th>Bank loan</th><th>Subsidy</th><th>Loan left to repay</th></tr>
+    <tr><td>General, urban</td><td>₹1,00,000</td><td>₹9,00,000</td><td>₹1,50,000</td><td class="n">₹7,50,000</td></tr>
+    <tr><td>General, rural</td><td>₹1,00,000</td><td>₹9,00,000</td><td>₹2,50,000</td><td class="n">₹6,50,000</td></tr>
+    <tr><td>Special, urban</td><td>₹50,000</td><td>₹9,50,000</td><td>₹2,50,000</td><td class="n">₹7,00,000</td></tr>
+    <tr><td>Special, rural</td><td>₹50,000</td><td>₹9,50,000</td><td>₹3,50,000</td><td class="n">₹6,00,000</td></tr>
+  </table>
+  <p class="src">Loan left to repay = bank loan minus subsidy, plus interest. The subsidy is kept with the bank for a 3-year lock-in and then adjusted against your loan, so you pay interest on the full loan at first. Interest is the bank's normal rate; repayment is 3–7 years after a moratorium set by the bank.</p>
+  <div class="note"><b>Limits:</b> subsidy counts on project cost up to <b>₹50 lakh (manufacturing)</b> and <b>₹20 lakh (service/business)</b>. Above that the bank may lend more, but without subsidy. If at the end of year 3 you have spent less than sanctioned, the extra subsidy goes back to KVIC.</div>
+  <div class="foot"><span>Paisa Plot · PMEGP loan guide · checked 25 Dec 2026</span><span>Follow @the.paisa.plot · 2/6</span></div>
+</section>
+
+<section class="page">
+  <div class="kick"><span class="dot"></span>02 · Who can apply</div>
+  <h2>Are you <mark>eligible?</mark></h2>
+  <ul class="tick">
+    <li>Any individual <b>18 years or older</b>. No income limit.</li>
+    <li><b>Class 8 pass</b> needed only if the project is above ₹10 lakh (manufacturing) or above ₹5 lakh (service/business).</li>
+    <li>Only <b>new</b> units. Also open to SHGs, societies, production co-operatives and charitable trusts.</li>
+    <li><b>One person per family</b> (family = you and your spouse).</li>
+    <li><b>EDP training</b>: you must complete Entrepreneurship Development training, unless you already did at least 10 days (offline) or 60 hours (online) of EDP/skill training.</li>
+  </ul>
+  <h3>Not allowed</h3>
+  <ul class="tick x">
+    <li>Existing units, or units that already took a subsidy under any other central or state scheme.</li>
+    <li>Projects with no capital expenditure (machinery, equipment, work-shed). A pure stock-and-sell shop is mostly not allowed, except Khadi/KVI outlets, shops backed by your own manufacturing or service, and in NER, LWE districts and A&amp;N Islands.</li>
+    <li>Cost of land inside the project cost. (Rent for a ready-built shed can be counted for up to 3 years.)</li>
+    <li>Activities on the scheme's negative list or banned locally.</li>
+    <li>Inflating the project cost to get a bigger subsidy: it gets rejected.</li>
+  </ul>
+  <div class="note"><b>Working capital cap:</b> at most 40% of project cost for manufacturing and 60% for service units. The rest must be real capital spend.</div>
+  <div class="foot"><span>Paisa Plot · PMEGP loan guide · checked 25 Dec 2026</span><span>Follow @the.paisa.plot · 3/6</span></div>
+</section>
+
+<section class="page">
+  <div class="kick"><span class="dot"></span>03 · Documents</div>
+  <h2>Keep these <mark>ready</mark></h2>
+  <p class="lead">You upload these on the portal before final submission. Scan clearly (PDF/JPG).</p>
+  <ul class="tick">
+    <li><b>Aadhaar</b>, linked to your mobile (it is verified with UIDAI before you can fill the form)</li>
+    <li><b>PAN card</b></li>
+    <li><b>Passport-size photo</b></li>
+    <li><b>Project report (DPR)</b>: business plan with machinery quotations, cost, working capital, expected sales and jobs. A DIC/KVIB office or a CA can help.</li>
+    <li><b>Education certificate</b> (Class 8 or above, if your project size needs it)</li>
+    <li><b>Caste or special-category certificate</b>, if you claim the 5% / higher subsidy rate</li>
+    <li><b>Rural area certificate</b>, if your unit is in a village</li>
+    <li><b>EDP / skill training certificate</b>, if you already have one</li>
+    <li><b>Bank account details</b> (passbook) and the bank branch you prefer</li>
+    <li>For SHGs/societies/trusts: registration certificate and authorisation letter / bye-laws</li>
+  </ul>
+  <div class="note"><b>Tip:</b> write down the <b>User ID, password</b> (sent to your mobile when you first save the form) and the <b>Application ID</b> you get on final submission. You need them to track status.</div>
+  <div class="foot"><span>Paisa Plot · PMEGP loan guide · checked 25 Dec 2026</span><span>Follow @the.paisa.plot · 4/6</span></div>
+</section>
+
+<section class="page">
+  <div class="kick"><span class="dot"></span>04 · Step by step</div>
+  <h2>How to <mark>apply</mark></h2>
+  <p class="lead">Applications are online only. No paper forms.</p>
+  <ol class="steps">
+    <li><b>Open the official portal.</b> PMEGP 2.0: <span class="url">pmegp.msme.gov.in</span> (older KVIC portal: kviconline.gov.in/pmegpeportal). PMEGP is also listed under "Business Activity Loan" on <span class="url">jansamarth.in</span>. Never pay an agent to "get" the subsidy.</li>
+    <li><b>Choose "Application for New Unit"</b> and the applicant type: Individual or Non-individual.</li>
+    <li><b>Verify Aadhaar</b> with OTP. Then fill personal details, category, qualification, address (rural/urban).</li>
+    <li><b>Fill project details:</b> activity (manufacturing or service), project cost split into capital expenditure and working capital, your own contribution, loan needed, jobs created. Choose the <b>implementing agency</b> (KVIC, KVIB or DIC) and <b>two preferred bank branches</b>.</li>
+    <li><b>Save.</b> User ID and password come to your mobile.</li>
+    <li><b>Upload documents</b> and check the self-assessed <b>score card</b>.</li>
+    <li><b>Final submit.</b> Note the Application ID and download the acknowledgement.</li>
+    <li><b>Scrutiny:</b> the agency and the district committee review your file (there may be an interview) and forward it to your bank.</li>
+    <li><b>Bank appraisal and sanction.</b> The bank checks the project and your credit history (CIBIL) and sanctions the loan.</li>
+    <li><b>EDP training</b> (if not done earlier), then <b>loan release</b>. The subsidy is parked with the bank for 3 years, then adjusted after a unit check.</li>
+  </ol>
+  <div class="foot"><span>Paisa Plot · PMEGP loan guide · checked 25 Dec 2026</span><span>Follow @the.paisa.plot · 5/6</span></div>
+</section>
+
+<section class="page">
+  <div class="kick"><span class="dot"></span>05 · Before you start</div>
+  <h2>Mistakes that <mark>get files rejected</mark></h2>
+  <ul class="tick x">
+    <li>A copy-paste project report with no real machinery quotes or market.</li>
+    <li>Wrong category or rural/urban claim without a certificate.</li>
+    <li>Low CIBIL score or an old loan default.</li>
+    <li>Choosing a bank branch far from your unit.</li>
+    <li>Skipping EDP training: the loan is not released without it.</li>
+    <li>Paying an "agent" who promises approval. Approval is only by the agency and the bank.</li>
+  </ul>
+  <h3>If PMEGP is still closed</h3>
+  <p class="lead" style="margin-top:3mm">Get your project report, quotations and certificates ready now. Other government-backed loans are listed on <span class="url">jansamarth.in</span> under Business Activity Loan, such as <b>PM Mudra Yojana</b> (no subsidy, but no collateral).</p>
+  <h3>Sources (opened 25 Dec 2026)</h3>
+  <p class="src">
+  • Delhi KVIB: "Salient features of revised PMEGP" (dkvib.delhi.gov.in): subsidy table, limits, eligibility, EDP rule, bank finance, online process.<br>
+  • HDFC Bank PMEGP page (hdfcbank.com): eligibility and documents.<br>
+  • PIB backgrounder "4 years of Jan Samarth Portal" (June 2026): PMEGP under Business Activity Loan on jansamarth.in.<br>
+  • Kashmir Life, 3 Aug 2026: Rajya Sabha Unstarred Q. 1694, scheme continued only up to 31 March 2026; continuation pending.<br>
+  • Subsidy Setu, updated 18 Dec 2026: portal notice that fresh applications are presently unavailable (not checked by us directly: the portal was down when we tried).<br>
+  This guide is information, not financial advice. Rules can change with the new guidelines: check the official portal.
+  </p>
+  <div class="logo" style="bottom:22mm">paisa<br>plot.</div>
+  <div class="foot"><span>Paisa Plot · PMEGP loan guide · checked 25 Dec 2026</span><span>Follow @the.paisa.plot · 6/6</span></div>
+</section>
+</body></html>
