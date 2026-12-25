@@ -95,14 +95,14 @@ const DATA: S[] = [
     by: "Lok Sabha", by2: "CGST, IGST and UTGST amendment bills", src: "source: Moneycontrol, 24 Dec 2026" },
 ];
 
-const Story: React.FC<{ s: S; n: number }> = ({ s, n }) => (
+const Story: React.FC<{ s: S; n?: number }> = ({ s, n }) => (
   <AbsoluteFill style={{ background: INK, color: PAPER, fontFamily: UI }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 700, overflow: "hidden" }}>
       <Img src={staticFile(s.img)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: s.pos ?? "50% 50%" }} />
       <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(17,17,17,0.8) 0%, rgba(17,17,17,0.55) 22%, rgba(17,17,17,0) 50%, ${INK} 100%)` }} />
       <div style={{ position: "absolute", left: 60, top: 236, display: "flex", gap: 10, alignItems: "center" }}>
         <div style={{ background: INK, color: LIME, fontFamily: MONO, fontWeight: 800, fontSize: 30, padding: "8px 18px", borderRadius: 12, border: `3px solid ${LIME}` }}>{s.field}</div>
-        <div style={{ background: "rgba(0,0,0,0.6)", color: PAPER, fontFamily: MONO, fontWeight: 800, fontSize: 26, padding: "8px 14px", borderRadius: 12 }}>{n}/12</div>
+        {n ? <div style={{ background: "rgba(0,0,0,0.6)", color: PAPER, fontFamily: MONO, fontWeight: 800, fontSize: 26, padding: "8px 14px", borderRadius: 12 }}>{n}/12</div> : null}
       </div>
       <div style={{ position: "absolute", right: 24, top: 650, fontFamily: MONO, fontSize: 20, color: "rgba(255,255,255,0.8)", background: "rgba(0,0,0,0.5)", padding: "4px 10px", borderRadius: 6 }}>photo: Moneycontrol</div>
     </div>
@@ -164,5 +164,47 @@ export const StoryMCAsk: React.FC = () => (
     </div>
     <div style={{ position: "absolute", left: 140, right: 140, top: 1080, height: 300, borderRadius: 30, border: `5px dashed ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: MONO, fontWeight: 800, fontSize: 30, opacity: 0.35 }}>poll / question sticker</div>
     <div style={{ position: "absolute", left: 70, right: 70, bottom: 260, textAlign: "center", fontFamily: DISPLAY, fontSize: 56, textTransform: "uppercase" }}>Follow @the.paisa.plot for daily news</div>
+  </AbsoluteFill>
+);
+
+
+// ---- Daily set (user, 25 Dec 2026): 2-4 stories max. 1 markets, 1 big decision, 1 trending, 1 headlines roundup.
+const MARKETS: S = { field: "STOCK MARKET", img: "news/mc25/nifty.jpg", tag: "MARKETS · 24 DEC 2026", h1: "Nifty down 246 pts", h2: "25,000 next?",
+  pts: [<>Nifty closed at {b("25,280")}, down {b("0.96%")}. Down {b("1.74%")} this week.</>,
+    <>Experts: below 25,200, the next stop can be {b("25,000")}.</>,
+    <>IPO: {b("Quest Global")} filed for a {b("₹10,766 Cr")} IPO.</>,
+    <>Mutual funds: only {b("4 of 19")} mid-cap funds beat their benchmark in 5 years.</>,
+    <>Crypto: {b("Bitcoin")} jumped 6.3%, near {b("$50,000")}.</>],
+  by: "Nagaraj Shetti, HDFC Securities (Nifty view)", by2: "IPO, MF and Bitcoin: Moneycontrol reports", src: "source: Moneycontrol, 24–25 Dec 2026" };
+const pick = (f: string) => ({ ...DATA.find((d) => d.field === f)! });
+const BIG: S = { ...pick("INDIA"), field: "BIG DECISION" };
+const TREND: S = { ...pick("TRENDING"), field: "TRENDING" };
+export const StoryDayMarkets: React.FC = () => <Story s={MARKETS} />;
+export const StoryDayBig: React.FC = () => <Story s={BIG} />;
+export const StoryDayTrend: React.FC = () => <Story s={TREND} />;
+
+const HEAD: [string, React.ReactNode][] = [
+  ["MARKET", <>{b("Closed today")} for Christmas. Nifty ended at {b("25,280")} on 24 Dec</>],
+  ["IPO", <>Quest Global files for a {b("₹10,766 Cr")} IPO</>],
+  ["PETROL", <>Nayara cuts petrol by {b("₹5")}, diesel by {b("₹3")} a litre</>],
+  ["GST", <>Lok Sabha passes 3 GST bills: {b("no arrests")} by GST officers</>],
+  ["STARTUP", <>Electric cab app {b("Shoffr shuts down")} in Delhi, Bengaluru</>],
+  ["PROPERTY", <>Luxury home prices: {b("Delhi 4th, Mumbai 5th")} in the world</>],
+];
+export const StoryDayHeadlines: React.FC = () => (
+  <AbsoluteFill style={{ background: `radial-gradient(ellipse 800px 900px at 50% 30%, #262626, ${INK} 70%)`, color: PAPER, fontFamily: UI }}>
+    <div style={{ position: "absolute", left: 70, right: 70, top: 270 }}>
+      <div style={{ display: "inline-block", background: LIME, color: INK, fontFamily: MONO, fontWeight: 800, fontSize: 28, padding: "6px 16px", borderRadius: 8, letterSpacing: 2 }}>25 DEC 2026</div>
+      <div style={{ fontFamily: DISPLAY, fontSize: 104, lineHeight: 1.0, marginTop: 16, textTransform: "uppercase" }}>Aaj ki baaki<br /><span style={{ color: LIME }}>khabrein</span></div>
+      {HEAD.map(([k, t]) => (
+        <div key={k} style={{ marginTop: 26, paddingBottom: 22, borderBottom: "2px solid #2E2E2E" }}>
+          <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 24, color: LIME, letterSpacing: 2 }}>{k}</div>
+          <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 40, lineHeight: 1.25, marginTop: 6 }}>{t}</div>
+        </div>
+      ))}
+    </div>
+    <div style={{ position: "absolute", left: 70, right: 70, bottom: 230, display: "flex", justifyContent: "space-between", fontFamily: MONO, fontWeight: 700, fontSize: 22, color: MUTED }}>
+      <span>source: Moneycontrol, 23–25 Dec 2026</span><span style={{ color: PAPER, fontWeight: 800, fontSize: 26 }}>@the.paisa.plot</span>
+    </div>
   </AbsoluteFill>
 );
