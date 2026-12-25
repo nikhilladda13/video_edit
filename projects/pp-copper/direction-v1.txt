@@ -1,0 +1,13 @@
+# Paisa Plot: copper wire recycling (25 Dec 2026). Flow from the reference reel the user sent (story -> secret -> numbers -> model -> comment COPPER), our own words; only sourced numbers (see script.md). Voice FZkK3TvQ0pjyDmT8fzIW (eleven_v3), every line expressive.
+hook after=0.05    | [excited] कॉपर वायर रीसाइक्लिंग... [whispers] भाई, इसमें अंधा पैसा है! || Copper wire recycling... bhai, isme andha paisa hai!
+cliff after=0.08   | [mysterious] बाहर से देखो, तो बस कबाड़। पुराने वायर, केबल, मोटर की वाइंडिंग। || Bahar se dekho, toh bas kabaad. Purane wire, cable, motor ki winding.
+punch after=0.06   | [whispers] लेकिन अंदर... [excited] चमकता हुआ कॉपर! || Lekin andar... chamakta hua copper!
+hook after=0.05    | [curious] अब सवाल ये... कि ये कॉपर ख़रीदता कौन है? || Ab sawaal ye... ki ye copper kharidta kaun hai?
+hook after=0.05    | [impressed] यही तो सीक्रेट है! कॉपर को कितनी भी बार पिघलाओ... [dramatic] इसकी क्वालिटी नहीं गिरती! || Yahi toh secret hai! Copper ko kitni bhi baar pighlao... iski quality nahi girti!
+hook after=0.05    | [confident] इंटरनेशनल कॉपर एसोसिएशन के मुताबिक, रीसाइकल्ड और खदान वाले कॉपर में... कोई फ़र्क नहीं! || International Copper Association ke mutabik, recycled aur khadaan wale copper mein... koi farq nahi!
+hook after=0.05    | [excited] इसीलिए ब्रास बनाने वाले, बर्तन बनाने वाले, सब स्क्रैप कॉपर ढूँढते हैं। [impressed] और दुनिया के तीस प्रतिशत से ज़्यादा कॉपर की ज़रूरत, रीसाइक्लिंग से पूरी होती है! || Isiliye brass banane wale, bartan banane wale, sab scrap copper dhoondhte hain. Aur duniya ke 30% se zyada copper ki zaroorat, recycling se poori hoti hai!
+cliff after=0.06   | [curious] अब असली सवाल... शुरू करने का ख़र्चा? || Ab asli sawaal... shuru karne ka kharcha?
+hook after=0.05    | [surprised] छोटी वायर ग्रैन्युलेटर मशीन... करीब साढ़े तीन लाख से लिस्टेड है! [confident] तीन सौ किलो प्रति घंटा वाली... करीब साढ़े चौदह लाख। || Chhoti wire granulator machine... kareeb 3.5 lakh se listed hai! 300 kilo per ghanta wali... kareeb 14.5 lakh.
+hook after=0.05    | [serious] ऊपर से... स्क्रैप ख़रीदने के लिए वर्किंग कैपिटल, और पॉल्यूशन बोर्ड की परमिशन। || Upar se... scrap kharidne ke liye working capital, aur Pollution Board ki permission.
+hook after=0.05    | [confident] और माल कहाँ से? कबाड़ी वाले, इलेक्ट्रीशियन, और बिल्डिंग तोड़ने वाले कॉन्ट्रैक्टर! || Aur maal kahan se? Kabaadi wale, electrician, aur building todne wale contractor!
+hook after=0.1     | [excited] पूरी गाइड चाहिए? तो अभी फ़ॉलो करो, और कमेंट में लिखो... कॉपर! [warm] गाइड सीधे तुम्हारे डीएम में! || Poori guide chahiye? Toh abhi follow karo, aur comment mein likho... COPPER! Guide seedhe tumhare DM mein!
