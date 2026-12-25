@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1640px;height:624px;background:#D8FF3E;font-family:Inter,sans-serif;color:#121212;position:relative;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(18,18,18,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(18,18,18,.06) 2px,transparent 2px);background-size:52px 52px}
+.wrap{position:absolute;left:250px;width:1060px;top:0;bottom:0;display:flex;align-items:center;gap:56px}
+.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:150px;line-height:.82;letter-spacing:-6px}
+.right{flex:1}
+.kick{font-weight:700;font-size:20px;letter-spacing:4px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:#121212}
+h1{font-family:"Bricolage Grotesque";font-weight:800;font-size:58px;line-height:1;letter-spacing:-2px;margin-top:14px}
+h1 span{background:#121212;color:#D8FF3E;padding:0 12px;border-radius:10px}
+.chips{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.chip{border:3px solid #121212;border-radius:999px;padding:7px 18px;font-weight:700;font-size:19px;background:#fff}
+.chip.ink{background:#121212;color:#D8FF3E}
+.cells{position:absolute;right:40px;top:44px;display:grid;grid-template-columns:repeat(3,82px);gap:10px;opacity:.95}
+.cell{height:56px;border:3px solid #121212;border-radius:10px;background:#fff;font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;position:relative}
+.cell.x{background:#121212;color:#D8FF3E}
+.cell.x::after{content:"";position:absolute;left:10px;right:10px;top:50%;height:3px;background:#D8FF3E;transform:rotate(-8deg)}
+.coins{position:absolute;left:70px;top:70px}
+.coin{position:absolute;width:74px;height:74px;border-radius:50%;background:#fff;border:4px solid #121212;font-family:"Bricolage Grotesque";font-weight:800;font-size:38px;display:flex;align-items:center;justify-content:center;box-shadow:5px 5px 0 #121212}
+.handle{position:absolute;right:60px;bottom:40px;font-weight:700;font-size:22px;background:#121212;color:#D8FF3E;padding:8px 20px;border-radius:999px}
+</style></head><body>
+<div class="grid"></div>
+<div class="coins"><div class="coin" style="left:0;top:0">₹</div><div class="coin" style="left:60px;top:90px;transform:rotate(-12deg)">₹</div><div class="coin" style="left:-10px;top:190px;transform:rotate(10deg)">₹</div></div>
+<div class="cells">
+<div class="cell x">₹1K</div><div class="cell x">₹2K</div><div class="cell">₹3K</div>
+<div class="cell">₹4K</div><div class="cell x">₹5K</div><div class="cell">₹6K</div>
+<div class="cell">₹7K</div><div class="cell">₹8K</div><div class="cell x">₹9K</div>
+</div>
+<div class="wrap">
+  <div class="logo">paisa<br>plot.</div>
+  <div class="right">
+    <div class="kick"><span class="dot"></span>Hindi money explainers</div>
+    <h1>Paise ka <span>asli math</span>,<br>simple bhasha mein.</h1>
+    <div class="chips"><span class="chip ink">Saving challenges</span><span class="chip">Money news</span><span class="chip">Business ideas</span><span class="chip">Sarkari schemes</span></div>
+  </div>
+</div>
+<div class="handle">@the.paisa.plot</div>
+</body></html>
