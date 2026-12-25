@@ -1,6 +1,7 @@
-# Paisa Plot: 6 log network (24 Dec 2026), take 2: every line expressive (v3 stability 0), varied emotion; CTA = follow + comment NETWORK, guide comes in DM. Reference: zorvainx DgKviz4SnJh. Voice FZkK3TvQ0pjyDmT8fzIW. v2 (25 Dec): new opening "Crorepati banna hai?" + pause + "6 log contact list", rest of take 2 spliced.
+# Paisa Plot: 6 log network (24 Dec 2026), take 2: every line expressive (v3 stability 0), varied emotion; CTA = follow + comment NETWORK, guide comes in DM. Reference: zorvainx DgKviz4SnJh. Voice FZkK3TvQ0pjyDmT8fzIW. v2 (25 Dec): new opening "Crorepati banna hai?" + pause + "6 log contact list", rest of take 2 spliced. v3: retention line "number 6 sabse powerful, end tak rukna" after line 2; whole track atempo 1.08 to stay under 60 s.
 hook after=0.70    | [curious] करोड़पति बनना है? || Crorepati banna hai?
 cliff after=0.10   | [confident] तो ये छह लोग... आपकी कॉन्टैक्ट लिस्ट में होने ही चाहिए! || Toh ye 6 log... aapki contact list mein hone hi chahiye!
+cliff after=0.10   | [mysterious] और सबसे पावरफ़ुल... नंबर छह है। [whispers] तो एंड तक रुकना, वरना मिस हो जाएगा! || Aur sabse powerful... number 6 hai. Toh end tak rukna, warna miss ho jayega!
 hook after=0.05    | [excited] नंबर एक... सी ए! टैक्स, जी एस टी, पैसों का पूरा हिसाब। [serious] एक गलती... और साल भर की कमाई, सीधा नोटिस में! || Number 1... CA! Tax, GST, paison ka poora hisaab. Ek galti... aur saal bhar ki kamai, seedha notice mein!
 hook after=0.05    | [excited] नंबर दो... बैंकर! लोन, क्रेडिट, और नई स्कीम की खबर... [whispers] सबसे पहले। || Number 2... Banker! Loan, credit, aur nayi scheme ki khabar... sabse pehle.
 punch after=0.06   | [dramatic] नंबर तीन... वकील! एक गलत एग्रीमेंट... और पूरी कमाई, डूब! || Number 3... Lawyer! Ek galat agreement... aur poori kamai, doob!

@@ -22,10 +22,10 @@ const pop = (f: number, at: number) => interpolate(f, [at - 3, at + 7], [0, 1], 
 const grow = (f: number, at: number, d = 14) => interpolate(f, [at, at + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 
 const S = {
-  intro: [0, w(3, 1.75)], net: [w(3, 1.75), w(14, 5.46)],
-  n1: [w(14, 5.46), w(33, 14.01)], n2: [w(33, 14.01), w(45, 19.76)], n3: [w(45, 19.76), w(55, 25.02)],
-  n4: [w(55, 25.02), w(70, 30.88)], n5: [w(70, 30.88), w(90, 37.47)], n6: [w(90, 37.47), w(110, 44.94)],
-  count: [w(110, 44.94), w(121, 47.82)], cta: [w(121, 47.82), w(133, 51.64)], cta2: [w(133, 51.64), END],
+  intro: [0, w(3, 1.62)], net: [w(3, 1.62), w(28, 10.52)],
+  n1: [w(28, 10.52), w(47, 18.44)], n2: [w(47, 18.44), w(59, 23.76)], n3: [w(59, 23.76), w(69, 28.63)],
+  n4: [w(69, 28.63), w(84, 34.06)], n5: [w(84, 34.06), w(104, 40.16)], n6: [w(104, 40.16), w(124, 47.07)],
+  count: [w(124, 47.07), w(135, 49.74)], cta: [w(135, 49.74), w(147, 53.28)], cta2: [w(147, 53.28), END],
 } as const;
 
 /* ---------------------------------------------------------------- pieces */
@@ -244,7 +244,7 @@ const Briefcase: React.FC = () => {
         {[[230, 800], [850, 860], [240, 1080], [860, 1100]].map(([x, y], i) => <Coin key={i} x={x} y={y + Math.sin((f + i * 12) / 9) * 8} r={34} k={grow(f, 6 + i * 4)} />)}
       </svg>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1160, display: "flex", justifyContent: "center" }}>
-        <div style={{ transform: `rotate(-4deg) scale(${pop(f, w(6, 1.97))})`, background: LIME, border: `5px solid ${INK}`, borderRadius: 12, padding: "8px 40px", fontFamily: DISPLAY, fontSize: 60 }}>BUSINESS</div>
+        <div style={{ transform: `rotate(-4deg) scale(${pop(f, w(6, 1.82))})`, background: LIME, border: `5px solid ${INK}`, borderRadius: 12, padding: "8px 40px", fontFamily: DISPLAY, fontSize: 60 }}>BUSINESS</div>
       </div>
     </>
   );
@@ -276,44 +276,45 @@ const Visuals: React.FC = () => (
 
     <SceneBlock name="net" from={S.net[0]} to={S.net[1]}>
       <Header top="YE 6 LOG AAPKI" main="CONTACT LIST MEIN" at={S.net[0]} />
-      <Network at={S.net[0]} show={w(5, 2.04)} cy={880} />
-      <Tag at={w(6, 2.28)} text="6 LOG · 1 NETWORK" />
+      <Network at={S.net[0]} show={w(5, 1.89)} cy={880} />
+      {useCurrentFrame() < w(17, 7.10) ? <Tag at={w(6, 2.11)} text="6 LOG · 1 NETWORK" /> : null}
+      {useCurrentFrame() >= w(17, 7.10) ? <div style={{ position: "absolute", left: 60, right: 120, top: 1230, textAlign: "center" }}><span style={{ display: "inline-block", transform: "rotate(-2deg)", background: RED, color: "#FFF", border: `5px solid ${INK}`, borderRadius: 12, padding: "6px 26px", fontFamily: DISPLAY, fontSize: 46, lineHeight: 1.1 }}>NO. 6 = SABSE POWERFUL<br />END TAK RUKNA ↓</span></div> : null}
     </SceneBlock>
 
     <SceneBlock name="n1" from={S.n1[0]} to={S.n1[1]}>
       <Header top="NUMBER 1:" main="CA" at={S.n1[0]} />
-      <Card at={S.n1[0]} n={1}><CalcIcon at={S.n1[0]} notice={w(31, 13.19)} /></Card>
-      <Ticks items={[["TAX", w(17, 7.09)], ["GST", w(18, 8.43)], ["PAISON KA HISAAB", w(22, 9.89)]]} />
+      <Card at={S.n1[0]} n={1}><CalcIcon at={S.n1[0]} notice={w(45, 17.68)} /></Card>
+      <Ticks items={[["TAX", w(31, 12.03)], ["GST", w(32, 13.27)], ["PAISON KA HISAAB", w(36, 14.62)]]} />
     </SceneBlock>
 
     <SceneBlock name="n2" from={S.n2[0]} to={S.n2[1]}>
       <Header top="NUMBER 2:" main="BANKER" at={S.n2[0]} />
       <Card at={S.n2[0]} n={2}><BankIcon at={S.n2[0]} /></Card>
-      <Ticks items={[["LOAN", w(36, 16.01)], ["CREDIT", w(37, 16.66)], ["NAYI SCHEME, SABSE PEHLE", w(40, 17.66)]]} />
+      <Ticks items={[["LOAN", w(50, 20.29)], ["CREDIT", w(51, 20.89)], ["NAYI SCHEME, SABSE PEHLE", w(54, 21.81)]]} />
     </SceneBlock>
 
     <SceneBlock name="n3" from={S.n3[0]} to={S.n3[1]}>
       <Header top="NUMBER 3:" main="LAWYER" at={S.n3[0]} />
-      <Card at={S.n3[0]} n={3}><DealIcon at={S.n3[0]} bad={w(49, 21.99)} sink={w(54, 24.48)} /></Card>
-      <Ticks items={[["AGREEMENT", w(50, 22.22)], ["KAMAI KI SURAKSHA", w(54, 24.48)]]} />
+      <Card at={S.n3[0]} n={3}><DealIcon at={S.n3[0]} bad={w(63, 25.82)} sink={w(68, 28.13)} /></Card>
+      <Ticks items={[["AGREEMENT", w(64, 26.04)], ["KAMAI KI SURAKSHA", w(68, 28.13)]]} />
     </SceneBlock>
 
     <SceneBlock name="n4" from={S.n4[0]} to={S.n4[1]}>
       <Header top="NUMBER 4:" main="INVESTOR" at={S.n4[0]} />
       <Card at={S.n4[0]} n={4}><ChartIcon at={S.n4[0]} /></Card>
-      <Ticks items={[["PAISA KAHAN LAGANA", w(58, 26.79)], ["BUSINESS KO PARAKHNA", w(62, 27.97)]]} />
+      <Ticks items={[["PAISA KAHAN LAGANA", w(72, 30.27)], ["BUSINESS KO PARAKHNA", w(76, 31.36)]]} />
     </SceneBlock>
 
     <SceneBlock name="n5" from={S.n5[0]} to={S.n5[1]}>
       <Header top="NUMBER 5:" main="BUSINESS OWNER" at={S.n5[0]} />
       <Card at={S.n5[0]} n={5}><ShopIcon at={S.n5[0]} /></Card>
-      <Ticks items={[["EXPERIENCE", w(75, 33.25)], ["10 MINUTE KI SALAH", w(80, 34.43)], ["MAHINON KI GALTI BACHI", w(86, 36.39)]]} />
+      <Ticks items={[["EXPERIENCE", w(89, 36.25)], ["10 MINUTE KI SALAH", w(94, 37.34)], ["MAHINON KI GALTI BACHI", w(100, 39.16)]]} />
     </SceneBlock>
 
     <SceneBlock name="n6" from={S.n6[0]} to={S.n6[1]}>
       <Header top="NUMBER 6:" main="SARKARI SYSTEM" at={S.n6[0]} />
       <Card at={S.n6[0]} n={6}><GovIcon at={S.n6[0]} /></Card>
-      <Ticks items={[["LICENSE", w(97, 40.52)], ["PERMISSION", w(98, 41.11)], ["SARKARI SCHEMES", w(99, 41.61)]]} />
+      <Ticks items={[["LICENSE", w(111, 42.98)], ["PERMISSION", w(112, 43.53)], ["SARKARI SCHEMES", w(113, 43.99)]]} />
     </SceneBlock>
 
     <SceneBlock name="count" from={S.count[0]} to={S.count[1]}>
@@ -328,8 +329,8 @@ const Visuals: React.FC = () => (
 
     <SceneBlock name="cta2" from={S.cta2[0]} to={S.cta2[1]}>
       <Header top="FOLLOW +" main="COMMENT KARO" at={S.cta2[0]} />
-      <FollowBtn at={S.cta2[0] + 2} click={w(135, 51.85)} />
-      <CommentBox at={w(138, 52.73)} />
+      <FollowBtn at={S.cta2[0] + 2} click={w(149, 53.47)} />
+      <CommentBox at={w(152, 54.29)} />
     </SceneBlock>
   </>
 );
@@ -383,13 +384,13 @@ const Sounds: React.FC = () => (
     <Audio src={staticFile("music/pulse.wav")} loop volume={(f) => 0.1 * Math.min(1, f / 8) * Math.min(1, Math.max(0, (END - f) / 30))} />
     {Object.values(S).map(([a], i) => (i ? <Sfx key={i} at={a} name="whoosh" volume={0.35} /> : null))}
     <Sfx at={2} name="impact" volume={0.45} />
-    <Sfx at={w(6, 1.97)} name="pop" volume={0.4} />
-    {[0, 1, 2, 3, 4, 5].map((i) => <Sfx key={i} at={w(5, 2.04) + i * 4 + 6} name="pop" volume={0.25} />)}
-    <Sfx at={w(31, 13.19)} name="glitch" volume={0.35} />
-    <Sfx at={w(49, 21.99)} name="impact" volume={0.45} />
-    <Sfx at={w(111, 45.01)} name="riser" volume={0.25} />
-    <Sfx at={w(138, 52.73)} name="click" volume={0.4} />
-    <Sfx at={w(146, 55.81)} name="ding" volume={0.4} />
+    <Sfx at={w(6, 1.82)} name="pop" volume={0.4} />
+    {[0, 1, 2, 3, 4, 5].map((i) => <Sfx key={i} at={w(5, 1.89) + i * 4 + 6} name="pop" volume={0.25} />)}
+    <Sfx at={w(45, 17.68)} name="glitch" volume={0.35} />
+    <Sfx at={w(63, 25.82)} name="impact" volume={0.45} />
+    <Sfx at={w(125, 47.14)} name="riser" volume={0.25} />
+    <Sfx at={w(152, 54.29)} name="click" volume={0.4} />
+    <Sfx at={w(160, 57.14)} name="ding" volume={0.4} />
   </>
 );
 
