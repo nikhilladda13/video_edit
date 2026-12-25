@@ -9,3 +9,4 @@ __pycache__
 .git
 tools/models
 public/reels/*/_raw.*
+tools/.venv-cbx
