@@ -6,7 +6,6 @@ import { paisaPlot } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
 import { MusicBed, Sfx, Shake } from "../../motion";
 import { ALERT, Chip, DISPLAY, INK, LIME, MONO, MUTED, PAPER, Sticker } from "../../paisaplot/Plot";
-import { Person } from "../../paisaplot/People";
 import words from "../../../public/reels/pp-pmegp/captions.words.json";
 
 export const AUDIO = "reels/pp-pmegp/vo.wav";
@@ -25,7 +24,6 @@ const S = {
   hook: [0, W(16)], easy: [W(16), W(26)], s1: [W(26), W(36)], s2: [W(36), W(48)], edp: [W(48), W(59)],
   s3: [W(59), W(82)], s4: [W(82), W(98)], ok: [W(98), W(109)], cta: [W(109), END],
 } as const;
-const RAJU = { shirt: "#2A9D8F", pants: "#3B3B58", hair: "short" as const, glasses: true };
 
 /** Soft paper background with drifting rupee dots. */
 const BG: React.FC = () => {
@@ -55,7 +53,7 @@ const Title: React.FC<{ at: number; text: string; accent?: string; top?: number;
 };
 
 // ---------- the phone ----------
-const PX = 300, PY = 500, PW = 480, PH = 860;
+const PX = 340, PY = 500, PW = 480, PH = 860;
 const Phone: React.FC<{ from: number; children: React.ReactNode; title?: string }> = ({ from, children, title }) => {
   const f = useCurrentFrame();
   const k = interpolate(f, [from, from + 10], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.2)) });
@@ -115,7 +113,7 @@ const MoneyBar: React.FC = () => {
         <div style={{ position: "absolute", left: 0, top: 0, width: full * 0.65, height: 150, background: INK, color: LIME, borderRadius: "22px 0 0 22px", border: `5px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 64 }}>
           {f >= b ? "₹6.5 L WAPAS" : "₹10 LAKH"}
         </div>
-        <div style={{ position: "absolute", left: full * 0.65, top: 0, width: full * 0.35, height: 150, background: LIME, borderRadius: "0 22px 22px 0", border: `5px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 46, color: INK, transform: `translate(${split * -60}px, ${split * 190}px) rotate(${split * -6}deg)` }}>
+        <div style={{ position: "absolute", left: full * 0.65, top: 0, width: full * 0.35, height: 150, background: LIME, borderRadius: "0 22px 22px 0", border: `5px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 46, color: INK, transform: `translate(${split * -140}px, ${split * 190}px) rotate(${split * -6}deg)` }}>
           {split > 0.3 ? "₹3.5 L" : ""}
         </div>
         {split > 0.6 && <div style={{ position: "absolute", left: full * 0.1, top: 230, fontFamily: MONO, fontWeight: 800, fontSize: 28, color: INK, transform: `scale(${pop(f, b)})` }}>SARKAR BHAREGI →</div>}
@@ -135,6 +133,17 @@ const Counter: React.FC<{ a: number; b: number; to: number }> = ({ a, b, to }) =
   return <>{"₹" + v.toLocaleString("en-IN")}</>;
 };
 
+/** The user's own cartoon character (public/reels/pp-pmegp/char.png): pops in, bobs while the voice runs. */
+const Neta: React.FC<{ x: number; feet: number; h: number; at?: number; flip?: boolean }> = ({ x, feet, h, at = 0, flip }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const k = interpolate(f, [at, at + 10], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+  const w = h * (449 / 611);
+  const bob = Math.sin((f - at) / 4) * 6;
+  const tilt = Math.sin((f - at) / 9) * 3;
+  return <Img src={staticFile("reels/pp-pmegp/char.png")} data-el="person" style={{ position: "absolute", left: x - w / 2, top: feet - h + bob, width: w, height: h, transformOrigin: "50% 100%", transform: `scale(${k}) rotate(${tilt}deg) scaleX(${flip ? -1 : 1})` }} />;
+};
+
 const Visuals: React.FC = () => {
   const f = useCurrentFrame();
   return (
@@ -145,14 +154,14 @@ const Visuals: React.FC = () => {
         <div data-el="headline" data-kind="content" style={{ position: "absolute", top: 320, textAlign: "center", fontFamily: DISPLAY, fontSize: 180, lineHeight: 0.95, color: INK, transform: `scale(${pop(f, -12)})`, right: 120, left: 60 }}>₹10 LAKH<br /><span style={{ fontSize: 120, background: LIME, padding: "0 20px", border: `6px solid ${INK}`, borderRadius: 16 }}>LOAN</span></div>
         <MoneyBar />
         <Stamp at={W(4)} text="SARKAR DE RAHI HAI" top={1220} left={90} rot={-4} c={INK} />
-        <Img src={staticFile("emoji/bank.png")} style={{ position: "absolute", left: 790, top: 1020, width: 150, height: 150, transform: `scale(${pop(f, W(4))})` }} />
+        <Neta x={850} feet={1330} h={290} at={W(4)} />
       </SceneBlock>
 
       {/* 2 easy kist, no guarantee */}
       <SceneBlock name="easy" from={S.easy[0]} to={S.easy[1]}>
         <Title at={S.easy[0]} text="AASAAN" accent="KISTEIN" top={260} size={110} />
         <Stamp at={W(22)} text="BINA GUARANTEE" top={560} left={140} rot={-8} />
-        <Person {...RAJU} x={510} feet={1310} h={520} pose="cheer" mouth="grin" at={S.easy[0]} />
+        <Neta x={510} feet={1310} h={520} at={S.easy[0]} />
         <div data-el="footnote" data-kind="content" style={{ position: "absolute", top: 1330, left: 60, right: 120, textAlign: "center", fontFamily: MONO, fontSize: 20, color: MUTED }}>35% subsidy: special category, gaon. Baaki 15–25%. ₹10 L tak bina collateral.</div>
       </SceneBlock>
 
@@ -163,7 +172,7 @@ const Visuals: React.FC = () => {
           <Field label="Search" value="JanSamarth Portal" a={W(31)} b={W(35)} top={10} />
           {f >= W(35) && <div style={{ position: "absolute", top: 140, left: 0, right: 0, fontFamily: MONO, fontSize: 22, color: "#1A4DD8", fontWeight: 800 }}>JanSamarth: National Portal for<br />Govt Sponsored Schemes</div>}
         </Phone>
-        <Person {...RAJU} x={170} feet={1400} h={420} pose="point" mouth="smile" at={S.s1[0]} bubble={{ text: "ghar baithe!", at: W(26), side: "right", tone: "lime" }} />
+        <Neta x={200} feet={1400} h={380} at={S.s1[0]} />
       </SceneBlock>
 
       {/* 4 step 2: check eligibility */}
@@ -188,7 +197,7 @@ const Visuals: React.FC = () => {
           </div>
         </Shake>
         <Sticker at={W(54)} text="BAHUT ZAROORI" top={780} left={560} rotate={4} tone="lime" size={46} />
-        <Person {...RAJU} x={330} feet={1400} h={520} pose="point" mouth="o" at={S.edp[0] - 15} />
+        <Neta x={330} feet={1400} h={520} at={S.edp[0] - 15} />
       </SceneBlock>
 
       {/* 6 step 3: details */}
@@ -201,7 +210,7 @@ const Visuals: React.FC = () => {
           <Field label="Required loan amount" value="₹8,00,000" a={W(78)} b={W(81)} top={360} check />
           {f >= W(81) && <div style={{ position: "absolute", top: 500, left: 0, right: 0, textAlign: "center", fontFamily: MONO, fontWeight: 800, fontSize: 22, color: INK }}>₹10 L = ₹2 L aapka + ₹8 L loan</div>}
         </Phone>
-        <Person {...RAJU} x={150} feet={1400} h={400} pose="think" mouth="smile" at={S.s3[0]} />
+        <Neta x={200} feet={1400} h={380} at={S.s3[0]} />
       </SceneBlock>
 
       {/* 7 step 4: login, documents, submit */}
@@ -227,7 +236,7 @@ const Visuals: React.FC = () => {
           <div style={{ fontFamily: DISPLAY, fontSize: 130, color: INK, lineHeight: 1 }}><Counter a={W(103)} b={W(108)} to={800000} /></div>
           <div style={{ fontFamily: MONO, fontSize: 20, color: MUTED, marginTop: 10 }}>approval bank deta hai</div>
         </div>
-        <Person {...RAJU} x={540} feet={1400} h={360} pose="cheer" mouth="grin" at={S.ok[0]} />
+        <Neta x={540} feet={1400} h={360} at={S.ok[0]} />
       </SceneBlock>
 
       {/* 9 CTA: comment PDF */}
@@ -245,7 +254,7 @@ const Visuals: React.FC = () => {
         </div>
         <Sticker at={W(116)} text="DM MEIN GUIDE" top={920} left={140} rotate={-3} tone="lime" size={46} />
         <Sticker at={W(117)} text="FOLLOW @the.paisa.plot" top={1040} left={300} rotate={2} tone="alert" size={34} />
-        <Person {...RAJU} x={860} feet={1400} h={380} pose="wave" mouth="grin" at={S.cta[0]} flip />
+        <Neta x={815} feet={1400} h={380} at={S.cta[0]} flip />
       </SceneBlock>
     </>
   );

@@ -1,602 +1,602 @@
 [
   {
     "word": "₹10",
-    "start": 0.15,
-    "end": 0.462
+    "start": 0.1,
+    "end": 0.37
   },
   {
     "word": "lakh",
-    "start": 0.462,
-    "end": 0.742
+    "start": 0.37,
+    "end": 0.594
   },
   {
     "word": "ka",
-    "start": 0.782,
-    "end": 0.902
+    "start": 0.626,
+    "end": 0.722
   },
   {
     "word": "loan...",
-    "start": 0.942,
-    "end": 1.622
+    "start": 0.754,
+    "end": 1.298
   },
   {
     "word": "sarkar",
-    "start": 1.702,
-    "end": 2.022
+    "start": 1.362,
+    "end": 1.618
   },
   {
     "word": "aapko",
-    "start": 2.082,
-    "end": 2.302
+    "start": 1.666,
+    "end": 1.842
   },
   {
     "word": "de",
-    "start": 2.322,
-    "end": 2.422
+    "start": 1.858,
+    "end": 1.938
   },
   {
     "word": "rahi",
-    "start": 2.449,
-    "end": 2.582
+    "start": 1.959,
+    "end": 2.066
   },
   {
     "word": "hai!",
-    "start": 2.622,
-    "end": 2.822
+    "start": 2.098,
+    "end": 2.258
   },
   {
     "word": "Aur",
-    "start": 3.005,
-    "end": 3.085
+    "start": 2.404,
+    "end": 2.484
   },
   {
     "word": "sirf...",
-    "start": 3.152,
-    "end": 4.202
+    "start": 2.522,
+    "end": 3.362
   },
   {
     "word": "₹6.5",
-    "start": 4.202,
-    "end": 5.002
+    "start": 3.362,
+    "end": 4.002
   },
   {
     "word": "lakh",
-    "start": 5.002,
-    "end": 5.242
+    "start": 4.002,
+    "end": 4.194
   },
   {
     "word": "wapas",
-    "start": 5.482,
-    "end": 5.802
+    "start": 4.386,
+    "end": 4.642
   },
   {
     "word": "karne",
-    "start": 5.862,
-    "end": 6.122
+    "start": 4.69,
+    "end": 4.898
   },
   {
     "word": "hain!",
-    "start": 6.142,
-    "end": 6.282
+    "start": 4.914,
+    "end": 5.026
   },
   {
     "word": "Woh",
-    "start": 6.434,
-    "end": 6.522
+    "start": 5.147,
+    "end": 5.227
   },
   {
     "word": "bhi",
-    "start": 6.602,
-    "end": 6.762
+    "start": 5.282,
+    "end": 5.41
   },
   {
     "word": "aasaan",
-    "start": 6.922,
-    "end": 7.402
+    "start": 5.538,
+    "end": 5.922
   },
   {
     "word": "kiston",
-    "start": 7.442,
-    "end": 7.722
+    "start": 5.954,
+    "end": 6.178
   },
   {
     "word": "mein.",
-    "start": 7.762,
-    "end": 8.282
+    "start": 6.21,
+    "end": 6.626
   },
   {
     "word": "Aur",
-    "start": 8.335,
-    "end": 8.442
+    "start": 6.668,
+    "end": 6.754
   },
   {
     "word": "bina",
-    "start": 8.522,
-    "end": 8.762
+    "start": 6.818,
+    "end": 7.01
   },
   {
     "word": "kisi",
-    "start": 8.802,
-    "end": 8.962
+    "start": 7.042,
+    "end": 7.17
   },
   {
     "word": "guarantee",
-    "start": 8.982,
-    "end": 9.402
+    "start": 7.186,
+    "end": 7.522
   },
   {
     "word": "ke!",
-    "start": 9.442,
-    "end": 9.642
+    "start": 7.554,
+    "end": 7.714
   },
   {
     "word": "Ghar",
-    "start": 9.852,
-    "end": 9.932
+    "start": 7.882,
+    "end": 7.962
   },
   {
     "word": "baithe",
-    "start": 9.985,
-    "end": 10.385
+    "start": 7.988,
+    "end": 8.308
   },
   {
     "word": "eligibility",
-    "start": 10.438,
-    "end": 11.025
+    "start": 8.35,
+    "end": 8.82
   },
   {
     "word": "check",
-    "start": 11.105,
-    "end": 11.345
+    "start": 8.884,
+    "end": 9.076
   },
   {
     "word": "karo...",
-    "start": 11.398,
-    "end": 12.075
+    "start": 9.118,
+    "end": 9.66
   },
   {
     "word": "Google",
-    "start": 12.115,
-    "end": 12.395
+    "start": 9.692,
+    "end": 9.916
   },
   {
     "word": "par",
-    "start": 12.475,
-    "end": 12.635
+    "start": 9.98,
+    "end": 10.108
   },
   {
     "word": "JanSamarth",
-    "start": 12.715,
-    "end": 13.195
+    "start": 10.172,
+    "end": 10.556
   },
   {
     "word": "Portal",
-    "start": 13.235,
-    "end": 13.515
+    "start": 10.588,
+    "end": 10.812
   },
   {
     "word": "likho.",
-    "start": 13.555,
-    "end": 13.935
+    "start": 10.844,
+    "end": 11.148
   },
   {
     "word": "Neeche",
-    "start": 14.055,
-    "end": 14.625
+    "start": 11.244,
+    "end": 11.7
   },
   {
     "word": "aao,",
-    "start": 14.705,
-    "end": 14.776
+    "start": 11.764,
+    "end": 11.821
   },
   {
     "word": "Check",
-    "start": 14.776,
-    "end": 14.865
+    "start": 11.821,
+    "end": 11.901
   },
   {
     "word": "Eligibility",
-    "start": 14.918,
-    "end": 15.425
+    "start": 11.934,
+    "end": 12.34
   },
   {
     "word": "par",
-    "start": 15.452,
-    "end": 15.532
+    "start": 12.362,
+    "end": 12.436
   },
   {
     "word": "click",
-    "start": 15.545,
-    "end": 15.745
+    "start": 12.436,
+    "end": 12.596
   },
   {
     "word": "karo.",
-    "start": 15.825,
-    "end": 16.065
+    "start": 12.66,
+    "end": 12.852
   },
   {
     "word": "Other",
-    "start": 16.065,
-    "end": 16.585
+    "start": 12.852,
+    "end": 13.268
   },
   {
     "word": "Business...",
-    "start": 16.585,
-    "end": 17.625
+    "start": 13.268,
+    "end": 14.1
   },
   {
     "word": "New...",
-    "start": 17.625,
-    "end": 18.5
+    "start": 14.1,
+    "end": 14.8
   },
   {
     "word": "Yes...",
-    "start": 18.78,
-    "end": 19.965
+    "start": 15.024,
+    "end": 15.972
   },
   {
     "word": "Yes.",
-    "start": 20.045,
-    "end": 20.705
+    "start": 16.036,
+    "end": 16.564
   },
   {
     "word": "EDP",
-    "start": 20.745,
-    "end": 20.945
+    "start": 16.596,
+    "end": 16.756
   },
   {
     "word": "training",
-    "start": 20.985,
-    "end": 21.345
+    "start": 16.788,
+    "end": 17.076
   },
   {
     "word": "ko",
-    "start": 21.385,
-    "end": 21.505
+    "start": 17.108,
+    "end": 17.204
   },
   {
     "word": "Yes",
-    "start": 21.585,
-    "end": 21.825
+    "start": 17.268,
+    "end": 17.46
   },
   {
     "word": "karna",
-    "start": 21.885,
-    "end": 22.145
+    "start": 17.508,
+    "end": 17.716
   },
   {
     "word": "bahut",
-    "start": 22.198,
-    "end": 22.385
+    "start": 17.758,
+    "end": 17.908
   },
   {
     "word": "zaroori",
-    "start": 22.425,
-    "end": 22.785
+    "start": 17.94,
+    "end": 18.228
   },
   {
     "word": "hai.",
-    "start": 22.825,
-    "end": 23.385
+    "start": 18.26,
+    "end": 18.708
   },
   {
     "word": "Yeh",
-    "start": 23.425,
-    "end": 23.545
+    "start": 18.74,
+    "end": 18.836
   },
   {
     "word": "dhyaan",
-    "start": 23.585,
-    "end": 23.785
+    "start": 18.868,
+    "end": 19.028
   },
   {
     "word": "rakhna!",
-    "start": 23.865,
-    "end": 24.185
+    "start": 19.092,
+    "end": 19.348
   },
   {
     "word": "Type",
-    "start": 24.335,
-    "end": 24.585
+    "start": 19.468,
+    "end": 19.668
   },
   {
     "word": "of",
-    "start": 24.638,
-    "end": 24.865
+    "start": 19.71,
+    "end": 19.892
   },
   {
     "word": "Applicant",
-    "start": 24.905,
-    "end": 25.305
+    "start": 19.924,
+    "end": 20.244
   },
   {
     "word": "mein...",
-    "start": 25.385,
-    "end": 25.865
+    "start": 20.308,
+    "end": 20.692
   },
   {
     "word": "Individual.",
-    "start": 26.145,
-    "end": 27.225
+    "start": 20.916,
+    "end": 21.78
   },
   {
     "word": "Project",
-    "start": 27.325,
-    "end": 27.585
+    "start": 21.86,
+    "end": 22.068
   },
   {
     "word": "cost",
-    "start": 27.625,
-    "end": 27.825
+    "start": 22.1,
+    "end": 22.26
   },
   {
     "word": "main",
-    "start": 27.845,
-    "end": 27.925
+    "start": 22.276,
+    "end": 22.356
   },
   {
     "word": "daal",
-    "start": 27.985,
-    "end": 28.145
+    "start": 22.388,
+    "end": 22.516
   },
   {
     "word": "raha",
-    "start": 28.172,
-    "end": 28.305
+    "start": 22.538,
+    "end": 22.644
   },
   {
     "word": "hoon",
-    "start": 28.325,
-    "end": 28.405
+    "start": 22.66,
+    "end": 22.74
   },
   {
     "word": "₹10",
-    "start": 28.405,
-    "end": 28.705
+    "start": 22.74,
+    "end": 22.964
   },
   {
     "word": "lakh.",
-    "start": 28.705,
-    "end": 29.585
+    "start": 22.964,
+    "end": 23.668
   },
   {
     "word": "₹2",
-    "start": 29.625,
-    "end": 29.665
+    "start": 23.7,
+    "end": 23.732
   },
   {
     "word": "lakh",
-    "start": 29.665,
-    "end": 29.745
+    "start": 23.732,
+    "end": 23.812
   },
   {
     "word": "main",
-    "start": 29.785,
-    "end": 29.905
+    "start": 23.828,
+    "end": 23.924
   },
   {
     "word": "khud",
-    "start": 29.945,
-    "end": 30.065
+    "start": 23.956,
+    "end": 24.052
   },
   {
     "word": "lagaunga...",
-    "start": 30.118,
-    "end": 30.545
+    "start": 24.094,
+    "end": 24.436
   },
   {
     "word": "aur",
-    "start": 30.732,
-    "end": 31.105
+    "start": 24.586,
+    "end": 24.884
   },
   {
     "word": "₹8",
-    "start": 31.465,
-    "end": 31.532
+    "start": 25.172,
+    "end": 25.225
   },
   {
     "word": "lakh",
-    "start": 31.532,
-    "end": 31.665
+    "start": 25.225,
+    "end": 25.332
   },
   {
     "word": "ka",
-    "start": 31.685,
-    "end": 31.765
+    "start": 25.348,
+    "end": 25.428
   },
   {
     "word": "loan.",
-    "start": 31.785,
-    "end": 32.065
+    "start": 25.428,
+    "end": 25.652
   },
   {
     "word": "Eligibility",
-    "start": 32.248,
-    "end": 32.755
+    "start": 25.798,
+    "end": 26.204
   },
   {
     "word": "check",
-    "start": 32.795,
-    "end": 32.915
+    "start": 26.236,
+    "end": 26.332
   },
   {
     "word": "karo,",
-    "start": 32.968,
-    "end": 33.475
+    "start": 26.374,
+    "end": 26.78
   },
   {
     "word": "neeche",
-    "start": 33.515,
-    "end": 33.795
+    "start": 26.812,
+    "end": 27.036
   },
   {
     "word": "scroll",
-    "start": 33.815,
-    "end": 34.035
+    "start": 27.052,
+    "end": 27.228
   },
   {
     "word": "karo,",
-    "start": 34.115,
-    "end": 34.675
+    "start": 27.292,
+    "end": 27.74
   },
   {
     "word": "aur",
-    "start": 34.755,
-    "end": 34.915
+    "start": 27.804,
+    "end": 27.932
   },
   {
     "word": "login",
-    "start": 35.075,
-    "end": 35.475
+    "start": 28.06,
+    "end": 28.38
   },
   {
     "word": "karo.",
-    "start": 35.555,
-    "end": 35.875
+    "start": 28.444,
+    "end": 28.7
   },
   {
     "word": "Form",
-    "start": 35.971,
-    "end": 36.075
+    "start": 28.777,
+    "end": 28.86
   },
   {
     "word": "bharo,",
-    "start": 36.155,
-    "end": 36.555
+    "start": 28.924,
+    "end": 29.244
   },
   {
     "word": "saare",
-    "start": 36.595,
-    "end": 36.875
+    "start": 29.276,
+    "end": 29.5
   },
   {
     "word": "documents",
-    "start": 36.915,
-    "end": 37.195
+    "start": 29.532,
+    "end": 29.756
   },
   {
     "word": "lagao,",
-    "start": 37.248,
-    "end": 37.835
+    "start": 29.798,
+    "end": 30.268
   },
   {
     "word": "aur",
-    "start": 37.888,
-    "end": 37.995
+    "start": 30.31,
+    "end": 30.396
   },
   {
     "word": "submit!",
-    "start": 38.102,
-    "end": 38.525
+    "start": 30.482,
+    "end": 30.82
   },
   {
     "word": "Aur",
-    "start": 38.708,
-    "end": 38.788
+    "start": 30.966,
+    "end": 31.046
   },
   {
     "word": "jaise",
-    "start": 38.815,
-    "end": 39.095
+    "start": 31.052,
+    "end": 31.276
   },
   {
     "word": "hi",
-    "start": 39.115,
-    "end": 39.215
+    "start": 31.292,
+    "end": 31.372
   },
   {
     "word": "approval",
-    "start": 39.242,
-    "end": 39.38
+    "start": 31.394,
+    "end": 31.504
   },
   {
     "word": "aayega...",
-    "start": 39.38,
-    "end": 39.535
+    "start": 31.504,
+    "end": 31.628
   },
   {
     "word": "aapke",
-    "start": 39.588,
-    "end": 40.845
+    "start": 31.67,
+    "end": 32.676
   },
   {
     "word": "account",
-    "start": 40.858,
-    "end": 41.045
+    "start": 32.686,
+    "end": 32.836
   },
   {
     "word": "mein",
-    "start": 41.085,
-    "end": 41.205
+    "start": 32.868,
+    "end": 32.964
   },
   {
     "word": "paise",
-    "start": 41.285,
-    "end": 41.685
+    "start": 33.028,
+    "end": 33.348
   },
   {
     "word": "aa",
-    "start": 41.725,
-    "end": 41.813
+    "start": 33.38,
+    "end": 33.45
   },
   {
     "word": "jayenge!",
-    "start": 41.813,
-    "end": 42.165
+    "start": 33.45,
+    "end": 33.732
   },
   {
     "word": "Step-by-step",
-    "start": 42.525,
-    "end": 42.885
+    "start": 34.02,
+    "end": 34.308
   },
   {
     "word": "guide",
-    "start": 42.925,
-    "end": 43.125
+    "start": 34.34,
+    "end": 34.5
   },
   {
     "word": "chahiye?",
-    "start": 43.165,
-    "end": 43.76
+    "start": 34.532,
+    "end": 35.008
   },
   {
     "word": "Comment",
-    "start": 43.76,
-    "end": 44.155
+    "start": 35.008,
+    "end": 35.324
   },
   {
     "word": "karo",
-    "start": 44.208,
-    "end": 44.395
+    "start": 35.366,
+    "end": 35.516
   },
   {
     "word": "\"PDF\"...",
-    "start": 44.475,
-    "end": 44.835
+    "start": 35.58,
+    "end": 35.868
   },
   {
     "word": "main",
-    "start": 44.895,
-    "end": 45.835
+    "start": 35.916,
+    "end": 36.668
   },
   {
     "word": "DM",
-    "start": 45.995,
-    "end": 46.315
+    "start": 36.796,
+    "end": 37.052
   },
   {
     "word": "mein",
-    "start": 46.355,
-    "end": 46.475
+    "start": 37.084,
+    "end": 37.18
   },
   {
     "word": "bhej",
-    "start": 46.515,
-    "end": 46.715
+    "start": 37.212,
+    "end": 37.372
   },
   {
     "word": "dunga.",
-    "start": 46.735,
-    "end": 47.115
+    "start": 37.388,
+    "end": 37.692
   }
 ]
