@@ -1,485 +1,365 @@
-// Reel "pp-copper" (@the.paisa.plot): copper wire recycling business. Flow from the reference reel the user sent
-// (01 story, 02 secret, 03 numbers, 04 model, comment COPPER); our own words, drawn visuals, sourced numbers (projects/pp-copper/script.md).
+// Reel "pp-copper" v3 (@the.paisa.plot): copper wire recycling, story told through Ramesh (an example character).
+// Style "Copper Noir": full-bleed real photos (Wikimedia Commons) with slow push-ins, film grain, copper headlines,
+// chapter stamps, and an open-loop "1 GALTI" lock badge that stays on screen until it unlocks at line 9.
+// Numbers: ₹1,100/kg = LME $12,000/t x ₹92.79 (Moneycontrol, 22 Dec 2026), international price of new copper;
+// ₹3.5 lakh = small granulator dealer listing (IndiaMART). Script: projects/pp-copper/script-v3-draft.txt.
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { paisaPlot } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
 import { MusicBed, Sfx } from "../../motion";
-import { timing } from "../../timing";
-import { DISPLAY, MONO, UI } from "../../paisaplot/Plot";
+import { Chip, DISPLAY, MONO, UI } from "../../paisaplot/Plot";
 import words from "../../../public/reels/pp-copper/captions.words.json";
 
-export const t = timing(words);
 export const AUDIO = "reels/pp-copper/vo.wav";
-const W = (s: string, n = 0) => t.atText(s, 0, n);
+const F = (s: number) => Math.round(s * 30);
+const W = (i: number) => F(words[i].start);
 const LAST = words[words.length - 1].end;
-export const durationInFrames = Math.round((LAST + 0.9) * 30);
+export const durationInFrames = F(LAST + 1.0);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const back = Easing.out(Easing.back(1.7));
+const back = Easing.out(Easing.back(1.8));
 const pop = (f: number, at: number) => interpolate(f, [at - 3, at + 7], [0, 1], { ...clamp, easing: back });
-const grow = (f: number, at: number, d = 14) => interpolate(f, [at, at + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-const BG = "#111211", PAPER = "#F2EEE4", LIME = "#D8FF3E", CU = "#E0823A", CU2 = "#F6B26B", GREY = "#2A2C2A", RED = "#FF5A4E";
+const ease = (f: number, at: number, d = 14) => interpolate(f, [at, at + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+
+const INK = "#0C0B0A", PAPER = "#F5EFE6", CU = "#E0823A", CU2 = "#FFC27A", CU3 = "#B4561E", RED = "#FF3B30", LIME = "#D8FF3E";
+const img = (n: string) => staticFile(`reels/pp-copper/img/${n}.jpg`);
 
 const S = {
-  hook: [0, W("Bahar")],
-  scrap: [W("Bahar"), W("sawaal")],
-  who: [W("sawaal"), W("Yahi")],
-  secret: [W("Yahi"), W("International")],
-  ica: [W("International"), W("Isiliye")],
-  buyers: [W("Isiliye"), W("asli")],
-  cost: [W("asli"), W("Upar")],
-  extra: [W("Upar"), W("maal")],
-  model: [W("maal"), W("Poori", 1)],
-  cta: [W("Poori", 1), durationInFrames],
+  hook: [0, W(22)], ramesh: [W(22), W(38)], cut: [W(38), W(50)], realize: [W(50), W(62)], secret: [W(62), W(80)],
+  machine: [W(80), W(95)], problem: [W(95), W(110)], fix: [W(110), W(123)], galti: [W(123), W(137)], cta: [W(137), W(150)], outro: [W(150), durationInFrames],
 } as const;
+const KEYS = /^(andha|paisa|galti\??|ramesh|kabaadi|copper!?|₹1,100|kilo!?|kaun\?|quality|brass|bartan|granulator,?|₹3\.5|plastic|udhaar|working|capital|pollution|permission|shehar|comment|follow|kabaad)[.,!?:…]*$/i;
 
-/* ---------------------------------------------------------------- building blocks */
-const SECTIONS: [string, string, number][] = [["01", "STORY", 0], ["02", "SECRET", S.secret[0]], ["03", "NUMBERS", S.cost[0]], ["04", "MODEL", S.model[0]]];
-const Tags: React.FC = () => {
+/* ---------------------------------------------------------------- look */
+/** Full-bleed photo with a slow push-in, copper grade, vignette. */
+const Photo: React.FC<{ src: string; from: number; to: number; pos?: string; z0?: number; z1?: number; dx?: number; tint?: string; dim?: number; blur?: number }> = ({ src, from, to, pos = "50% 50%", z0 = 1.08, z1 = 1.22, dx = 0, tint = CU, dim = 0.45, blur = 0 }) => {
   const f = useCurrentFrame();
-  const cur = [...SECTIONS].reverse().find((s) => f >= s[2]) ?? SECTIONS[0];
+  const p = interpolate(f, [from, to], [0, 1], clamp);
+  const fade = interpolate(f, [from - 2, from + 6], [0, 1], clamp);
   return (
-    <div style={{ position: "absolute", top: 250, left: 60, width: 900, display: "flex", gap: 12, justifyContent: "center" }}>
-      {SECTIONS.map((s) => {
-        const on = s === cur;
-        return (
-          <div key={s[0]} style={{ padding: "8px 18px", borderRadius: 999, border: `2px solid ${on ? LIME : "#3A3D3A"}`, background: on ? LIME : "transparent",
-            fontFamily: MONO, fontSize: 22, fontWeight: 700, color: on ? BG : "#8A8F88", letterSpacing: 1, transform: `scale(${on ? 1 + 0.08 * (1 - grow(f, s[2], 8)) : 1})` }}>
-            {s[0]} {s[1]}
-          </div>
-        );
-      })}
+    <AbsoluteFill style={{ opacity: fade, overflow: "hidden" }}>
+      <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${z0 + (z1 - z0) * p}) translateX(${dx * p}px)`, filter: `saturate(1.15) contrast(1.08) blur(${blur}px)` }} />
+      <AbsoluteFill style={{ background: tint, mixBlendMode: "soft-light", opacity: 0.35 }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(12,11,10,${dim + 0.25}) 0%, rgba(12,11,10,${dim * 0.5}) 35%, rgba(12,11,10,${dim * 0.6}) 60%, rgba(12,11,10,${dim + 0.35}) 100%)` }} />
+    </AbsoluteFill>
+  );
+};
+const Grain: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, opacity: 0.13, mixBlendMode: "overlay" }}>
+        <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={f % 12} /></filter>
+        <rect width="1080" height="1920" filter="url(#g)" />
+      </svg>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 60% at 50% 50%, transparent 55%, rgba(0,0,0,0.65) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+const cuText: React.CSSProperties = { background: `linear-gradient(180deg, #FFE2B8 0%, ${CU2} 35%, ${CU} 70%, ${CU3} 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", filter: "drop-shadow(0 6px 0 rgba(0,0,0,0.6)) drop-shadow(0 14px 30px rgba(0,0,0,0.6))" };
+
+/** Big headline: one white line, one copper line. */
+const Head: React.FC<{ at: number; a?: string; b: string; top?: number; size?: number; bAt?: number }> = ({ at, a, b, top = 300, size: size0 = 120, bAt }) => {
+  const f = useCurrentFrame();
+  const size = size0 * 0.95;
+  const k = pop(f, at), k2 = pop(f, bAt ?? at + 4);
+  return (
+    <div data-el="title" data-kind="content" style={{ position: "absolute", top, left: 60, width: 900, textAlign: "center", textTransform: "uppercase" }}>
+      {a ? <div style={{ fontFamily: DISPLAY, fontSize: size * 0.55, color: PAPER, lineHeight: 1, opacity: Math.min(1, k * 1.5), transform: `translateY(${(1 - k) * 24}px)`, textShadow: "0 4px 20px rgba(0,0,0,0.8)" }}>{a}</div> : null}
+      <div style={{ fontFamily: DISPLAY, fontSize: size, lineHeight: 0.98, marginTop: 8, ...cuText, opacity: Math.min(1, k2 * 1.5), transform: `scale(${Math.min(1, 0.8 + 0.2 * k2)})` }}>{b}</div>
     </div>
   );
 };
-
-const Head: React.FC<{ at: number; top?: string; main: string; hi?: string }> = ({ at, top, main, hi }) => {
+/** Chapter stamp, top-left. */
+const Stamp: React.FC<{ at: number; n: string; t: string }> = ({ at, n, t }) => {
+  const f = useCurrentFrame();
+  const k = ease(f, at, 10);
+  return (
+    <div style={{ position: "absolute", top: 236, left: 60, display: "flex", alignItems: "center", gap: 12, opacity: k, transform: `translateX(${(1 - k) * -40}px)` }}>
+      <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 24, color: INK, background: CU2, padding: "6px 12px", borderRadius: 8 }}>CH {n}</div>
+      <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 24, color: PAPER, letterSpacing: 3 }}>{t}</div>
+    </div>
+  );
+};
+const Pill: React.FC<{ at: number; text: string; top: number; bg?: string; ink?: string; size?: number; left?: number; width?: number }> = ({ at, text, top, bg = CU2, ink = INK, size = 46, left = 60, width = 900 }) => {
   const f = useCurrentFrame();
   const k = pop(f, at);
+  if (f < at - 3) return null;
   return (
-    <div data-el="title" data-kind="content" style={{ position: "absolute", top: 360, left: 60, width: 900, textAlign: "center", opacity: Math.min(1, k * 1.4), transform: `translateY(${(1 - k) * 30}px)` }}>
-      {top ? <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 40, color: PAPER, marginBottom: 22, lineHeight: 1.1 }}>{top}</div> : null}
-      <div style={{ fontFamily: DISPLAY, fontSize: 84, lineHeight: 1, color: PAPER, textTransform: "uppercase" }}>
-        {main}{hi ? <> <span style={{ background: LIME, color: BG, padding: "0 14px", borderRadius: 10 }}>{hi}</span></> : null}
+    <div style={{ position: "absolute", top, left, width, display: "flex", justifyContent: "center" }}>
+      <div data-el="pill" data-kind="content" style={{ background: bg, color: ink, fontFamily: UI, fontWeight: 900, fontSize: size, padding: "14px 30px", borderRadius: 999, transform: `scale(${k})`, boxShadow: "0 12px 30px rgba(0,0,0,0.45)", whiteSpace: "nowrap" }}>{text}</div>
+    </div>
+  );
+};
+const Emo: React.FC<{ n: string; at: number; x: number; y: number; s?: number }> = ({ n, at, x, y, s = 130 }) => {
+  const f = useCurrentFrame();
+  const k = pop(f, at);
+  if (f < at - 3) return null;
+  return <Img src={staticFile(`emoji/${n}.png`)} style={{ position: "absolute", left: x, top: y, width: s, height: s, transform: `scale(${k}) rotate(${Math.sin(f / 9) * 6}deg)` }} />;
+};
+
+/** The open loop: a lock badge teased in the hook, parked top-right, unlocked at line 9. */
+const LockBadge: React.FC = () => {
+  const f = useCurrentFrame();
+  const born = W(15), park = W(22), open = W(125), done = W(137);
+  if (f < born - 2 || f >= done) return null;
+  const big = interpolate(f, [park - 6, park + 8], [1, 0], clamp);          // 1 = centre, 0 = parked
+  const back2 = interpolate(f, [open - 14, open], [0, 1], clamp);             // returns to centre for the reveal
+  const c = Math.max(big, back2);
+  const x = 540 + (850 - 540) * (1 - c), y = 1230 + (300 - 1230) * (1 - c), s = 0.55 + 0.45 * c;
+  const unlocked = f >= open + 6;
+  const pulse = 1 + 0.06 * Math.sin(f / 5) * (1 - c);
+  return (
+    <div style={{ position: "absolute", left: x - 170, top: y - 70, width: 340, display: "flex", justifyContent: "center", transform: `scale(${s * pulse * pop(f, born)})` }}>
+      <div data-el="badge" data-kind="content" style={{ display: "flex", alignItems: "center", gap: 14, background: unlocked ? LIME : RED, color: unlocked ? INK : "#fff", padding: "16px 26px", borderRadius: 22, fontFamily: DISPLAY, fontSize: 52, boxShadow: `0 0 ${30 + 20 * Math.sin(f / 4)}px ${unlocked ? LIME : RED}AA`, whiteSpace: "nowrap" }}>
+        <Img src={staticFile(`emoji/${unlocked ? "check" : "locked"}.png`)} style={{ width: 58, height: 58 }} />{unlocked ? "GALTI KHULI" : "1 GALTI"}
       </div>
     </div>
   );
 };
-
-/** The media card in the middle of every beat. */
-const Card: React.FC<{ at: number; children: React.ReactNode; top?: number; h?: number }> = ({ at, children, top = 520, h = 620 }) => {
-  const f = useCurrentFrame();
-  const k = pop(f, at);
-  return (
-    <div style={{ position: "absolute", left: 90, top, width: 840, height: h, borderRadius: 34, background: "#1B1D1B", border: "3px solid #2E312E",
-      boxShadow: "0 30px 60px rgba(0,0,0,0.5)", overflow: "hidden", transform: `scale(${0.85 + 0.15 * k}) translateY(${Math.sin(f / 22) * 4}px)`, opacity: Math.min(1, k * 1.5) }}>
-      <div data-el="card" data-kind="content" style={{ position: "absolute", inset: 0 }} />
-      <svg viewBox={`0 0 840 ${h}`} style={{ width: "100%", height: "100%" }}>{children}</svg>
-    </div>
-  );
-};
-
-const Label: React.FC<{ x: number; y: number; at: number; text: string; color?: string; ink?: string; size?: number }> = ({ x, y, at, text, color = LIME, ink = BG, size = 30 }) => {
-  const f = useCurrentFrame();
-  const k = pop(f, at);
-  const w = text.length * size * 0.62 + 36;
-  return (
-    <g transform={`translate(${x} ${y}) scale(${k})`} opacity={Math.min(1, k * 2)}>
-      <rect x={-w / 2} y={-size * 0.9} width={w} height={size * 1.6} rx={size * 0.8} fill={color} />
-      <text x={0} y={size * 0.28} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={size} fill={ink}>{text}</text>
-    </g>
-  );
-};
-
-/** A tangle of wires: grey insulation with copper ends. */
-const Wire: React.FC<{ d: string; k: number; color?: string; w?: number }> = ({ d, k, color = "#6B706A", w = 16 }) => (
-  <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} />
-);
-
-const Coin: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 30 }) => (
-  <g transform={`translate(${x} ${y})`}>
-    <circle r={r} fill={LIME} stroke={BG} strokeWidth={4} />
-    <text y={r * 0.36} textAnchor="middle" fontFamily={DISPLAY} fontSize={r * 1.1} fill={BG}>₹</text>
-  </g>
-);
 
 /* ---------------------------------------------------------------- scenes */
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const k = grow(f, -4, 20);
-  const money = W("andha");
+  const shake = f < 10 ? Math.sin(f * 2.5) * (10 - f) : 0;
   return (
     <>
-      <Head at={-3} top="Copper wire recycling =" main="ANDHA" hi="PAISA" />
-      <Card at={-3}>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <Wire key={i} k={k} color={i % 2 ? "#5E635D" : "#777C76"} w={18}
-            d={`M ${120 + i * 30} ${520 - i * 10} C ${260 + i * 40} ${200 + i * 30}, ${520 - i * 30} ${600 - i * 40}, ${700 - i * 20} ${260 + i * 50}`} />
-        ))}
-        {[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={700 - i * 20} cy={260 + i * 50} r={10 * k} fill={CU} />)}
-        {[0, 1, 2, 3, 4, 5].map((i) => {
-          const a = money + i * 4;
-          const y = interpolate(f, [a, a + 40], [560, 120 + (i % 3) * 40], { ...clamp, easing: Easing.out(Easing.cubic) });
-          return f >= a ? <Coin key={i} x={180 + i * 100} y={y} r={34} /> : null;
-        })}
-      </Card>
+      <Photo src={img("scrap")} from={0} to={S.hook[1]} z0={1.3} z1={1.08} dim={0.5} />
+      <div style={{ position: "absolute", inset: 0, transform: `translateX(${shake}px)` }}>
+        <Head at={0} a="Ek aisa business" b="ANDHA PAISA" bAt={0} size={145} top={330} />
+        <Emo n="money-wings" at={W(6)} x={820} y={300} s={120} />
+        {f < W(15) - 2 ? <Pill at={W(8)} text="END TAK RUKNA ⏳" top={700} bg={PAPER} /> : null}
+      </div>
     </>
   );
 };
-
-const Scrap: React.FC = () => {
-  const f = useCurrentFrame();
-  const at = S.scrap[0];
-  const k = grow(f, at, 18);
+const Ramesh: React.FC = () => {
+  const [a, b] = S.ramesh;
   return (
     <>
-      <Head at={at} main="BAHAR SE:" hi="KABAAD" />
-      <Card at={at}>
-        {/* pile */}
-        <path d={`M 80 560 Q 420 ${560 - 330 * k} 760 560 Z`} fill="#2C2F2C" />
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-          <Wire key={i} k={k} w={12} color={["#6B706A", "#80857F", "#555A54"][i % 3]}
-            d={`M ${140 + i * 70} 540 C ${200 + i * 60} ${300 - (i % 3) * 30}, ${300 + i * 50} ${420}, ${200 + i * 70} ${330 + (i % 2) * 60}`} />
-        ))}
-        {/* cable roll */}
-        <g transform={`translate(640 300) rotate(${f * 2})`} opacity={pop(f, W("cable"))}>
-          <circle r={80} fill="none" stroke="#7D827C" strokeWidth={30} />
-          <circle r={40} fill="none" stroke="#5A5F59" strokeWidth={14} />
-        </g>
-        {/* winding coil */}
-        <g transform="translate(200 250)" opacity={pop(f, W("winding"))}>
-          {[0, 1, 2, 3, 4, 5].map((i) => <ellipse key={i} cx={0} cy={i * 18 - 45} rx={70} ry={16} fill="none" stroke={CU} strokeWidth={8} />)}
-        </g>
-        <Label x={260} y={110} at={W("wire", 1)} text="WIRE" color={PAPER} />
-        <Label x={640} y={110} at={W("cable")} text="CABLE" color={PAPER} />
-        <Label x={210} y={400} at={W("winding")} text="MOTOR WINDING" color={PAPER} size={26} />
-      </Card>
+      <Photo src={img("reel")} from={a} to={W(32)} z0={1.1} z1={1.25} dx={-30} dim={0.5} />
+      <Photo src={img("yard")} from={W(32)} to={b} z0={1.15} z1={1.3} dim={0.5} />
+      <Stamp at={a} n="1" t="KABAAD" />
+      <Head at={a} a="Ramesh · kabaadi" b="PURANE WIRE" top={330} size={130} />
+      <Pill at={W(26)} text="wire · cable · motor winding" top={640} bg="rgba(12,11,10,0.75)" ink={PAPER} size={40} />
+      <Pill at={W(33)} text="KAUDIYON KE BHAAV 📉" top={760} bg={RED} ink="#fff" />
+      <div style={{ position: "absolute", top: 1360, left: 60, width: 900, textAlign: "center", fontFamily: MONO, fontSize: 22, color: "rgba(245,239,230,0.6)" }}>Ramesh = example kirdaar</div>
     </>
   );
 };
-
-/** Cable cross-section: insulation peels back, copper core glows. */
-const Inside: React.FC = () => {
+const Cut: React.FC = () => {
   const f = useCurrentFrame();
-  const at = W("andar");
-  const peel = grow(f, at, 16);
-  const glow = grow(f, W("chamakta"), 12);
-  return (
-    <g>
-      <rect x={60} y={250} width={720} height={120} rx={60} fill="#6B706A" />
-      <rect x={60 + 520 * peel} y={250} width={720 - 520 * peel} height={120} rx={60} fill="#6B706A" />
-      <rect x={60} y={268} width={660} height={84} rx={42} fill={CU} opacity={peel} />
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => <line key={i} x1={80 + i * 90} y1={276} x2={120 + i * 90} y2={344} stroke={CU2} strokeWidth={6} opacity={peel} />)}
-      <rect x={60} y={268} width={660} height={84} rx={42} fill="none" stroke={CU2} strokeWidth={4} opacity={peel} style={{ filter: `drop-shadow(0 0 ${30 * glow}px ${CU2})` }} />
-      {[0, 1, 2].map((i) => {
-        const a = W("chamakta") + i * 5;
-        const s = interpolate(f, [a, a + 10, a + 20], [0, 1.2, 0], clamp);
-        return <path key={i} transform={`translate(${200 + i * 220} ${230}) scale(${s})`} d="M0 -30 L8 -8 L30 0 L8 8 L0 30 L-8 8 L-30 0 L-8 -8 Z" fill={LIME} />;
-      })}
-    </g>
-  );
-};
-
-const Who: React.FC = () => {
-  const f = useCurrentFrame();
-  const at = S.who[0];
+  const [a, b] = S.cut;
+  const flash = interpolate(f, [W(43) - 1, W(43) + 2, W(43) + 9], [0, 0.85, 0], clamp);
+  const price = Math.round(interpolate(f, [W(48) - 4, W(48) + 14], [0, 1100], { ...clamp, easing: Easing.out(Easing.cubic) }));
   return (
     <>
-      <Head at={at} main="YE COPPER" hi="KHARIDTA KAUN?" />
-      <Card at={at}>
-        <Inside />
-        <g transform={`translate(420 500) scale(${pop(f, W("kaun"))})`}>
-          <circle r={70} fill={LIME} />
-          <text y={36} textAnchor="middle" fontFamily={DISPLAY} fontSize={110} fill={BG}>?</text>
-        </g>
-      </Card>
+      <Photo src={img("strands")} from={a} to={W(45)} z0={1.0} z1={1.5} pos="60% 55%" dim={0.55} />
+      <Photo src={img("nugget")} from={W(45)} to={b} z0={1.05} z1={1.2} dim={0.55} tint={CU3} />
+      <AbsoluteFill style={{ background: CU2, opacity: flash, mixBlendMode: "screen" }} />
+      <Head at={a} a="ek din wire kaata… andar" b="COPPER!" bAt={W(44)} top={330} size={158} />
+      {f >= W(45) - 3 ? (
+        <div data-el="price" data-kind="content" style={{ position: "absolute", top: 760, left: 60, width: 900, textAlign: "center", transform: `scale(${pop(f, W(47))})` }}>
+          <div style={{ fontFamily: DISPLAY, fontSize: 190, lineHeight: 1, ...cuText }}>₹{price.toLocaleString("en-IN")}</div>
+          <div style={{ fontFamily: DISPLAY, fontSize: 64, color: PAPER, marginTop: 4 }}>PER KILO</div>
+          <div style={{ fontFamily: MONO, fontSize: 24, color: "rgba(245,239,230,0.75)", marginTop: 14 }}>international bhaav · LME $12,000/t × ₹92.79</div>
+        </div>
+      ) : null}
     </>
   );
 };
-
-/** Melt loop: bar -> fire -> bar, the counter climbs, the quality bar never drops. */
+const Realize: React.FC = () => {
+  const f = useCurrentFrame();
+  const [a, b] = S.realize;
+  const strike = ease(f, W(52), 10);
+  return (
+    <>
+      <Photo src={img("nugget")} from={a} to={b} z0={1.2} z1={1.35} dim={0.6} tint={CU3} />
+      <div data-el="swap" data-kind="content" style={{ position: "absolute", top: 380, left: 60, width: 900, textAlign: "center", textTransform: "uppercase" }}>
+        <div style={{ position: "relative", display: "inline-block", fontFamily: DISPLAY, fontSize: 122, color: "rgba(245,239,230,0.85)", opacity: Math.min(1, pop(f, a)) }}>
+          KABAAD
+          <div style={{ position: "absolute", left: 0, right: 0, top: "52%", height: 14, background: RED, transform: `scaleX(${strike})`, transformOrigin: "left", borderRadius: 7 }} />
+        </div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 148, lineHeight: 1, ...cuText, opacity: Math.min(1, pop(f, W(53)) * 1.5), transform: `scale(${Math.min(1, 0.7 + 0.3 * pop(f, W(53)))})` }}>COPPER</div>
+      </div>
+      <Pill at={W(57)} text="PAR LEGA KAUN? 🤔" top={860} bg={PAPER} size={56} />
+    </>
+  );
+};
 const Secret: React.FC = () => {
   const f = useCurrentFrame();
-  const at = S.secret[0];
-  const loops = Math.min(10, Math.max(1, Math.floor((f - W("pighlao")) / 6) + 1));
-  const melting = f >= W("pighlao");
-  const flame = 1 + 0.15 * Math.sin(f / 3);
+  const [a, b] = S.secret;
+  const spin = (f - a) * 3;
   return (
     <>
-      <Head at={at} top="Secret:" main="QUALITY" hi="KABHI NAHI GIRTI" />
-      <Card at={at}>
-        <g transform="translate(220 260)">
-          <circle r={150} fill="none" stroke="#3A3D3A" strokeWidth={10} strokeDasharray="20 16" transform={`rotate(${f * 3})`} />
-          <rect x={-90} y={-36} width={180} height={72} rx={12} fill={CU} transform={`scale(${melting ? 1 - 0.25 * Math.abs(Math.sin(f / 8)) : 1} 1)`} />
-          <g transform={`translate(0 105) scale(${melting ? flame : 0})`}>
-            <path d="M0 -60 C 30 -20 40 0 30 25 C 20 45 -20 45 -30 25 C -40 0 -30 -20 0 -60 Z" fill="#FF7A2E" />
-            <path d="M0 -30 C 15 -8 18 5 12 18 C 6 28 -6 28 -12 18 C -18 5 -15 -8 0 -30 Z" fill="#FFD04A" />
-          </g>
-        </g>
-        <text x={220} y={500} textAnchor="middle" fontFamily={DISPLAY} fontSize={64} fill={PAPER} opacity={melting ? 1 : 0}>{loops}x PIGHLAYA</text>
-        <text x={620} y={150} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={30} fill="#9AA096">QUALITY</text>
-        <rect x={570} y={180} width={100} height={360} rx={18} fill="#2A2C2A" />
-        <rect x={570} y={180 + 360 * (1 - grow(f, at + 6, 20))} width={100} height={360 * grow(f, at + 6, 20)} rx={18} fill={LIME} />
-        <text x={620} y={590} textAnchor="middle" fontFamily={DISPLAY} fontSize={56} fill={LIME}>100%</text>
-        <Label x={620} y={110} at={W("girti")} text="SAME!" />
-      </Card>
+      <Photo src={img("fittings")} from={a} to={W(71)} z0={1.1} z1={1.25} dim={0.55} />
+      <Photo src={img("pot")} from={W(71)} to={b} z0={1.05} z1={1.2} dim={0.5} />
+      <Stamp at={a} n="2" t="RAAZ" />
+      <Head at={a} a="yahi hai raaz" b="QUALITY NAHI GIRTI" top={320} size={96} bAt={W(68)} />
+      {f < W(71) ? (
+        <div style={{ position: "absolute", top: 640, left: 390, width: 300, height: 300, opacity: pop(f, W(63)) }}>
+          <svg viewBox="0 0 300 300" style={{ transform: `rotate(${spin}deg)` }}>
+            <circle cx="150" cy="150" r="120" fill="none" stroke={CU2} strokeWidth="14" strokeDasharray="60 22" />
+          </svg>
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 60, color: PAPER, textAlign: "center", lineHeight: 1 }}>PIGHLAO<br />♻︎ ∞</div>
+        </div>
+      ) : null}
+      <Pill at={W(72)} text="BRASS WALE ✅" top={700} />
+      <Pill at={W(74)} text="BARTAN WALE ✅" top={820} />
+      <Pill at={W(76)} text="SAB YAHI LETE HAIN" top={940} bg={PAPER} />
     </>
   );
 };
-
-const Ica: React.FC = () => {
+const Machine: React.FC = () => {
   const f = useCurrentFrame();
-  const at = S.ica[0];
-  const bar = (x: number, label: string, a: number, color: string) => {
-    const k = grow(f, a, 16);
-    return (
-      <g>
-        <rect x={x} y={470 - 300 * k} width={200} height={300 * k} rx={20} fill={color} />
-        <text x={x + 100} y={530} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={30} fill={PAPER}>{label}</text>
-      </g>
-    );
-  };
+  const [a, b] = S.machine;
+  const run = f >= W(89) - 4;
+  const bits = Array.from({ length: 22 }, (_, i) => i);
   return (
     <>
-      <Head at={at} main="RECYCLED =" hi="KHADAAN WALA" />
-      <Card at={at}>
-        {bar(140, "RECYCLED", W("recycled"), CU)}
-        {bar(500, "KHADAAN", W("khadaan"), CU2)}
-        <g transform={`translate(420 300) scale(${pop(f, W("farq"))})`}>
-          <circle r={62} fill={LIME} />
-          <text y={30} textAnchor="middle" fontFamily={DISPLAY} fontSize={90} fill={BG}>=</text>
-        </g>
-        <Label x={420} y={90} at={W("farq")} text="KOI FARQ NAHI" />
-        <text x={420} y={585} textAnchor="middle" fontFamily={MONO} fontSize={22} fill="#8A8F88" opacity={grow(f, at, 10)}>Source: International Copper Association</text>
-      </Card>
-    </>
-  );
-};
-
-const Buyers: React.FC = () => {
-  const f = useCurrentFrame();
-  const at = S.buyers[0];
-  const pct = W("30%");
-  const k = grow(f, pct, 24);
-  const items: [string, number, string][] = [["BRASS", W("brass"), "M -40 30 L 0 -40 L 40 30 Z"], ["BARTAN", W("bartan"), "M -50 -10 L 50 -10 L 35 40 L -35 40 Z"], ["SCRAP COPPER", W("scrap"), "M -50 -20 L 50 -20 L 50 20 L -50 20 Z"]];
-  return (
-    <>
-      <Head at={at} main="KHARIDAAR" hi="LINE MEIN" />
-      <Card at={at}>
-        {f < pct - 6
-          ? items.map(([lab, a, d], i) => (
-              <g key={lab} transform={`translate(${150 + i * 270} 300) scale(${pop(f, a)})`}>
-                <circle r={100} fill="#262826" stroke={i === 2 ? LIME : CU} strokeWidth={6} />
-                <path d={d} fill={i === 2 ? LIME : CU} />
-                <text y={160} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={i === 2 ? 26 : 32} fill={PAPER}>{lab}</text>
-              </g>
-            ))
-          : (
-            <g>
-              <circle cx={420} cy={290} r={180} fill="none" stroke="#2E312E" strokeWidth={50} />
-              <circle cx={420} cy={290} r={180} fill="none" stroke={LIME} strokeWidth={50} pathLength={100} strokeDasharray={`${30 * k} 100`} transform="rotate(-90 420 290)" />
-              <text x={420} y={310} textAnchor="middle" fontFamily={DISPLAY} fontSize={120} fill={PAPER}>{Math.round(30 * k)}%+</text>
-              <text x={420} y={540} textAnchor="middle" fontFamily={UI} fontWeight={700} fontSize={30} fill={PAPER}>duniya ki copper zaroorat recycling se</text>
-              <text x={420} y={588} textAnchor="middle" fontFamily={MONO} fontSize={20} fill="#8A8F88">Source: International Copper Association</text>
-            </g>
-          )}
-      </Card>
-    </>
-  );
-};
-
-const StatCard: React.FC<{ at: number; top: number; big: string; small: string; sub: string; accent?: string }> = ({ at, top, big, small, sub, accent = LIME }) => {
-  const f = useCurrentFrame();
-  const k = pop(f, at);
-  return (
-    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, top, width: 840, height: 220, borderRadius: 30, background: "#1B1D1B", border: `3px solid ${accent}`,
-      display: "flex", alignItems: "center", gap: 30, padding: "0 40px", boxSizing: "border-box", transform: `scale(${k})`, opacity: Math.min(1, k * 1.6) }}>
-      <div style={{ fontFamily: DISPLAY, fontSize: 104, color: accent, lineHeight: 1, whiteSpace: "nowrap" }}>{big}</div>
-      <div>
-        <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 38, color: PAPER }}>{small}</div>
-        <div style={{ fontFamily: MONO, fontSize: 24, color: "#9AA096", marginTop: 6 }}>{sub}</div>
+      <Photo src={img("reel")} from={a} to={b} z0={1.15} z1={1.3} dim={0.7} blur={3} />
+      <Stamp at={a} n="3" t="MACHINE" />
+      <Head at={a} a="Ramesh laaya" b="GRANULATOR" top={320} size={120} bAt={W(84)} />
+      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 140, top: 650, width: 800, height: 560, opacity: ease(f, a + 4, 10) }}>
+        <svg viewBox="0 0 800 560" width="800" height="560">
+          <polygon points="300,40 500,40 450,150 350,150" fill="#3A3A3A" stroke={CU2} strokeWidth="5" />
+          <rect x="250" y="150" width="300" height="200" rx="22" fill="#2B2B2B" stroke={CU2} strokeWidth="5" />
+          <circle cx="400" cy="250" r="56" fill="none" stroke={PAPER} strokeWidth="8" strokeDasharray="20 14" transform={`rotate(${run ? (f - a) * 18 : 0} 400 250)`} />
+          <rect x="230" y="350" width="120" height="40" fill="#333" /><rect x="450" y="350" width="120" height="40" fill="#333" />
+          {run ? bits.map((i) => {
+            const t = ((f - W(89) + i * 3) % 30) / 30;
+            return <React.Fragment key={i}>
+              <circle cx={290 + ((i * 37) % 40) - 20} cy={390 + t * 150} r="7" fill="#8C8C8C" opacity={f >= W(91) - 2 ? 1 : 0} />
+              <circle cx={510 + ((i * 53) % 40) - 20} cy={390 + t * 150} r="7" fill={CU} opacity={f >= W(92) - 2 ? 1 : 0} />
+            </React.Fragment>;
+          }) : null}
+        </svg>
       </div>
-    </div>
-  );
-};
-
-const Cost: React.FC = () => {
-  const at = S.cost[0];
-  return (
-    <>
-      <Head at={at} main="SHURU KARNE KA" hi="KHARCHA?" />
-      <StatCard at={W("Chhoti")} top={540} big="₹3.5L" small="Mini wire granulator" sub="se listed · IndiaMART" />
-      <StatCard at={W("300")} top={800} big="₹14.5L" small="300 kg / ghanta machine" sub="listed price · IndiaMART" accent={CU2} />
+      <Pill at={W(91)} text="PLASTIC" top={1225} left={140} width={300} bg="#8C8C8C" ink="#fff" size={40} />
+      <Pill at={W(93)} text="COPPER" top={1225} left={580} width={300} size={40} />
+      <Pill at={W(85)} text="₹3.5 LAKH SE (listed)" top={560} bg={PAPER} size={44} />
     </>
   );
 };
-
-const Extra: React.FC = () => {
+const Problem: React.FC = () => {
+  const [a, b] = S.problem;
+  return (
+    <>
+      <Photo src={img("yard")} from={a} to={b} z0={1.25} z1={1.1} dim={0.55} tint="#7A1A10" />
+      <Stamp at={a} n="4" t="MUSHKIL" />
+      <Head at={a} a="par asli" b="MUSHKIL" top={330} size={160} bAt={W(97)} />
+      <Pill at={W(102)} text="ROZ MAAL CHAHIYE 🚛" top={700} bg={PAPER} />
+      <Pill at={W(107)} text="UDHAAR ❌  CASH TURANT" top={830} bg={RED} ink="#fff" />
+    </>
+  );
+};
+const Fix: React.FC = () => {
+  const [a, b] = S.fix;
+  return (
+    <>
+      <Photo src={img("extreel")} from={a} to={b} z0={1.1} z1={1.25} dim={0.6} blur={2} />
+      <Head at={a} a="Ramesh ka jugaad" b="RISHTE" top={320} size={140} bAt={W(115)} />
+      <Pill at={W(111)} text="🧹 KABAADI" top={640} />
+      <Pill at={W(112)} text="🔌 ELECTRICIAN" top={760} />
+      <Pill at={W(113)} text="🏗️ CONTRACTOR" top={880} />
+      <Emo n="money-bag" at={W(118)} x={140} y={1010} s={140} />
+      <Pill at={W(118)} text="WORKING CAPITAL" top={1040} left={300} width={640} bg={LIME} size={48} />
+    </>
+  );
+};
+const Galti: React.FC = () => {
   const f = useCurrentFrame();
-  const at = S.extra[0];
-  const rows: [string, number][] = [["Granulator machine", at], ["Working capital (scrap ke liye)", W("working")], ["Pollution Board permission", W("Pollution")]];
+  const [a, b] = S.galti;
+  const stamp = interpolate(f, [W(126) - 2, W(126) + 5], [2.2, 1], { ...clamp, easing: Easing.out(Easing.quad) });
   return (
     <>
-      <Head at={at} main="CHECKLIST" hi="✓" />
-      <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, top: 540, width: 840, borderRadius: 30, background: "#1B1D1B", border: "3px solid #2E312E", padding: "34px 40px", boxSizing: "border-box",
-        display: "flex", flexDirection: "column", gap: 30, opacity: Math.min(1, pop(f, at) * 1.5) }}>
-        {rows.map(([lab, a]) => {
-          const k = pop(f, a);
-          return (
-            <div key={lab} style={{ display: "flex", alignItems: "center", gap: 24, opacity: 0.3 + 0.7 * Math.min(1, k) }}>
-              <div style={{ width: 64, height: 64, borderRadius: 16, background: f >= a ? LIME : "#2A2C2A", display: "flex", alignItems: "center", justifyContent: "center",
-                fontFamily: DISPLAY, fontSize: 48, color: BG, transform: `scale(${f >= a ? k : 1})` }}>{f >= a ? "✓" : ""}</div>
-              <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 40, color: PAPER }}>{lab}</div>
-            </div>
-          );
-        })}
-      </div>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 60% at 50% 45%, #3A0B07, ${INK} 75%)` }} />
+      <Stamp at={a} n="5" t="WO GALTI" />
+      <Head at={a} a="aur wo" b="GALTI?" top={320} size={158} />
+      {f >= W(126) - 2 ? (
+        <div data-el="stamp" data-kind="content" style={{ position: "absolute", top: 640, left: 140, width: 800, padding: "26px 20px", border: `10px solid ${RED}`, borderRadius: 26, textAlign: "center", transform: `scale(${stamp}) rotate(-4deg)`, color: RED }}>
+          <div style={{ fontFamily: DISPLAY, fontSize: 66, lineHeight: 1.05 }}>POLLUTION BOARD<br />PERMISSION KE BINA</div>
+          <div style={{ fontFamily: DISPLAY, fontSize: 92, color: PAPER, marginTop: 8 }}>SHURU KARNA</div>
+        </div>
+      ) : null}
+      <Pill at={W(134)} text="🚫 YE MAT KARNA!" top={1010} bg={RED} ink="#fff" size={58} />
     </>
   );
 };
-
-const Model: React.FC = () => {
-  const f = useCurrentFrame();
-  const at = S.model[0];
-  const src: [string, number][] = [["KABAADI", W("Kabaadi")], ["ELECTRICIAN", W("electrician")], ["DEMOLITION", W("building")]];
-  const flow = (f - at) / 30;
-  return (
-    <>
-      <Head at={at} main="MAAL" hi="KAHAN SE?" />
-      <Card at={at}>
-        {src.map(([lab, a], i) => {
-          const y = 120 + i * 180;
-          const k = grow(f, a, 12);
-          return (
-            <g key={lab}>
-              <g transform={`translate(160 ${y}) scale(${pop(f, a)})`}>
-                <rect x={-130} y={-50} width={260} height={100} rx={24} fill="#262826" stroke={PAPER} strokeWidth={4} />
-                <text y={12} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={28} fill={PAPER}>{lab}</text>
-              </g>
-              <line x1={300} y1={y} x2={300 + 260 * k} y2={300 + (y - 300) * (1 - k)} stroke={CU} strokeWidth={8} strokeDasharray="18 14" strokeDashoffset={-flow * 60} />
-            </g>
-          );
-        })}
-        <g transform={`translate(660 300) scale(${pop(f, W("electrician"))})`}>
-          <rect x={-120} y={-110} width={240} height={220} rx={30} fill={LIME} />
-          <path d="M -70 50 L -70 -20 L -30 -50 L -30 -20 L 10 -50 L 10 -20 L 50 -50 L 50 50 Z" fill={BG} />
-          <text y={90} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={26} fill={BG}>TUMHARI UNIT</text>
-        </g>
-      </Card>
-    </>
-  );
-};
-
 const Cta: React.FC = () => {
   const f = useCurrentFrame();
-  const at = S.cta[0];
-  const fol = W("follow");
-  const typed = W("COPPER", 8);
-  const dm = W("DM");
-  const n = Math.max(0, Math.min(6, Math.floor((f - typed) / 3)));
-  const click = fol + 8;
+  const [a, b] = S.cta;
+  const cities = ["Lucknow", "Indore", "Surat", "Patna", "Jaipur"];
   return (
     <>
-      <Head at={at} main="POORI" hi="GUIDE CHAHIYE?" />
-      {/* guide card */}
-      <div style={{ position: "absolute", left: 330, top: 500, width: 420, height: 300, borderRadius: 26, background: LIME, transform: `rotate(${-4 + Math.sin(f / 13) * 2}deg) scale(${pop(f, at)})`,
-        boxShadow: "0 30px 60px rgba(0,0,0,0.5)", padding: 30, boxSizing: "border-box" }}>
-        <div data-el="card" data-kind="content" style={{ position: "absolute", inset: 0 }} />
-        <div style={{ fontFamily: MONO, fontSize: 22, color: BG, fontWeight: 700 }}>PAISA PLOT · GUIDE</div>
-        <div style={{ fontFamily: DISPLAY, fontSize: 64, color: BG, lineHeight: 1, marginTop: 14 }}>COPPER<br />RECYCLING</div>
-        <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 24, color: BG, marginTop: 12 }}>machine · licence · maal · kharidaar</div>
-      </div>
-      {/* follow button */}
-      <div style={{ position: "absolute", left: 190, top: 860, width: 700, height: 130, borderRadius: 28, background: PAPER, display: "flex", alignItems: "center", gap: 24, padding: "0 30px", boxSizing: "border-box",
-        transform: `scale(${pop(f, fol)})` }}>
-        <div data-el="card" data-kind="content" style={{ position: "absolute", inset: 0 }} />
-        <div style={{ width: 80, height: 80, borderRadius: 40, background: LIME, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 26, color: BG, lineHeight: 0.9, textAlign: "center" }}>paisa<br />plot.</div>
-        <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 34, color: BG }}>the.paisa.plot</div>
-        <div style={{ marginLeft: "auto", padding: "12px 26px", borderRadius: 14, background: f >= click ? "#DDD" : "#0095F6", fontFamily: UI, fontWeight: 800, fontSize: 30, color: f >= click ? BG : "#fff",
-          transform: `scale(${f >= click ? interpolate(f, [click, click + 4, click + 8], [1, 0.9, 1], clamp) : 1})` }}>{f >= click ? "Following ✓" : "Follow"}</div>
-      </div>
-      {/* comment box */}
-      <div style={{ position: "absolute", left: 190, top: 1040, width: 700, height: 110, borderRadius: 55, background: "#1B1D1B", border: `3px solid ${LIME}`, display: "flex", alignItems: "center", padding: "0 34px",
-        boxSizing: "border-box", transform: `scale(${pop(f, W("comment"))})` }}>
-        <div data-el="pill" data-kind="content" style={{ position: "absolute", inset: 0 }} />
-        <span style={{ fontFamily: UI, fontWeight: 800, fontSize: 40, color: PAPER }}>{"COPPER".slice(0, n)}</span>
-        <span style={{ width: 4, height: 46, background: LIME, marginLeft: 4, opacity: Math.floor(f / 8) % 2 }} />
-        <span style={{ marginLeft: "auto", fontFamily: UI, fontWeight: 800, fontSize: 28, color: LIME, opacity: grow(f, dm, 8) }}>guide DM mein 📩</span>
+      <Photo src={img("scrap")} from={a} to={b} z0={1.3} z1={1.15} dim={0.7} blur={4} />
+      <Head at={a} a="tumhare shehar mein bhi" b="AISA KABAAD?" top={320} size={130} />
+      <div data-el="comment" data-kind="content" style={{ position: "absolute", top: 700, left: 140, width: 800, background: "#fff", borderRadius: 30, padding: "26px 30px", transform: `scale(${pop(f, W(145))})`, boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
+        <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 30, color: "#888" }}>💬 Comment</div>
+        <div style={{ fontFamily: UI, fontWeight: 900, fontSize: 60, color: INK, marginTop: 6 }}>{cities[Math.floor(Math.max(0, f - W(145)) / 9) % cities.length]}|</div>
       </div>
     </>
   );
 };
-
-/* ---------------------------------------------------------------- captions + sound */
-const KEY = /^(copper|andha|paisa|kabaad|wire|cable|winding|andar|chamakta|kaun|secret|quality|girti|pighlao|farq|recycled|khadaan|brass|bartan|scrap|30%|recycling|kharcha|granulator|3\.5|lakh|300|14\.5|working|capital|pollution|board|permission|maal|kabaadi|electrician|contractor|guide|follow|comment|dm)$/i;
-const Captions: React.FC = () => {
+const Outro: React.FC = () => {
   const f = useCurrentFrame();
-  const s = f / 30;
-  if (f >= S.cta[0]) return null;
-  let cur = -1;
-  for (let i = 0; i < words.length; i++) { if (words[i].start <= s) cur = i; else break; }
-  if (cur < 0) return null;
-  const s0 = Math.floor(cur / 3) * 3;
+  const [a, b] = S.outro;
   return (
-    <div data-kind="caption" style={{ position: "absolute", top: 1330, left: 60, right: 120, display: "flex", justifyContent: "center", gap: 12, whiteSpace: "nowrap" }}>
-      {words.slice(s0, s0 + 3).map((x, i) => {
-        const on = s0 + i === cur;
-        const clean = x.word.replace(/[^\w%.]/g, "").replace(/\.+$/, "");
-        const key = KEY.test(clean);
-        return (
-          <span key={i} style={{ fontFamily: DISPLAY, fontSize: 64, textTransform: "uppercase", padding: "0 12px", borderRadius: 10, color: on ? BG : key ? LIME : PAPER,
-            background: on ? LIME : "transparent", opacity: s0 + i <= cur ? 1 : 0.4 }}>{x.word.replace(/[,!?:]+$/, "").replace(/\.+$/, "")}</span>
-        );
-      })}
-    </div>
+    <>
+      <Photo src={img("nugget")} from={a} to={b} z0={1.05} z1={1.25} dim={0.6} tint={CU3} />
+      <Pill at={a + 2} text="🔔 FOLLOW PAISA PLOT" top={330} bg={LIME} size={52} />
+      <Head at={W(159)} a="kyunki" b="ANDHA PAISA" top={520} size={140} bAt={W(159)} />
+      <Head at={W(161)} b="KABAAD MEIN HAI" top={760} size={110} />
+      <div style={{ position: "absolute", top: 1360, left: 60, width: 900, textAlign: "center", fontFamily: MONO, fontSize: 20, color: "rgba(245,239,230,0.55)" }}>photos: Wikimedia Commons</div>
+    </>
   );
 };
 
 const Sounds: React.FC = () => (
   <>
-    <MusicBed src="music/pulse.wav" volume={0.1} total={durationInFrames} />
+    <MusicBed src="music/tension.wav" volume={0.1} total={durationInFrames} />
     <Sfx at={0} name="impact" />
-    <Sfx at={W("andha")} name="ding" />
-    {Object.values(S).slice(1).map((s, i) => <Sfx key={i} at={s[0]} name="whoosh" />)}
-    <Sfx at={W("chamakta")} name="ding" />
-    <Sfx at={W("kaun")} name="pop" />
-    <Sfx at={W("girti")} name="impact" />
-    <Sfx at={W("farq")} name="pop" />
-    <Sfx at={W("30%")} name="riser" />
-    <Sfx at={W("Chhoti")} name="pop" />
-    <Sfx at={W("300")} name="pop" />
-    <Sfx at={W("working")} name="click" />
-    <Sfx at={W("Pollution")} name="click" />
-    <Sfx at={W("follow") + 8} name="click" />
-    <Sfx at={W("DM")} name="ding" />
+    <Sfx at={W(5)} name="boom" />
+    <Sfx at={W(15)} name="heartbeat" />
+    {[S.ramesh, S.cut, S.realize, S.secret, S.machine, S.problem, S.fix, S.cta, S.outro].map((s, i) => <Sfx key={i} at={s[0]} name="whoosh" />)}
+    <Sfx at={W(33)} name="pop" />
+    <Sfx at={W(43)} name="ding" />
+    <Sfx at={W(48)} name="riser" />
+    <Sfx at={W(52)} name="glitch" />
+    <Sfx at={W(61)} name="pop" />
+    <Sfx at={W(68)} name="impact" />
+    <Sfx at={W(72)} name="pop" />
+    <Sfx at={W(74)} name="pop" />
+    <Sfx at={W(85)} name="ding" />
+    <Sfx at={W(89)} name="tick" />
+    <Sfx at={W(97)} name="boom" />
+    <Sfx at={W(108)} name="glitch" />
+    <Sfx at={W(118)} name="ding" />
+    <Sfx at={W(123)} name="heartbeat" />
+    <Sfx at={W(126)} name="impact" />
+    <Sfx at={W(134)} name="boom" />
+    <Sfx at={W(148)} name="click" />
+    <Sfx at={W(154)} name="ding" />
   </>
 );
 
-const Bg: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{ background: BG }}>
-      <AbsoluteFill style={{ backgroundImage: "radial-gradient(#252725 2px, transparent 2px)", backgroundSize: "36px 36px", backgroundPosition: `0 ${f * 0.6}px`, opacity: 0.8 }} />
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 40% at 50% 55%, ${CU}22, transparent 70%)` }} />
-    </AbsoluteFill>
-  );
-};
-
 export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
-    <Bg />
-    <Tags />
+    <AbsoluteFill style={{ background: INK }} />
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}><Hook /></SceneBlock>
-    <SceneBlock name="scrap" from={S.scrap[0]} to={S.scrap[1]}><Scrap /></SceneBlock>
-    <SceneBlock name="who" from={S.who[0]} to={S.who[1]}><Who /></SceneBlock>
+    <SceneBlock name="ramesh" from={S.ramesh[0]} to={S.ramesh[1]}><Ramesh /></SceneBlock>
+    <SceneBlock name="cut" from={S.cut[0]} to={S.cut[1]}><Cut /></SceneBlock>
+    <SceneBlock name="realize" from={S.realize[0]} to={S.realize[1]}><Realize /></SceneBlock>
     <SceneBlock name="secret" from={S.secret[0]} to={S.secret[1]}><Secret /></SceneBlock>
-    <SceneBlock name="ica" from={S.ica[0]} to={S.ica[1]}><Ica /></SceneBlock>
-    <SceneBlock name="buyers" from={S.buyers[0]} to={S.buyers[1]}><Buyers /></SceneBlock>
-    <SceneBlock name="cost" from={S.cost[0]} to={S.cost[1]}><Cost /></SceneBlock>
-    <SceneBlock name="extra" from={S.extra[0]} to={S.extra[1]}><Extra /></SceneBlock>
-    <SceneBlock name="model" from={S.model[0]} to={S.model[1]}><Model /></SceneBlock>
+    <SceneBlock name="machine" from={S.machine[0]} to={S.machine[1]}><Machine /></SceneBlock>
+    <SceneBlock name="problem" from={S.problem[0]} to={S.problem[1]}><Problem /></SceneBlock>
+    <SceneBlock name="fix" from={S.fix[0]} to={S.fix[1]}><Fix /></SceneBlock>
+    <SceneBlock name="galti" from={S.galti[0]} to={S.galti[1]}><Galti /></SceneBlock>
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}><Cta /></SceneBlock>
-    <Captions />
+    <SceneBlock name="outro" from={S.outro[0]} to={S.outro[1]}><Outro /></SceneBlock>
+    <LockBadge />
+    <Grain />
+    <Chip words={words} keys={KEYS} top={1440} />
     <Sounds />
   </ReelFrame>
 );
