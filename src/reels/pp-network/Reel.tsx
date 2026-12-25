@@ -22,10 +22,10 @@ const pop = (f: number, at: number) => interpolate(f, [at - 3, at + 7], [0, 1], 
 const grow = (f: number, at: number, d = 14) => interpolate(f, [at, at + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 
 const S = {
-  intro: [0, w(8, 2.67)], net: [w(8, 2.67), w(26, 7.90)],
-  n1: [w(26, 7.90), w(45, 16.45)], n2: [w(45, 16.45), w(57, 22.20)], n3: [w(57, 22.20), w(67, 27.46)],
-  n4: [w(67, 27.46), w(82, 33.32)], n5: [w(82, 33.32), w(102, 39.91)], n6: [w(102, 39.91), w(122, 47.38)],
-  count: [w(122, 47.38), w(133, 50.26)], cta: [w(133, 50.26), w(145, 54.08)], cta2: [w(145, 54.08), END],
+  intro: [0, w(3, 1.75)], net: [w(3, 1.75), w(14, 5.46)],
+  n1: [w(14, 5.46), w(33, 14.01)], n2: [w(33, 14.01), w(45, 19.76)], n3: [w(45, 19.76), w(55, 25.02)],
+  n4: [w(55, 25.02), w(70, 30.88)], n5: [w(70, 30.88), w(90, 37.47)], n6: [w(90, 37.47), w(110, 44.94)],
+  count: [w(110, 44.94), w(121, 47.82)], cta: [w(121, 47.82), w(133, 51.64)], cta2: [w(133, 51.64), END],
 } as const;
 
 /* ---------------------------------------------------------------- pieces */
@@ -270,50 +270,50 @@ const Visuals: React.FC = () => (
     <AbsoluteFill style={{ background: BG }} />
 
     <SceneBlock name="intro" from={S.intro[0]} to={S.intro[1]}>
-      <Header top="SIRF KARODPATI" main="BANNA HAI?" at={0} />
+      <Header top="CROREPATI" main="BANNA HAI?" at={-10} />
       <Briefcase />
     </SceneBlock>
 
     <SceneBlock name="net" from={S.net[0]} to={S.net[1]}>
-      <Header top="PAISON KI DUNIYA MEIN" main="POWERFUL BANNA HAI?" at={S.net[0]} />
-      <Network at={S.net[0]} show={w(17, 5.49)} cy={880} />
-      <Tag at={w(19, 5.99)} text="6 LOG · 1 NETWORK" />
+      <Header top="YE 6 LOG AAPKI" main="CONTACT LIST MEIN" at={S.net[0]} />
+      <Network at={S.net[0]} show={w(5, 2.04)} cy={880} />
+      <Tag at={w(6, 2.28)} text="6 LOG · 1 NETWORK" />
     </SceneBlock>
 
     <SceneBlock name="n1" from={S.n1[0]} to={S.n1[1]}>
       <Header top="NUMBER 1:" main="CA" at={S.n1[0]} />
-      <Card at={S.n1[0]} n={1}><CalcIcon at={S.n1[0]} notice={w(43, 15.63)} /></Card>
-      <Ticks items={[["TAX", w(29, 9.53)], ["GST", w(30, 10.87)], ["PAISON KA HISAAB", w(34, 12.33)]]} />
+      <Card at={S.n1[0]} n={1}><CalcIcon at={S.n1[0]} notice={w(31, 13.19)} /></Card>
+      <Ticks items={[["TAX", w(17, 7.09)], ["GST", w(18, 8.43)], ["PAISON KA HISAAB", w(22, 9.89)]]} />
     </SceneBlock>
 
     <SceneBlock name="n2" from={S.n2[0]} to={S.n2[1]}>
       <Header top="NUMBER 2:" main="BANKER" at={S.n2[0]} />
       <Card at={S.n2[0]} n={2}><BankIcon at={S.n2[0]} /></Card>
-      <Ticks items={[["LOAN", w(48, 18.45)], ["CREDIT", w(49, 19.10)], ["NAYI SCHEME, SABSE PEHLE", w(52, 20.10)]]} />
+      <Ticks items={[["LOAN", w(36, 16.01)], ["CREDIT", w(37, 16.66)], ["NAYI SCHEME, SABSE PEHLE", w(40, 17.66)]]} />
     </SceneBlock>
 
     <SceneBlock name="n3" from={S.n3[0]} to={S.n3[1]}>
       <Header top="NUMBER 3:" main="LAWYER" at={S.n3[0]} />
-      <Card at={S.n3[0]} n={3}><DealIcon at={S.n3[0]} bad={w(61, 24.43)} sink={w(66, 26.92)} /></Card>
-      <Ticks items={[["AGREEMENT", w(62, 24.66)], ["KAMAI KI SURAKSHA", w(66, 26.92)]]} />
+      <Card at={S.n3[0]} n={3}><DealIcon at={S.n3[0]} bad={w(49, 21.99)} sink={w(54, 24.48)} /></Card>
+      <Ticks items={[["AGREEMENT", w(50, 22.22)], ["KAMAI KI SURAKSHA", w(54, 24.48)]]} />
     </SceneBlock>
 
     <SceneBlock name="n4" from={S.n4[0]} to={S.n4[1]}>
       <Header top="NUMBER 4:" main="INVESTOR" at={S.n4[0]} />
       <Card at={S.n4[0]} n={4}><ChartIcon at={S.n4[0]} /></Card>
-      <Ticks items={[["PAISA KAHAN LAGANA", w(70, 29.23)], ["BUSINESS KO PARAKHNA", w(74, 30.41)]]} />
+      <Ticks items={[["PAISA KAHAN LAGANA", w(58, 26.79)], ["BUSINESS KO PARAKHNA", w(62, 27.97)]]} />
     </SceneBlock>
 
     <SceneBlock name="n5" from={S.n5[0]} to={S.n5[1]}>
       <Header top="NUMBER 5:" main="BUSINESS OWNER" at={S.n5[0]} />
       <Card at={S.n5[0]} n={5}><ShopIcon at={S.n5[0]} /></Card>
-      <Ticks items={[["EXPERIENCE", w(87, 35.69)], ["10 MINUTE KI SALAH", w(92, 36.87)], ["MAHINON KI GALTI BACHI", w(98, 38.83)]]} />
+      <Ticks items={[["EXPERIENCE", w(75, 33.25)], ["10 MINUTE KI SALAH", w(80, 34.43)], ["MAHINON KI GALTI BACHI", w(86, 36.39)]]} />
     </SceneBlock>
 
     <SceneBlock name="n6" from={S.n6[0]} to={S.n6[1]}>
       <Header top="NUMBER 6:" main="SARKARI SYSTEM" at={S.n6[0]} />
       <Card at={S.n6[0]} n={6}><GovIcon at={S.n6[0]} /></Card>
-      <Ticks items={[["LICENSE", w(109, 42.96)], ["PERMISSION", w(110, 43.55)], ["SARKARI SCHEMES", w(111, 44.05)]]} />
+      <Ticks items={[["LICENSE", w(97, 40.52)], ["PERMISSION", w(98, 41.11)], ["SARKARI SCHEMES", w(99, 41.61)]]} />
     </SceneBlock>
 
     <SceneBlock name="count" from={S.count[0]} to={S.count[1]}>
@@ -328,8 +328,8 @@ const Visuals: React.FC = () => (
 
     <SceneBlock name="cta2" from={S.cta2[0]} to={S.cta2[1]}>
       <Header top="FOLLOW +" main="COMMENT KARO" at={S.cta2[0]} />
-      <FollowBtn at={S.cta2[0] + 2} click={w(147, 54.29)} />
-      <CommentBox at={w(150, 55.17)} />
+      <FollowBtn at={S.cta2[0] + 2} click={w(135, 51.85)} />
+      <CommentBox at={w(138, 52.73)} />
     </SceneBlock>
   </>
 );
@@ -384,12 +384,12 @@ const Sounds: React.FC = () => (
     {Object.values(S).map(([a], i) => (i ? <Sfx key={i} at={a} name="whoosh" volume={0.35} /> : null))}
     <Sfx at={2} name="impact" volume={0.45} />
     <Sfx at={w(6, 1.97)} name="pop" volume={0.4} />
-    {[0, 1, 2, 3, 4, 5].map((i) => <Sfx key={i} at={w(17, 5.49) + i * 4 + 6} name="pop" volume={0.25} />)}
-    <Sfx at={w(43, 15.63)} name="glitch" volume={0.35} />
-    <Sfx at={w(61, 24.43)} name="impact" volume={0.45} />
-    <Sfx at={w(123, 47.45)} name="riser" volume={0.25} />
-    <Sfx at={w(150, 55.17)} name="click" volume={0.4} />
-    <Sfx at={w(158, 58.25)} name="ding" volume={0.4} />
+    {[0, 1, 2, 3, 4, 5].map((i) => <Sfx key={i} at={w(5, 2.04) + i * 4 + 6} name="pop" volume={0.25} />)}
+    <Sfx at={w(31, 13.19)} name="glitch" volume={0.35} />
+    <Sfx at={w(49, 21.99)} name="impact" volume={0.45} />
+    <Sfx at={w(111, 45.01)} name="riser" volume={0.25} />
+    <Sfx at={w(138, 52.73)} name="click" volume={0.4} />
+    <Sfx at={w(146, 55.81)} name="ding" volume={0.4} />
   </>
 );
 

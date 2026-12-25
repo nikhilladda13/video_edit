@@ -1,0 +1,3 @@
+# Paisa Plot network v2: new opening only (user, 25 Dec). Voice FZkK3TvQ0pjyDmT8fzIW.
+hook after=0.70    | [curious] करोड़पति बनना है? || Crorepati banna hai?
+cliff after=0.10   | [confident] तो ये छह लोग... आपकी कॉन्टैक्ट लिस्ट में होने ही चाहिए! || Toh ye 6 log... aapki contact list mein hone hi chahiye!
