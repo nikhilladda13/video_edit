@@ -3,7 +3,9 @@
 ## Caption
 ₹1,000 se ₹24,000? 😳 Bank mein rakhoge toh saal bhar mein bas thoda sa byaaj… par kaam mein lagaoge toh? 👇
 
-Priya (example) ne ₹1,000 se mehndi ka kaam shuru kiya:
+₹1,000 se ye 4 kaam shuru ho sakte hain: resume/biodata banana, WhatsApp reselling, tuition aur mehndi.
+
+Example: Priya ne ₹1,000 se mehndi ka kaam shuru kiya:
 ✅ ₹1,000 = mehndi cones + design book
 ✅ Pehle mahine ₹2,000 kamai, lagaya paisa wapas
 ✅ Har mahine ₹2,000 → June tak ₹12,000 → December tak ₹24,000
