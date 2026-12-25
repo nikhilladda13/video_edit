@@ -26,6 +26,7 @@ import { SquadPostV2 } from "./reels/ipl27-squads/SquadV2";
 import { RefBranded } from "./reels/ipl27-squads/RefBranded";
 import { Samples52 } from "./reels/pp-52hafte/Samples";
 import { StoryEps1, StoryEps2, StoryEps3, StoryEps4, StoryEps5, StoryEpsOne, StoryEpsPlain, StoryEpsEn } from "./paisaplot/StoriesEPS";
+import { StoryUpiSms } from "./paisaplot/StorySms";
 import { StoryMarketWrap } from "./paisaplot/StoryMarket";
 import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
@@ -136,6 +137,7 @@ export const Root: React.FC = () => (
       <Composition id="cover-pp-views" component={CoverViewsLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="samples-pp-52hafte" component={Samples52} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{ v: "A" as "A" | "B" | "C" | "D" }} />
       <Composition id="story-eps-en" component={StoryEpsEn} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-upi-sms" component={StoryUpiSms} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-eps-plain" component={StoryEpsPlain} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-eps-one" component={StoryEpsOne} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-eps-1" component={StoryEps1} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
