@@ -1,0 +1,16 @@
+# Paisa Plot: ₹24,000 sirf ₹1,000 se (25 Dec 2026). Instagram version, approved by user. Priya = example character. Math: 2,000 x 12 = 24,000; June = 12,000. Voice FZkK3TvQ0pjyDmT8fzIW.
+hook after=0.05    | [excited] चौबीस हज़ार रुपये... सिर्फ़ एक हज़ार से! [curious] कैसे? एंड तक देखो। || ₹24,000... sirf ₹1,000 se! Kaise? End tak dekho.
+normal after=0.05  | [storytelling] एक एग्ज़ाम्पल: प्रिया ने एक हज़ार बचाए। [mysterious] पर बैंक में नहीं रखे! || Ek example: Priya ne ₹1,000 bachaaye. Par bank mein nahi rakhe!
+normal after=0.05  | [serious] क्योंकि बैंक में, साल भर में... [sighs] बस कुछ रुपये ब्याज। || Kyunki bank mein, saal bhar mein... bas kuch rupaye byaaj.
+cliff after=0.06   | [curious] तो प्रिया ने क्या किया? [excited] मेहंदी का काम शुरू किया! || Toh Priya ne kya kiya? Mehndi ka kaam shuru kiya!
+normal after=0.05  | [confident] एक हज़ार में मेहंदी कोन और एक डिज़ाइन बुक। [pause] बस। || ₹1,000 mein mehndi cones aur ek design book. Bas.
+normal after=0.05  | [warm] पहले महीने, पड़ोसियों के ऑर्डर। [happy] कमाई: दो हज़ार! || Pehle mahine, padosiyon ke order. Kamai: ₹2,000.
+punch after=0.06   | [curious] और वो एक हज़ार? [excited] पहले ही महीने में वापस! || Aur woh ₹1,000? Pehle hi mahine mein wapas!
+normal after=0.04  | [excited] अब प्लॉट देखो! हर महीने दो हज़ार... जनवरी, फ़रवरी, मार्च... || Ab plot dekho. Har mahine ₹2,000... January, February, March...
+normal after=0.04  | [building up] जून तक... बारह हज़ार। || June tak... ₹12,000.
+punch after=0.08   | [dramatic] और दिसंबर तक... [excited] चौबीस हज़ार! || Aur December tak... ₹24,000!
+normal after=0.05  | [curious] वही एक हज़ार बैंक में होते तो? [laughs softly] बस एक हज़ार... और थोड़ा सा ब्याज। || Wahi ₹1,000 bank mein hote toh? Bas ₹1,000... aur thoda sa byaaj.
+normal after=0.05  | [serious] पर याद रखो: ये एग्ज़ाम्पल है, गारंटी नहीं। [warm] छोटा शुरू करो, फिर बढ़ाओ। || Par yaad rakho: ye example hai, guarantee nahi. Chhota shuru karo, phir badhao.
+punch after=0.05   | [excited] इस चार्ट का स्क्रीनशॉट ले लो! || Is chart ka screenshot le lo!
+normal after=0.05  | [friendly] आप एक हज़ार से क्या शुरू करोगे? कमेंट में लिखो, और फ़ॉलो करो पैसा प्लॉट। || Aap ₹1,000 se kya shuru karoge? Comment mein likho, aur follow karo Paisa Plot.
+hook after=0.1     | [mysterious] क्योंकि अगली बार एक हज़ार बचें... [excited] तो याद रखना: चौबीस हज़ार! || Kyunki agli baar ₹1,000 bachen... toh yaad rakhna: ₹24,000!

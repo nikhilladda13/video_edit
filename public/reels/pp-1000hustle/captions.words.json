@@ -1,0 +1,667 @@
+[
+  {
+    "word": "₹24,000...",
+    "start": 0.19,
+    "end": 1.68
+  },
+  {
+    "word": "sirf",
+    "start": 2.043,
+    "end": 2.496
+  },
+  {
+    "word": "₹1,000",
+    "start": 2.496,
+    "end": 2.843
+  },
+  {
+    "word": "se!",
+    "start": 2.843,
+    "end": 3.391
+  },
+  {
+    "word": "Kaise?",
+    "start": 3.454,
+    "end": 3.996
+  },
+  {
+    "word": "End",
+    "start": 4.07,
+    "end": 4.313
+  },
+  {
+    "word": "tak",
+    "start": 4.383,
+    "end": 4.522
+  },
+  {
+    "word": "dekho.",
+    "start": 4.557,
+    "end": 4.878
+  },
+  {
+    "word": "Ek",
+    "start": 5.061,
+    "end": 5.141
+  },
+  {
+    "word": "example:",
+    "start": 5.141,
+    "end": 5.56
+  },
+  {
+    "word": "Priya",
+    "start": 5.766,
+    "end": 6.114
+  },
+  {
+    "word": "ne",
+    "start": 6.149,
+    "end": 6.253
+  },
+  {
+    "word": "₹1,000",
+    "start": 6.253,
+    "end": 6.879
+  },
+  {
+    "word": "bachaaye.",
+    "start": 6.879,
+    "end": 7.404
+  },
+  {
+    "word": "Par",
+    "start": 7.61,
+    "end": 7.69
+  },
+  {
+    "word": "bank",
+    "start": 7.69,
+    "end": 7.969
+  },
+  {
+    "word": "mein",
+    "start": 7.986,
+    "end": 8.062
+  },
+  {
+    "word": "nahi",
+    "start": 8.062,
+    "end": 8.177
+  },
+  {
+    "word": "rakhe!",
+    "start": 8.247,
+    "end": 8.647
+  },
+  {
+    "word": "Kyunki",
+    "start": 8.739,
+    "end": 8.899
+  },
+  {
+    "word": "bank",
+    "start": 8.969,
+    "end": 9.177
+  },
+  {
+    "word": "mein,",
+    "start": 9.247,
+    "end": 9.734
+  },
+  {
+    "word": "saal",
+    "start": 9.803,
+    "end": 10.012
+  },
+  {
+    "word": "bhar",
+    "start": 10.058,
+    "end": 10.151
+  },
+  {
+    "word": "mein...",
+    "start": 10.221,
+    "end": 10.847
+  },
+  {
+    "word": "bas",
+    "start": 11.037,
+    "end": 11.117
+  },
+  {
+    "word": "kuch",
+    "start": 11.125,
+    "end": 11.264
+  },
+  {
+    "word": "rupaye",
+    "start": 11.299,
+    "end": 11.543
+  },
+  {
+    "word": "byaaj.",
+    "start": 11.577,
+    "end": 11.96
+  },
+  {
+    "word": "Toh",
+    "start": 12.064,
+    "end": 12.125
+  },
+  {
+    "word": "Priya",
+    "start": 12.125,
+    "end": 12.282
+  },
+  {
+    "word": "ne",
+    "start": 12.317,
+    "end": 12.421
+  },
+  {
+    "word": "kya",
+    "start": 12.438,
+    "end": 12.56
+  },
+  {
+    "word": "kiya?",
+    "start": 12.595,
+    "end": 13.012
+  },
+  {
+    "word": "Mehndi",
+    "start": 13.27,
+    "end": 13.583
+  },
+  {
+    "word": "ka",
+    "start": 13.617,
+    "end": 13.722
+  },
+  {
+    "word": "kaam",
+    "start": 13.757,
+    "end": 13.861
+  },
+  {
+    "word": "shuru",
+    "start": 13.896,
+    "end": 14.07
+  },
+  {
+    "word": "kiya!",
+    "start": 14.104,
+    "end": 14.534
+  },
+  {
+    "word": "₹1,000",
+    "start": 14.534,
+    "end": 14.864
+  },
+  {
+    "word": "mein",
+    "start": 14.864,
+    "end": 14.951
+  },
+  {
+    "word": "mehndi",
+    "start": 14.986,
+    "end": 15.23
+  },
+  {
+    "word": "cones",
+    "start": 15.264,
+    "end": 15.508
+  },
+  {
+    "word": "aur",
+    "start": 15.717,
+    "end": 16.021
+  },
+  {
+    "word": "ek",
+    "start": 16.067,
+    "end": 16.16
+  },
+  {
+    "word": "design",
+    "start": 16.16,
+    "end": 16.473
+  },
+  {
+    "word": "book.",
+    "start": 16.473,
+    "end": 16.986
+  },
+  {
+    "word": "Bas.",
+    "start": 17.377,
+    "end": 17.568
+  },
+  {
+    "word": "Pehle",
+    "start": 17.75,
+    "end": 17.859
+  },
+  {
+    "word": "mahine,",
+    "start": 17.883,
+    "end": 18.207
+  },
+  {
+    "word": "padosiyon",
+    "start": 18.253,
+    "end": 18.624
+  },
+  {
+    "word": "ke",
+    "start": 18.659,
+    "end": 18.739
+  },
+  {
+    "word": "order.",
+    "start": 18.746,
+    "end": 19.39
+  },
+  {
+    "word": "Kamai:",
+    "start": 19.505,
+    "end": 20.19
+  },
+  {
+    "word": "₹2,000.",
+    "start": 20.19,
+    "end": 20.755
+  },
+  {
+    "word": "Aur",
+    "start": 20.755,
+    "end": 20.848
+  },
+  {
+    "word": "woh",
+    "start": 20.883,
+    "end": 20.987
+  },
+  {
+    "word": "₹1,000?",
+    "start": 20.987,
+    "end": 21.996
+  },
+  {
+    "word": "Pehle",
+    "start": 21.996,
+    "end": 22.076
+  },
+  {
+    "word": "hi",
+    "start": 22.087,
+    "end": 22.174
+  },
+  {
+    "word": "mahine",
+    "start": 22.197,
+    "end": 22.383
+  },
+  {
+    "word": "mein",
+    "start": 22.417,
+    "end": 22.497
+  },
+  {
+    "word": "wapas!",
+    "start": 22.504,
+    "end": 23.009
+  },
+  {
+    "word": "Ab",
+    "start": 23.182,
+    "end": 23.235
+  },
+  {
+    "word": "plot",
+    "start": 23.235,
+    "end": 23.478
+  },
+  {
+    "word": "dekho.",
+    "start": 23.548,
+    "end": 24.07
+  },
+  {
+    "word": "Har",
+    "start": 24.15,
+    "end": 24.313
+  },
+  {
+    "word": "mahine",
+    "start": 24.359,
+    "end": 24.87
+  },
+  {
+    "word": "₹2,000...",
+    "start": 24.87,
+    "end": 25.36
+  },
+  {
+    "word": "January,",
+    "start": 25.857,
+    "end": 26.33
+  },
+  {
+    "word": "February,",
+    "start": 26.33,
+    "end": 26.887
+  },
+  {
+    "word": "March...",
+    "start": 26.887,
+    "end": 27.339
+  },
+  {
+    "word": "June",
+    "start": 27.502,
+    "end": 27.722
+  },
+  {
+    "word": "tak...",
+    "start": 27.837,
+    "end": 28.487
+  },
+  {
+    "word": "₹12,000.",
+    "start": 28.54,
+    "end": 29.415
+  },
+  {
+    "word": "Aur",
+    "start": 29.415,
+    "end": 29.495
+  },
+  {
+    "word": "December",
+    "start": 29.495,
+    "end": 30.029
+  },
+  {
+    "word": "tak...",
+    "start": 30.029,
+    "end": 30.817
+  },
+  {
+    "word": "₹24,000!",
+    "start": 30.817,
+    "end": 32.139
+  },
+  {
+    "word": "Wahi",
+    "start": 32.139,
+    "end": 32.383
+  },
+  {
+    "word": "₹1,000",
+    "start": 32.383,
+    "end": 32.696
+  },
+  {
+    "word": "bank",
+    "start": 32.696,
+    "end": 32.87
+  },
+  {
+    "word": "mein",
+    "start": 32.887,
+    "end": 32.967
+  },
+  {
+    "word": "hote",
+    "start": 32.974,
+    "end": 33.148
+  },
+  {
+    "word": "toh?",
+    "start": 33.183,
+    "end": 33.704
+  },
+  {
+    "word": "Bas",
+    "start": 34.096,
+    "end": 34.567
+  },
+  {
+    "word": "₹1,000...",
+    "start": 34.567,
+    "end": 35.451
+  },
+  {
+    "word": "aur",
+    "start": 35.451,
+    "end": 35.637
+  },
+  {
+    "word": "thoda",
+    "start": 35.637,
+    "end": 36.123
+  },
+  {
+    "word": "sa",
+    "start": 36.123,
+    "end": 36.263
+  },
+  {
+    "word": "byaaj.",
+    "start": 36.297,
+    "end": 36.802
+  },
+  {
+    "word": "Par",
+    "start": 36.903,
+    "end": 36.95
+  },
+  {
+    "word": "yaad",
+    "start": 36.95,
+    "end": 37.123
+  },
+  {
+    "word": "rakho:",
+    "start": 37.217,
+    "end": 37.889
+  },
+  {
+    "word": "ye",
+    "start": 37.923,
+    "end": 38.028
+  },
+  {
+    "word": "example",
+    "start": 38.028,
+    "end": 38.48
+  },
+  {
+    "word": "hai,",
+    "start": 38.48,
+    "end": 38.793
+  },
+  {
+    "word": "guarantee",
+    "start": 38.863,
+    "end": 39.21
+  },
+  {
+    "word": "nahi.",
+    "start": 39.257,
+    "end": 39.915
+  },
+  {
+    "word": "Chhota",
+    "start": 40.037,
+    "end": 40.193
+  },
+  {
+    "word": "shuru",
+    "start": 40.228,
+    "end": 40.402
+  },
+  {
+    "word": "karo,",
+    "start": 40.471,
+    "end": 40.889
+  },
+  {
+    "word": "phir",
+    "start": 40.923,
+    "end": 41.028
+  },
+  {
+    "word": "badhao.",
+    "start": 41.028,
+    "end": 41.592
+  },
+  {
+    "word": "Is",
+    "start": 41.592,
+    "end": 41.672
+  },
+  {
+    "word": "chart",
+    "start": 41.68,
+    "end": 41.889
+  },
+  {
+    "word": "ka",
+    "start": 41.923,
+    "end": 42.003
+  },
+  {
+    "word": "screenshot",
+    "start": 42.01,
+    "end": 42.445
+  },
+  {
+    "word": "le",
+    "start": 42.463,
+    "end": 42.543
+  },
+  {
+    "word": "lo!",
+    "start": 42.584,
+    "end": 42.81
+  },
+  {
+    "word": "Aap",
+    "start": 42.97,
+    "end": 43.05
+  },
+  {
+    "word": "₹1,000",
+    "start": 43.05,
+    "end": 43.445
+  },
+  {
+    "word": "se",
+    "start": 43.445,
+    "end": 43.525
+  },
+  {
+    "word": "kya",
+    "start": 43.532,
+    "end": 43.689
+  },
+  {
+    "word": "shuru",
+    "start": 43.723,
+    "end": 43.828
+  },
+  {
+    "word": "karoge?",
+    "start": 43.874,
+    "end": 44.454
+  },
+  {
+    "word": "Comment",
+    "start": 44.5,
+    "end": 44.732
+  },
+  {
+    "word": "mein",
+    "start": 44.75,
+    "end": 44.83
+  },
+  {
+    "word": "likho,",
+    "start": 44.837,
+    "end": 45.289
+  },
+  {
+    "word": "aur",
+    "start": 45.335,
+    "end": 45.428
+  },
+  {
+    "word": "follow",
+    "start": 45.463,
+    "end": 45.741
+  },
+  {
+    "word": "karo",
+    "start": 45.776,
+    "end": 45.915
+  },
+  {
+    "word": "Paisa",
+    "start": 45.984,
+    "end": 46.263
+  },
+  {
+    "word": "Plot.",
+    "start": 46.297,
+    "end": 46.558
+  },
+  {
+    "word": "Kyunki",
+    "start": 46.65,
+    "end": 46.88
+  },
+  {
+    "word": "agli",
+    "start": 46.932,
+    "end": 47.193
+  },
+  {
+    "word": "baar",
+    "start": 47.245,
+    "end": 47.715
+  },
+  {
+    "word": "₹1,000",
+    "start": 47.715,
+    "end": 48.132
+  },
+  {
+    "word": "bachen...",
+    "start": 48.132,
+    "end": 48.741
+  },
+  {
+    "word": "toh",
+    "start": 48.803,
+    "end": 48.883
+  },
+  {
+    "word": "yaad",
+    "start": 48.915,
+    "end": 49.089
+  },
+  {
+    "word": "rakhna:",
+    "start": 49.158,
+    "end": 49.437
+  },
+  {
+    "word": "₹24,000!",
+    "start": 49.437,
+    "end": 50.96
+  }
+]

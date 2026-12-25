@@ -199,6 +199,10 @@ export const CoverPmegpLime: React.FC = () => (
   <SeriesCover kicker="sarkari scheme" count="₹10 L" title={["₹10 lakh ka loan", "sarkar de", "rahi hai"]} hook={["sirf ₹6.5 lakh wapas…", "bina guarantee, step by step"]} chips={["PMEGP", "apply"]} pill="comment PDF" />
 );
 
+export const CoverHustleLime: React.FC = () => (
+  <SeriesCover kicker="₹1,000 ka plot" count="₹24,000" title={["₹1,000 se", "₹24,000", "kaise?"]} hook={["bank mein nahi, kaam mein lagao.", "12 mahine ka chart andar."]} chips={["bank", "mehndi"]} pill="screenshot lo" />
+);
+
 export const CoverChaiLime: React.FC = () => (
   <SeriesCover kicker="tapri ka math" count="₹15" title={["₹15 ki chai.", "₹90,000", "mahina?"]} hook={["tumhari salary se zyada?", "par poora sach kuch aur hai…"]} chips={["tapri", "job"]} pill="asli math" />
 );
