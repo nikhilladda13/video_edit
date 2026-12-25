@@ -1,0 +1,2 @@
+# Paisa Plot 12 mahine v2: new first line only (big number first). Voice FZkK3TvQ0pjyDmT8fzIW.
+hook after=0.05    | [excited] अठहत्तर हज़ार रुपये... साल के आख़िर में! महीने का सिर्फ़ एक हज़ार बढ़ाना है। || ₹78,000... saal ke aakhir mein! Mahine ka sirf ₹1,000 badhana hai.
