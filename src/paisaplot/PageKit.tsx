@@ -194,6 +194,9 @@ export const Cover52HafteLime: React.FC = () => (
 export const Cover12MahineLime: React.FC = () => (
   <SeriesCover kicker="12 mahine challenge" count="₹1,000" title={["Mahine ka ₹1,000.", "2027 mein", "₹78,000"]} hook={["par december ki kist ₹12,000…", "chart end mein hai"]} chips={["seedha ya ulta", "chart"]} pill="save karo" />
 );
+export const CoverTareekhLime: React.FC = () => (
+  <SeriesCover kicker="tareekh challenge" count="₹10 × date" title={["₹57,380", "2027 mein,", "bas tareekh se"]} hook={["par 31 tareekh ki kist ₹310…", "chart end mein hai"]} chips={["seedha ya ulta", "chart"]} pill="save karo" />
+);
 
 export const CoverPmegpLime: React.FC = () => (
   <SeriesCover kicker="sarkari scheme" count="₹10 L" title={["₹10 lakh ka loan", "sarkar de", "rahi hai"]} hook={["sirf ₹6.5 lakh wapas…", "bina guarantee, step by step"]} chips={["PMEGP", "apply"]} pill="comment PDF" />

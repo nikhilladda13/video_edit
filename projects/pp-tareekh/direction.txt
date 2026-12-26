@@ -1,0 +1,14 @@
+# Paisa Plot: tareekh wala challenge (26 Dec 2026). ₹10 x date; 2027 (not leap) date sum 5,738 -> ₹57,380; max day 31st = ₹310. Voice FZkK3TvQ0pjyDmT8fzIW.
+hook after=0.05    | [excited] सत्तावन हज़ार तीन सौ अस्सी रुपये... दो हज़ार सत्ताईस में! बस कैलेंडर की तारीख़ देखो। || ₹57,380... 2027 mein! Bas calendar ki tareekh dekho.
+fast after=0.04    | [playful] आज पाँच तारीख़? पचास डालो। बीस तारीख़? दो सौ। || Aaj 5 tareekh? ₹50 daalo. 20 tareekh? ₹200.
+cliff after=0.06   | [suspenseful] पर एक तारीख़ पे सब हार जाते हैं। एंड तक रुकना। || Par ek tareekh pe sab haar jaate hain. End tak rukna.
+normal after=0.05  | [storytelling] प्रिया ने शुरू किया। एक तारीख़, दस रुपये। दो तारीख़, बीस... आसान! || Priya ne shuru kiya. 1 tareekh ₹10, 2 tareekh ₹20... aasaan!
+cliff after=0.06   | [surprised] फिर आई इकतीस तारीख़। एक दिन में तीन सौ दस... || Phir aayi 31 tareekh. Ek din mein ₹310...
+punch after=0.06   | [shocked] और सैलरी अभी आई ही नहीं! जेब ख़ाली, सबसे बड़ी किस्त। || Aur salary abhi aayi hi nahi! Jeb khaali, sabse badi kist.
+punch after=0.06   | [sad] प्रिया ने वहीं हार मान ली। || Priya ne wahin haar maan li.
+normal after=0.05  | [curious] उल्टा चलो? सैलरी आते ही, एक तारीख़ को तीन सौ दस... आख़िर में सिर्फ़ दस। || Ulta chalo? Salary aate hi 1 tareekh ko ₹310, aakhir mein sirf ₹10.
+punch after=0.06   | [mischievously] असली जुगाड़: चार्ट। इकतीस खाने, दस से तीन सौ दस तक। || Asli jugaad: chart. 31 khaane, ₹10 se ₹310 tak.
+normal after=0.05  | [confident] जो दिन जैसा हो, वैसा खाना काटो। || Jo din jaisa ho, waisa khaana kaato.
+normal after=0.05  | [curious] तुम कौन सा करोगे? ए सीधा, बी उल्टा, सी चार्ट। कमेंट करो। || Tum kaunsa karoge? A seedha, B ulta, C chart. Comment karo.
+normal after=0.05  | [warm] ये रहा चार्ट। स्क्रीनशॉट लो। || Yeh raha chart. Screenshot lo.
+normal after=0.05  | [warm] एक जनवरी से शुरू करो। फ़ॉलो करो पैसा प्लॉट। || 1 January se shuru karo. Follow karo Paisa Plot.

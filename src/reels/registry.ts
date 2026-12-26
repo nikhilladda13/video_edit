@@ -50,6 +50,7 @@ import * as r_pp_52hafte from "./pp-52hafte/Reel";
 import * as r_pp_12mahine from "./pp-12mahine/Reel";
 import * as r_pp_pmegp from "./pp-pmegp/Reel";
 import * as r_pp_12mahine_v2 from "./pp-12mahine-v2/Reel";
+import * as r_pp_tareekh from "./pp-tareekh/Reel";
 import * as r_pp_1000hustle from "./pp-1000hustle/Reel";
 import * as r_pp_2026_report from "./pp-2026-report/Reel";
 import * as r_pp_fin_ipo from "./pp-fin-ipo/Reel";
@@ -126,6 +127,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-2027", Component: r_pp_2027.Reel, durationInFrames: r_pp_2027.durationInFrames },
   { id: "pp-52hafte", Component: r_pp_52hafte.Reel, durationInFrames: r_pp_52hafte.durationInFrames },
   { id: "pp-12mahine-v2", Component: r_pp_12mahine_v2.Reel, durationInFrames: r_pp_12mahine_v2.durationInFrames },
+  { id: "pp-tareekh", Component: r_pp_tareekh.Reel, durationInFrames: r_pp_tareekh.durationInFrames },
   { id: "pp-1000hustle", Component: r_pp_1000hustle.Reel, durationInFrames: r_pp_1000hustle.durationInFrames },
   { id: "pp-pmegp", Component: r_pp_pmegp.Reel, durationInFrames: r_pp_pmegp.durationInFrames },
   { id: "pp-12mahine", Component: r_pp_12mahine.Reel, durationInFrames: r_pp_12mahine.durationInFrames },
