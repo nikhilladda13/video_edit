@@ -17,9 +17,9 @@ import { DISPLAY, FONTS, MONO } from "../fonts";
 
 const LIME = "#D8FF3E", INK = "#111111", PAPER = "#F2EEE4", MUTED = "#8C877C";
 const UI = FONTS.Inter;
-const b = (s: string) => <b style={{ color: LIME, fontWeight: 900 }}>{s}</b>;
+export const b = (s: string) => <b style={{ color: LIME, fontWeight: 900 }}>{s}</b>;
 
-type S = { field: string; img: string; pos?: string; tag: string; h1: string; h2: string; pts: React.ReactNode[]; by: string; by2: string; src: string };
+export type S = { field: string; img: string; pos?: string; tag: string; h1: string; h2: string; pts: React.ReactNode[]; by: string; by2: string; src: string };
 const DATA: S[] = [
   { field: "INDIA", img: "news/mc25/1.jpg", tag: "TRAFFIC · 25 DEC 2026", h1: "Too many challans?", h2: "Lose your licence",
     pts: [<>Cabinet cleared changes to the {b("Motor Vehicles Act")} on 24 Dec.</>,
@@ -95,7 +95,7 @@ const DATA: S[] = [
     by: "Lok Sabha", by2: "CGST, IGST and UTGST amendment bills", src: "source: Moneycontrol, 24 Dec 2026" },
 ];
 
-const Story: React.FC<{ s: S; n?: number }> = ({ s, n }) => (
+export const Story: React.FC<{ s: S; n?: number }> = ({ s, n }) => (
   <AbsoluteFill style={{ background: INK, color: PAPER, fontFamily: UI }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 700, overflow: "hidden" }}>
       <Img src={staticFile(s.img)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: s.pos ?? "50% 50%" }} />
@@ -191,12 +191,13 @@ const HEAD: [string, React.ReactNode][] = [
   ["STARTUP", <>Electric cab app {b("Shoffr shuts down")} in Delhi, Bengaluru</>],
   ["PROPERTY", <>Luxury home prices: {b("Delhi 4th, Mumbai 5th")} in the world</>],
 ];
-export const StoryDayHeadlines: React.FC = () => (
+export const StoryDayHeadlines: React.FC = () => <Headlines date="25 DEC 2026" items={HEAD} src="source: Moneycontrol, 23–25 Dec 2026" />;
+export const Headlines: React.FC<{ date: string; items: [string, React.ReactNode][]; src: string }> = ({ date, items, src }) => (
   <AbsoluteFill style={{ background: `radial-gradient(ellipse 800px 900px at 50% 30%, #262626, ${INK} 70%)`, color: PAPER, fontFamily: UI }}>
     <div style={{ position: "absolute", left: 70, right: 70, top: 270 }}>
-      <div style={{ display: "inline-block", background: LIME, color: INK, fontFamily: MONO, fontWeight: 800, fontSize: 28, padding: "6px 16px", borderRadius: 8, letterSpacing: 2 }}>25 DEC 2026</div>
+      <div style={{ display: "inline-block", background: LIME, color: INK, fontFamily: MONO, fontWeight: 800, fontSize: 28, padding: "6px 16px", borderRadius: 8, letterSpacing: 2 }}>{date}</div>
       <div style={{ fontFamily: DISPLAY, fontSize: 104, lineHeight: 1.0, marginTop: 16, textTransform: "uppercase" }}>Aaj ki baaki<br /><span style={{ color: LIME }}>khabrein</span></div>
-      {HEAD.map(([k, t]) => (
+      {items.map(([k, t]) => (
         <div key={k} style={{ marginTop: 26, paddingBottom: 22, borderBottom: "2px solid #2E2E2E" }}>
           <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 24, color: LIME, letterSpacing: 2 }}>{k}</div>
           <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 40, lineHeight: 1.25, marginTop: 6 }}>{t}</div>
@@ -204,7 +205,7 @@ export const StoryDayHeadlines: React.FC = () => (
       ))}
     </div>
     <div style={{ position: "absolute", left: 70, right: 70, bottom: 230, display: "flex", justifyContent: "space-between", fontFamily: MONO, fontWeight: 700, fontSize: 22, color: MUTED }}>
-      <span>source: Moneycontrol, 23–25 Dec 2026</span><span style={{ color: PAPER, fontWeight: 800, fontSize: 26 }}>@the.paisa.plot</span>
+      <span>{src}</span><span style={{ color: PAPER, fontWeight: 800, fontSize: 26 }}>@the.paisa.plot</span>
     </div>
   </AbsoluteFill>
 );

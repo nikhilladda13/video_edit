@@ -33,6 +33,7 @@ import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
 import { StoryNews1, StoryNews2, StoryNews3, StoryNews4, StoryNews5, StoryNews6 } from "./paisaplot/StoriesNews";
 import { CoverCopperLime, CoverNetworkLime, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, Cover12MahineLime, CoverTareekhLime, CoverPmegpLime, CoverHustleLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime } from "./paisaplot/PageKit";
+import { StoryDay26Big, StoryDay26Trend, StoryDay26Headlines } from "./paisaplot/StoriesMC26";
 import React from "react";
 import { Composition, Folder } from "remotion";
 import { FPS, HEIGHT, WIDTH } from "./layout";
@@ -142,6 +143,9 @@ export const Root: React.FC = () => (
       <Composition id="story-day-1" component={StoryDayMarkets} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-day-2" component={StoryDayBig} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-day-3" component={StoryDayTrend} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-d26-1" component={StoryDay26Big} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-d26-2" component={StoryDay26Trend} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-d26-3" component={StoryDay26Headlines} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-day-4" component={StoryDayHeadlines} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-mc25-00" component={StoryMCCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-mc25-99" component={StoryMCAsk} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
