@@ -9,20 +9,26 @@ Ramesh (example) ki kahani: kabaadi se copper recycling tak.
 ✅ Chhota granulator ₹3.5 lakh se listed
 ⚠️ Aur wo 1 galti: Pollution Board permission ke bina shuru karna. Ye mat karna!
 
-Tumhare shehar mein bhi aisa kabaad pada hai? Shehar ka naam comment karo 👇
+📩 Poora plan chahiye? Machine ka kharcha, licence, Pollution Board consent, maal kahan se aur copper kaun khareedega.
+Comment karo "COPPER" 👇 free guide (PDF) DM mein bhej denge.
 Aise business ideas ke liye follow karo @the.paisa.plot
 
 #businessideas #copperrecycling #scrapbusiness #smallbusiness #paisaplot
 
 ## Pinned comment
-Tumhara shehar kaunsa hai? Wahan kabaad sasta milta hai ya mehnga? 👇
+Guide chahiye? Neeche "COPPER" likho, PDF DM mein aa jayegi 📩
+
+## DM reply (send with the PDF: paisa-plot-copper-guide.pdf)
+Ye raha copper wire recycling ka free guide 📄 Machine cost, approvals (Udyam, Pollution Board consent, GST), scrap kahan se milega, copper kaun khareedega aur shuru karne se pehle 5 rules.
+Yaad rakhna: Pollution Board permission ke bina shuru mat karna. Aise aur ideas ke liye follow karo @the.paisa.plot 🙌
+(Guide sirf jaankari ke liye hai, kamai ki guarantee nahi.)
 
 ## Keywords (alt text / SEO)
 copper wire recycling business, scrap copper business india, kabaad business idea, granulator machine price, copper scrap rate, business idea hindi, low investment business 2027
 
 ## YouTube Shorts
 Title: Kabaad Mein Andha Paisa 😳 Copper Wire Recycling Business #Shorts
-Description: Purane wire ke andar copper, international bhaav ~₹1,100/kg. Granulator ₹3.5 lakh se. Aur wo 1 galti jisse sab band ho jata hai. Ramesh ek example kirdaar hai. #businessideas #copperrecycling #shorts
+Description: Purane wire ke andar copper, international bhaav ~₹1,100/kg. Granulator ₹3.5 lakh se. Aur wo 1 galti jisse sab band ho jata hai. Free guide ke liye comment karo COPPER. Ramesh ek example kirdaar hai. #businessideas #copperrecycling #shorts
 
 ## Audio
 Original voiceover (Paisa Plot) + tension bed.

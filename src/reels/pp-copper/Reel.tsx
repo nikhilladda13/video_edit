@@ -26,9 +26,9 @@ const img = (n: string) => staticFile(`reels/pp-copper/img/${n}.jpg`);
 
 const S = {
   hook: [0, W(22)], ramesh: [W(22), W(38)], cut: [W(38), W(50)], realize: [W(50), W(62)], secret: [W(62), W(80)],
-  machine: [W(80), W(95)], problem: [W(95), W(110)], fix: [W(110), W(123)], galti: [W(123), W(137)], cta: [W(137), W(150)], outro: [W(150), durationInFrames],
+  machine: [W(80), W(95)], problem: [W(95), W(110)], fix: [W(110), W(123)], galti: [W(123), W(137)], cta: [W(137), W(152)], outro: [W(152), durationInFrames],
 } as const;
-const KEYS = /^(andha|paisa|galti\??|ramesh|kabaadi|copper!?|₹1,100|kilo!?|kaun\?|quality|brass|bartan|granulator,?|₹3\.5|plastic|udhaar|working|capital|pollution|permission|shehar|comment|follow|kabaad)[.,!?:…]*$/i;
+const KEYS = /^(andha|paisa|galti\??|ramesh|kabaadi|copper!?|₹1,100|kilo!?|kaun\?|quality|brass|bartan|granulator,?|₹3\.5|plastic|udhaar|working|capital|pollution|permission|shehar|comment|plan|dm|follow|kabaad)[.,!?:…]*$/i;
 
 /* ---------------------------------------------------------------- look */
 /** Full-bleed photo with a slow push-in, copper grade, vignette. */
@@ -289,15 +289,19 @@ const Galti: React.FC = () => {
 const Cta: React.FC = () => {
   const f = useCurrentFrame();
   const [a, b] = S.cta;
-  const cities = ["Lucknow", "Indore", "Surat", "Patna", "Jaipur"];
+  const typed = "COPPER".slice(0, Math.max(0, Math.floor((f - W(146)) / 3)));
   return (
     <>
-      <Photo src={img("scrap")} from={a} to={b} z0={1.3} z1={1.15} dim={0.7} blur={4} />
-      <Head at={a} a="tumhare shehar mein bhi" b="AISA KABAAD?" top={320} size={130} />
-      <div data-el="comment" data-kind="content" style={{ position: "absolute", top: 700, left: 140, width: 800, background: "#fff", borderRadius: 30, padding: "26px 30px", transform: `scale(${pop(f, W(145))})`, boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
-        <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 30, color: "#888" }}>💬 Comment</div>
-        <div style={{ fontFamily: UI, fontWeight: 900, fontSize: 60, color: INK, marginTop: 6 }}>{cities[Math.floor(Math.max(0, f - W(145)) / 9) % cities.length]}|</div>
+      <Photo src={img("scrap")} from={a} to={b} z0={1.3} z1={1.15} dim={0.72} blur={4} />
+      <Head at={a} a="poora plan chahiye?" b="FREE GUIDE" top={320} size={130} bAt={W(138)} />
+      <Pill at={W(140)} text="⚙️ MACHINE" top={600} left={60} width={300} size={38} />
+      <Pill at={W(141)} text="📄 LICENCE" top={600} left={360} width={300} size={38} />
+      <Pill at={W(142)} text="🚛 MAAL" top={600} left={660} width={300} size={38} />
+      <div data-el="comment" data-kind="content" style={{ position: "absolute", top: 740, left: 140, width: 800, background: "#fff", borderRadius: 30, padding: "26px 30px", transform: `scale(${Math.min(1, pop(f, W(145)))})`, opacity: f >= W(145) - 3 ? 1 : 0, boxShadow: "0 20px 40px rgba(0,0,0,0.5)" }}>
+        <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 30, color: "#888" }}>💬 Comment karo</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 96, color: INK, marginTop: 6, letterSpacing: 2 }}>{typed}<span style={{ opacity: Math.floor(f / 8) % 2 ? 1 : 0.2, color: CU }}>|</span></div>
       </div>
+      <Pill at={W(148)} text="📩 GUIDE DM MEIN" top={1010} bg={LIME} size={52} />
     </>
   );
 };
@@ -308,8 +312,8 @@ const Outro: React.FC = () => {
     <>
       <Photo src={img("nugget")} from={a} to={b} z0={1.05} z1={1.25} dim={0.6} tint={CU3} />
       <Pill at={a + 2} text="🔔 FOLLOW PAISA PLOT" top={330} bg={LIME} size={52} />
-      <Head at={W(159)} a="kyunki" b="ANDHA PAISA" top={520} size={140} bAt={W(159)} />
-      <Head at={W(161)} b="KABAAD MEIN HAI" top={760} size={110} />
+      <Head at={W(161)} a="kyunki" b="ANDHA PAISA" top={520} size={140} bAt={W(161)} />
+      <Head at={W(163)} b="KABAAD MEIN HAI" top={760} size={110} />
       <div style={{ position: "absolute", top: 1360, left: 60, width: 900, textAlign: "center", fontFamily: MONO, fontSize: 20, color: "rgba(245,239,230,0.55)" }}>photos: Wikimedia Commons</div>
     </>
   );
@@ -338,8 +342,9 @@ const Sounds: React.FC = () => (
     <Sfx at={W(123)} name="heartbeat" />
     <Sfx at={W(126)} name="impact" />
     <Sfx at={W(134)} name="boom" />
-    <Sfx at={W(148)} name="click" />
-    <Sfx at={W(154)} name="ding" />
+    <Sfx at={W(147)} name="click" />
+    <Sfx at={W(148)} name="ding" />
+    <Sfx at={W(156)} name="ding" />
   </>
 );
 

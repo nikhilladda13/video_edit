@@ -8,5 +8,5 @@ hook after=0.05    | [excited] रमेश लाया एक छोटा ग
 cliff after=0.05   | [serious] पर असली मुश्किल अब थी। मशीन को रोज़ माल चाहिए... और कबाड़ में उधार नहीं। || Par asli mushkil ab thi. Machine ko roz maal chahiye... aur kabaad mein udhaar nahi.
 normal after=0.05  | [determined] तो कबाड़ी, इलेक्ट्रीशियन, कॉन्ट्रैक्टर से रिश्ते बनाए... और वर्किंग कैपिटल हाथ में रखा। || Toh kabaadi, electrician, contractor se rishte banaye... aur working capital haath mein rakha.
 punch after=0.06   | [suspenseful] और वो गलती? [serious] पॉल्यूशन बोर्ड की परमिशन के बिना शुरू करना। ये मत करना! || Aur wo galti? Pollution Board ki permission ke bina shuru karna. Ye mat karna!
-hook after=0.05    | [curious] तुम्हारे शहर में भी ऐसा कबाड़ पड़ा है? [excited] शहर का नाम कमेंट करो! || Tumhare shehar mein bhi aisa kabaad pada hai? Shehar ka naam comment karo!
+hook after=0.05    | [curious] पूरा प्लान चाहिए? मशीन, लाइसेंस, माल कहाँ से... [excited] कमेंट करो कॉपर, डीएम में भेज देंगे! || Poora plan chahiye? Machine, licence, maal kahan se... Comment karo COPPER, DM mein bhej denge!
 normal after=0.0   | [warm] ऐसे आइडियाज़ के लिए फ़ॉलो करो पैसा प्लॉट। [whispers] क्योंकि अंधा पैसा... कबाड़ में है। || Aise ideas ke liye follow karo Paisa Plot. Kyunki andha paisa... kabaad mein hai.
