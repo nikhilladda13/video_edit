@@ -7,6 +7,7 @@ import { loadFont } from "@remotion/google-fonts/Inter";
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, type ReelProps } from "../../components";
 import { MusicBed, Sfx } from "../../motion";
+import { PitchPlay } from "../od-ind-zim-squad/PitchPlay";
 import words from "../../../public/reels/od-zim-opening/captions.words.json";
 
 const FONT = loadFont("normal", { weights: ["600", "800", "900"] }).fontFamily;
@@ -26,7 +27,7 @@ const at = (w: string, nth = 0): number => {
   const hits = W.filter((x) => norm(x.word) === norm(w));
   return (hits[Math.min(nth, hits.length - 1)] ?? W[0]).start;
 };
-const IND: Record<string, string> = { "virat-kohli": "VK", "rohit-sharma": "RS", "shreyas-iyer": "SI", "ishan-kishan": "IK", "shubman-gill": "SG", "kl-rahul": "KLR", "ruturaj": "csk-full/ruturaj" };
+const IND: Record<string, string> = { "virat-kohli": "VK", "rohit-sharma": "RS", "shreyas-iyer": "SI", "ishan-kishan": "IK", "shubman-gill": "SG", "kl-rahul": "KLR", "ruturaj": "RG" };
 const pic = (k: string) => staticFile(`players/${IND[k] ?? k}.png`);
 const Stage: React.FC = () => {
   const f = useCurrentFrame();
@@ -282,6 +283,7 @@ const Sounds: React.FC = () => {
 export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
     <Stage />
+    <PitchPlay />
     <Visuals />
     <Caption />
     <Credit />

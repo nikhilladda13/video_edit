@@ -1,827 +1,827 @@
 [
   {
     "word": "Opening",
-    "start": 0.31,
-    "end": 0.57
+    "start": 0.28,
+    "end": 0.514
   },
   {
     "word": "ki",
-    "start": 0.61,
-    "end": 0.73
+    "start": 0.551,
+    "end": 0.664
   },
   {
     "word": "ladai",
-    "start": 0.73,
-    "end": 1.01
+    "start": 0.664,
+    "end": 1.262
   },
   {
     "word": "Rutu",
-    "start": 1.01,
-    "end": 1.29
+    "start": 1.262,
+    "end": 1.561
   },
   {
     "word": "aur",
-    "start": 1.317,
-    "end": 1.397
+    "start": 1.636,
+    "end": 1.785
   },
   {
     "word": "Kishan",
-    "start": 1.41,
-    "end": 1.69
+    "start": 1.86,
+    "end": 2.234
   },
   {
     "word": "ki",
-    "start": 1.77,
-    "end": 1.89
+    "start": 2.271,
+    "end": 2.383
   },
   {
     "word": "hai...",
-    "start": 1.91,
-    "end": 2.25
+    "start": 2.421,
+    "end": 2.943
   },
   {
     "word": "par",
-    "start": 2.322,
-    "end": 2.402
+    "start": 3.03,
+    "end": 3.11
   },
   {
     "word": "khatre",
-    "start": 2.41,
-    "end": 2.73
+    "start": 3.11,
+    "end": 3.409
   },
   {
     "word": "mein",
-    "start": 2.77,
-    "end": 3.05
+    "start": 3.484,
+    "end": 3.858
   },
   {
     "word": "captain",
-    "start": 3.103,
-    "end": 3.45
+    "start": 3.907,
+    "end": 4.307
   },
   {
     "word": "ki",
-    "start": 3.49,
-    "end": 3.61
+    "start": 4.344,
+    "end": 4.456
   },
   {
     "word": "jagah",
-    "start": 3.67,
-    "end": 3.85
+    "start": 4.512,
+    "end": 4.68
   },
   {
     "word": "hai!",
-    "start": 3.89,
-    "end": 4.09
+    "start": 4.718,
+    "end": 4.979
   },
   {
     "word": "Gill",
-    "start": 4.287,
-    "end": 4.46
+    "start": 5.159,
+    "end": 5.243
   },
   {
     "word": "is",
-    "start": 4.54,
-    "end": 4.7
+    "start": 5.318,
+    "end": 5.467
   },
   {
     "word": "series",
-    "start": 4.74,
-    "end": 5.06
+    "start": 5.505,
+    "end": 5.804
   },
   {
     "word": "mein",
-    "start": 5.08,
-    "end": 5.18
+    "start": 5.822,
+    "end": 5.916
   },
   {
     "word": "nahi.",
-    "start": 5.207,
-    "end": 5.82
+    "start": 5.941,
+    "end": 6.14
   },
   {
     "word": "Toh",
-    "start": 5.86,
-    "end": 5.98
+    "start": 6.561,
+    "end": 6.643
   },
   {
     "word": "Rohit",
-    "start": 6.06,
-    "end": 6.3
+    "start": 6.68,
+    "end": 6.942
   },
   {
     "word": "ke",
-    "start": 6.34,
-    "end": 6.46
+    "start": 6.979,
+    "end": 7.092
   },
   {
     "word": "saath",
-    "start": 6.5,
-    "end": 6.7
+    "start": 7.129,
+    "end": 7.241
   },
   {
     "word": "opening",
-    "start": 6.74,
-    "end": 7.1
+    "start": 7.279,
+    "end": 7.54
   },
   {
     "word": "kaun?",
-    "start": 7.14,
-    "end": 7.46
+    "start": 7.578,
+    "end": 8.138
   },
   {
     "word": "Agar",
-    "start": 7.67,
-    "end": 7.746
+    "start": 8.179,
+    "end": 8.25
   },
   {
     "word": "Rutu",
-    "start": 7.746,
-    "end": 8.026
+    "start": 8.25,
+    "end": 8.512
   },
   {
     "word": "opening",
-    "start": 8.106,
-    "end": 8.426
+    "start": 8.587,
+    "end": 8.886
   },
   {
     "word": "karein,",
-    "start": 8.453,
-    "end": 8.826
+    "start": 8.911,
+    "end": 9.26
   },
   {
     "word": "toh",
-    "start": 8.866,
-    "end": 8.986
+    "start": 9.297,
+    "end": 9.409
   },
   {
     "word": "Kishan",
-    "start": 9.026,
-    "end": 9.306
+    "start": 9.447,
+    "end": 9.708
   },
   {
     "word": "number",
-    "start": 9.426,
-    "end": 9.706
+    "start": 9.821,
+    "end": 10.082
   },
   {
     "word": "4",
-    "start": 10.026,
-    "end": 10.09
+    "start": 10.381,
+    "end": 10.441
   },
   {
     "word": "par.",
-    "start": 10.09,
-    "end": 10.346
+    "start": 10.441,
+    "end": 10.68
   },
   {
     "word": "Aur",
-    "start": 10.455,
-    "end": 10.506
+    "start": 10.782,
+    "end": 10.83
   },
   {
     "word": "agar",
-    "start": 10.506,
-    "end": 10.626
+    "start": 10.83,
+    "end": 10.942
   },
   {
     "word": "Kishan",
-    "start": 10.706,
-    "end": 11.026
+    "start": 11.017,
+    "end": 11.316
   },
   {
     "word": "opening",
-    "start": 11.066,
-    "end": 11.346
+    "start": 11.353,
+    "end": 11.615
   },
   {
     "word": "karein,",
-    "start": 11.399,
-    "end": 11.586
+    "start": 11.664,
+    "end": 11.839
   },
   {
     "word": "toh",
-    "start": 11.746,
-    "end": 11.986
+    "start": 11.989,
+    "end": 12.213
   },
   {
     "word": "Rutu",
-    "start": 12.026,
-    "end": 12.226
+    "start": 12.25,
+    "end": 12.437
   },
   {
     "word": "number",
-    "start": 12.266,
-    "end": 12.546
+    "start": 12.475,
+    "end": 12.736
   },
   {
     "word": "4",
-    "start": 12.866,
-    "end": 12.914
+    "start": 13.036,
+    "end": 13.081
   },
   {
     "word": "par.",
-    "start": 12.914,
-    "end": 13.106
+    "start": 13.081,
+    "end": 13.26
   },
   {
     "word": "Lekin",
-    "start": 13.268,
-    "end": 13.436
+    "start": 13.428,
+    "end": 13.587
   },
   {
     "word": "ruko!",
-    "start": 13.476,
-    "end": 14.036
+    "start": 13.624,
+    "end": 14.185
   },
   {
     "word": "Number",
-    "start": 14.136,
-    "end": 14.476
+    "start": 14.453,
+    "end": 14.64
   },
   {
     "word": "4",
-    "start": 14.476,
-    "end": 14.796
+    "start": 14.64,
+    "end": 15.014
   },
   {
     "word": "toh",
-    "start": 14.796,
-    "end": 14.956
+    "start": 15.014,
+    "end": 15.164
   },
   {
     "word": "captain",
-    "start": 14.983,
-    "end": 15.276
+    "start": 15.213,
+    "end": 15.537
   },
   {
     "word": "Shreyas",
-    "start": 15.356,
-    "end": 15.756
+    "start": 15.612,
+    "end": 15.986
   },
   {
     "word": "Iyer",
-    "start": 15.796,
-    "end": 16.076
+    "start": 16.023,
+    "end": 16.21
   },
   {
     "word": "ka",
-    "start": 16.116,
-    "end": 16.236
+    "start": 16.248,
+    "end": 16.36
   },
   {
     "word": "hai.",
-    "start": 16.376,
-    "end": 16.756
+    "start": 16.397,
+    "end": 16.921
   },
   {
     "word": "Toh",
-    "start": 16.976,
-    "end": 17.049
+    "start": 16.992,
+    "end": 17.072
   },
   {
     "word": "captain",
-    "start": 17.049,
-    "end": 17.316
+    "start": 17.145,
+    "end": 17.593
   },
   {
     "word": "kahan",
-    "start": 17.369,
-    "end": 17.556
+    "start": 17.668,
+    "end": 17.893
   },
   {
     "word": "khelenge?",
-    "start": 17.596,
-    "end": 18.146
+    "start": 17.93,
+    "end": 18.416
   },
   {
     "word": "Jawab:",
-    "start": 18.366,
-    "end": 18.633
+    "start": 18.615,
+    "end": 18.964
   },
   {
     "word": "KL",
-    "start": 18.833,
-    "end": 19.193
+    "start": 19.179,
+    "end": 19.59
   },
   {
     "word": "Rahul",
-    "start": 19.233,
-    "end": 19.513
+    "start": 19.627,
+    "end": 19.889
   },
   {
     "word": "bhi",
-    "start": 19.553,
-    "end": 19.673
+    "start": 19.964,
+    "end": 20.113
   },
   {
     "word": "is",
-    "start": 19.726,
-    "end": 19.833
+    "start": 20.163,
+    "end": 20.263
   },
   {
     "word": "series",
-    "start": 19.873,
-    "end": 20.153
+    "start": 20.3,
+    "end": 20.674
   },
   {
     "word": "mein",
-    "start": 20.193,
-    "end": 20.313
+    "start": 20.693,
+    "end": 20.786
   },
   {
     "word": "nahi...",
-    "start": 20.366,
-    "end": 20.953
+    "start": 20.836,
+    "end": 21.533
   },
   {
     "word": "yaani",
-    "start": 21.025,
-    "end": 21.193
+    "start": 21.606,
+    "end": 21.849
   },
   {
     "word": "number",
-    "start": 21.233,
-    "end": 21.513
+    "start": 21.923,
+    "end": 22.148
   },
   {
     "word": "5",
-    "start": 21.993,
-    "end": 22.063
+    "start": 22.671,
+    "end": 22.743
   },
   {
     "word": "khaali!",
-    "start": 22.063,
-    "end": 22.553
+    "start": 22.743,
+    "end": 23.25
   },
   {
     "word": "Ab",
-    "start": 22.773,
-    "end": 22.853
+    "start": 23.44,
+    "end": 23.52
   },
   {
     "word": "dekho",
-    "start": 22.88,
-    "end": 23.2
+    "start": 23.525,
+    "end": 24.123
   },
   {
     "word": "asli",
-    "start": 23.333,
-    "end": 23.76
+    "start": 24.198,
+    "end": 24.497
   },
   {
     "word": "khel.",
-    "start": 23.84,
-    "end": 24.273
+    "start": 24.572,
+    "end": 24.796
   },
   {
     "word": "Kishan",
-    "start": 24.392,
-    "end": 24.64
+    "start": 24.901,
+    "end": 25.133
   },
   {
     "word": "Sri",
-    "start": 24.68,
-    "end": 24.815
+    "start": 25.17,
+    "end": 25.296
   },
   {
     "word": "Lanka",
-    "start": 24.815,
-    "end": 25.04
+    "start": 25.296,
+    "end": 25.507
   },
   {
     "word": "ke",
-    "start": 25.08,
-    "end": 25.2
+    "start": 25.544,
+    "end": 25.656
   },
   {
     "word": "khilaaf",
-    "start": 25.22,
-    "end": 25.52
+    "start": 25.675,
+    "end": 25.955
   },
   {
     "word": "number",
-    "start": 25.56,
-    "end": 25.76
+    "start": 25.993,
+    "end": 26.179
   },
   {
     "word": "4",
-    "start": 26.16,
-    "end": 26.2
+    "start": 26.553,
+    "end": 26.59
   },
   {
     "word": "par",
-    "start": 26.2,
-    "end": 26.32
+    "start": 26.59,
+    "end": 26.703
   },
   {
     "word": "khel",
-    "start": 26.36,
-    "end": 26.48
+    "start": 26.74,
+    "end": 26.852
   },
   {
     "word": "chuke",
-    "start": 26.52,
-    "end": 26.72
+    "start": 26.89,
+    "end": 27.077
   },
   {
     "word": "hain.",
-    "start": 26.76,
-    "end": 26.88
+    "start": 27.114,
+    "end": 27.226
   },
   {
     "word": "Aur",
-    "start": 26.999,
-    "end": 27.079
+    "start": 27.422,
+    "end": 27.479
   },
   {
     "word": "Rutu",
-    "start": 27.09,
-    "end": 27.33
+    "start": 27.479,
+    "end": 27.741
   },
   {
     "word": "ka",
-    "start": 27.41,
-    "end": 27.65
+    "start": 27.816,
+    "end": 27.965
   },
   {
     "word": "pehla",
-    "start": 27.69,
-    "end": 27.815
+    "start": 28.059,
+    "end": 28.281
   },
   {
     "word": "ODI",
-    "start": 27.815,
-    "end": 27.895
+    "start": 28.281,
+    "end": 28.414
   },
   {
     "word": "shatak,",
-    "start": 28.317,
-    "end": 28.85
+    "start": 28.813,
+    "end": 29.61
   },
   {
     "word": "105",
-    "start": 28.85,
-    "end": 29.41
+    "start": 29.61,
+    "end": 30.134
   },
   {
     "word": "run",
-    "start": 29.41,
-    "end": 29.65
+    "start": 30.134,
+    "end": 30.433
   },
   {
     "word": "83",
-    "start": 29.65,
-    "end": 30.13
+    "start": 30.433,
+    "end": 30.975
   },
   {
     "word": "ball...",
-    "start": 30.13,
-    "end": 30.77
+    "start": 30.975,
+    "end": 31.601
   },
   {
     "word": "wo",
-    "start": 30.842,
-    "end": 30.91
+    "start": 31.736,
+    "end": 31.83
   },
   {
     "word": "bhi",
-    "start": 30.91,
-    "end": 31.01
+    "start": 31.905,
+    "end": 32.316
   },
   {
     "word": "number",
-    "start": 31.05,
-    "end": 31.25
+    "start": 32.335,
+    "end": 32.578
   },
   {
     "word": "4",
-    "start": 31.677,
-    "end": 31.748
+    "start": 32.951,
+    "end": 33.018
   },
   {
     "word": "par!",
-    "start": 31.748,
-    "end": 32.03
+    "start": 33.018,
+    "end": 33.288
   },
   {
     "word": "Yaani",
-    "start": 32.222,
-    "end": 32.47
+    "start": 33.463,
+    "end": 33.694
   },
   {
     "word": "number",
-    "start": 32.51,
-    "end": 32.71
+    "start": 33.732,
+    "end": 33.919
   },
   {
     "word": "4",
-    "start": 32.71,
-    "end": 32.99
+    "start": 33.919,
+    "end": 34.18
   },
   {
     "word": "ke",
-    "start": 32.99,
-    "end": 33.11
+    "start": 34.18,
+    "end": 34.293
   },
   {
     "word": "do",
-    "start": 33.19,
-    "end": 33.35
+    "start": 34.367,
+    "end": 34.517
   },
   {
     "word": "daavedaar...",
-    "start": 33.39,
-    "end": 33.99
+    "start": 34.554,
+    "end": 35.115
   },
   {
     "word": "aur",
-    "start": 34.203,
-    "end": 34.52
+    "start": 35.314,
+    "end": 35.61
   },
   {
     "word": "dono",
-    "start": 34.56,
-    "end": 34.84
+    "start": 35.648,
+    "end": 35.909
   },
   {
     "word": "opening",
-    "start": 34.96,
-    "end": 35.32
+    "start": 36.021,
+    "end": 36.358
   },
   {
     "word": "bhi",
-    "start": 35.36,
-    "end": 35.48
+    "start": 36.395,
+    "end": 36.507
   },
   {
     "word": "kar",
-    "start": 35.507,
-    "end": 35.587
+    "start": 36.533,
+    "end": 36.613
   },
   {
     "word": "sakte",
-    "start": 35.64,
-    "end": 35.92
+    "start": 36.657,
+    "end": 36.919
   },
   {
     "word": "hain.",
-    "start": 35.94,
-    "end": 36.12
+    "start": 36.937,
+    "end": 37.106
   },
   {
     "word": "Hamari",
-    "start": 36.309,
-    "end": 36.408
+    "start": 37.282,
+    "end": 37.374
   },
   {
     "word": "raay:",
-    "start": 36.408,
-    "end": 36.49
+    "start": 37.374,
+    "end": 37.454
   },
   {
     "word": "Rohit-Rutu",
-    "start": 36.53,
-    "end": 38.15
+    "start": 37.489,
+    "end": 39.003
   },
   {
     "word": "opening,",
-    "start": 38.19,
-    "end": 38.79
+    "start": 39.04,
+    "end": 39.601
   },
   {
     "word": "teen",
-    "start": 38.83,
-    "end": 39.03
+    "start": 39.638,
+    "end": 39.825
   },
   {
     "word": "par",
-    "start": 39.083,
-    "end": 39.19
+    "start": 39.875,
+    "end": 39.975
   },
   {
     "word": "Kohli,",
-    "start": 39.23,
-    "end": 39.75
+    "start": 40.012,
+    "end": 40.498
   },
   {
     "word": "chaar",
-    "start": 39.79,
-    "end": 39.99
+    "start": 40.536,
+    "end": 40.722
   },
   {
     "word": "par",
-    "start": 40.043,
-    "end": 40.15
+    "start": 40.772,
+    "end": 40.872
   },
   {
     "word": "Kishan,",
-    "start": 40.19,
-    "end": 40.79
+    "start": 40.909,
+    "end": 41.47
   },
   {
     "word": "paanch",
-    "start": 40.83,
-    "end": 41.03
+    "start": 41.507,
+    "end": 41.694
   },
   {
     "word": "par",
-    "start": 41.083,
-    "end": 41.19
+    "start": 41.744,
+    "end": 41.844
   },
   {
     "word": "captain",
-    "start": 41.243,
-    "end": 41.67
+    "start": 41.893,
+    "end": 42.293
   },
   {
     "word": "Iyer.",
-    "start": 41.71,
-    "end": 42.19
+    "start": 42.33,
+    "end": 42.779
   },
   {
     "word": "Rutu",
-    "start": 42.36,
-    "end": 42.64
+    "start": 42.937,
+    "end": 43.199
   },
   {
     "word": "ko",
-    "start": 42.68,
-    "end": 42.8
+    "start": 43.236,
+    "end": 43.349
   },
   {
     "word": "asli",
-    "start": 42.88,
-    "end": 43.2
+    "start": 43.423,
+    "end": 43.722
   },
   {
     "word": "role,",
-    "start": 43.28,
-    "end": 43.84
+    "start": 43.797,
+    "end": 44.321
   },
   {
     "word": "beech",
-    "start": 43.88,
-    "end": 44.08
+    "start": 44.358,
+    "end": 44.545
   },
   {
     "word": "mein",
-    "start": 44.12,
-    "end": 44.24
+    "start": 44.582,
+    "end": 44.694
   },
   {
     "word": "Kishan",
-    "start": 44.28,
-    "end": 44.56
+    "start": 44.732,
+    "end": 44.993
   },
   {
     "word": "ka",
-    "start": 44.64,
-    "end": 44.8
+    "start": 45.068,
+    "end": 45.218
   },
   {
     "word": "left-hand",
-    "start": 44.84,
-    "end": 45.16
+    "start": 45.255,
+    "end": 45.554
   },
   {
     "word": "fayda.",
-    "start": 45.18,
-    "end": 45.6
+    "start": 45.573,
+    "end": 45.965
   },
   {
     "word": "Lekin",
-    "start": 45.76,
-    "end": 46.04
+    "start": 46.152,
+    "end": 46.386
   },
   {
     "word": "ek",
-    "start": 46.067,
-    "end": 46.147
+    "start": 46.436,
+    "end": 46.536
   },
   {
     "word": "khatra!",
-    "start": 46.2,
-    "end": 46.865
+    "start": 46.61,
+    "end": 47.059
   },
   {
     "word": "Iyer",
-    "start": 46.95,
-    "end": 47.37
+    "start": 47.479,
+    "end": 47.713
   },
   {
     "word": "ne",
-    "start": 47.41,
-    "end": 47.53
+    "start": 47.75,
+    "end": 47.863
   },
   {
     "word": "number",
-    "start": 47.57,
-    "end": 47.85
+    "start": 47.9,
+    "end": 48.162
   },
   {
     "word": "4",
-    "start": 47.85,
-    "end": 48.143
+    "start": 48.162,
+    "end": 48.51
   },
   {
     "word": "nahi",
-    "start": 48.143,
-    "end": 48.33
+    "start": 48.51,
+    "end": 48.685
   },
   {
     "word": "chhoda...",
-    "start": 48.33,
-    "end": 48.77
+    "start": 48.685,
+    "end": 49.07
   },
   {
     "word": "toh",
-    "start": 49.01,
-    "end": 49.13
+    "start": 49.407,
+    "end": 49.489
   },
   {
     "word": "Rutu",
-    "start": 49.17,
-    "end": 49.45
+    "start": 49.526,
+    "end": 49.788
   },
   {
     "word": "ya",
-    "start": 49.49,
-    "end": 49.61
+    "start": 49.825,
+    "end": 49.937
   },
   {
     "word": "Kishan,",
-    "start": 49.65,
-    "end": 50.21
+    "start": 49.975,
+    "end": 50.624
   },
   {
     "word": "ek",
-    "start": 50.277,
-    "end": 50.41
+    "start": 50.716,
+    "end": 50.965
   },
   {
     "word": "bahar.",
-    "start": 50.49,
-    "end": 50.89
+    "start": 51.04,
+    "end": 51.414
   },
   {
     "word": "Tum",
-    "start": 51.11,
-    "end": 51.27
+    "start": 51.607,
+    "end": 51.687
   },
   {
     "word": "captain",
-    "start": 51.297,
-    "end": 51.59
+    "start": 51.701,
+    "end": 52.1
   },
   {
     "word": "hote,",
-    "start": 51.63,
-    "end": 52.07
+    "start": 52.137,
+    "end": 52.698
   },
   {
     "word": "toh",
-    "start": 52.11,
-    "end": 52.23
+    "start": 52.736,
+    "end": 52.848
   },
   {
     "word": "opening",
-    "start": 52.27,
-    "end": 52.55
+    "start": 52.96,
+    "end": 53.296
   },
   {
     "word": "kise",
-    "start": 52.59,
-    "end": 52.79
+    "start": 53.334,
+    "end": 53.521
   },
   {
     "word": "bhejte?",
-    "start": 52.83,
-    "end": 53.43
+    "start": 53.558,
+    "end": 53.969
   },
   {
     "word": "Rutu",
-    "start": 53.51,
-    "end": 53.83
+    "start": 54.39,
+    "end": 54.885
   },
   {
     "word": "ya",
-    "start": 53.87,
-    "end": 53.99
+    "start": 54.979,
+    "end": 55.147
   },
   {
     "word": "Kishan?",
-    "start": 54.03,
-    "end": 54.63
+    "start": 55.184,
+    "end": 55.745
   },
   {
     "word": "Comment",
-    "start": 54.937,
-    "end": 55.11
+    "start": 56.032,
+    "end": 56.193
   },
   {
     "word": "karo!",
-    "start": 55.163,
-    "end": 55.51
+    "start": 56.268,
+    "end": 56.586
   }
 ]
