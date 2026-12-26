@@ -16,7 +16,10 @@ Aise business ideas ke liye follow karo @the.paisa.plot
 #businessideas #copperrecycling #scrapbusiness #smallbusiness #paisaplot
 
 ## Pinned comment
-Guide chahiye? Neeche "COPPER" likho, PDF DM mein aa jayegi 📩
+📩 Poora copper business guide FREE chahiye?
+1️⃣ @the.paisa.plot ko FOLLOW karo
+2️⃣ Neeche "COPPER" comment karo
+Guide aapke DM mein aa jayegi ✅
 
 ## DM reply (send with the PDF: paisa-plot-copper-guide.pdf)
 Ye raha copper wire recycling ka free guide 📄 Machine cost, approvals (Udyam, Pollution Board consent, GST), scrap kahan se milega, copper kaun khareedega aur shuru karne se pehle 5 rules.
