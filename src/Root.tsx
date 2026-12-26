@@ -1,4 +1,5 @@
 import { Chart2027DM } from "./paisaplot/Chart2027";
+import { OptQuiz, OptFile, OptFlash, OPT_FRAMES } from "./reels/pp-smartfacts/Options";
 import { PackCover, PackDaily, PackWeekly, PackMonthly, PackDate } from "./paisaplot/SavingsPack";
 import { CoverOdWobble } from "./reels/od-wobble-seam/Cover";
 import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
@@ -174,6 +175,9 @@ export const Root: React.FC = () => (
       <Composition id="story-news-4" component={StoryNews4} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-5" component={StoryNews5} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-6" component={StoryNews6} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="opt-smart-a" component={OptQuiz} width={1080} height={1920} fps={30} durationInFrames={OPT_FRAMES} defaultProps={{}} />
+      <Composition id="opt-smart-b" component={OptFile} width={1080} height={1920} fps={30} durationInFrames={OPT_FRAMES} defaultProps={{}} />
+      <Composition id="opt-smart-c" component={OptFlash} width={1080} height={1920} fps={30} durationInFrames={OPT_FRAMES} defaultProps={{}} />
       <Composition id="dm-pp-2027-chart" component={Chart2027DM} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="dm-pack-0" component={PackCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="dm-pack-1" component={PackDaily} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
