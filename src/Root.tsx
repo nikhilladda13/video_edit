@@ -1,6 +1,8 @@
 import { Chart2027DM } from "./paisaplot/Chart2027";
 import { OptQuiz, OptFile, OptFlash, OPT_FRAMES } from "./reels/pp-smartfacts/Options";
 import { OptGenZ, GENZ_FRAMES } from "./reels/pp-smartfacts/GenZ";
+import { DepthReel } from "./templates/depth/DepthReel";
+import { sampleProps, sampleOddsProps, SAMPLE_FRAMES } from "./templates/depth/sample";
 import { PackCover, PackDaily, PackWeekly, PackMonthly, PackDate } from "./paisaplot/SavingsPack";
 import { CoverOdWobble } from "./reels/od-wobble-seam/Cover";
 import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
@@ -176,6 +178,8 @@ export const Root: React.FC = () => (
       <Composition id="story-news-4" component={StoryNews4} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-5" component={StoryNews5} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-6" component={StoryNews6} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="tpl-depth-sample" component={DepthReel} width={1080} height={1920} fps={30} durationInFrames={SAMPLE_FRAMES} defaultProps={sampleProps} />
+      <Composition id="tpl-depth-odds" component={DepthReel} width={1080} height={1920} fps={30} durationInFrames={SAMPLE_FRAMES} defaultProps={sampleOddsProps} />
       <Composition id="opt-smart-genz" component={OptGenZ} width={1080} height={1920} fps={30} durationInFrames={GENZ_FRAMES} defaultProps={{}} />
       <Composition id="opt-smart-a" component={OptQuiz} width={1080} height={1920} fps={30} durationInFrames={OPT_FRAMES} defaultProps={{}} />
       <Composition id="opt-smart-b" component={OptFile} width={1080} height={1920} fps={30} durationInFrames={OPT_FRAMES} defaultProps={{}} />
