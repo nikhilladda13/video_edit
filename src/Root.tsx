@@ -1,4 +1,5 @@
 import { Chart2027DM } from "./paisaplot/Chart2027";
+import { PackCover, PackDaily, PackWeekly, PackMonthly, PackDate } from "./paisaplot/SavingsPack";
 import { CoverOdWobble } from "./reels/od-wobble-seam/Cover";
 import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
 import { CoverS1P1 } from "./paisaplot/Cover";
@@ -174,6 +175,11 @@ export const Root: React.FC = () => (
       <Composition id="story-news-5" component={StoryNews5} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-6" component={StoryNews6} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="dm-pp-2027-chart" component={Chart2027DM} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="dm-pack-0" component={PackCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="dm-pack-1" component={PackDaily} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="dm-pack-2" component={PackWeekly} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="dm-pack-3" component={PackMonthly} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="dm-pack-4" component={PackDate} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-copper" component={CoverCopperLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-wobble-seam" component={CoverOdWobble} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-network" component={CoverNetworkLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
