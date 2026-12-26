@@ -1,0 +1,4 @@
+# Paisa Plot smart facts (approved script, 26 Dec). One take, strong modulation: hook high, whisper drops, punch numbers.
+hook after=0.05    | [excited] दोस्तों के बीच सबसे स्मार्ट दिखना है? || Doston ke beech sabse smart dikhna hai?
+hook after=0.05    | [confident] तो ये पाँच पैसे की बातें याद कर लो... || Toh ye 5 paise ki baatein yaad kar lo...
+cliff after=0.15   | [whispers] नंबर पाँच सुन के... [dramatic] सब चुप हो जाएँगे! || Number 5 sun ke... sab chup ho jayenge!

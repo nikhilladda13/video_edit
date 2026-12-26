@@ -3,6 +3,7 @@ import { OptQuiz, OptFile, OptFlash, OPT_FRAMES } from "./reels/pp-smartfacts/Op
 import { OptGenZ, GENZ_FRAMES } from "./reels/pp-smartfacts/GenZ";
 import { DepthReel } from "./templates/depth/DepthReel";
 import { EditorialDemo, EDITORIAL_FRAMES } from "./templates/depth/EditorialDemo";
+import { HookDemo, HOOK_FRAMES } from "./templates/depth/HookDemo";
 import { sampleProps, sampleOddsProps, SAMPLE_FRAMES } from "./templates/depth/sample";
 import { PackCover, PackDaily, PackWeekly, PackMonthly, PackDate } from "./paisaplot/SavingsPack";
 import { CoverOdWobble } from "./reels/od-wobble-seam/Cover";
@@ -179,6 +180,7 @@ export const Root: React.FC = () => (
       <Composition id="story-news-4" component={StoryNews4} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-5" component={StoryNews5} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-6" component={StoryNews6} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="tpl-hook-demo" component={HookDemo} width={1080} height={1920} fps={30} durationInFrames={HOOK_FRAMES} defaultProps={{}} />
       <Composition id="tpl-editorial-demo" component={EditorialDemo} width={1080} height={1920} fps={30} durationInFrames={EDITORIAL_FRAMES} defaultProps={{}} />
       <Composition id="tpl-depth-sample" component={DepthReel} width={1080} height={1920} fps={30} durationInFrames={SAMPLE_FRAMES} defaultProps={sampleProps} />
       <Composition id="tpl-depth-odds" component={DepthReel} width={1080} height={1920} fps={30} durationInFrames={SAMPLE_FRAMES} defaultProps={sampleOddsProps} />
