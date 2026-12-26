@@ -21,7 +21,7 @@ const TREND: S = { field: "TRENDING", img: "news/mc26/groww.jpg", pos: "50% 45%"
   by: "Harsh Jain, co-founder & COO, Groww", by2: "Company statement", src: "source: Moneycontrol, 23 Dec 2026" };
 
 const HEAD: [string, React.ReactNode][] = [
-  ["MARKET", <>{b("Closed today")}. This week Sensex fell {b("1.76%")}, Nifty ended at {b("25,280")}</>],
+  ["MARKET", <>{b("Closed today")} (Saturday). Last close on {b("24 Dec")}: Nifty {b("25,280")}</>],
   ["PENSION", <>Govt launches {b("One Pensioner, One Portal")}: all pension services at one place</>],
   ["FD", <>Small finance banks pay up to {b("8.25%")}; govt banks up to {b("7.1%")}</>],
   ["RBI", <>India's forex reserves rise to {b("$700.87 billion")}</>],
