@@ -46,20 +46,79 @@ const Pill: React.FC<{ t: number; at: number; bg: string; fg: string; children: 
 );
 
 const Hud: React.FC<{ dark: boolean; idx: string; t: number }> = ({ dark, idx, t }) => {
-  const c = dark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.5)";
+  const c = dark ? "rgba(255,255,255,0.55)" : "rgba(0,0,0,0.6)";
+  const tiny: React.CSSProperties = { fontFamily: GROT, fontWeight: 700, fontSize: 13, letterSpacing: 3, color: c, textTransform: "uppercase" };
   return (
     <>
-      <div style={{ position: "absolute", inset: "150px 70px 330px 70px", border: `1px solid ${c}`, opacity: 0.35 }} />
-      <div style={{ position: "absolute", left: 90, top: 170, fontFamily: MONO, fontWeight: 700, fontSize: 18, color: c, letterSpacing: 3 }}>PAISA PLOT — {idx}</div>
-      <div style={{ position: "absolute", right: 150, top: 170, fontFamily: MONO, fontWeight: 700, fontSize: 18, color: c, letterSpacing: 3 }}>SMART / FACTS</div>
-      <div style={{ position: "absolute", left: 90, top: 1520, display: "flex", gap: 3 }}>{Array.from({ length: 34 }, (_, i) => <div key={i} style={{ width: i % 3 ? 2 : 4, height: 40, background: c }} />)}</div>
-      <div style={{ position: "absolute", right: 150, top: 1530, fontFamily: MONO, fontWeight: 700, fontSize: 18, color: c }}>{(t * 30).toFixed(0).padStart(4, "0")}</div>
+      {/* logo block */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 158, display: "flex", justifyContent: "center", alignItems: "center", gap: 12 }}>
+        <svg width={64} height={26}><path d="M0 26 L22 0 L64 0 L64 6 L26 6 L8 26 Z" fill={c} /><rect x={30} y={12} width={34} height={4} fill={c} /><rect x={30} y={20} width={22} height={4} fill={c} /></svg>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 30, color: c, letterSpacing: 2 }}>{idx}</div>
+      </div>
+      {/* vertical side text */}
+      <div style={{ ...tiny, position: "absolute", left: 52, top: 960, transform: "translate(-50%,-50%) rotate(-90deg)", whiteSpace: "nowrap", fontSize: 15 }}>PAISA PLOT &nbsp;•&nbsp; SMART FACTS &nbsp;•&nbsp; 2027</div>
+      <div style={{ ...tiny, position: "absolute", left: 1028, top: 960, transform: "translate(-50%,-50%) rotate(90deg)", whiteSpace: "nowrap", fontSize: 15 }}>DESIGN LAB 05 &nbsp;•&nbsp; MONEY / FACTS</div>
+      {/* microtype row */}
+      <div style={{ position: "absolute", left: 120, right: 120, top: 228, display: "flex", justifyContent: "space-between" }}>
+        <span style={tiny}>paisa plot</span><span style={tiny}>► 05</span><span style={tiny}>smart facts</span>
+      </div>
+      {/* billing block */}
+      <div style={{ position: "absolute", left: 190, width: 700, top: 1585, textAlign: "center", lineHeight: 1.5 }}>
+        <div style={{ ...tiny, fontSize: 11, letterSpacing: 2 }}>a paisa plot production &nbsp; in association with the.paisa.plot &nbsp; "five facts" &nbsp; research by public data</div>
+        <div style={{ ...tiny, fontSize: 11, letterSpacing: 2 }}>sources rbi · pib · dicgc · bank kfs &nbsp; edited by remotion &nbsp; voice by elevenlabs</div>
+        <div style={{ display: "flex", justifyContent: "center", gap: 3, marginTop: 10 }}>{Array.from({ length: 40 }, (_, i) => <div key={i} style={{ width: i % 3 ? 2 : 4, height: 30, background: c }} />)}</div>
+      </div>
+      <div style={{ ...tiny, position: "absolute", right: 150, top: 1700, fontFamily: MONO }}>{(t * 30).toFixed(0).padStart(4, "0")}</div>
     </>
   );
 };
+/** Film grain over everything. */
+const Grain: React.FC<{ f: number }> = ({ f }) => (
+  <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, mixBlendMode: "overlay", opacity: 0.22, pointerEvents: "none" }}>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={f % 12} /><feColorMatrix type="saturate" values="0" /></filter>
+    <rect width={1080} height={1920} filter="url(#grain)" />
+  </svg>
+);
+/** Paper fibre texture for light scenes. */
+const Paper: React.FC = () => (
+  <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, mixBlendMode: "multiply", opacity: 0.35 }}>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves={4} seed={3} /><feColorMatrix type="matrix" values="0 0 0 0 0.9  0 0 0 0 0.89  0 0 0 0 0.86  0 0 0 -0.9 1.1" /></filter>
+    <rect width={1080} height={1920} filter="url(#paper)" />
+  </svg>
+);
+/** Diagonal light sweep. */
+const Sweep: React.FC<{ t: number; a: number; dark?: boolean }> = ({ t, a, dark }) => {
+  const x = interpolate(t, [a, a + 1.6], [-900, 1500], C);
+  return <div style={{ position: "absolute", left: x, top: -300, width: 420, height: 2600, transform: "rotate(28deg)", background: `linear-gradient(90deg, transparent, ${dark ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.55)"}, transparent)`, mixBlendMode: dark ? "screen" : "soft-light", pointerEvents: "none" }} />;
+};
+/** One word stacked 4x in outline behind the object (poster style). */
+const Stack: React.FC<{ t: number; at: number; word: string; color: string; top: number; size?: number }> = ({ t, at, word, color, top, size = 230 }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center", lineHeight: 0.82 }}>
+    {[0, 1, 2, 3].map((i) => {
+      const k = e(t, at + i * 0.06, 0.25);
+      return <div key={i} style={{ fontFamily: GROT, fontWeight: 900, fontSize: size, letterSpacing: -8, color: "transparent", WebkitTextStroke: `2.5px ${color}`, opacity: k * (1 - i * 0.18), transform: `translateY(${(1 - k) * 40}px)`, whiteSpace: "nowrap" }}>{word}</div>;
+    })}
+  </div>
+);
+/** Poster card entrance from black with a 3D tilt. */
+const PosterIn: React.FC<{ t: number; a: number; children: React.ReactNode }> = ({ t, a, children }) => {
+  const k = interpolate(t, [a, a + 0.45], [0, 1], { ...C, easing: Easing.out(Easing.cubic) });
+  return (
+    <AbsoluteFill style={{ background: "#000", perspective: 1600 }}>
+      <AbsoluteFill style={{ transform: `scale(${0.78 + 0.22 * k}) rotateY(${(1 - k) * 14}deg) rotateZ(${(1 - k) * -2}deg)`, boxShadow: "0 40px 120px rgba(0,0,0,0.8)", overflow: "hidden" }}>{children}</AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+/** Vertical giant letters sliding on the right edge. */
+const SideWord: React.FC<{ t: number; word: string; color: string; a: number }> = ({ t, word, color, a }) => (
+  <div style={{ position: "absolute", left: 960, top: 0, width: 160, textAlign: "center", fontFamily: GROT, fontWeight: 900, fontSize: 200, lineHeight: 0.9, color, opacity: 0.85 * e(t, a, 0.3), transform: `translateY(${300 - (t - a) * 160}px)` }}>
+    {word.split("").map((ch, i) => <div key={i}>{ch}</div>)}
+  </div>
+);
 const Bg: React.FC<{ dark: boolean; glow?: string }> = ({ dark, glow }) => (
   <AbsoluteFill style={{ background: dark ? "radial-gradient(70% 55% at 50% 45%, #1C1E1A 0%, #060606 75%)" : `radial-gradient(80% 60% at 50% 40%, #F7F4EC 0%, #D3CFC4 100%)` }}>
     {glow && <AbsoluteFill style={{ background: `radial-gradient(55% 40% at 50% 46%, ${glow}, transparent 70%)` }} />}
+    {!dark && <Paper />}
   </AbsoluteFill>
 );
 /** "number" + giant digit behind the object. */
@@ -167,8 +226,52 @@ const Lock: React.FC<{ shut: number; glowK: number }> = ({ shut, glowK }) => {
 };
 /** Object hero: pops in at `at`, gentle spin. */
 const Hero: React.FC<{ t: number; at: number; y?: number; s?: number; spin?: number; children: React.ReactNode; tiltX?: number }> = ({ t, at, y = 0.35, s = 1.6, spin = 0.8, children, tiltX = 0.15 }) => {
-  const k = pop(t, at - 0.05, 0.35);
-  return <group position={[0, y + (1 - Math.min(1, k)) * -1.5, 1]} rotation={[tiltX * Math.sin(t * 1.7), Math.sin(t * spin) * 0.6, 0]} scale={Math.max(0.001, k) * s}>{children}</group>;
+  const k = pop(t, at - 0.05, 0.4);
+  const u = 1 - Math.min(1, k);
+  return <group position={[-u * 3.2, y - u * 2.2, 1]} rotation={[tiltX * Math.sin(t * 1.7) + u * 1.2, Math.sin(t * spin) * 0.6 + u * 3, -u * 1.4]} scale={Math.max(0.001, k) * s}>{children}</group>;
+};
+
+
+// ---------------- CSS mockups (look more real than primitive 3D) ----------------
+const PhoneMock: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  const k = pop(t, at - 0.05, 0.45), u = 1 - Math.min(1, k);
+  const paid = e(t, at + 0.6, 0.3);
+  return (
+    <div style={{ position: "absolute", left: 540 - 190, top: 860 - 390, width: 380, height: 780, perspective: 1400, filter: `blur(${u * 14}px)` }}>
+      <div style={{ width: "100%", height: "100%", borderRadius: 62, background: "linear-gradient(145deg,#3a3a3c,#0d0d0e 40%,#1c1c1e)", padding: 14, boxSizing: "border-box",
+        boxShadow: "0 60px 90px rgba(0,0,0,0.65), inset 0 0 0 2px rgba(255,255,255,0.18)", transform: `translate(${-u * 500}px, ${u * 300}px) rotateY(${-18 + Math.sin(t * 0.9) * 8 + u * 60}deg) rotateX(${6 + u * 30}deg) rotateZ(${-u * 30}deg) scale(${Math.max(0.01, k)})` }}>
+        <div style={{ width: "100%", height: "100%", borderRadius: 50, overflow: "hidden", background: "linear-gradient(#10140C,#050605)", position: "relative" }}>
+          <div style={{ position: "absolute", left: 130, top: 14, width: 96, height: 28, borderRadius: 14, background: "#000" }} />
+          <div style={{ position: "absolute", top: 90, width: "100%", textAlign: "center", fontFamily: GROT, fontWeight: 900, fontSize: 40, color: "#fff", letterSpacing: 2 }}>UPI</div>
+          <div style={{ position: "absolute", top: 210, left: "50%", width: 150, height: 150, marginLeft: -75, borderRadius: 75, background: LIME, transform: `scale(${pop(t, at + 0.6, 0.35)})`, boxShadow: `0 0 60px ${LIME}88`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 90, fontWeight: 900, color: INK }}>✓</div>
+          <div style={{ position: "absolute", top: 400, width: "100%", textAlign: "center", fontFamily: GROT, fontWeight: 900, fontSize: 64, color: "#fff", opacity: paid }}>₹500</div>
+          <div style={{ position: "absolute", top: 480, width: "100%", textAlign: "center", fontFamily: GROT, fontWeight: 700, fontSize: 24, color: "rgba(255,255,255,0.7)", opacity: paid }}>Payment successful</div>
+          {[560, 600, 640].map((y, i) => <div key={y} style={{ position: "absolute", top: y, left: 50, width: 250 - i * 40, height: 14, borderRadius: 7, background: "rgba(255,255,255,0.12)" }} />)}
+          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.16) ${40 + Math.sin(t) * 10}%, transparent 55%)` }} />
+        </div>
+      </div>
+    </div>
+  );
+};
+const CardMock: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  const k = pop(t, at - 0.05, 0.45), u = 1 - Math.min(1, k);
+  const sheen = ((t - at) * 0.5) % 1.6;
+  return (
+    <div style={{ position: "absolute", left: 540 - 360, top: 830 - 228, width: 720, height: 456, perspective: 1600, filter: `blur(${u * 14}px)` }}>
+      <div style={{ width: "100%", height: "100%", borderRadius: 36, position: "relative", overflow: "hidden", background: "linear-gradient(135deg,#2b2b2e 0%,#0c0c0d 45%,#262628 100%)",
+        boxShadow: "0 60px 100px rgba(0,0,0,0.7), inset 0 0 0 1.5px rgba(255,255,255,0.15)", transform: `translate(${u * 600}px, ${-u * 200}px) rotateY(${14 + Math.sin(t * 1.1) * 10 - u * 70}deg) rotateX(${12 + Math.cos(t * 0.8) * 5}deg) rotateZ(${-6 + u * 40}deg) scale(${Math.max(0.01, k)})` }}>
+        <div style={{ position: "absolute", left: 70, top: 150, width: 110, height: 84, borderRadius: 14, background: "linear-gradient(135deg,#f3d58a,#b8902f 50%,#e9c873)", boxShadow: "inset 0 0 0 2px rgba(0,0,0,0.25)" }}>
+          {[24, 42, 60].map((y) => <div key={y} style={{ position: "absolute", left: 0, right: 0, top: y, height: 2, background: "rgba(0,0,0,0.25)" }} />)}
+        </div>
+        <svg style={{ position: "absolute", left: 200, top: 165 }} width={50} height={56}>{[10, 20, 30].map((r) => <path key={r} d={`M ${10} ${28 - r} A ${r} ${r} 0 0 1 ${10} ${28 + r}`} transform={`translate(${r * 0.5} 0)`} fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth={4} />)}</svg>
+        <div style={{ position: "absolute", left: 70, top: 290, fontFamily: MONO, fontWeight: 700, fontSize: 44, color: "#E9E9E9", letterSpacing: 4, textShadow: "0 2px 0 rgba(0,0,0,0.6)" }}>•••• •••• •••• 4242</div>
+        <div style={{ position: "absolute", left: 70, top: 370, fontFamily: GROT, fontWeight: 700, fontSize: 24, color: "rgba(255,255,255,0.7)", letterSpacing: 3 }}>PAISA PLOT</div>
+        <div style={{ position: "absolute", right: 50, top: 46, fontFamily: GROT, fontWeight: 900, fontSize: 52, color: ALERT }}>42% p.a.</div>
+        <div style={{ position: "absolute", right: 50, bottom: 40, display: "flex" }}><div style={{ width: 60, height: 60, borderRadius: 30, background: "#d33" , opacity: 0.85 }} /><div style={{ width: 60, height: 60, borderRadius: 30, background: "#f2a12b", marginLeft: -24, opacity: 0.85 }} /></div>
+        <div style={{ position: "absolute", top: -200, left: `${-60 + sheen * 120}%`, width: 200, height: 900, transform: "rotate(25deg)", background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent)" }} />
+      </div>
+    </div>
+  );
 };
 
 // ---------------- scenes ----------------
@@ -213,6 +316,7 @@ const HookA: React.FC<{ t: number }> = ({ t }) => (
     <Hud dark idx="001" t={t} />
     <ThreeCanvas width={1080} height={1920} camera={{ fov: 32, position: [0, 2.2, 11] }} gl={{ alpha: true }} style={{ position: "absolute", inset: 0 }}><Env /><Crowd t={t} /></ThreeCanvas>
     <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#070707 0%, rgba(7,7,7,0.85) 30%, transparent 50%)" }} />
+    <SideWord t={t} word="SMART" color={LIME} a={1.27} />
     <Show t={t} a={0} b={99} top={400}><Words t={t} words={[["doston", T.doston], ["ke", T.ke], ["beech", T.beech]]} style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 64, color: "#fff" }} /></Show>
     <Show t={t} a={0} b={99} top={480} lh={0.9}><Words t={t} words={[["sabse", T.sabse], ["smart", T.smart]]} style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 200, color: "#fff", letterSpacing: -6 }} gap="0.16em" /></Show>
     <Show t={t} a={0} b={99} top={1330}><Words t={t} words={[["dikhna", T.dikhna], ["hai?", T.hai]]} style={{ fontFamily: GROT, fontWeight: 900, fontSize: 84, color: LIME, letterSpacing: -2 }} /></Show>
@@ -226,6 +330,7 @@ const HookB: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill>
       <Bg dark={false} />
       <Hud dark={false} idx="002" t={t} />
+      <Sweep t={t} a={2.25} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 330, textAlign: "center", fontFamily: GROT, fontWeight: 900, fontSize: 820, lineHeight: 1, color: INK, letterSpacing: -40, opacity: e(t, T.paanch - 0.05, 0.2), transform: `scale(${1.25 - 0.25 * e(t, T.paanch - 0.05, 0.35)})`, filter: `blur(${(1 - e(t, T.paanch - 0.05, 0.25)) * 18}px)` }}>5</div>
       <Show t={t} a={0} b={99} top={300}><Words t={t} words={[["toh", T.toh], ["ye", T.ye]]} style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 72, color: INK }} /></Show>
       <Stage>
@@ -270,6 +375,8 @@ const P1: React.FC<{ t: number }> = ({ t }) => {
       <Bg dark={false} />
       <Hud dark={false} idx="P01" t={t} />
       <Head t={t} at={6.79} n="1" dark={false} until={9.5} />
+      <Sweep t={t} a={7.0} />
+      {t > 7.8 && t < 9.6 && <Stack t={t} at={7.84} word="SIKKA" color={INK} top={560} size={180} />}
       <Stage><Hero t={t} at={7.84} s={1.7} spin={2.2}><Coin /></Hero></Stage>
       <Show t={t} a={7.84} b={9.5} top={1170} lh={1.05}>
         <Words t={t} words={[["₹1", 7.84], ["ka", 8.39], ["sikka", 8.52]]} style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 110, color: INK, letterSpacing: -2 }} /><br />
@@ -298,7 +405,8 @@ const P2: React.FC<{ t: number }> = ({ t }) => {
         <circle cx={540} cy={860} r={R} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth={26} opacity={e(t, 14.1)} />
         <circle cx={540} cy={860} r={R} fill="none" stroke={LIME} strokeWidth={26} strokeLinecap="round" strokeDasharray={`${L * ring} ${L}`} transform="rotate(-90 540 860)" style={{ filter: `drop-shadow(0 0 14px ${LIME})` }} />
       </svg>
-      <Stage><Hero t={t} at={14.11} y={0.3} s={1.45} spin={1.4}><Phone /></Hero></Stage>
+      <PhoneMock t={t} at={14.11} />
+      <SideWord t={t} word="INDIA" color={LIME} a={17.33} />
       <Show t={t} a={14.11} b={16.95} top={1260} lh={1.1}>
         <Words t={t} words={[["duniya", 14.11], ["ke", 14.56], ["lagbhag", 14.74], ["AADHE", 15.14]]} style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 80, color: "#fff" }} /><br />
         <Words t={t} words={[["real-time", 15.48], ["digital", 15.96], ["payments...", 16.36]]} style={{ fontFamily: GROT, fontWeight: 700, fontSize: 54, color: "rgba(255,255,255,0.8)" }} />
@@ -327,6 +435,8 @@ const P3: React.FC<{ t: number }> = ({ t }) => {
       <Bg dark={false} />
       <Hud dark={false} idx="P03" t={t} />
       <Head t={t} at={20.31} n="3" dark={false} until={21.35} />
+      <Sweep t={t} a={20.5} />
+      {t > 22.9 && t < 24.85 && <Stack t={t} at={22.96} word="SAFE" color={INK} top={560} size={200} />}
       <Stage>
         <group position={[0, -sink * 1.0, 0]} rotation={[0, 0, -sink * 0.25]}><Hero t={t} at={21.43} s={1.55} spin={0.9}><Bank /></Hero></group>
       </Stage>
@@ -377,6 +487,7 @@ const P4: React.FC<{ t: number }> = ({ t }) => {
       <Bg dark glow={inflation ? "rgba(255,77,46,0.16)" : "rgba(216,255,62,0.10)"} />
       <Hud dark idx="P04" t={t} />
       <Head t={t} at={28.7} n="4" dark until={29.55} />
+      <SideWord t={t} word="DOUBLE" color={LIME} a={33.9} />
       <Show t={t} a={29.66} b={99} top={300} lh={0.9}>
         <Words t={t} words={[["rule", 29.66], ["of", 30.0]]} style={{ fontFamily: SERIF_I, fontWeight: 500, fontSize: 80, color: "#fff" }} /><br />
         <span style={{ display: "inline-block", fontFamily: GROT, fontWeight: 900, fontSize: 300, letterSpacing: -14, color: LIME, textShadow: `0 0 40px ${LIME}66`, transform: `scale(${pop(t, 30.2, 0.3)})` }}>72</span>
@@ -429,7 +540,8 @@ const P5: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ transform: `translateX(${shake}px)` }}>
       <Bg dark glow="rgba(255,77,46,0.18)" />
       <Hud dark idx="P05" t={t} />
-      <Stage><Hero t={t} at={41.87} y={0.35} s={1.9} spin={1.1}><Card /></Hero></Stage>
+      <Stack t={t} at={44.1} word="JAAL" color={ALERT} top={520} size={200} />
+      <CardMock t={t} at={41.87} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 0.85 * (1 - e(t, 45.2, 0.3)) }}>
         {Array.from({ length: 9 }, (_, i) => (
           <React.Fragment key={i}>
@@ -469,6 +581,7 @@ const CTA: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill>
       <Bg dark={false} />
       <Hud dark={false} idx="END" t={t} />
+      <Sweep t={t} a={49.4} />
       <Show t={t} a={49.27} b={52.35} top={290} lh={1}>
         <Words t={t} words={[["kitne", 49.27], ["pehle", 49.54], ["se", 49.76], ["pata", 49.89], ["the?", 50.09]]} style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 92, color: INK, letterSpacing: -2 }} gap="0.2em" />
       </Show>
@@ -527,15 +640,16 @@ export const Reel: React.FC = () => {
   const blur = Math.max(0, 1 - near / 0.08) * 26;
   const punches = [T.smart, T.paanch, T.n5h, T.chup, 10.8, 17.33, 19.13, 23.2, 30.2, 39.1, 41.04, 44.62, 47.94, 51.81];
   const z = 1 + punches.reduce((s, p) => s + (t >= p ? 0.045 * Math.exp(-(t - p) * 6) : 0), 0);
-  const scene = t < SC.hookB ? <HookA t={t} /> : t < SC.hookC ? <HookB t={t} /> : t < SC.p1 ? <HookC t={t} /> : t < SC.p2 ? <P1 t={t} /> : t < SC.p3 ? <P2 t={t} /> : t < SC.p4 ? <P3 t={t} /> : t < SC.tease ? <P4 t={t} /> : t < SC.p5 ? <Tease t={t} /> : t < SC.cta ? <P5 t={t} /> : <CTA t={t} />;
+  const scene = t < SC.hookB ? <HookA t={t} /> : t < SC.hookC ? <HookB t={t} /> : t < SC.p1 ? <HookC t={t} /> : t < SC.p2 ? <PosterIn t={t} a={SC.p1}><P1 t={t} /></PosterIn> : t < SC.p3 ? <P2 t={t} /> : t < SC.p4 ? <PosterIn t={t} a={SC.p3}><P3 t={t} /></PosterIn> : t < SC.tease ? <P4 t={t} /> : t < SC.p5 ? <Tease t={t} /> : t < SC.cta ? <P5 t={t} /> : <PosterIn t={t} a={SC.cta}><CTA t={t} /></PosterIn>;
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       <AbsoluteFill style={{ filter: `blur(${blur}px)`, transform: `scale(${z})` }}>{scene}</AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(75% 60% at 50% 50%, transparent 60%, rgba(0,0,0,0.45) 100%)" }} />
+      <Grain f={f} />
       <Audio src={staticFile("reels/pp-smartfacts/vo.wav")} />
       <MusicBed src="music/tension.wav" volume={0.07} total={FRAMES} />
       {SFX.map(([a, n, v], i) => <Sfx key={i} at={Math.round(a * FPS)} name={n} volume={v ?? 0.22} />)}
     </AbsoluteFill>
   );
 };
-void PAPER;
+void PAPER; void Phone; void Card;
