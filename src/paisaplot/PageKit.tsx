@@ -175,6 +175,9 @@ export const CoverLockLime: React.FC = () => (
 export const CoverGoldSilverLime: React.FC = () => (
   <SeriesCover kicker="market crash" count="KYUN?" title={["chaandi", "−60%.", "sona −30%."]} hook={["record se itna kyun gira?", "ab khareedein ya rukein?"]} chips={["khareedo", "ruko"]} pill="3 kaaran" />
 );
+export const CoverSmartLime: React.FC = () => (
+  <SeriesCover kicker="doston ke beech" count="5/5?" title={["sabse", "smart", "kaun?"]} hook={["5 paise ki baatein…", "number 5 sun ke sab chup."]} chips={["₹1.11", "42%"]} pill="score batao" />
+);
 export const CoverCroreLime: React.FC = () => (
   <SeriesCover kicker="business ka math" count="₹1 CR" title={["₹1 crore.", "sirf 6", "log roz?"]} hook={["₹1,000 ka product…", "roz bas 6 customer chahiye."]} chips={["bikri", "kamai"]} pill="asli math" />
 );

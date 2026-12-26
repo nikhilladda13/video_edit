@@ -49,6 +49,7 @@ import * as r_pp_2027 from "./pp-2027/Reel";
 import * as r_pp_52hafte from "./pp-52hafte/Reel";
 import * as r_pp_12mahine from "./pp-12mahine/Reel";
 import * as r_pp_pmegp from "./pp-pmegp/Reel";
+import * as r_pp_smartfacts from "./pp-smartfacts/Reel";
 import * as r_pp_12mahine_v2 from "./pp-12mahine-v2/Reel";
 import * as r_pp_tareekh from "./pp-tareekh/Reel";
 import * as r_pp_1000hustle from "./pp-1000hustle/Reel";
@@ -131,6 +132,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-tareekh", Component: r_pp_tareekh.Reel, durationInFrames: r_pp_tareekh.durationInFrames },
   { id: "pp-1000hustle", Component: r_pp_1000hustle.Reel, durationInFrames: r_pp_1000hustle.durationInFrames },
   { id: "pp-pmegp", Component: r_pp_pmegp.Reel, durationInFrames: r_pp_pmegp.durationInFrames },
+  { id: "pp-smartfacts", Component: r_pp_smartfacts.Reel as React.FC<ReelProps>, durationInFrames: r_pp_smartfacts.durationInFrames },
   { id: "pp-12mahine", Component: r_pp_12mahine.Reel, durationInFrames: r_pp_12mahine.durationInFrames },
   { id: "pp-2026-report", Component: r_pp_2026_report.Reel, durationInFrames: r_pp_2026_report.durationInFrames },
   { id: "pp-fin-ipo", Component: r_pp_fin_ipo.Reel, durationInFrames: r_pp_fin_ipo.durationInFrames },
