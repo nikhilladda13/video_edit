@@ -183,6 +183,7 @@ export const Root: React.FC = () => (
       <Composition id="story-news-5" component={StoryNews5} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-news-6" component={StoryNews6} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="char-presenter" component={CharShowcase} width={1080} height={1920} fps={30} durationInFrames={CHAR_FRAMES} defaultProps={{}} />
+      <Composition id="tpl-bank-demo-3d" component={BankDemo} width={1080} height={1920} fps={30} durationInFrames={BANK_DEMO_FRAMES} defaultProps={{ real: true }} />
       <Composition id="tpl-bank-demo" component={BankDemo} width={1080} height={1920} fps={30} durationInFrames={BANK_DEMO_FRAMES} defaultProps={{}} />
       <Composition id="tpl-hook-demo" component={HookDemo} width={1080} height={1920} fps={30} durationInFrames={HOOK_FRAMES} defaultProps={{}} />
       <Composition id="tpl-editorial-demo" component={EditorialDemo} width={1080} height={1920} fps={30} durationInFrames={EDITORIAL_FRAMES} defaultProps={{}} />

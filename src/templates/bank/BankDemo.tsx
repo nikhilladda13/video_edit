@@ -139,6 +139,22 @@ export const BankDemo: React.FC<{ real?: boolean }> = ({ real = false }) => {
         </group>}
         <Notes t={t} a={4.8} />
       </ThreeCanvas>
+      {real && (() => {
+        // 3D presenter image (700x2006): body layer + head layer that nods/tilts around the neck
+        const W = 760, H = Math.round(2006 * W / 700), top = 760, neck = 0.205;
+        const inK = e(t, 0, 0.5);
+        const breathe = 1 + Math.sin(t * 2.1) * 0.006;
+        const sway = Math.sin(t * 0.8) * 0.5 + (t > 4.75 && t < 5.3 ? Math.sin(t * 40) * 1 : 0);
+        const nod = Math.sin(t * 3.1) * 1.6 + Math.sin(t * 7.3) * 0.5;
+        const src = staticFile("presenter/host-3d.png");
+        const glow = `drop-shadow(0 0 30px rgba(255,60,60,${0.22 + 0.18 * Math.sin(t * 6)})) drop-shadow(0 30px 40px rgba(0,0,0,0.6))`;
+        return (
+          <div style={{ position: "absolute", left: 540 - W / 2, top: top + (1 - inK) * 60, width: W, height: H, opacity: inK, transformOrigin: "50% 60%", transform: `rotate(${sway}deg) scale(1, ${breathe})`, filter: glow }}>
+            <Img src={src} style={{ position: "absolute", inset: 0, width: W, height: H }} />
+            <Img src={src} style={{ position: "absolute", inset: 0, width: W, height: H, transformOrigin: `50% ${neck * 100}%`, transform: `rotate(${nod}deg)`, WebkitMaskImage: `linear-gradient(#000 ${neck * 100 - 3}%, transparent ${neck * 100 + 1}%)`, maskImage: `linear-gradient(#000 ${neck * 100 - 3}%, transparent ${neck * 100 + 1}%)` }} />
+          </div>
+        );
+      })()}
       {/* bank name tags */}
       {t < 2.6 && BANKS.map((b, i) => {
         const [x, y, z] = SLOTS[i]; const d = 13.5 - z; const ppu = 1920 / (2 * d * Math.tan((15 * Math.PI) / 180));
