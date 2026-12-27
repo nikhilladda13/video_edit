@@ -1,0 +1,17 @@
+# RR v2: 2008 se 2027 (approved 27 Dec)
+hook after=0.05    | [nostalgic] दो हज़ार आठ। पहला आईपीएल। [proud] राजस्थान चैंपियन! || 2008. Pehla IPL. Rajasthan champion!
+punch after=0.04   | [mysterious] और जो लड़का आज राजस्थान की ओपनिंग करेगा... वो तब पैदा भी नहीं हुआ था। || Aur jo ladka aaj Rajasthan ki opening karega... wo tab paida bhi nahi hua tha.
+punch after=0.05   | [excited] वैभव सूर्यवंशी। सिर्फ़ पंद्रह साल! || Vaibhav Sooryavanshi. Sirf 15 saal!
+cliff after=0.04   | [sad] अठारह साल से दूसरी ट्रॉफ़ी का इंतज़ार... हल्ला बोल वाले फ़ैन्स, और कितना? || 18 saal se doosri trophy ka intezaar... Halla Bol wale fans, aur kitna?
+cliff after=0.04   | [disappointed] पिछले सीज़न चौदह में आठ जीत... तीसरे नंबर पे रुक गए। || Pichhle season 14 mein 8 jeet... teesre number pe ruk gaye.
+punch after=0.04   | [shocked] इस बार ऑक्शन में पंद्रह करोड़... बांग्लादेश के तेज़ गेंदबाज़ नाहिद राणा पे! || Is baar auction mein 15 crore... Bangladesh ke tez gendbaaz Nahid Rana pe!
+hook after=0.03    | [excited] अब देखो टीम! टॉप ऑर्डर: वैभव सूर्यवंशी, यशस्वी जायसवाल, ध्रुव जुरेल, कैप्टन रियान पराग! || Ab dekho team! Top order: Vaibhav Sooryavanshi, Yashasvi Jaiswal, Dhruv Jurel, captain Riyan Parag!
+hook after=0.03    | [excited] ऑलराउंडर: रवींद्र जडेजा! बॉलिंग: जोफ़्रा आर्चर, मोहम्मद शमी, यश पुंजा, नाहिद राणा... और इम्पैक्ट में, बृजेश शर्मा! || All-rounder: Ravindra Jadeja! Bowling: Jofra Archer, Mohammad Shami, Yash Punja, Nahid Rana... aur impact mein Brijesh Sharma!
+cliff after=0.04   | [excited] ऊपर तूफ़ान, नीचे आग। [serious] पर बीच में? [dramatic] मिडिल ऑर्डर! || Upar toofan, neeche aag. Par beech mein? Middle order!
+hook after=0.05    | [worried] डोनोवन फ़रेरा... और जेम्स कोल्स। टॉप चार गिरे, तो मैच कौन बचाएगा? || Donovan Ferreira... aur James Coles. Top chaar gire, toh match kaun bachayega?
+cliff after=0.03   | [thoughtful] तो... हमारी रेटिंग! टॉप ऑर्डर... दस! बॉलिंग... नौ! [sighs] मिडिल ऑर्डर... छह। || Toh, humari rating. Top order... 10. Bowling... 9. Middle order... 6.
+cliff after=0.03   | [suspenseful] और ओवरऑल... || Aur overall...
+punch after=0.04   | [excited] आठ... आउट ऑफ़ टेन! || 8 out of 10!
+hook after=0.04    | [excited] हल्ला बोल! [curious] क्या पंद्रह साल का लड़का... अठारह साल का सूखा ख़त्म करेगा? || Halla Bol! Kya 15 saal ka ladka... 18 saal ka sookha khatam karega?
+hook after=0.04    | [friendly] कमेंट में अपनी प्लेइंग इलेवन ज़रूर लिखो! || Comment mein apni Playing 11 zaroor likho!
+hook after=0.1     | [warm] और बाकी दो टीमों की रेटिंग के लिए... फ़ॉलो करो ऑड्स डिकोडेड! || Aur baaki 2 teams ki rating ke liye... follow karo Odds Decoded!

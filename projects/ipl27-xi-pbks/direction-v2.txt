@@ -1,0 +1,16 @@
+# PBKS v2: Dil toota + RCB rivalry (approved 27 Dec)
+hook after=0.05    | [dramatic] दो हज़ार पच्चीस का फ़ाइनल। सामने आरसीबी। [sad] और पंजाब... सिर्फ़ छह रन से हार गया! || 2025 ka final. Saamne RCB. Aur Punjab... sirf 6 run se haar gaya!
+cliff after=0.04   | [sad] दो हज़ार चौदह में भी फ़ाइनल हारा था। दो फ़ाइनल... ज़ीरो ट्रॉफ़ी। || 2014 mein bhi final haara tha. Do final... zero trophy.
+hook after=0.04    | [teasing] आरसीबी फ़ैन्स... ये रील अपने पंजाब वाले दोस्त को ज़रूर भेजना। || RCB fans... ye reel apne Punjab wale dost ko zaroor bhejna.
+punch after=0.04   | [confident] पर इस बार पंजाब चुप नहीं बैठा। हार्दिक पंड्या आ गए! और ऑक्शन में ट्रेंट बोल्ट, पाँच पॉइंट दो करोड़! || Par is baar Punjab chup nahi baitha. Hardik Pandya aa gaye! Aur auction mein Trent Boult, 5.2 crore!
+hook after=0.03    | [excited] अब देखो टीम! टॉप ऑर्डर: प्रियांश आर्य, प्रभसिमरन सिंह, कूपर कॉनली, कैप्टन श्रेयस अय्यर! || Ab dekho team! Top order: Priyansh Arya, Prabhsimran Singh, Cooper Connolly, captain Shreyas Iyer!
+hook after=0.03    | [excited] मिडिल ऑर्डर: हार्दिक पंड्या, मार्कस स्टोइनिस, शशांक सिंह, अज़मतुल्लाह ओमरज़ई! || Middle order: Hardik Pandya, Marcus Stoinis, Shashank Singh, Azmatullah Omarzai!
+hook after=0.03    | [excited] बॉलिंग: ट्रेंट बोल्ट... और इम्पैक्ट में, युज़वेंद्र चहल! || Bowling: Trent Boult... aur impact mein Yuzvendra Chahal!
+cliff after=0.03   | [serious] बस एक डर... [dramatic] बॉलिंग! || Bas ek dar... Bowling!
+hook after=0.05    | [worried] हरप्रीत बराड़... और गुरनूर बराड़। बोल्ट के अलावा, डेथ ओवर कौन संभालेगा? || Harpreet Brar... aur Gurnoor Brar. Boult ke alawa, death over kaun sambhalega?
+cliff after=0.03   | [thoughtful] तो... हमारी रेटिंग! बैटिंग... दस! ऑलराउंड... नौ! [sighs] बॉलिंग... छह। || Toh, humari rating. Batting... 10. All-round... 9. Bowling... 6.
+cliff after=0.03   | [suspenseful] और ओवरऑल... || Aur overall...
+punch after=0.04   | [excited] सात... आउट ऑफ़ टेन! || 7 out of 10!
+hook after=0.04    | [excited] सड्डा पंजाब... इस बार ट्रॉफ़ी? [teasing] या फिर आरसीबी फ़ैन्स फिर हँसेंगे? || Sadda Punjab... is baar trophy? Ya phir RCB fans phir hasenge?
+hook after=0.04    | [friendly] कमेंट में अपनी प्लेइंग इलेवन ज़रूर लिखो! || Comment mein apni Playing 11 zaroor likho!
+hook after=0.1     | [warm] सारी दस टीमों की रेटिंग पूरी! पूरी सीरीज़ के लिए... फ़ॉलो करो ऑड्स डिकोडेड! || Saari 10 teams ki rating poori! Poori series ke liye... follow karo Odds Decoded!
