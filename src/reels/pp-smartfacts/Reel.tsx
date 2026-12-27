@@ -15,7 +15,9 @@ const SERIF = loadPlayfair("normal", { weights: ["500", "700"], subsets: ["latin
 const SERIF_I = loadPlayfair("italic", { weights: ["500", "700"], subsets: ["latin"] }).fontFamily;
 const GROT = FONTS.Inter;
 const FPS = 30;
-export const FRAMES = Math.ceil(58.1 * FPS);
+// Line 1 was re-recorded (27 Dec): new line is 1.04 s longer; everything after it is shifted by D.
+const D = 1.04;
+export const FRAMES = Math.ceil((58.1 + D) * FPS);
 export const durationInFrames = FRAMES;
 const C = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const e = (t: number, a: number, d = 0.2) => interpolate(t, [a, a + d], [0, 1], { ...C, easing: Easing.out(Easing.cubic) });
@@ -276,7 +278,7 @@ const CardMock: React.FC<{ t: number; at: number }> = ({ t, at }) => {
 
 // ---------------- scenes ----------------
 const T = { // voice.words starts (x1.09 take)
-  doston: 0.2, ke: 0.54, beech: 0.69, sabse: 0.94, smart: 1.27, dikhna: 1.64, hai: 1.88, toh: 2.15, ye: 2.21, paanch: 2.38, paise: 2.6, ki: 2.85, baatein: 3.0, yaad: 3.26, n5h: 4.1, n5hd: 4.48, sun: 4.84, ke2: 5.06, sab: 5.77, chup: 5.86, ho: 6.05, jayenge: 6.14,
+  doston: 0.2, ke: 0.54, beech: 0.69, sabse: 1.84, smart: 2.17, dikhna: 2.54, hai: 2.83, toh: 2.15, ye: 2.21, paanch: 2.38, paise: 2.6, ki: 2.85, baatein: 3.0, yaad: 3.26, n5h: 4.1, n5hd: 4.48, sun: 4.84, ke2: 5.06, sab: 5.77, chup: 5.86, ho: 6.05, jayenge: 6.14,
 };
 
 const Crowd: React.FC<{ t: number }> = ({ t }) => {
@@ -287,7 +289,7 @@ const Crowd: React.FC<{ t: number }> = ({ t }) => {
   hero.emissiveIntensity = lit * 1.6; bulb.emissiveIntensity = lit * 4; bulb.color.set(lit > 0.5 ? "#F4FFD8" : "#8E8E86");
   const people: [number, number][] = [];
   for (let r = 0; r < 7; r++) for (let c = -5; c <= 5; c++) if (!(r === 2 && c === 0)) people.push([c * 0.9 + (r % 2) * 0.45, -r * 1.1]);
-  const cam = interpolate(t, [0, SC.hookB], [0, 1], C);
+  const cam = interpolate(t, [0, SC.hookB + D], [0, 1], C);
   return (
     <group rotation={[0.35, 0, 0]} position={[0, -2.6 + cam * 0.2, -2 + cam * 1.2]}>
       {people.map(([x, z], i) => (
@@ -636,11 +638,15 @@ const SFX: [number, SfxName, number?][] = [
 export const Reel: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / FPS;
-  const near = Math.min(...CUTS.map((c) => Math.abs(t - c)));
+  const inA = t < SC.hookB + D;
+  const ts = t - D; // timeline of everything after line 1
+  const near = inA ? Math.abs(t - (SC.hookB + D)) : Math.min(...CUTS.map((c) => Math.abs(ts - c)));
   const blur = Math.max(0, 1 - near / 0.08) * 26;
-  const punches = [T.smart, T.paanch, T.n5h, T.chup, 10.8, 17.33, 19.13, 23.2, 30.2, 39.1, 41.04, 44.62, 47.94, 51.81];
-  const z = 1 + punches.reduce((s, p) => s + (t >= p ? 0.045 * Math.exp(-(t - p) * 6) : 0), 0);
-  const scene = t < SC.hookB ? <HookA t={t} /> : t < SC.hookC ? <HookB t={t} /> : t < SC.p1 ? <HookC t={t} /> : t < SC.p2 ? <PosterIn t={t} a={SC.p1}><P1 t={t} /></PosterIn> : t < SC.p3 ? <P2 t={t} /> : t < SC.p4 ? <PosterIn t={t} a={SC.p3}><P3 t={t} /></PosterIn> : t < SC.tease ? <P4 t={t} /> : t < SC.p5 ? <Tease t={t} /> : t < SC.cta ? <P5 t={t} /> : <PosterIn t={t} a={SC.cta}><CTA t={t} /></PosterIn>;
+  const late = [T.paanch, T.n5h, T.chup, 10.8, 17.33, 19.13, 23.2, 30.2, 39.1, 41.04, 44.62, 47.94, 51.81].map((p) => p + D);
+  const punches = [T.smart, ...late];
+  const z = 1 + punches.reduce((acc, p) => acc + (t >= p ? 0.045 * Math.exp(-(t - p) * 6) : 0), 0);
+  const scene = inA ? <HookA t={t} /> : ts < SC.hookC ? <HookB t={ts} /> : ts < SC.p1 ? <HookC t={ts} /> : ts < SC.p2 ? <PosterIn t={ts} a={SC.p1}><P1 t={ts} /></PosterIn> : ts < SC.p3 ? <P2 t={ts} /> : ts < SC.p4 ? <PosterIn t={ts} a={SC.p3}><P3 t={ts} /></PosterIn> : ts < SC.tease ? <P4 t={ts} /> : ts < SC.p5 ? <Tease t={ts} /> : ts < SC.cta ? <P5 t={ts} /> : <PosterIn t={ts} a={SC.cta}><CTA t={ts} /></PosterIn>;
+  const sfx = SFX.map(([a, n, v]) => [a === 0.05 || a === T.smart ? a : a + D, n, v] as [number, SfxName, number?]);
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       <AbsoluteFill style={{ filter: `blur(${blur}px)`, transform: `scale(${z})` }}>{scene}</AbsoluteFill>
@@ -648,7 +654,7 @@ export const Reel: React.FC = () => {
       <Grain f={f} />
       <Audio src={staticFile("reels/pp-smartfacts/vo.wav")} />
       <MusicBed src="music/tension.wav" volume={0.07} total={FRAMES} />
-      {SFX.map(([a, n, v], i) => <Sfx key={i} at={Math.round(a * FPS)} name={n} volume={v ?? 0.22} />)}
+      {sfx.map(([a, n, v], i) => <Sfx key={i} at={Math.round(a * FPS)} name={n} volume={v ?? 0.22} />)}
     </AbsoluteFill>
   );
 };
