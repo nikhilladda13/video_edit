@@ -139,18 +139,6 @@ export const BankDemo: React.FC<{ real?: boolean }> = ({ real = false }) => {
         </group>}
         <Notes t={t} a={4.8} />
       </ThreeCanvas>
-      {real && (() => {
-        const inK = e(t, 0, 0.5);
-        const breathe = 1 + Math.sin(t * 2.1) * 0.006;
-        const sway = Math.sin(t * 0.8) * 0.6 + (t > 4.75 && t < 5.3 ? Math.sin(t * 40) * 1.2 : 0);
-        const lean = t > 2.6 && t < 4.7 ? 1.5 : 0;
-        return (
-          <div style={{ position: "absolute", left: 540 - 330, top: 780 + (1 - inK) * 60, width: 660, height: 1320, opacity: inK, transformOrigin: "50% 100%", transform: `rotate(${sway + lean}deg) scale(1, ${breathe})` }}>
-            <Img src={staticFile("presenter/host-suit.png")} style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "50% 0%", filter: `drop-shadow(0 0 28px rgba(255,60,60,${0.25 + 0.2 * Math.sin(t * 6)})) drop-shadow(0 30px 40px rgba(0,0,0,0.6))` }} />
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(transparent 70%, #05060E 96%)" }} />
-          </div>
-        );
-      })()}
       {/* bank name tags */}
       {t < 2.6 && BANKS.map((b, i) => {
         const [x, y, z] = SLOTS[i]; const d = 13.5 - z; const ppu = 1920 / (2 * d * Math.tan((15 * Math.PI) / 180));
