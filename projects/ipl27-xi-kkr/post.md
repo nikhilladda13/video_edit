@@ -3,7 +3,7 @@
 Video: out/ipl27-xi-kkr.mp4 · Cover: out/ipl27-xi-kkr-cover.jpg
 
 ## Caption
-₹14 crore... aur seedhe captaincy! Ben Stokes KKR ke captain. Masterstroke ya bada risk?
+Haters: "KKR ne ₹14 crore mein videshi kaptaan le liya!" 😤 KKR fans: "2022 World Cup final kisne jitaya tha?" 💜 Ben Stokes captain. Tum kis side ho?
 
 🏆 KKR: IPL champions 2012, 2014, 2024
 📈 IPL 2026: 14 mein 6 jeet, 7th place
@@ -23,7 +23,7 @@ Follow @odds._.decoded for all 10 IPL 2027 team ratings 🔔
 #kkr #ipl2027 #benstokes #kolkataknightriders #ipl
 
 ## Pinned comment
-KKR ki chauthi trophy is baar? 🅰️ HAAN 🔥 ya 🅱️ NAHI ❌ Reply karo 👇
+Tum kis side ho? 😤 HATER ya 💜 FAN? Aur KKR ki chauthi trophy aayegi? Reply karo 👇
 
 ## Keywords (alt text: Settings > Accessibility > Write alt text)
 KKR playing 11 2027, Kolkata Knight Riders playing XI IPL 2027, Ben Stokes captain KKR, Ben Stokes 14 crore, Cameron Green, Sunil Narine, Varun Chakravarthy, Rinku Singh, Eden Gardens, KKR auction 2027, IPL 2027 team ratings

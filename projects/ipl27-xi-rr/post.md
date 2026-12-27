@@ -3,7 +3,7 @@
 Video: out/ipl27-xi-rr.mp4 · Cover: out/ipl27-xi-rr-cover.jpg
 
 ## Caption
-₹15 crore... ek Bangladeshi fast bowler pe! Nahid Rana. Aur ₹7.2 Cr James Coles pe. Masterstroke ya galti?
+2008: pehla IPL, Rajasthan champion 🏆 Aur jo ladka aaj RR ki opening karega... wo tab paida bhi nahi hua tha! Vaibhav Sooryavanshi, sirf 15 saal 🔥
 
 🏆 RR: IPL ke pehle champion, 2008
 📈 IPL 2026: 14 mein 8 jeet, 3rd place
@@ -23,7 +23,7 @@ Follow @odds._.decoded for all 10 IPL 2027 team ratings 🔔
 #rajasthanroyals #ipl2027 #riyanparag #rr #ipl
 
 ## Pinned comment
-RR ki doosri trophy is baar? 🅰️ HAAN 🔥 ya 🅱️ NAHI ❌ Reply karo 👇
+15 saal ka ladka 18 saal ka sookha khatam karega? 🅰️ HAAN 🔥 ya 🅱️ NAHI ❌ Reply karo 👇
 
 ## Keywords (alt text: Settings > Accessibility > Write alt text)
 RR playing 11 2027, Rajasthan Royals playing XI IPL 2027, Nahid Rana 15 crore, Riyan Parag captain, Vaibhav Sooryavanshi, Yashasvi Jaiswal, Dhruv Jurel, Ravindra Jadeja, Jofra Archer, Mohammed Shami, Sawai Mansingh Stadium, RR auction 2027, IPL 2027 team ratings

@@ -34,17 +34,17 @@ export const fan = (words: Word[], T: Theme) => {
   /** Absolutely placed block with an entrance. */
   const In: React.FC<InProps> = ({ at, x, y, w, from = "up", rot = 0, style, children, center = true, out }) => {
     const f = useCurrentFrame();
-    const v = k(f, at, from === "stamp" ? 6 : 9);
+    const v = at <= 0 ? 1 : k(f, at, from === "stamp" ? 6 : 9);
     const gone = out !== undefined ? 1 - k(f, out, 6) : 1;
     let tr = "";
     if (from === "up") tr = `translateY(${(1 - v) * 80}px)`;
     if (from === "down") tr = `translateY(${(v - 1) * 80}px)`;
     if (from === "left") tr = `translateX(${(v - 1) * 300}px)`;
     if (from === "right") tr = `translateX(${(1 - v) * 300}px)`;
-    if (from === "zoom") tr = `scale(${pop(f, at)})`;
-    if (from === "stamp") tr = `scale(${f >= at ? interpolate(f, [at, at + 6], [2.4, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) }) : 0})`;
+    if (from === "zoom") tr = `scale(${at <= 0 ? 1 : pop(f, at)})`;
+    if (from === "stamp") tr = `scale(${at <= 0 ? 1 : f >= at ? interpolate(f, [at, at + 6], [2.4, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) }) : 0})`;
     return (
-      <div style={{ position: "absolute", left: center && w ? x - w / 2 : x, top: y, width: w, opacity: v * gone, transform: `${tr} rotate(${rot}deg)`, transformOrigin: "center", ...style }}>
+      <div data-el={`in-${at}-${y}`} data-kind="content" style={{ position: "absolute", left: center && w ? x - w / 2 : x, top: y, width: w, opacity: v * gone, transform: `${tr} rotate(${rot}deg)`, transformOrigin: "center", ...style }}>
         {children}
       </div>
     );
@@ -93,7 +93,7 @@ export const fan = (words: Word[], T: Theme) => {
     };
     const txtBg = T.header === "hazard" ? { background: "#111", padding: "2px 14px", borderRadius: 4 } : {};
     return (
-      <div style={{ position: "absolute", left: 60, right: 60, top: 118, height: 92, display: "flex", alignItems: "center", gap: 18, padding: "0 22px", ...style[T.header] }}>
+      <div style={{ position: "absolute", left: 60, right: 120, top: 118, height: 92, display: "flex", alignItems: "center", gap: 18, padding: "0 22px", ...style[T.header] }}>
         <Img src={staticFile(T.logo)} style={{ height: 66, width: 66, objectFit: "contain" }} />
         <div style={{ flex: 1, fontFamily: T.header === "led" ? T.display : T.body, fontWeight: 800, fontSize: 34, letterSpacing: 2, color: T.header === "news" ? T.paper : "#fff", ...txtBg }}>
           IPL 2027 RATING · PART {T.part}/10
@@ -131,7 +131,7 @@ export const fan = (words: Word[], T: Theme) => {
     };
     const base = T.caption === "chat" || T.caption === "news" ? T.dark : "#fff";
     return (
-      <div style={{ position: "absolute", left: 70, right: 70, top: 1300, display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "absolute", left: 66, right: 126, top: 1300, display: "flex", justifyContent: "center" }}>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 14px", ...box[T.caption] }}>
           {chunk.map((w, j) => {
             const on = s >= w.start && (start + j + 1 >= ws.length || s < ws[start + j + 1].start);
@@ -156,7 +156,7 @@ export const fan = (words: Word[], T: Theme) => {
     const tag = (p: P) => (p.c ? " (C)" : p.wk ? " (WK)" : p.imp ? " (IMP)" : "");
     if (layout === "lineup") {
       return (
-        <div style={{ position: "absolute", left: 70, right: 70, top: 250, display: "flex", flexDirection: "column", gap: 8 }}>
+        <div data-el="board" data-kind="content" style={{ position: "absolute", left: 70, right: 70, top: 250, display: "flex", flexDirection: "column", gap: 8 }}>
           {items.map((p, i) => {
             const v = k(f, p.at - 3, 7);
             const q = p.hold && f < p.at;
@@ -165,7 +165,7 @@ export const fan = (words: Word[], T: Theme) => {
                 opacity: q ? 0.55 : 0.25 + 0.75 * v, transform: `translateX(${(1 - v) * 60}px)` }}>
                 <div style={{ width: 70, textAlign: "center", fontFamily: T.display, fontSize: 44, color: T.accent }}>{i + 1}</div>
                 <div style={{ width: 70, height: 70 }}><Photo n={p.n} s={70} q={q} shape="circle" /></div>
-                <div style={{ flex: 1, fontFamily: T.body, fontWeight: 900, fontSize: 38, color: "#fff", textTransform: "uppercase" }}>{q ? "? ? ?" : p.name + tag(p)}</div>
+                <div style={{ flex: 1, fontFamily: T.body, fontWeight: 900, fontSize: 34, color: "#fff", textTransform: "uppercase" }}>{q ? "? ? ?" : p.name + tag(p)}</div>
                 <div style={{ fontFamily: T.body, fontWeight: 700, fontSize: 24, color: T.accent2, paddingRight: 18 }}>{p.role}</div>
               </div>
             );
@@ -175,7 +175,7 @@ export const fan = (words: Word[], T: Theme) => {
     }
     if (layout === "led") {
       return (
-        <div style={{ position: "absolute", left: 60, right: 60, top: 250, background: "#030303", border: `4px solid ${T.accent}`, borderRadius: 16, padding: 18, boxShadow: `0 0 30px ${T.accent}55`,
+        <div data-el="board" data-kind="content" style={{ position: "absolute", left: 60, right: 60, top: 250, background: "#030303", border: `4px solid ${T.accent}`, borderRadius: 16, padding: 18, boxShadow: `0 0 30px ${T.accent}55`,
           display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           {items.map((p, i) => {
             const on = f >= p.at - 2;
@@ -196,7 +196,7 @@ export const fan = (words: Word[], T: Theme) => {
     const cols = layout === "polaroid" ? 3 : 4;
     const cell = layout === "news" ? 222 : layout === "polaroid" ? 236 : 228;
     return (
-      <div style={{ position: "absolute", left: 0, right: 0, top: layout === "news" ? 395 : layout === "grid" ? 340 : 250, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: layout === "polaroid" ? "10px 34px" : "14px 16px", padding: "0 40px" }}>
+      <div data-el="board" data-kind="content" style={{ position: "absolute", left: 40, right: 40, top: layout === "news" ? 395 : layout === "grid" ? 340 : 250, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: layout === "polaroid" ? "10px 34px" : "14px 16px", padding: 0 }}>
         {items.map((p, i) => {
           const q = p.hold && f < p.at;
           const v = q ? 1 : k(f, p.at - 3, 7);
@@ -216,13 +216,13 @@ export const fan = (words: Word[], T: Theme) => {
   };
 
   /** Rating block, five styles. */
-  const Rating: React.FC<{ rows: [string, number, Cue][]; overall: number; pre: Cue; hit: Cue; style: "poll" | "stamp" | "stars" | "hazard" | "led"; dy?: number }> = ({ rows, overall, pre, hit, style, dy = 0 }) => {
+  const Rating: React.FC<{ rows: [string, number, Cue][]; overall: number; pre: Cue; hit: Cue; style: "poll" | "stamp" | "stars" | "hazard" | "led"; dy?: number; at0?: number }> = ({ rows, overall, pre, hit, style, dy = 0, at0 }) => {
     const f = useCurrentFrame();
     const hitAt = W(hit), preAt = W(pre);
     const label = style === "stamp" || style === "stars" ? T.dark : "#fff";
     return (
       <>
-        <In at={W(rows[0][2]) - 20} x={540} y={250 + dy} w={960} from="down">
+        <In at={at0 ?? W(rows[0][2]) - 20} x={540} y={250 + dy} w={960} from="down">
           <Txt s={92} c={style === "stamp" || style === "stars" ? T.dark : T.accent}>HUMARI RATING</Txt>
           <div style={{ fontFamily: T.body, fontWeight: 700, fontSize: 28, color: label, opacity: 0.7, textAlign: "center", marginTop: 8 }}>(humari raay)</div>
         </In>
@@ -231,10 +231,10 @@ export const fan = (words: Word[], T: Theme) => {
           const g = k(f, at - 4, 10);
           const y = 440 + dy + i * (dy ? 150 : 170);
           return (
-            <div key={i} style={{ position: "absolute", left: 90, right: 90, top: y, opacity: k(f, at - 14, 6) }}>
+            <div key={i} data-el={`rate-${i}`} data-kind="content" style={{ position: "absolute", left: 90, right: 90, top: y, opacity: k(f, at - 14, 6) }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-                <div style={{ fontFamily: T.body, fontWeight: 900, fontSize: 48, color: label, textTransform: "uppercase" }}>{lab}</div>
-                <div style={{ fontFamily: T.display, fontSize: 84, color: v <= 6 ? "#FF4D5E" : T.accent, transform: `scale(${pop(f, at) || 0.001})`, textShadow: style === "led" ? `0 0 14px ${T.accent}` : "none" }}>{v}/10</div>
+                <div style={{ fontFamily: T.body, fontWeight: 900, fontSize: 44, color: label, textTransform: "uppercase" }}>{lab}</div>
+                <div style={{ fontFamily: T.display, fontSize: 72, color: v <= 6 ? "#FF4D5E" : T.accent, transform: `scale(${pop(f, at) || 0.001})`, textShadow: style === "led" ? `0 0 14px ${T.accent}` : "none" }}>{v}/10</div>
               </div>
               {style === "stars" ? (
                 <div style={{ display: "flex", gap: 6 }}>{Array.from({ length: 10 }).map((_, j) => <span key={j} style={{ fontSize: 56, color: j < v * g ? T.accent : "rgba(0,0,0,0.15)" }}>★</span>)}</div>
@@ -249,7 +249,7 @@ export const fan = (words: Word[], T: Theme) => {
             </div>
           );
         })}
-        <In at={preAt} x={540} y={960 + (dy ? 40 : 0)} w={900} from="fade">
+        <In at={preAt} x={540} y={960 + (dy ? 56 : 0)} w={900} from="fade">
           <Txt s={60} c={label}>AUR OVERALL...</Txt>
         </In>
         <In at={hitAt} x={540} y={1040 + (dy ? 30 : 0)} w={700} from="stamp" rot={style === "stamp" ? -6 : 0}>
@@ -283,10 +283,10 @@ export const fan = (words: Word[], T: Theme) => {
 };
 
 /** A scene shown between two frames. */
-export const Seg: React.FC<{ from: number; to: number; children: React.ReactNode }> = ({ from, to, children }) => {
+export const Seg: React.FC<{ from: number; to: number; children: React.ReactNode; name?: string }> = ({ from, to, children, name }) => {
   const f = useCurrentFrame();
   if (f < from || f >= to) return null;
-  return <AbsoluteFill>{children}</AbsoluteFill>;
+  return <AbsoluteFill data-scene={name ?? `seg-${from}`}>{children}</AbsoluteFill>;
 };
 
 /** A white flash on a cut. */
@@ -301,3 +301,8 @@ export const Push: React.FC<{ from: number; children: React.ReactNode }> = ({ fr
   const f = useCurrentFrame();
   return <AbsoluteFill style={{ transform: `scale(${1 + Math.min(0.04, (f - from) * 0.0006)})` }}>{children}</AbsoluteFill>;
 };
+
+/** Fits all scene content inside the Instagram safe box (x 60-960): scale 0.88 around the top centre, shifted left. */
+export const Stage: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <AbsoluteFill style={{ transform: "translateX(-30px) scale(0.88)", transformOrigin: "540px 240px" }}>{children}</AbsoluteFill>
+);

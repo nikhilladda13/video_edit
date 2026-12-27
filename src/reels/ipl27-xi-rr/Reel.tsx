@@ -8,7 +8,7 @@ import { loadFont as loadMarker } from "@remotion/google-fonts/PermanentMarker";
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, type ReelProps } from "../../components";
 import { MusicBed, Sfx } from "../../motion";
-import { fan, Seg, Flash, clamp, type Theme, type P } from "../ipl27-fan/FanKit";
+import { fan, Seg, Flash, Stage, clamp, type Theme, type P } from "../ipl27-fan/FanKit";
 import { RatingCover } from "../ipl27-kit/Cover";
 import words from "../../../public/reels/ipl27-xi-rr/captions.words.json";
 
@@ -186,13 +186,15 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <Bg />
     <Header />
     <MusicBed src="music/anthem-polly.wav" volume={0.15} total={durationInFrames} />
+    <Stage>
     <Seg from={S.a} to={S.b}><Opening /></Seg>
     <Seg from={S.b} to={S.c}><Kid /></Seg>
     <Seg from={S.c} to={S.xi}><Wait /></Seg>
     <Seg from={S.xi} to={S.mid}><Board xi={XI} layout="polaroid" /></Seg>
     <Seg from={S.mid} to={S.rate}><Middle /></Seg>
-    <Seg from={S.rate} to={S.cta}><Rating rows={[["TOP ORDER", 10, ["10", 0]], ["BOWLING", 9, ["9"]], ["MIDDLE ORDER", 6, ["6"]]]} overall={8} pre={["overall"]} hit={["8"]} style="stars" /></Seg>
+    <Seg from={S.rate} to={S.cta}><Rating at0={S.rate} rows={[["TOP ORDER", 10, ["10", 0]], ["BOWLING", 9, ["9"]], ["MIDDLE ORDER", 6, ["6"]]]} overall={8} pre={["overall"]} hit={["8"]} style="stars" /></Seg>
     <Seg from={S.cta} to={S.end}><Cta /></Seg>
+    </Stage>
     {[S.b, S.c, S.xi, S.mid, S.rate, S.cta].map((a) => <Flash key={a} at={a} />)}
     <Sounds />
     <Captions />

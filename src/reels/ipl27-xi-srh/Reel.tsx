@@ -7,7 +7,7 @@ import { loadFont as loadTeko } from "@remotion/google-fonts/Teko";
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, type ReelProps } from "../../components";
 import { MusicBed, Sfx } from "../../motion";
-import { fan, Seg, Flash, clamp, type Theme, type P } from "../ipl27-fan/FanKit";
+import { fan, Seg, Flash, Stage, clamp, type Theme, type P } from "../ipl27-fan/FanKit";
 import { RatingCover } from "../ipl27-kit/Cover";
 import words from "../../../public/reels/ipl27-xi-srh/captions.words.json";
 
@@ -147,7 +147,7 @@ const Cta: React.FC = () => {
     <>
       <In at={S.cta} x={540} y={290} w={980} from="down"><Txt s={90} font={BODY}>US DOST KO BHEJO...</Txt></In>
       <In at={W(["bowlers"])} x={540} y={410} w={1000} from="stamp">
-        <div style={{ transform: `translateX(${shake}px)` }}><Txt s={84} c={OR}>JISKE BOWLERS IS BATTING SE DARTE HAIN <Emo n="scream" s={80} /></Txt></div>
+        <div style={{ transform: `translateX(${shake}px)` }}><Txt s={76} c={OR}>JISKE BOWLERS IS BATTING SE DARTE HAIN <Emo n="scream" s={80} /></Txt></div>
       </In>
       <Asks pill={["Comment"]} follow={["follow"]} followText="AAKHRI TEAM: FOLLOW ODDS DECODED" top={880} />
     </>
@@ -184,14 +184,16 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <Bg />
     <Header />
     <MusicBed src="music/tension.wav" volume={0.16} total={durationInFrames} />
+    <Stage>
     <Seg from={S.a} to={S.b}><Warn /></Seg>
     <Seg from={S.b} to={S.xi}><Toofan /></Seg>
     <Seg from={S.xi} to={S.stats}><Board xi={XI} layout="lineup" /></Seg>
     <Seg from={S.stats} to={S.twist}><Stats /></Seg>
     <Seg from={S.twist} to={S.weak}><Twist /></Seg>
     <Seg from={S.weak} to={S.rate}><Weak /></Seg>
-    <Seg from={S.rate} to={S.cta}><Rating rows={[["BATTING", 10, ["10", 0]], ["PACE", 8, ["8", 0]], ["SPIN", 6, ["6"]]]} overall={8} pre={["overall"]} hit={["8", 1]} style="hazard" /></Seg>
+    <Seg from={S.rate} to={S.cta}><Rating at0={S.rate} rows={[["BATTING", 10, ["10", 0]], ["PACE", 8, ["8", 0]], ["SPIN", 6, ["6"]]]} overall={8} pre={["overall"]} hit={["8", 1]} style="hazard" /></Seg>
     <Seg from={S.cta} to={S.end}><Cta /></Seg>
+    </Stage>
     {[S.b, S.xi, S.stats, S.twist, S.weak, S.rate, S.cta].map((a) => <Flash key={a} at={a} color={OR} />)}
     <Sounds />
     <Captions />

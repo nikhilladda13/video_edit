@@ -3,7 +3,7 @@
 Video: out/ipl27-xi-pbks.mp4 · Cover: out/ipl27-xi-pbks-cover.jpg
 
 ## Caption
-Do baar final... aur dono baar haar! 💔 2014 aur 2025. Is baar Trent Boult ₹5.2 Cr mein. Kya is baar trophy?
+2025 final. Saamne RCB. Punjab sirf 6 run se haara 💔 2014 mein bhi final haara. Do final, zero trophy. RCB fans, ye reel apne Punjab wale dost ko bhejo 😂
 
 🏆 PBKS: runners-up 2014 aur 2025, trophy abhi tak nahi
 📈 IPL 2026: 14 mein 7 jeet, 5th place
@@ -23,7 +23,7 @@ Saari 10 teams ki rating poori! Follow @odds._.decoded 🔔
 #punjabkings #ipl2027 #shreyasiyer #pbks #ipl
 
 ## Pinned comment
-Punjab ki pehli trophy is baar? 🅰️ HAAN 🔥 ya 🅱️ NAHI ❌ Reply karo 👇
+Is baar SADDA PUNJAB trophy uthayega 🏆 ya RCB fans phir hasenge 😂? Reply karo 👇
 
 ## Keywords (alt text: Settings > Accessibility > Write alt text)
 PBKS playing 11 2027, Punjab Kings playing XI IPL 2027, Shreyas Iyer captain, Trent Boult 5.2 crore, Priyansh Arya, Prabhsimran Singh, Hardik Pandya, Marcus Stoinis, Yuzvendra Chahal, Maharaja Yadavindra Singh Stadium, PBKS auction 2027, IPL 2027 team ratings

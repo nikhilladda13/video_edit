@@ -7,7 +7,7 @@ import { loadFont as loadKanit } from "@remotion/google-fonts/Kanit";
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, type ReelProps } from "../../components";
 import { MusicBed, Sfx } from "../../motion";
-import { fan, Seg, Flash, type Theme, type P } from "../ipl27-fan/FanKit";
+import { fan, Seg, Flash, Stage, type Theme, type P } from "../ipl27-fan/FanKit";
 import { RatingCover } from "../ipl27-kit/Cover";
 import words from "../../../public/reels/ipl27-xi-kkr/captions.words.json";
 
@@ -81,7 +81,7 @@ const Hook: React.FC = () => (
   <>
     <VsBar />
     <Bubble side="hater" at={0} y={390}>KKR ne videshi kaptaan le liya! <Emo n="flushed" s={60} /></Bubble>
-    <In at={0} x={540} y={600} w={1000} from="stamp" rot={-3}>
+    <In at={0} x={540} y={625} w={1000} from="stamp" rot={-3}>
       <Txt s={260} c="#fff" style={{ textShadow: `0 12px 0 ${HATE}` }}>₹14 CR</Txt>
     </In>
     <In at={W(["Ben"])} x={540} y={880} w={900} from="zoom">
@@ -205,6 +205,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <Bg />
     <Header />
     <MusicBed src="music/anthem-rcb.wav" volume={0.16} total={durationInFrames} />
+    <Stage>
     <Seg from={S.a} to={S.b}><Hook /></Seg>
     <Seg from={S.b} to={S.c}><FanReply /></Seg>
     <Seg from={S.c} to={S.xi}><Round2 /></Seg>
@@ -213,8 +214,9 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
       <Board xi={XI} layout="grid" />
     </Seg>
     <Seg from={S.weak} to={S.rate}><Weak /></Seg>
-    <Seg from={S.rate} to={S.cta}><Rating rows={[["SPIN", 10, ["10"]], ["BATTING", 8, ["8"]], ["PACE", 5, ["5"]]]} overall={7} pre={["overall"]} hit={["7"]} style="poll" /></Seg>
+    <Seg from={S.rate} to={S.cta}><Rating at0={S.rate} rows={[["SPIN", 10, ["10"]], ["BATTING", 8, ["8"]], ["PACE", 5, ["5"]]]} overall={7} pre={["overall"]} hit={["7"]} style="poll" /></Seg>
     <Seg from={S.cta} to={S.end}><Cta /></Seg>
+    </Stage>
     {[S.b, S.c, S.xi, S.weak, S.rate, S.cta].map((a) => <Flash key={a} at={a} />)}
     <Sounds />
     <Captions />

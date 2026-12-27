@@ -8,7 +8,7 @@ import { loadFont as loadPlayfair } from "@remotion/google-fonts/PlayfairDisplay
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, type ReelProps } from "../../components";
 import { MusicBed, Sfx } from "../../motion";
-import { fan, Seg, Flash, type Theme, type P } from "../ipl27-fan/FanKit";
+import { fan, Seg, Flash, Stage, type Theme, type P } from "../ipl27-fan/FanKit";
 import { RatingCover } from "../ipl27-kit/Cover";
 import words from "../../../public/reels/ipl27-xi-lsg/captions.words.json";
 
@@ -72,8 +72,8 @@ const Stamp: React.FC<{ at: number; y: number; x?: number; rot?: number; s?: num
 const Hook: React.FC = () => (
   <>
     <Head at={0} y={420} s={124}>LUCKNOW FANS...</Head>
-    <Head at={W(["dil"])} y={600} s={92} c={NAVY}>DIL PE MAT LENA <Emo n="folded-hands" s={84} /></Head>
-    <Stamp at={W(["roast"])} y={820} s={120}>AAJ ROAST<br />HOGA <Emo n="fire" s={110} /></Stamp>
+    <Head at={W(["dil"])} y={690} s={84} c={NAVY}>DIL PE MAT LENA <Emo n="folded-hands" s={84} /></Head>
+    <Stamp at={W(["roast"])} y={880} s={110}>AAJ ROAST<br />HOGA <Emo n="fire" s={110} /></Stamp>
   </>
 );
 
@@ -81,8 +81,8 @@ const Season: React.FC = () => (
   <>
     <div style={{ position: "absolute", left: 60, top: 400, fontFamily: BODY, fontWeight: 700, fontSize: 34, color: RED, letterSpacing: 3 }}>BREAKING · IPL 2026</div>
     <Head at={S.b} y={460} s={110}>14 MEIN SIRF</Head>
-    <In at={W(["4"])} x={540} y={590} w={900} from="stamp"><Txt s={330} c={RED}>4 JEET</Txt></In>
-    <Stamp at={W(["10th"])} y={960} rot={6}>10TH · SABSE NEECHE <Emo n="chart-decreasing" s={90} /></Stamp>
+    <In at={W(["4"])} x={540} y={590} w={900} from="stamp"><Txt s={250} c={RED}>4 JEET</Txt></In>
+    <Stamp at={W(["10th"])} y={1090} rot={6} s={80}>10TH · SABSE NEECHE <Emo n="chart-decreasing" s={90} /></Stamp>
   </>
 );
 
@@ -95,7 +95,7 @@ const Pant: React.FC = () => (
       </div>
       <div style={{ fontFamily: BODY, fontWeight: 700, fontSize: 30, color: INK, textAlign: "center", marginTop: 6 }}>Rishabh Pant · ab Delhi Capitals mein</div>
     </In>
-    <Stamp at={W(["Delhi"])} y={1160} rot={-5} s={80}>LUCKNOW ➜ DELHI</Stamp>
+    <Stamp at={W(["Delhi"])} y={1200} rot={-5} s={74}>LUCKNOW ➜ DELHI</Stamp>
   </>
 );
 
@@ -151,7 +151,7 @@ const Weak: React.FC = () => (
 
 const Cta: React.FC = () => (
   <>
-    <Head at={S.cta} y={420} s={96}>US DOST KO BHEJO...</Head>
+    <Head at={S.cta} y={420} s={70}>US DOST KO BHEJO...</Head>
     <Head at={W(["LSG", 0])} y={560} s={74} c={RED}>JO LSG KA MAZAAK UDATA HAI <Emo n="face-with-tears-of-joy" s={70} /></Head>
     <In at={W(["LSG", 0]) + 8} x={540} y={720} w={600} from="zoom"><div style={{ display: "flex", justifyContent: "center" }}><Emo n="send" s={170} /></div></In>
     <Asks pill={["Comment"]} follow={["follow"]} followText="BAAKI 3 TEAMS: FOLLOW ODDS DECODED" top={950} />
@@ -189,8 +189,9 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
     <Bg />
     <Header />
-    <Masthead />
     <MusicBed src="music/sport-verdict.wav" volume={0.15} total={durationInFrames} />
+    <Stage>
+    <Masthead />
     <Seg from={S.a} to={S.b}><Hook /></Seg>
     <Seg from={S.b} to={S.c}><Season /></Seg>
     <Seg from={S.c} to={S.d}><Pant /></Seg>
@@ -201,8 +202,9 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     </Seg>
     <Seg from={S.yadav} to={S.weak}><Yadav /></Seg>
     <Seg from={S.weak} to={S.rate}><Weak /></Seg>
-    <Seg from={S.rate} to={S.cta}><Rating rows={[["BOWLING", 8, ["8", 0]], ["MIDDLE ORDER", 8, ["8", 1]], ["TOP ORDER", 6, ["6"]]]} overall={7} pre={["overall"]} hit={["7"]} style="stamp" dy={110} /></Seg>
+    <Seg from={S.rate} to={S.cta}><Rating at0={S.rate} rows={[["BOWLING", 8, ["8", 0]], ["MIDDLE ORDER", 8, ["8", 1]], ["TOP ORDER", 6, ["6"]]]} overall={7} pre={["overall"]} hit={["7"]} style="stamp" dy={110} /></Seg>
     <Seg from={S.cta} to={S.end}><Cta /></Seg>
+    </Stage>
     {[S.b, S.c, S.d, S.xi, S.yadav, S.weak, S.rate, S.cta].map((a) => <Flash key={a} at={a} color={PAPER} />)}
     <Sounds />
     <Captions />

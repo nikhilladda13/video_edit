@@ -7,7 +7,7 @@ import { loadFont as loadOrb } from "@remotion/google-fonts/Orbitron";
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, type ReelProps } from "../../components";
 import { MusicBed, Sfx } from "../../motion";
-import { fan, Seg, Flash, type Theme, type P } from "../ipl27-fan/FanKit";
+import { fan, Seg, Flash, Stage, type Theme, type P } from "../ipl27-fan/FanKit";
 import { RatingCover } from "../ipl27-kit/Cover";
 import words from "../../../public/reels/ipl27-xi-pbks/captions.words.json";
 
@@ -145,9 +145,9 @@ const Cta: React.FC = () => (
   <>
     <In at={S.cta} x={540} y={250} w={1000} from="zoom"><Led s={150}>SADDA PUNJAB</Led></In>
     <In at={W(["trophy", 1])} x={540} y={410} w={900} from="up"><div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 16 }}><Led s={100} c="#fff">IS BAAR TROPHY?</Led><Emo n="trophy" s={90} /></div></In>
-    <In at={W(["RCB", 2])} x={540} y={560} w={980} from="stamp" rot={-3}><div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 16 }}><Led s={68} c={RCB}>YA RCB FANS PHIR HASENGE?</Led><Emo n="laugh" s={80} /></div></In>
+    <In at={W(["RCB", 2])} x={540} y={560} w={980} from="stamp" rot={-3}><div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 16 }}><Led s={68} c="#FF4D5E">YA RCB FANS PHIR HASENGE?</Led><Emo n="laugh" s={80} /></div></In>
     <In at={W(["Saari"])} x={540} y={1070} w={1000} from="up"><Led s={60} c="#7CFF8A">✓ SAARI 10 TEAMS KI RATING POORI!</Led></In>
-    <Asks pill={["Comment"]} follow={["follow"]} followText="POORI SERIES: FOLLOW ODDS DECODED" top={760} />
+    <Asks pill={["Comment"]} follow={["follow"]} followText="POORI SERIES: FOLLOW KARO" top={760} />
   </>
 );
 
@@ -181,14 +181,16 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <Bg />
     <Header />
     <MusicBed src="music/sport-rcb.wav" volume={0.15} total={durationInFrames} />
+    <Stage>
     <Seg from={S.a} to={S.b}><Board2025 /></Seg>
     <Seg from={S.b} to={S.c}><TwoFinals /></Seg>
     <Seg from={S.c} to={S.d}><Rival /></Seg>
     <Seg from={S.d} to={S.xi}><Comeback /></Seg>
     <Seg from={S.xi} to={S.weak}><Board xi={XI} layout="led" /></Seg>
     <Seg from={S.weak} to={S.rate}><Weak /></Seg>
-    <Seg from={S.rate} to={S.cta}><Rating rows={[["BATTING", 10, ["10", 0]], ["ALL-ROUND", 9, ["9"]], ["BOWLING", 6, ["6", 1]]]} overall={7} pre={["overall"]} hit={["7"]} style="led" /></Seg>
+    <Seg from={S.rate} to={S.cta}><Rating at0={S.rate} rows={[["BATTING", 10, ["10", 0]], ["ALL-ROUND", 9, ["9"]], ["BOWLING", 6, ["6", 1]]]} overall={7} pre={["overall"]} hit={["7"]} style="led" /></Seg>
     <Seg from={S.cta} to={S.end}><Cta /></Seg>
+    </Stage>
     {[S.b, S.c, S.d, S.xi, S.weak, S.rate, S.cta].map((a) => <Flash key={a} at={a} color={AMBER} />)}
     <Sounds />
     <Captions />

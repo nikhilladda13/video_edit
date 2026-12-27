@@ -3,7 +3,7 @@
 Video: out/ipl27-xi-srh.mp4 · Cover: out/ipl27-xi-srh-cover.jpg
 
 ## Caption
-₹15.25 crore! 😳 Ek uncapped leg spinner pe. Bailapudi Yeswanth. Masterstroke ya jua?
+⚠️ Warning: agar tum bowler ho... ya kisi aur team ke fan, ye reel mat dekhna! Orange Army ki batting = toofan 🌪️ Phir bhi trophy sirf ek, 2016.
 
 🏆 SRH: IPL champions 2016
 📈 IPL 2026: 14 mein 9 jeet, 4th place
@@ -23,7 +23,7 @@ Follow @odds._.decoded for all 10 IPL 2027 team ratings 🔔
 #srh #ipl2027 #patcummins #sunrisershyderabad #ipl
 
 ## Pinned comment
-SRH ki doosri trophy is baar? 🅰️ HAAN 🔥 ya 🅱️ NAHI ❌ Reply karo 👇
+Kis team ke bowlers SRH se sabse zyada darte hain? 😱 Naam likho 👇
 
 ## Keywords (alt text: Settings > Accessibility > Write alt text)
 SRH playing 11 2027, Sunrisers Hyderabad playing XI IPL 2027, Bailapudi Yeswanth 15.25 crore, Pat Cummins captain, Abhishek Sharma, Ishan Kishan, Heinrich Klaasen, Nitish Kumar Reddy, Shai Hope, Rajiv Gandhi Stadium, SRH auction 2027, IPL 2027 team ratings
