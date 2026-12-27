@@ -1,727 +1,682 @@
 [
   {
     "word": "Agar",
-    "start": 0.038,
-    "end": 0.118
+    "start": 0.04,
+    "end": 0.12
   },
   {
     "word": "sirf",
-    "start": 0.126,
-    "end": 0.262
+    "start": 0.133,
+    "end": 0.276
   },
   {
     "word": "karodpati",
-    "start": 0.307,
-    "end": 0.771
+    "start": 0.323,
+    "end": 0.812
   },
   {
     "word": "banna",
-    "start": 0.797,
-    "end": 0.941
+    "start": 0.839,
+    "end": 0.99
   },
   {
     "word": "hai...",
-    "start": 0.975,
-    "end": 1.501
+    "start": 1.026,
+    "end": 1.58
   },
   {
     "word": "toh",
-    "start": 1.534,
-    "end": 1.636
+    "start": 1.615,
+    "end": 1.722
   },
   {
     "word": "business",
-    "start": 1.67,
-    "end": 1.976
+    "start": 1.758,
+    "end": 2.08
   },
   {
     "word": "karo!",
-    "start": 2.021,
-    "end": 2.179
+    "start": 2.127,
+    "end": 2.294
   },
   {
     "word": "Lekin",
-    "start": 2.512,
-    "end": 2.759
+    "start": 2.644,
+    "end": 2.904
   },
   {
     "word": "paison",
-    "start": 2.835,
-    "end": 3.215
+    "start": 2.984,
+    "end": 3.384
   },
   {
     "word": "ki",
-    "start": 3.253,
-    "end": 3.333
+    "start": 3.424,
+    "end": 3.504
   },
   {
     "word": "duniya",
-    "start": 3.348,
-    "end": 3.671
+    "start": 3.524,
+    "end": 3.864
   },
   {
     "word": "ka...",
-    "start": 3.785,
-    "end": 4.677
+    "start": 3.984,
+    "end": 4.923
   },
   {
     "word": "KING",
-    "start": 4.745,
-    "end": 4.947
+    "start": 4.994,
+    "end": 5.207
   },
   {
     "word": "banna",
-    "start": 4.975,
-    "end": 5.137
+    "start": 5.237,
+    "end": 5.407
   },
   {
     "word": "hai?",
-    "start": 5.175,
-    "end": 5.289
+    "start": 5.447,
+    "end": 5.567
   },
   {
     "word": "Toh",
-    "start": 5.564,
-    "end": 5.625
+    "start": 5.857,
+    "end": 5.921
   },
   {
     "word": "ye",
-    "start": 5.625,
-    "end": 5.777
-  },
-  {
-    "word": "6",
-    "start": 6.043,
+    "start": 5.921,
     "end": 6.081
   },
   {
+    "word": "6",
+    "start": 6.361,
+    "end": 6.401
+  },
+  {
     "word": "log",
-    "start": 6.081,
-    "end": 6.195
+    "start": 6.401,
+    "end": 6.521
   },
   {
     "word": "tumhare",
-    "start": 6.233,
-    "end": 6.575
+    "start": 6.561,
+    "end": 6.921
   },
   {
     "word": "contacts",
-    "start": 6.613,
-    "end": 7.107
+    "start": 6.961,
+    "end": 7.481
   },
   {
     "word": "mein",
-    "start": 7.145,
-    "end": 7.259
+    "start": 7.521,
+    "end": 7.641
   },
   {
     "word": "hone",
-    "start": 7.535,
-    "end": 7.839
+    "start": 7.931,
+    "end": 8.251
   },
   {
     "word": "hi",
-    "start": 7.858,
-    "end": 7.953
+    "start": 8.271,
+    "end": 8.371
   },
   {
     "word": "chahiye!",
-    "start": 8.029,
-    "end": 8.941
+    "start": 8.451,
+    "end": 9.411
   },
   {
     "word": "Pehla...",
-    "start": 9.273,
-    "end": 9.872
+    "start": 9.761,
+    "end": 10.449
   },
   {
-    "word": "politician!",
-    "start": 9.91,
-    "end": 10.86
+    "word": "politician.",
+    "start": 10.489,
+    "end": 11.089
   },
   {
     "word": "Kyunki",
-    "start": 11.088,
-    "end": 11.29
+    "start": 11.379,
+    "end": 11.569
   },
   {
     "word": "system",
-    "start": 11.309,
-    "end": 11.632
+    "start": 11.609,
+    "end": 11.889
   },
   {
     "word": "kaise",
-    "start": 11.67,
-    "end": 12.05
+    "start": 11.969,
+    "end": 12.249
   },
   {
     "word": "chalta",
-    "start": 12.098,
-    "end": 12.316
-  },
-  {
-    "word": "hai,",
-    "start": 12.354,
-    "end": 12.544
-  },
-  {
-    "word": "ye",
-    "start": 12.775,
-    "end": 13.041
-  },
-  {
-    "word": "wahi",
-    "start": 13.067,
-    "end": 13.193
-  },
-  {
-    "word": "jaante",
-    "start": 13.269,
-    "end": 13.573
-  },
-  {
-    "word": "hain.",
-    "start": 13.611,
-    "end": 13.801
-  },
-  {
-    "word": "Doosra...",
-    "start": 14.181,
-    "end": 15.405
-  },
-  {
-    "word": "CA!",
-    "start": 15.405,
-    "end": 15.481
-  },
-  {
-    "word": "Tax",
-    "start": 15.481,
-    "end": 16.265
-  },
-  {
-    "word": "bachana",
-    "start": 16.315,
-    "end": 16.645
-  },
-  {
-    "word": "ho",
-    "start": 16.683,
-    "end": 16.797
-  },
-  {
-    "word": "ya",
-    "start": 16.835,
-    "end": 16.949
-  },
-  {
-    "word": "paisa",
-    "start": 16.987,
-    "end": 17.253
-  },
-  {
-    "word": "manage",
-    "start": 17.291,
-    "end": 17.481
-  },
-  {
-    "word": "karna...",
-    "start": 17.557,
-    "end": 18.222
-  },
-  {
-    "word": "poora",
-    "start": 18.592,
-    "end": 18.714
-  },
-  {
-    "word": "hisaab",
-    "start": 18.79,
-    "end": 19.094
-  },
-  {
-    "word": "yahi",
-    "start": 19.17,
-    "end": 19.398
-  },
-  {
-    "word": "sambhalte",
-    "start": 19.436,
-    "end": 19.854
-  },
-  {
-    "word": "hain.",
-    "start": 19.892,
-    "end": 20.044
-  },
-  {
-    "word": "Teesra...",
-    "start": 20.424,
-    "end": 21.726
-  },
-  {
-    "word": "banker!",
-    "start": 21.764,
-    "end": 22.942
-  },
-  {
-    "word": "Bada",
-    "start": 22.942,
-    "end": 23.018
-  },
-  {
-    "word": "loan,",
-    "start": 23.018,
-    "end": 23.398
-  },
-  {
-    "word": "capital,",
-    "start": 23.436,
-    "end": 23.93
-  },
-  {
-    "word": "ya",
-    "start": 24.044,
-    "end": 24.234
-  },
-  {
-    "word": "koi",
-    "start": 24.272,
-    "end": 24.386
-  },
-  {
-    "word": "naya",
-    "start": 24.436,
-    "end": 24.614
-  },
-  {
-    "word": "mauka...",
-    "start": 24.69,
-    "end": 25.63
-  },
-  {
-    "word": "yahi",
-    "start": 26.001,
-    "end": 26.153
-  },
-  {
-    "word": "kaam",
-    "start": 26.191,
-    "end": 26.381
-  },
-  {
-    "word": "aate",
-    "start": 26.431,
-    "end": 26.609
-  },
-  {
-    "word": "hain.",
-    "start": 26.647,
-    "end": 26.837
-  },
-  {
-    "word": "Chautha...",
-    "start": 27.217,
-    "end": 28.06
-  },
-  {
-    "word": "investor!",
-    "start": 28.111,
-    "end": 28.745
-  },
-  {
-    "word": "Ye",
-    "start": 28.973,
-    "end": 29.277
-  },
-  {
-    "word": "jaante",
-    "start": 29.353,
-    "end": 29.619
-  },
-  {
-    "word": "hain",
-    "start": 29.638,
-    "end": 29.733
-  },
-  {
-    "word": "paisa",
-    "start": 29.771,
-    "end": 29.961
-  },
-  {
-    "word": "kahan",
-    "start": 30.011,
-    "end": 30.189
-  },
-  {
-    "word": "lagana",
-    "start": 30.214,
-    "end": 30.493
+    "start": 12.289,
+    "end": 12.449
   },
   {
     "word": "hai...",
-    "start": 30.531,
-    "end": 30.873
+    "start": 12.489,
+    "end": 13.009
   },
   {
-    "word": "taaki",
-    "start": 30.941,
-    "end": 31.101
+    "word": "ye",
+    "start": 13.049,
+    "end": 13.169
   },
   {
-    "word": "paisa",
-    "start": 31.177,
-    "end": 31.557
+    "word": "wahi",
+    "start": 13.196,
+    "end": 13.329
   },
   {
-    "word": "khud",
-    "start": 31.832,
-    "end": 32.06
-  },
-  {
-    "word": "paisa",
-    "start": 32.098,
-    "end": 32.364
-  },
-  {
-    "word": "banaye.",
-    "start": 32.39,
-    "end": 32.754
-  },
-  {
-    "word": "Paanchva...",
-    "start": 33.134,
-    "end": 34.131
-  },
-  {
-    "word": "business",
-    "start": 34.169,
-    "end": 34.511
-  },
-  {
-    "word": "owner!",
-    "start": 34.587,
-    "end": 34.891
-  },
-  {
-    "word": "Inka",
-    "start": 35.119,
-    "end": 35.252
-  },
-  {
-    "word": "experience",
-    "start": 35.278,
-    "end": 35.784
-  },
-  {
-    "word": "aur",
-    "start": 35.835,
-    "end": 35.936
-  },
-  {
-    "word": "network...",
-    "start": 35.974,
-    "end": 36.772
-  },
-  {
-    "word": "tumhara",
-    "start": 36.81,
-    "end": 37.001
-  },
-  {
-    "word": "business",
-    "start": 37.076,
-    "end": 37.38
-  },
-  {
-    "word": "10",
-    "start": 37.38,
-    "end": 37.722
-  },
-  {
-    "word": "guna",
-    "start": 37.722,
-    "end": 37.912
-  },
-  {
-    "word": "tez",
-    "start": 37.988,
-    "end": 38.216
-  },
-  {
-    "word": "bhaga",
-    "start": 38.242,
-    "end": 38.368
-  },
-  {
-    "word": "sakta",
-    "start": 38.425,
-    "end": 38.672
-  },
-  {
-    "word": "hai!",
-    "start": 38.691,
-    "end": 38.938
-  },
-  {
-    "word": "Aur",
-    "start": 39.271,
-    "end": 39.351
-  },
-  {
-    "word": "chhatha...",
-    "start": 39.566,
-    "end": 40.374
-  },
-  {
-    "word": "vakeel!",
-    "start": 40.45,
-    "end": 40.906
-  },
-  {
-    "word": "Ek",
-    "start": 41.239,
-    "end": 41.586
-  },
-  {
-    "word": "galat",
-    "start": 41.638,
-    "end": 41.79
-  },
-  {
-    "word": "agreement...",
-    "start": 41.858,
-    "end": 42.4
-  },
-  {
-    "word": "aur",
-    "start": 42.771,
-    "end": 43.026
-  },
-  {
-    "word": "poori",
-    "start": 43.093,
-    "end": 43.296
-  },
-  {
-    "word": "kamaai,",
-    "start": 43.365,
-    "end": 44.136
-  },
-  {
-    "word": "doob!",
-    "start": 44.205,
-    "end": 44.544
-  },
-  {
-    "word": "Yahi",
-    "start": 44.876,
-    "end": 45.003
-  },
-  {
-    "word": "6",
-    "start": 45.269,
-    "end": 45.345
-  },
-  {
-    "word": "log...",
-    "start": 45.345,
-    "end": 45.801
-  },
-  {
-    "word": "asli",
-    "start": 45.889,
-    "end": 46.143
-  },
-  {
-    "word": "power",
-    "start": 46.219,
-    "end": 46.523
-  },
-  {
-    "word": "circle",
-    "start": 46.573,
-    "end": 46.903
+    "word": "jaante",
+    "start": 13.409,
+    "end": 13.729
   },
   {
     "word": "hain.",
-    "start": 46.941,
-    "end": 47.178
+    "start": 13.769,
+    "end": 14.539
   },
   {
-    "word": "Inmein",
-    "start": 47.558,
-    "end": 47.657
+    "word": "Doosra...",
+    "start": 14.939,
+    "end": 16.227
   },
   {
-    "word": "se",
-    "start": 47.691,
-    "end": 47.793
+    "word": "CA!",
+    "start": 16.227,
+    "end": 16.307
   },
   {
-    "word": "kitne",
-    "start": 47.827,
-    "end": 48.065
+    "word": "Tax",
+    "start": 16.307,
+    "end": 17.132
   },
   {
-    "word": "tumhare",
-    "start": 48.098,
-    "end": 48.335
+    "word": "bachana",
+    "start": 17.185,
+    "end": 17.532
   },
   {
-    "word": "phone",
-    "start": 48.37,
-    "end": 48.54
+    "word": "ho",
+    "start": 17.572,
+    "end": 17.692
   },
   {
-    "word": "mein",
-    "start": 48.573,
-    "end": 48.675
+    "word": "ya",
+    "start": 17.732,
+    "end": 17.852
   },
   {
-    "word": "hain?",
-    "start": 48.692,
-    "end": 48.887
+    "word": "paisa",
+    "start": 17.892,
+    "end": 18.172
   },
   {
-    "word": "Number",
-    "start": 49.267,
-    "end": 49.647
+    "word": "manage",
+    "start": 18.212,
+    "end": 18.412
   },
   {
-    "word": "comment",
-    "start": 49.723,
-    "end": 50.027
+    "word": "karna...",
+    "start": 18.492,
+    "end": 19.192
   },
   {
-    "word": "mein",
-    "start": 50.046,
-    "end": 50.126
+    "word": "poora",
+    "start": 19.582,
+    "end": 19.71
   },
   {
-    "word": "likho!",
-    "start": 50.141,
-    "end": 50.559
+    "word": "hisaab",
+    "start": 19.79,
+    "end": 20.11
   },
   {
-    "word": "Toh",
-    "start": 50.892,
-    "end": 50.936
+    "word": "yahi",
+    "start": 20.19,
+    "end": 20.43
   },
   {
-    "word": "abhi",
-    "start": 50.936,
-    "end": 51.049
+    "word": "sambhalte",
+    "start": 20.47,
+    "end": 20.91
   },
   {
-    "word": "follow",
-    "start": 51.082,
-    "end": 51.319
+    "word": "hain.",
+    "start": 20.95,
+    "end": 21.11
   },
   {
-    "word": "karo,",
-    "start": 51.365,
-    "end": 51.727
+    "word": "Teesra...",
+    "start": 21.51,
+    "end": 22.88
+  },
+  {
+    "word": "banker!",
+    "start": 22.92,
+    "end": 24.16
+  },
+  {
+    "word": "Bada",
+    "start": 24.16,
+    "end": 24.24
+  },
+  {
+    "word": "loan,",
+    "start": 24.24,
+    "end": 24.64
+  },
+  {
+    "word": "capital,",
+    "start": 24.68,
+    "end": 25.2
+  },
+  {
+    "word": "ya",
+    "start": 25.32,
+    "end": 25.52
+  },
+  {
+    "word": "koi",
+    "start": 25.56,
+    "end": 25.68
+  },
+  {
+    "word": "naya",
+    "start": 25.733,
+    "end": 25.92
+  },
+  {
+    "word": "mauka...",
+    "start": 26.0,
+    "end": 26.99
+  },
+  {
+    "word": "yahi",
+    "start": 27.38,
+    "end": 27.54
+  },
+  {
+    "word": "kaam",
+    "start": 27.58,
+    "end": 27.78
+  },
+  {
+    "word": "aate",
+    "start": 27.833,
+    "end": 28.02
+  },
+  {
+    "word": "hain.",
+    "start": 28.06,
+    "end": 28.26
+  },
+  {
+    "word": "Chautha...",
+    "start": 28.66,
+    "end": 29.548
+  },
+  {
+    "word": "investor!",
+    "start": 29.601,
+    "end": 30.268
+  },
+  {
+    "word": "Ye",
+    "start": 30.508,
+    "end": 30.828
+  },
+  {
+    "word": "jaante",
+    "start": 30.908,
+    "end": 31.188
+  },
+  {
+    "word": "hain",
+    "start": 31.208,
+    "end": 31.308
+  },
+  {
+    "word": "paisa",
+    "start": 31.348,
+    "end": 31.548
+  },
+  {
+    "word": "kahan",
+    "start": 31.601,
+    "end": 31.788
+  },
+  {
+    "word": "lagana",
+    "start": 31.815,
+    "end": 32.108
+  },
+  {
+    "word": "hai...",
+    "start": 32.148,
+    "end": 32.508
+  },
+  {
+    "word": "taaki",
+    "start": 32.58,
+    "end": 32.748
+  },
+  {
+    "word": "paisa",
+    "start": 32.828,
+    "end": 33.228
+  },
+  {
+    "word": "khud",
+    "start": 33.518,
+    "end": 33.758
+  },
+  {
+    "word": "paisa",
+    "start": 33.798,
+    "end": 34.078
+  },
+  {
+    "word": "banaye.",
+    "start": 34.105,
+    "end": 34.488
+  },
+  {
+    "word": "Paanchva...",
+    "start": 34.888,
+    "end": 35.938
+  },
+  {
+    "word": "business",
+    "start": 35.978,
+    "end": 36.338
+  },
+  {
+    "word": "owner!",
+    "start": 36.418,
+    "end": 36.738
+  },
+  {
+    "word": "Inka",
+    "start": 36.978,
+    "end": 37.118
+  },
+  {
+    "word": "experience",
+    "start": 37.145,
+    "end": 37.678
   },
   {
     "word": "aur",
-    "start": 51.772,
-    "end": 51.863
+    "start": 37.731,
+    "end": 37.838
   },
   {
-    "word": "comment",
-    "start": 51.93,
-    "end": 52.134
+    "word": "network...",
+    "start": 37.878,
+    "end": 38.718
   },
   {
-    "word": "mein",
-    "start": 52.168,
-    "end": 52.269
+    "word": "tumhara",
+    "start": 38.758,
+    "end": 38.959
   },
   {
-    "word": "likho",
-    "start": 52.304,
-    "end": 52.541
+    "word": "business",
+    "start": 39.038,
+    "end": 39.358
   },
   {
-    "word": "NETWORK!",
-    "start": 52.817,
-    "end": 53.359
+    "word": "10",
+    "start": 39.358,
+    "end": 39.718
   },
   {
-    "word": "Poori",
-    "start": 53.587,
-    "end": 53.995
+    "word": "guna",
+    "start": 39.718,
+    "end": 39.918
   },
   {
-    "word": "guide,",
-    "start": 54.029,
-    "end": 54.334
+    "word": "tez",
+    "start": 39.998,
+    "end": 40.238
   },
   {
-    "word": "seedha",
-    "start": 54.368,
-    "end": 54.606
+    "word": "bhaga",
+    "start": 40.265,
+    "end": 40.398
   },
   {
-    "word": "tumhare",
-    "start": 54.639,
-    "end": 54.945
+    "word": "sakta",
+    "start": 40.458,
+    "end": 40.718
   },
   {
-    "word": "DM",
-    "start": 54.979,
-    "end": 55.216
-  },
-  {
-    "word": "mein",
-    "start": 55.233,
-    "end": 55.351
-  },
-  {
-    "word": "aa",
-    "start": 55.42,
-    "end": 55.488
-  },
-  {
-    "word": "jaayegi!",
-    "start": 55.488,
-    "end": 55.759
+    "word": "hai!",
+    "start": 40.738,
+    "end": 40.998
   },
   {
     "word": "Aur",
-    "start": 56.091,
-    "end": 56.171
+    "start": 41.348,
+    "end": 41.428
   },
   {
-    "word": "bano",
-    "start": 56.198,
-    "end": 56.426
+    "word": "chhatha...",
+    "start": 41.659,
+    "end": 42.509
   },
   {
-    "word": "paison",
-    "start": 56.701,
-    "end": 57.157
+    "word": "vakeel!",
+    "start": 42.589,
+    "end": 43.069
   },
   {
-    "word": "ki",
-    "start": 57.195,
-    "end": 57.275
+    "word": "Ek",
+    "start": 43.419,
+    "end": 43.785
   },
   {
-    "word": "duniya",
-    "start": 57.29,
-    "end": 57.537
+    "word": "galat",
+    "start": 43.839,
+    "end": 43.999
   },
   {
-    "word": "ke...",
-    "start": 57.651,
-    "end": 58.221
+    "word": "agreement...",
+    "start": 44.071,
+    "end": 44.642
   },
   {
-    "word": "KING!",
-    "start": 58.297,
-    "end": 58.829
+    "word": "aur",
+    "start": 45.032,
+    "end": 45.3
+  },
+  {
+    "word": "poori",
+    "start": 45.371,
+    "end": 45.585
+  },
+  {
+    "word": "kamaai,",
+    "start": 45.657,
+    "end": 46.469
+  },
+  {
+    "word": "doob!",
+    "start": 46.541,
+    "end": 46.898
+  },
+  {
+    "word": "Yahi",
+    "start": 47.248,
+    "end": 47.381
+  },
+  {
+    "word": "6",
+    "start": 47.661,
+    "end": 47.741
+  },
+  {
+    "word": "log...",
+    "start": 47.741,
+    "end": 48.221
+  },
+  {
+    "word": "asli",
+    "start": 48.314,
+    "end": 48.581
+  },
+  {
+    "word": "power",
+    "start": 48.661,
+    "end": 48.981
+  },
+  {
+    "word": "circle",
+    "start": 49.034,
+    "end": 49.381
+  },
+  {
+    "word": "hain.",
+    "start": 49.421,
+    "end": 49.671
+  },
+  {
+    "word": "Inmein",
+    "start": 50.071,
+    "end": 50.175
+  },
+  {
+    "word": "se",
+    "start": 50.211,
+    "end": 50.318
+  },
+  {
+    "word": "kitne",
+    "start": 50.354,
+    "end": 50.604
+  },
+  {
+    "word": "tumhare",
+    "start": 50.639,
+    "end": 50.889
+  },
+  {
+    "word": "phone",
+    "start": 50.925,
+    "end": 51.104
+  },
+  {
+    "word": "mein",
+    "start": 51.139,
+    "end": 51.246
+  },
+  {
+    "word": "hain?",
+    "start": 51.264,
+    "end": 51.47
+  },
+  {
+    "word": "Ye",
+    "start": 51.87,
+    "end": 51.96
+  },
+  {
+    "word": "reel",
+    "start": 52.0,
+    "end": 52.2
+  },
+  {
+    "word": "us",
+    "start": 52.28,
+    "end": 52.44
+  },
+  {
+    "word": "dost",
+    "start": 52.48,
+    "end": 52.68
+  },
+  {
+    "word": "ko",
+    "start": 52.72,
+    "end": 52.84
+  },
+  {
+    "word": "bhejo...",
+    "start": 52.88,
+    "end": 53.48
+  },
+  {
+    "word": "jiske",
+    "start": 53.87,
+    "end": 54.04
+  },
+  {
+    "word": "saath",
+    "start": 54.08,
+    "end": 54.2
+  },
+  {
+    "word": "tumhe",
+    "start": 54.24,
+    "end": 54.44
+  },
+  {
+    "word": "KING",
+    "start": 54.52,
+    "end": 54.84
+  },
+  {
+    "word": "banna",
+    "start": 54.88,
+    "end": 55.04
+  },
+  {
+    "word": "hai!",
+    "start": 55.06,
+    "end": 55.56
+  },
+  {
+    "word": "Aur",
+    "start": 55.629,
+    "end": 55.709
+  },
+  {
+    "word": "poori",
+    "start": 55.72,
+    "end": 55.96
+  },
+  {
+    "word": "guide",
+    "start": 56.0,
+    "end": 56.2
+  },
+  {
+    "word": "chahiye?",
+    "start": 56.24,
+    "end": 56.6
+  },
+  {
+    "word": "Comment",
+    "start": 56.89,
+    "end": 57.423
+  },
+  {
+    "word": "karo...",
+    "start": 57.476,
+    "end": 58.063
+  },
+  {
+    "word": "NETWORK!",
+    "start": 58.103,
+    "end": 58.703
   }
 ]

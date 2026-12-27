@@ -1,0 +1,3 @@
+# Network v2 fix (27 Dec): hook A, politician line (calm, no "!"), short share-driven ending
+hook after=0.05    | [confident] पहला... पॉलिटीशियन। [serious] क्योंकि सिस्टम कैसे चलता है... ये वही जानते हैं। || Pehla... politician. Kyunki system kaise chalta hai... ye wahi jaante hain.
+cliff after=0.05   | [excited] ये रील उस दोस्त को भेजो... [warm] जिसके साथ तुम्हें किंग बनना है! [confident] और पूरी गाइड चाहिए? कमेंट करो... नेटवर्क! || Ye reel us dost ko bhejo... jiske saath tumhe KING banna hai! Aur poori guide chahiye? Comment karo... NETWORK!

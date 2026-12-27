@@ -34,9 +34,9 @@ const S = {
   n5: [w(78), w(93)],
   n6: [w(93), w(103)],
   power: [w(103), w(110)],
-  count: [w(110), w(121)],
-  cta: [w(121), w(138)],
-  end: [w(138), END],
+  count: [w(110), w(117)],
+  share: [w(117), w(129)],
+  cta: [w(129), END],
 } as const;
 
 /* ---------------------------------------------------------------- pieces */
@@ -279,7 +279,7 @@ const Power: React.FC = () => (
 const Count: React.FC = () => {
   const f = useCurrentFrame();
   const a = S.count[0];
-  const n = f < w(112) ? 0 : Math.min(6, Math.floor((f - w(112)) / 5) % 7);
+  const n = f < w(112) ? 0 : Math.min(6, Math.floor((f - w(112)) / 4));
   return (
     <>
       <Header top="IMAANDAARI SE" main="GINO!" at={a} size={110} />
@@ -291,7 +291,7 @@ const Count: React.FC = () => {
           {ROLES.map((r, i) => <div key={i} style={{ width: 90, height: 18, borderRadius: 9, background: i < n ? LIME : "#E4E3DC", border: `3px solid ${INK}` }} />)}
         </div>
       </div>
-      {f >= w(117) - 2 ? (
+      {false ? (
         <div style={{ position: "absolute", left: 60, right: 120, top: 1180, display: "flex", justifyContent: "center", transform: `scale(${pop(f, w(117))})` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, background: INK, color: LIME, borderRadius: 999, padding: "10px 36px", fontFamily: DISPLAY, fontSize: 52 }}>
             <Img src={staticFile("emoji/speech-balloon.png")} style={{ width: 54, height: 54 }} />NUMBER COMMENT KARO
@@ -358,26 +358,59 @@ const GuideCard: React.FC<{ at: number; dm: number }> = ({ at, dm }) => {
   );
 };
 
-const Cta: React.FC = () => (
-  <>
-    <GuideCard at={S.cta[0] + 4} dm={w(134)} />
-    <Header top="FOLLOW KARO + COMMENT KARO" main="NETWORK" at={S.cta[0]} size={100} />
-    <FollowCard at={S.cta[0] + 2} click={w(123)} />
-    <CommentBox at={w(125)} dm={w(134)} />
-  </>
-);
-
-const End: React.FC = () => {
+const FRIENDS: [string, string][] = [["DOST", "#FFB4A2"], ["BHAI", "#A0E7E5"], ["PARTNER", "#B4F8C8"], ["CA DOST", "#FBE7C6"]];
+const Share: React.FC = () => {
   const f = useCurrentFrame();
-  const a = S.end[0];
+  const a = S.share[0];
+  const send = w(122);
+  const sent = f >= send + 3;
+  const press = interpolate(f, [send, send + 3, send + 7], [1, 0.9, 1], clamp);
+  const crownK = interpolate(f, [w(126) - 2, w(126) + 10], [0, 1], { ...clamp, easing: back });
   return (
     <>
-      <Header top="AUR BANO PAISON KI DUNIYA KE" main="KING!" at={a} size={130} />
-      {f >= w(144) - 2 ? <Rays at={w(144)} x={510} y={830} size={720} /> : null}
-      <Circle at={a} nodesAt={a} hex cy={830} />
+      <Header top="YE REEL US DOST KO" main="SEND KARO" at={a} size={104} />
+      {f >= w(126) - 2 ? <Rays at={w(126)} x={540} y={1110} size={820} /> : null}
+      <div data-el="sharesheet" data-kind="content" style={{ position: "absolute", left: 110, top: 500, width: 820, boxSizing: "border-box", background: "#FFF", borderRadius: 32, border: `5px solid ${INK}`, boxShadow: `8px 8px 0 ${INK}`, padding: "28px 30px", transform: `translateY(${(1 - pop(f, a + 2, 12)) * 300}px)` }}>
+        <div style={{ width: 90, height: 8, borderRadius: 8, background: "#DDD", margin: "0 auto 18px" }} />
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, fontFamily: DISPLAY, fontSize: 46 }}>
+          <Img src={staticFile("emoji/send.png")} style={{ width: 50, height: 50 }} />SEND TO
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", marginTop: 26 }}>
+          {FRIENDS.map(([name, col], i) => {
+            const on = f >= a + 10 + i * 6;
+            const k = pop(f, a + 10 + i * 6, 8);
+            return (
+              <div key={i} style={{ width: 170, textAlign: "center" }}>
+                <div style={{ position: "relative", width: 140, height: 140, margin: "0 auto", borderRadius: 140, background: col, border: `5px solid ${on ? INK : "#CCC"}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 60, color: INK }}>
+                  {name[0]}
+                  {on ? <div style={{ position: "absolute", right: -6, bottom: -6, width: 54, height: 54, borderRadius: 54, background: LIME, border: `4px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: MONO, fontWeight: 800, fontSize: 30, transform: `scale(${k})` }}>✓</div> : null}
+                </div>
+                <div style={{ marginTop: 12, fontFamily: MONO, fontWeight: 800, fontSize: 24 }}>{name}</div>
+              </div>
+            );
+          })}
+        </div>
+        <div style={{ marginTop: 30, transform: `scale(${press})`, background: sent ? GREEN : INK, color: sent ? "#FFF" : LIME, borderRadius: 18, padding: "18px 0", textAlign: "center", fontFamily: DISPLAY, fontSize: 54 }}>{sent ? "SENT ✓" : "SEND"}</div>
+        {f >= send - 8 && f < send + 12 ? <Img src={staticFile("emoji/point.png")} style={{ position: "absolute", left: 380, bottom: -70, width: 90, transform: `translateY(${interpolate(f, [send - 8, send], [60, 0], clamp)}px)` }} /> : null}
+      </div>
+      {sent && f < send + 24 ? <Img src={staticFile("emoji/plane.png")} style={{ position: "absolute", left: interpolate(f, [send + 3, send + 24], [480, 1000], clamp), top: interpolate(f, [send + 3, send + 24], [980, 380], clamp), width: 110 }} /> : null}
+      {f >= w(126) - 2 ? (
+        <div data-el="kingx2" data-kind="content" style={{ position: "absolute", left: 60, right: 120, top: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 20, transform: `scale(${crownK})` }}>
+          <Img src={staticFile("emoji/crown.png")} style={{ width: 120, height: 120 }} />
+          <div style={{ fontFamily: DISPLAY, fontSize: 96, background: LIME, border: `6px solid ${INK}`, borderRadius: 14, padding: "0 28px", boxShadow: `6px 6px 0 ${INK}`, transform: "rotate(-3deg)" }}>DONO KING</div>
+        </div>
+      ) : null}
     </>
   );
 };
+
+const Cta: React.FC = () => (
+  <>
+    <Header top="POORI GUIDE CHAHIYE?" main="COMMENT KARO" at={S.cta[0]} size={100} />
+    <CommentBox at={w(133)} dm={99999} />
+    <GuideCard at={S.cta[0] + 4} dm={w(135) + 4} />
+  </>
+);
 
 const Visuals: React.FC = () => (
   <>
@@ -389,8 +422,8 @@ const Visuals: React.FC = () => (
     ))}
     <SceneBlock name="power" from={S.power[0]} to={S.power[1]}><Power /></SceneBlock>
     <SceneBlock name="count" from={S.count[0]} to={S.count[1]}><Count /></SceneBlock>
+    <SceneBlock name="share" from={S.share[0]} to={S.share[1]}><Share /></SceneBlock>
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}><Cta /></SceneBlock>
-    <SceneBlock name="end" from={S.end[0]} to={S.end[1]}><End /></SceneBlock>
   </>
 );
 
@@ -425,9 +458,12 @@ const Sounds: React.FC = () => (
     {NUMS.flatMap((d) => d.ticks.map(([, at], j) => <Sfx key={`${d.n}-${j}`} at={at} name="pop" volume={0.28} />))}
     <Sfx at={w(102)} name="glitch" volume={0.35} />
     <Sfx at={w(112)} name="riser" volume={0.22} />
-    <Sfx at={w(123)} name="click" volume={0.45} />
-    <Sfx at={w(134)} name="ding" volume={0.4} />
-    <Sfx at={w(144)} name="impact" volume={0.45} />
+    <Sfx at={w(122)} name="click" volume={0.45} />
+    {[0, 1, 2, 3].map((i) => <Sfx key={`f${i}`} at={S.share[0] + 10 + i * 6} name="pop" volume={0.25} />)}
+    <Sfx at={w(122) + 4} name="whoosh" volume={0.35} />
+    <Sfx at={w(133)} name="click" volume={0.3} />
+    <Sfx at={w(135) + 4} name="ding" volume={0.4} />
+    <Sfx at={w(126)} name="impact" volume={0.45} />
   </>
 );
 
