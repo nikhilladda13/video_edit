@@ -6,6 +6,7 @@ import { EditorialDemo, EDITORIAL_FRAMES } from "./templates/depth/EditorialDemo
 import { HookDemo, HOOK_FRAMES } from "./templates/depth/HookDemo";
 import { BankDemo, BANK_DEMO_FRAMES } from "./templates/bank/BankDemo";
 import { JawTest, JAW_FRAMES } from "./templates/bank/JawTest";
+import { DemoKeynote, DemoDashboard, DemoIso, DEMO_FRAMES } from "./templates/p15demo/Demos";
 import { LookNews, LookHud, LookFile, LOOK_FRAMES } from "./templates/bank/HookLooks";
 import { PackStyle, PACK_FRAMES, STYLE_COUNT } from "./templates/bank/StylePack";
 import { PackStyle2, PACK2_FRAMES, STYLE2_COUNT } from "./templates/bank/StylePack2";
@@ -189,6 +190,9 @@ export const Root: React.FC = () => (
       <Composition id="char-presenter" component={CharShowcase} width={1080} height={1920} fps={30} durationInFrames={CHAR_FRAMES} defaultProps={{}} />
       {Array.from({ length: STYLE_COUNT }, (_, i) => <Composition key={i} id={`style-${String(i + 1).padStart(2, "0")}`} component={PackStyle} width={1080} height={1920} fps={30} durationInFrames={PACK_FRAMES} defaultProps={{ n: i }} />)}
       {Array.from({ length: STYLE2_COUNT }, (_, i) => <Composition key={"b" + i} id={`style-${i + 16}`} component={PackStyle2} width={1080} height={1920} fps={30} durationInFrames={PACK2_FRAMES} defaultProps={{ n: i }} />)}
+      <Composition id="demo15-a-keynote" component={DemoKeynote} width={1080} height={1920} fps={30} durationInFrames={DEMO_FRAMES} defaultProps={{}} />
+      <Composition id="demo15-b-dashboard" component={DemoDashboard} width={1080} height={1920} fps={30} durationInFrames={DEMO_FRAMES} defaultProps={{}} />
+      <Composition id="demo15-c-iso" component={DemoIso} width={1080} height={1920} fps={30} durationInFrames={DEMO_FRAMES} defaultProps={{}} />
       <Composition id="look-a-news" component={LookNews} width={1080} height={1920} fps={30} durationInFrames={LOOK_FRAMES} defaultProps={{}} />
       <Composition id="look-b-hud" component={LookHud} width={1080} height={1920} fps={30} durationInFrames={LOOK_FRAMES} defaultProps={{}} />
       <Composition id="look-c-file" component={LookFile} width={1080} height={1920} fps={30} durationInFrames={LOOK_FRAMES} defaultProps={{}} />
