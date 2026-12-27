@@ -1,7 +1,9 @@
 // 8-second look test for the "bank cyber attack" reel (no voice): presenter in front of 3D banks,
 // calendar flip, ₹92 crore counter with notes flying. Character is a placeholder until the user picks one.
-import React, { useMemo } from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import React, { useLayoutEffect, useMemo } from "react";
+import { useThree } from "@react-three/fiber";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
 import { loadFont as loadPlayfair } from "@remotion/google-fonts/PlayfairDisplay";
@@ -24,6 +26,17 @@ const BANKS = ["Kotak", "Bank of Maharashtra", "Punjab & Sind", "Indian Bank", "
 const SLOTS: [number, number, number][] = [[-2.05, -0.2, -3], [-1.45, 0.55, -4.5], [-0.58, 0.95, -6], [0.58, 0.95, -6], [1.45, 0.55, -4.5], [2.05, -0.2, -3]];
 const BS = 0.78;
 
+const Env: React.FC = () => {
+  const { gl, scene } = useThree();
+  useLayoutEffect(() => {
+    const pm = new THREE.PMREMGenerator(gl);
+    scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.8;
+    gl.toneMapping = THREE.ACESFilmicToneMapping;
+    gl.toneMappingExposure = 1.05;
+  }, [gl, scene]);
+  return <><directionalLight position={[-4, 6, 8]} intensity={2.3} /><directionalLight position={[5, 2, 4]} intensity={0.7} color="#BFD4FF" /></>;
+};
 const Bank3D: React.FC<{ hit: number; t: number }> = ({ hit, t }) => {
   const m = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#C9D3F2", roughness: 0.3, metalness: 0.15, clearcoat: 0.6 }), []);
   const win = useMemo(() => new THREE.MeshStandardMaterial({ color: "#FFD27A", emissive: "#FFB648", emissiveIntensity: 1.2 }), []);
@@ -70,7 +83,7 @@ const Notes: React.FC<{ t: number; a: number }> = ({ t, a }) => {
   );
 };
 
-const Calendar: React.FC<{ t: number; a: number }> = ({ t, a }) => {
+const Calendar: React.FC<{ t: number; a: number; real?: boolean }> = ({ t, a, real }) => {
   const days = [14, 19, 24];
   const step = Math.min(2, Math.max(0, Math.floor((t - a - 0.3) / 0.55)));
   const flip = ((t - a - 0.3) % 0.55) / 0.55;
@@ -84,7 +97,7 @@ const Calendar: React.FC<{ t: number; a: number }> = ({ t, a }) => {
     </div>
   );
   return (
-    <div style={{ position: "absolute", left: 600, top: 520, width: 380, height: 440, perspective: 1400, transform: `scale(${inK}) rotate(${8 - inK * 4}deg)` }}>
+    <div style={{ position: "absolute", left: real ? 660 : 600, top: real ? 360 : 520, width: 380, height: 440, perspective: 1400, transform: `scale(${inK * (real ? 0.82 : 1)}) rotate(${8 - inK * 4}deg)` }}>
       {[-12, 12].map((x) => <div key={x} style={{ position: "absolute", top: -26, left: 190 + x * 9 - 11, width: 22, height: 62, borderRadius: 11, background: "#B9BCC6", zIndex: 5 }} />)}
       <Card d={days[Math.min(2, step + (ripping ? 1 : 0))]} />
       {ripping && <Card d={days[step]} rot={tilt} z={1} />}
@@ -100,7 +113,7 @@ const Line: React.FC<{ t: number; a: number; plain: string; fancy?: string; colo
   </div>
 );
 
-export const BankDemo: React.FC = () => {
+export const BankDemo: React.FC<{ real?: boolean }> = ({ real = false }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const track: PoseKey[] = [{ at: 0, pose: "present" }, { at: 2.6, pose: "point", look: 0.6 }, { at: 4.7, pose: "shrug", tilt: 0.3 }, { at: 6.6, pose: "present" }];
@@ -120,11 +133,24 @@ export const BankDemo: React.FC = () => {
           const k = pop(t, 0.1 + i * 0.07, 0.4);
           return <group key={i} position={[p[0], p[1] - (1 - k) * 1.5, p[2]]} scale={BS * k} rotation={[0.05, -p[0] * 0.08, 0]}><Bank3D hit={e(t, hitAt(i), 0.2)} t={t} /></group>;
         })}
-        <group position={[0, -1.55, 1.5]} scale={0.66}>
+        {real && <Env />}
+        {!real && <group position={[0, -1.55, 1.5]} scale={0.66}>
           <Mascot t={t} words={[]} track={track} theme={{ ...PAISA_PLOT, outfit: "#8FB4E8", outfitSheen: "#DCE8FF", trim: "#FFFFFF" }} />
-        </group>
+        </group>}
         <Notes t={t} a={4.8} />
       </ThreeCanvas>
+      {real && (() => {
+        const inK = e(t, 0, 0.5);
+        const breathe = 1 + Math.sin(t * 2.1) * 0.006;
+        const sway = Math.sin(t * 0.8) * 0.6 + (t > 4.75 && t < 5.3 ? Math.sin(t * 40) * 1.2 : 0);
+        const lean = t > 2.6 && t < 4.7 ? 1.5 : 0;
+        return (
+          <div style={{ position: "absolute", left: 540 - 330, top: 780 + (1 - inK) * 60, width: 660, height: 1320, opacity: inK, transformOrigin: "50% 100%", transform: `rotate(${sway + lean}deg) scale(1, ${breathe})` }}>
+            <Img src={staticFile("presenter/host-suit.png")} style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "50% 0%", filter: `drop-shadow(0 0 28px rgba(255,60,60,${0.25 + 0.2 * Math.sin(t * 6)})) drop-shadow(0 30px 40px rgba(0,0,0,0.6))` }} />
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(transparent 70%, #05060E 96%)" }} />
+          </div>
+        );
+      })()}
       {/* bank name tags */}
       {t < 2.6 && BANKS.map((b, i) => {
         const [x, y, z] = SLOTS[i]; const d = 13.5 - z; const ppu = 1920 / (2 * d * Math.tan((15 * Math.PI) / 180));
@@ -137,7 +163,7 @@ export const BankDemo: React.FC = () => {
       {t < 1.3 && <Line t={t} a={0.05} plain="11 din." fancy="6 bank." />}
       {t >= 1.3 && t < 2.6 && <Line t={t} a={1.3} plain="sab par" fancy="cyber attack!" />}
       {t >= 2.6 && t < 4.7 && <Line t={t} a={2.6} plain="sirf" fancy="11 din" color="#FFD27A" />}
-      {t >= 2.6 && t < 4.7 && <Calendar t={t} a={2.6} />}
+      {t >= 2.6 && t < 4.7 && <Calendar t={t} a={2.6} real={real} />}
       {t >= 4.7 && (
         <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center" }}>
           <div style={{ font: `900 170px ${GROT}`, color: "#fff", letterSpacing: -6, textShadow: "0 10px 40px rgba(255,60,60,0.5)", transform: `scale(${0.8 + 0.2 * pop(t, 4.7)})` }}>

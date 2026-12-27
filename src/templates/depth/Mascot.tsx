@@ -25,7 +25,7 @@ const POSES: Record<PoseName, Rig> = {
 const ss = (x: number) => x * x * (3 - 2 * x);
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-function rigAt(t: number, track: PoseKey[]): Rig & { look: number; tilt: number } {
+export function rigAt(t: number, track: PoseKey[]): Rig & { look: number; tilt: number } {
   const keys = [...track].sort((a, b) => a.at - b.at);
   let prev = keys[0], next = keys[0];
   for (const k of keys) { if (k.at <= t) prev = k; }
@@ -54,7 +54,7 @@ export function mouthAt(t: number, words: Word[]): number {
   return 0;
 }
 
-const useSkin = () => useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#B5754F", roughness: 0.5, sheen: 0.35, sheenColor: new THREE.Color("#FFB79A"), clearcoat: 0.08 }), []);
+export const useSkin = () => useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#B5754F", roughness: 0.5, sheen: 0.35, sheenColor: new THREE.Color("#FFB79A"), clearcoat: 0.08 }), []);
 
 function chestTexture(glyph: string, color: string) {
   const c = document.createElement("canvas");
@@ -71,7 +71,7 @@ function chestTexture(glyph: string, color: string) {
   return tx;
 }
 
-const Arm: React.FC<{ side: 1 | -1; sz: number; sx: number; el: number; finger: number; palm: number; fabric: THREE.Material; skin: THREE.Material; children?: React.ReactNode }> = ({ side, sz, sx, el, finger, palm, fabric, skin, children }) => (
+export const Arm: React.FC<{ side: 1 | -1; sz: number; sx: number; el: number; finger: number; palm: number; fabric: THREE.Material; skin: THREE.Material; children?: React.ReactNode }> = ({ side, sz, sx, el, finger, palm, fabric, skin, children }) => (
   <group position={[side * 1.02, -0.62, 0]} rotation={[sx, 0, sz]}>
     <mesh position={[0, -0.42, 0]} material={fabric} castShadow><capsuleGeometry args={[0.27, 0.62, 8, 20]} /></mesh>
     <group position={[0, -0.86, 0]} rotation={[el, 0, 0]}>
