@@ -1,18 +1,18 @@
 # pp-network: Instagram post copy
 
 ## Caption
-Karodpati banna hai toh business karo. Par paison ki duniya mein powerful banna hai, toh ye 6 log tumhare phone mein hone chahiye. 📱
+Sirf karodpati banna hai? Toh business karo. Par paison ki duniya ka KING banna hai, toh ye 6 log tumhare contacts mein hone hi chahiye. 👑
 
-1. CA
-2. Banker
-3. Lawyer
-4. Investor
-5. Business owner
-6. Sarkari system samajhne wala
+1. Politician: system kaise chalta hai
+2. CA: tax aur poora hisaab
+3. Banker: bada loan, capital, naye mauke
+4. Investor: paisa kahan lagana hai
+5. Business owner: experience aur network
+6. Vakeel: legal safety
 
-Inme se kitne tumhare contact mein hain? 🤔
+Inmein se kitne tumhare paas hain? Number comment karo, 6 mein se! 🤔
 
-Network badhane ki poori guide chahiye? Comment karo "NETWORK", DM mein bhej denge. 📩
+Network badhane ki poori guide chahiye? Follow karo aur comment karo "NETWORK", guide seedha DM mein aa jaayegi. 📩
 
 Follow @the.paisa.plot
 

@@ -1,0 +1,11 @@
+# Network v2: only the new lines (old audio is reused for the rest)
+hook after=0.10    | [curious] लेकिन पैसों की दुनिया का... [excited] किंग बनना है? [confident] तो ये छह लोग तुम्हारे कॉन्टैक्ट्स में होने ही चाहिए! || Lekin paison ki duniya ka KING banna hai? Toh ye 6 log tumhare contacts mein hone hi chahiye!
+hook after=0.05    | [excited] पहला... पॉलिटिशियन! [serious] क्योंकि सिस्टम कैसे चलता है, बड़े फ़ैसले कहाँ होते हैं... ये वही जानते हैं। || Pehla... politician! Kyunki system kaise chalta hai, bade faisle kahan hote hain... ye wahi jaante hain.
+hook after=0.05    | [excited] दूसरा... सी ए! टैक्स बचाना हो या पैसा मैनेज करना... [confident] पूरा हिसाब यही संभालते हैं। || Doosra... CA! Tax bachana ho ya paisa manage karna... poora hisaab yahi sambhalte hain.
+hook after=0.05    | [excited] तीसरा... बैंकर! बड़ा लोन, कैपिटल, या कोई नया मौका... [whispers] सबसे पहले यही काम आते हैं। || Teesra... banker! Bada loan, capital, ya koi naya mauka... sabse pehle yahi kaam aate hain.
+hook after=0.05    | [excited] चौथा... इन्वेस्टर! ये जानते हैं पैसा कहाँ लगाना है... [impressed] ताकि पैसा खुद पैसा बनाए। || Chautha... investor! Ye jaante hain paisa kahan lagana hai... taaki paisa khud paisa banaye.
+hook after=0.05    | [warm] पाँचवा... बिज़नेस ओनर! [impressed] इनका एक्सपीरियंस और नेटवर्क... तुम्हारा बिज़नेस दस गुना तेज़ भगा सकता है! || Paanchva... business owner! Inka experience aur network... tumhara business das guna tez bhaga sakta hai!
+punch after=0.05   | [dramatic] और छठा... वकील! || Aur chhatha... vakeel!
+cliff after=0.10   | [proud] यही छह लोग... असली पावर सर्कल हैं। || Yahi 6 log... asli power circle hain.
+punch after=0.05   | [excited] नंबर कमेंट में लिखो! || Number comment mein likho!
+punch after=0.05   | [confident] और बनो पैसों की दुनिया के... किंग! || Aur bano paison ki duniya ke... KING!
