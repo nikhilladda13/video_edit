@@ -1,0 +1,2 @@
+# Line 1 fix (user, 27 Dec): clearer "ke beech" and "smart". Normal style, no hook speed-up.
+normal after=0.05  | [excited] दोस्तों के बीच... सबसे स्मार्ट दिखना है? || Doston ke beech... sabse smart dikhna hai?
