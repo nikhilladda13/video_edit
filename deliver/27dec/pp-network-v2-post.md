@@ -10,7 +10,7 @@ Sirf karodpati banna hai? Toh business karo. Par paison ki duniya ka KING banna 
 5. Business owner: experience aur network
 6. Vakeel: legal safety
 
-Inmein se kitne tumhare paas hain? Number comment karo, 6 mein se! 🤔
+Inmein se kitne tumhare phone mein hain? Number comment karo, 6 mein se! 🤔
 
 Network badhane ki poori guide chahiye? Follow karo aur comment karo "NETWORK", guide seedha DM mein aa jaayegi. 📩
 
