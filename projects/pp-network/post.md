@@ -1,7 +1,7 @@
 # pp-network: Instagram post copy
 
 ## Caption
-Sirf karodpati banna hai? Toh business karo. Par paison ki duniya ka KING banna hai, toh ye 6 log tumhare contacts mein hone hi chahiye. 👑
+₹1 crore ka business... sirf 6 phone number se! 📞 Kaunse 6? Tumhare phone mein kitne hain?
 
 1. Politician: system kaise chalta hai
 2. CA: tax aur poora hisaab

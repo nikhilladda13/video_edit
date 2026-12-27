@@ -26,17 +26,16 @@ const img = (n: string) => staticFile(`reels/pp-network/img/${n}.png`);
 
 const S = {
   hook: [0, w(16)],
-  king: [w(16), w(26)],
-  n1: [w(26), w(37)],
-  n2: [w(37), w(51)],
-  n3: [w(51), w(64)],
-  n4: [w(64), w(78)],
-  n5: [w(78), w(93)],
-  n6: [w(93), w(103)],
-  power: [w(103), w(110)],
-  count: [w(110), w(117)],
-  share: [w(117), w(129)],
-  cta: [w(129), END],
+  n1: [w(16), w(27)],
+  n2: [w(27), w(41)],
+  n3: [w(41), w(54)],
+  n4: [w(54), w(68)],
+  n5: [w(68), w(83)],
+  n6: [w(83), w(93)],
+  power: [w(93), w(100)],
+  count: [w(100), w(107)],
+  share: [w(107), w(119)],
+  cta: [w(119), END],
 } as const;
 
 /* ---------------------------------------------------------------- pieces */
@@ -119,56 +118,72 @@ const Rays: React.FC<{ at: number; x: number; y: number; size: number }> = ({ at
 
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const L = w(8), K = w(13);
-  const v = Math.round(interpolate(f, [0, 18], [9874288, 10000000], { ...clamp, easing: Easing.out(Easing.cubic) }));
-  const land = 18;
+  const SIRF = w(4), KAUN = w(9), TUM = w(11);
+  const v = Math.round(interpolate(f, [0, 16], [9874288, 10000000], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  const land = 16;
   const shake = (at: number) => (f >= at && f < at + 10 ? Math.sin((f - at) * 2.6) * (10 - (f - at)) * 2.2 : 0);
-  const sx = shake(land) + shake(w(6)) + shake(K);
+  const sx = shake(land) + shake(KAUN);
   const punch = interpolate(f, [0, 8], [1.12, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const shrink = ease(f, L, 14);
   const bag = interpolate(f, [3, 14], [0, 1], { ...clamp, easing: back });
-  const kingK = interpolate(f, [K - 2, K + 8], [3.2, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const crownY = interpolate(f, [K, K + 12], [-500, 0], { ...clamp, easing: Easing.bounce });
+  const up = ease(f, SIRF, 12);
+  const phoneK = pop(f, SIRF + 2, 12);
+  const known = 0;
   return (
     <div data-fx="shake" style={{ position: "absolute", inset: 0, transform: `translateX(${sx}px) scale(${punch})` }}>
-      {f < L + 8 ? <div style={{ opacity: 1 - ease(f, L, 8) }}><Header top="SIRF KARODPATI" main="BANNA HAI?" at={0} /></div> : null}
-      {f >= L ? <Header top="PAISON KI DUNIYA KA" main="" at={L} size={10} /> : null}
-      {f >= L + 4 && f < K + 2 ? (
-        <div style={{ position: "absolute", left: 60, right: 120, top: 330, display: "flex", justifyContent: "center", opacity: f >= K ? 0 : 1 }}>
-          <div style={{ fontFamily: DISPLAY, fontSize: 170, lineHeight: 1, color: INK, border: `6px dashed ${INK}`, borderRadius: 16, padding: "0 40px", transform: `scale(${pop(f, L + 4) * (1 + 0.04 * Math.sin((f - L) / 2.5))}) rotate(-3deg)`, background: "rgba(216,255,62,0.35)" }}>????</div>
-        </div>
-      ) : null}
-      {f >= K - 2 ? (
-        <div data-el="king" data-kind="content" style={{ position: "absolute", left: 60, right: 120, top: 330, display: "flex", justifyContent: "center" }}>
-          <div style={{ fontFamily: DISPLAY, fontSize: 170, lineHeight: 1, background: LIME, border: `6px solid ${INK}`, borderRadius: 16, padding: "0 40px", boxShadow: `8px 8px 0 ${INK}`, transform: `scale(${kingK}) rotate(-3deg)` }}>KING?</div>
-        </div>
-      ) : null}
-      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `translate(${-250 * shrink}px, ${330 * shrink}px) scale(${1 - 0.48 * shrink})`, transformOrigin: "540px 760px" }}>
+      <div data-el="hookhead" data-kind="content" style={{ position: "absolute", left: 60, right: 120, top: 240, textAlign: "center", fontFamily: DISPLAY, color: INK }}>
+        <div style={{ fontSize: 64, lineHeight: 1 }}>₹1 CRORE KA BUSINESS</div>
+        {f >= SIRF - 2 ? (
+          <div style={{ display: "inline-block", marginTop: 10, fontSize: 92, lineHeight: 1.05, background: LIME, border: `6px solid ${INK}`, borderRadius: 14, padding: "0 28px", boxShadow: `6px 6px 0 ${INK}`, transform: `scale(${interpolate(f, [SIRF - 2, SIRF + 6], [2.2, 1], { ...clamp, easing: Easing.out(Easing.cubic) })}) rotate(-2deg)` }}>SIRF 6 PHONE NUMBER!</div>
+        ) : null}
+      </div>
+      {/* money: big on frame 1, then shrinks to a badge top-left */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `translate(${-300 * up}px, ${-40 * up}px) scale(${1 - 0.55 * up})`, transformOrigin: "540px 480px", opacity: 1 - up }}>
         <div data-el="networth" data-kind="content" style={{ position: "absolute", left: 110, top: 470, width: 820, height: 220, background: INK, borderRadius: 28, boxShadow: "0 26px 46px rgba(0,0,0,0.28)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: f >= land ? `6px solid ${LIME}` : "6px solid #333" }}>
-          <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 26, letterSpacing: 6, color: LIME }}>NET WORTH</div>
+          <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 26, letterSpacing: 6, color: LIME }}>BUSINESS</div>
           <div style={{ fontFamily: DISPLAY, fontSize: 136, lineHeight: 1.02, color: f >= land ? LIME : "#FFFFFF" }}>₹{v.toLocaleString("en-IN")}</div>
         </div>
-        <Img src={img("briefcase")} style={{ position: "absolute", left: 370, top: 730, width: 340, filter: "drop-shadow(0 30px 24px rgba(0,0,0,0.25))", transform: `scale(${bag}) rotate(${(1 - bag) * -20}deg)`, transformOrigin: "50% 100%" }} />
-        {Array.from({ length: 8 }).map((_, i) => {
-          const ang = (i / 8) * Math.PI * 2 - Math.PI / 2;
-          const k = ease(f, 14 + i, 16);
-          const r = 210 + 120 * k;
-          return <div key={i} style={{ position: "absolute", left: 540 + Math.cos(ang) * r * k - 34, top: 930 + Math.sin(ang) * r * k * 0.75 - 34 + Math.sin((f + i * 9) / 10) * 8, width: 68, height: 68, borderRadius: 68, background: "linear-gradient(145deg,#FFE07A,#F2B705)", border: `4px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 36, opacity: k, transform: `scale(${k}) rotate(${(f - 14) * 6 + i * 40}deg)` }}>₹</div>;
-        })}
-        {f >= w(6) - 2 ? (
-          <div style={{ position: "absolute", left: 0, right: 0, top: 1150, display: "flex", justifyContent: "center" }}>
-            <div style={{ position: "relative", transform: `scale(${interpolate(f, [w(6) - 2, w(6) + 5], [2.4, 1], { ...clamp, easing: Easing.out(Easing.cubic) })}) rotate(-6deg)`, background: LIME, border: `6px solid ${INK}`, borderRadius: 14, padding: "6px 50px", fontFamily: DISPLAY, fontSize: 76, boxShadow: `6px 6px 0 ${INK}` }}>
-              BUSINESS
-              <div style={{ position: "absolute", left: -10, right: -10, top: "48%", height: 12, background: RED, transform: `scaleX(${ease(f, L + 4, 8)})`, transformOrigin: "left" }} />
-            </div>
+        {f < SIRF + 12 ? (
+          <div style={{ opacity: 1 - ease(f, SIRF, 10) }}>
+            <Img src={img("briefcase")} style={{ position: "absolute", left: 370, top: 730, width: 340, filter: "drop-shadow(0 30px 24px rgba(0,0,0,0.25))", transform: `scale(${bag}) rotate(${(1 - bag) * -20}deg)`, transformOrigin: "50% 100%" }} />
+            {Array.from({ length: 8 }).map((_, i) => {
+              const ang = (i / 8) * Math.PI * 2 - Math.PI / 2;
+              const k = ease(f, 12 + i, 14);
+              const r = 210 + 120 * k;
+              return <div key={i} style={{ position: "absolute", left: 540 + Math.cos(ang) * r * k - 34, top: 930 + Math.sin(ang) * r * k * 0.75 - 34, width: 68, height: 68, borderRadius: 68, background: "linear-gradient(145deg,#FFE07A,#F2B705)", border: `4px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 36, opacity: k, transform: `scale(${k}) rotate(${(f - 12) * 6 + i * 40}deg)` }}>₹</div>;
+            })}
           </div>
         ) : null}
       </div>
-      {f >= K - 2 ? (
-        <>
-          <Rays at={K} x={680} y={900} size={760} />
-          <Img src={staticFile("emoji/crown.png")} style={{ position: "absolute", left: 560, top: 780 + crownY, width: 240, filter: "drop-shadow(0 20px 20px rgba(0,0,0,0.3))" }} />
-        </>
+      {/* phone with 6 locked contacts */}
+      {f >= SIRF ? (
+        <div data-el="phone" data-kind="content" style={{ position: "absolute", left: 320, top: 470, width: 440, height: 745, background: INK, borderRadius: 56, padding: 18, boxSizing: "border-box", boxShadow: "0 30px 60px rgba(0,0,0,0.3)", transform: `translateY(${(1 - phoneK) * 500}px) rotate(${(1 - phoneK) * 8}deg)` }}>
+          <div style={{ width: "100%", height: "100%", background: "#FFF", borderRadius: 44, overflow: "hidden", position: "relative" }}>
+            <div style={{ width: 120, height: 26, borderRadius: 20, background: INK, margin: "12px auto 0" }} />
+            <div style={{ fontFamily: DISPLAY, fontSize: 40, padding: "14px 26px 8px" }}>CONTACTS</div>
+            {[0, 1, 2, 3, 4, 5].map((i) => {
+              const k = pop(f, SIRF + 6 + i * 3, 8);
+              const tick = i < known;
+              return (
+                <div key={i} style={{ display: "flex", alignItems: "center", gap: 14, margin: "0 16px 8px", padding: "8px 12px", borderRadius: 16, background: tick ? LIME : "#F1F1EC", border: `3px solid ${tick ? INK : "#E1E1DA"}`, transform: `translateX(${(1 - k) * 300}px)`, opacity: k }}>
+                  <div style={{ width: 58, height: 58, borderRadius: 58, background: INK, color: LIME, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 32 }}>{i + 1}</div>
+                  <div style={{ flex: 1, fontFamily: DISPLAY, fontSize: 36, color: INK }}>{tick ? "✓ SAVED" : "🔒 ???"}</div>
+                  <div style={{ fontSize: 30 }}>📞</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+      {f >= KAUN - 2 && f < TUM ? (
+        <div style={{ position: "absolute", left: 60, right: 120, top: 1225, display: "flex", justifyContent: "center" }}>
+          <div style={{ fontFamily: DISPLAY, fontSize: 104, color: "#FFF", background: RED, border: `6px solid ${INK}`, borderRadius: 16, padding: "0 34px", boxShadow: `6px 6px 0 ${INK}`, transform: `scale(${interpolate(f, [KAUN - 2, KAUN + 5], [2.6, 1], { ...clamp, easing: Easing.out(Easing.cubic) })}) rotate(4deg)` }}>KAUNSE 6?</div>
+        </div>
+      ) : null}
+      {f >= TUM - 2 ? (
+        <div style={{ position: "absolute", left: 60, right: 120, top: 1235, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, transform: `scale(${pop(f, TUM) * (f > TUM + 10 ? 1 + 0.03 * Math.sin((f - TUM) / 3) : 1)})` }}>
+          <div style={{ fontFamily: DISPLAY, fontSize: 64, background: "#FFF", border: `5px solid ${INK}`, borderRadius: 14, padding: "4px 24px" }}>TUMHARE PAAS</div>
+          <div style={{ fontFamily: DISPLAY, fontSize: 96, background: LIME, border: `6px solid ${INK}`, borderRadius: 14, padding: "0 24px", boxShadow: `5px 5px 0 ${INK}` }}>{known ? known : "?"}/6</div>
+        </div>
       ) : null}
     </div>
   );
@@ -229,12 +244,12 @@ const King: React.FC = () => {
 
 type N = { n: number; role: string; tag: string; img: string; iw: number; iy: number; s: readonly [number, number]; chips?: [string, number, number, number, boolean?][]; ticks: [string, number, boolean?][] };
 const NUMS: N[] = [
-  { n: 1, role: "POLITICIANS", tag: "POLICY & POWER", img: "parliament", iw: 600, iy: 125, s: S.n1, ticks: [["SYSTEM KAISE CHALTA HAI", w(29)], ["ANDAR KI JAANKARI", w(33)]] },
-  { n: 2, role: "CA", tag: "TAX & STRATEGY", img: "calculator", iw: 470, iy: 150, s: S.n2, chips: [["TAX", w(39), 560, 170], ["GST", w(41), 600, 260, true], ["ITR ✓", w(46), 560, 350]], ticks: [["TAX BACHATE HAIN", w(39)], ["MONEY MANAGEMENT", w(44)], ["POORA HISAAB", w(46)]] },
-  { n: 3, role: "BANKERS", tag: "LIQUIDITY & ACCESS", img: "bank", iw: 430, iy: 120, s: S.n3, chips: [["CREDIT LINE", w(53), 40, 440, true], ["CAPITAL", w(55), 610, 150]], ticks: [["BADA LOAN", w(53)], ["CAPITAL", w(55)], ["NAYE MAUKE", w(59)]] },
-  { n: 4, role: "INVESTORS", tag: "COMPOUNDING & ROI", img: "chart", iw: 640, iy: 150, s: S.n4, ticks: [["SMART INVESTING", w(69)], ["PAISA KHUD PAISA BANAYE", w(73)]] },
-  { n: 5, role: "BUSINESS OWNERS", tag: "SCALE & EXECUTION", img: "building", iw: 520, iy: 130, s: S.n5, chips: [["OPEN 24×7", w(79), 40, 140, true], ["↗ 10x", w(87), 640, 150]], ticks: [["EXPERIENCE", w(82)], ["NETWORK", w(84)], ["10X TEZ GROWTH", w(87)]] },
-  { n: 6, role: "LAWYERS", tag: "LEGAL SHIELD", img: "scales", iw: 420, iy: 130, s: S.n6, chips: [["100% PROTECTED", w(95), 520, 150, true]], ticks: [["LEGAL SAFETY", w(95)], ["GALAT AGREEMENT = KAMAAI DOOB", w(98), true]] },
+  { n: 1, role: "POLITICIANS", tag: "POLICY & POWER", img: "parliament", iw: 600, iy: 125, s: S.n1, ticks: [["SYSTEM KAISE CHALTA HAI", w(19)], ["ANDAR KI JAANKARI", w(23)]] },
+  { n: 2, role: "CA", tag: "TAX & STRATEGY", img: "calculator", iw: 470, iy: 150, s: S.n2, chips: [["TAX", w(29), 560, 170], ["GST", w(31), 600, 260, true], ["ITR ✓", w(36), 560, 350]], ticks: [["TAX BACHATE HAIN", w(29)], ["MONEY MANAGEMENT", w(34)], ["POORA HISAAB", w(36)]] },
+  { n: 3, role: "BANKERS", tag: "LIQUIDITY & ACCESS", img: "bank", iw: 430, iy: 120, s: S.n3, chips: [["CREDIT LINE", w(43), 40, 440, true], ["CAPITAL", w(45), 610, 150]], ticks: [["BADA LOAN", w(43)], ["CAPITAL", w(45)], ["NAYE MAUKE", w(49)]] },
+  { n: 4, role: "INVESTORS", tag: "COMPOUNDING & ROI", img: "chart", iw: 640, iy: 150, s: S.n4, ticks: [["SMART INVESTING", w(59)], ["PAISA KHUD PAISA BANAYE", w(63)]] },
+  { n: 5, role: "BUSINESS OWNERS", tag: "SCALE & EXECUTION", img: "building", iw: 520, iy: 130, s: S.n5, chips: [["OPEN 24×7", w(69), 40, 140, true], ["↗ 10x", w(77), 640, 150]], ticks: [["EXPERIENCE", w(72)], ["NETWORK", w(74)], ["10X TEZ GROWTH", w(77)]] },
+  { n: 6, role: "LAWYERS", tag: "LEGAL SHIELD", img: "scales", iw: 420, iy: 130, s: S.n6, chips: [["100% PROTECTED", w(85), 520, 150, true]], ticks: [["LEGAL SAFETY", w(85)], ["GALAT AGREEMENT = KAMAAI DOOB", w(88), true]] },
 ];
 
 const Slide: React.FC<{ d: N; at: number; out?: boolean }> = ({ d, at, out }) => {
@@ -252,7 +267,7 @@ const NumScene: React.FC<{ d: N }> = ({ d }) => {
   const a = d.s[0];
   const first = d.n === 1;
   const prev = first ? null : NUMS[d.n - 2];
-  const sinkK = d.n === 6 ? interpolate(f, [w(102), w(102) + 10], [0, 1], clamp) : 0;
+  const sinkK = d.n === 6 ? interpolate(f, [w(92), w(92) + 10], [0, 1], clamp) : 0;
   return (
     <>
       <Header top={`NUMBER ${d.n}:`} main={d.role} at={a} size={d.role.length > 12 ? 76 : 88} flip={!first} />
@@ -279,7 +294,7 @@ const Power: React.FC = () => (
 const Count: React.FC = () => {
   const f = useCurrentFrame();
   const a = S.count[0];
-  const n = f < w(112) ? 0 : Math.min(6, Math.floor((f - w(112)) / 4));
+  const n = f < w(102) ? 0 : Math.min(6, Math.floor((f - w(102)) / 4));
   return (
     <>
       <Header top="IMAANDAARI SE" main="GINO!" at={a} size={110} />
@@ -292,7 +307,7 @@ const Count: React.FC = () => {
         </div>
       </div>
       {false ? (
-        <div style={{ position: "absolute", left: 60, right: 120, top: 1180, display: "flex", justifyContent: "center", transform: `scale(${pop(f, w(117))})` }}>
+        <div style={{ position: "absolute", left: 60, right: 120, top: 1180, display: "flex", justifyContent: "center", transform: `scale(${pop(f, w(107))})` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16, background: INK, color: LIME, borderRadius: 999, padding: "10px 36px", fontFamily: DISPLAY, fontSize: 52 }}>
             <Img src={staticFile("emoji/speech-balloon.png")} style={{ width: 54, height: 54 }} />NUMBER COMMENT KARO
           </div>
@@ -362,14 +377,14 @@ const FRIENDS: [string, string][] = [["DOST", "#FFB4A2"], ["BHAI", "#A0E7E5"], [
 const Share: React.FC = () => {
   const f = useCurrentFrame();
   const a = S.share[0];
-  const send = w(122);
+  const send = w(112);
   const sent = f >= send + 3;
   const press = interpolate(f, [send, send + 3, send + 7], [1, 0.9, 1], clamp);
-  const crownK = interpolate(f, [w(126) - 2, w(126) + 10], [0, 1], { ...clamp, easing: back });
+  const crownK = interpolate(f, [w(116) - 2, w(116) + 10], [0, 1], { ...clamp, easing: back });
   return (
     <>
       <Header top="YE REEL US DOST KO" main="SEND KARO" at={a} size={104} />
-      {f >= w(126) - 2 ? <Rays at={w(126)} x={540} y={1110} size={820} /> : null}
+      {f >= w(116) - 2 ? <Rays at={w(116)} x={540} y={1110} size={820} /> : null}
       <div data-el="sharesheet" data-kind="content" style={{ position: "absolute", left: 110, top: 500, width: 820, boxSizing: "border-box", background: "#FFF", borderRadius: 32, border: `5px solid ${INK}`, boxShadow: `8px 8px 0 ${INK}`, padding: "28px 30px", transform: `translateY(${(1 - pop(f, a + 2, 12)) * 300}px)` }}>
         <div style={{ width: 90, height: 8, borderRadius: 8, background: "#DDD", margin: "0 auto 18px" }} />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, fontFamily: DISPLAY, fontSize: 46 }}>
@@ -394,7 +409,7 @@ const Share: React.FC = () => {
         {f >= send - 8 && f < send + 12 ? <Img src={staticFile("emoji/point.png")} style={{ position: "absolute", left: 380, bottom: -70, width: 90, transform: `translateY(${interpolate(f, [send - 8, send], [60, 0], clamp)}px)` }} /> : null}
       </div>
       {sent && f < send + 24 ? <Img src={staticFile("emoji/plane.png")} style={{ position: "absolute", left: interpolate(f, [send + 3, send + 24], [480, 1000], clamp), top: interpolate(f, [send + 3, send + 24], [980, 380], clamp), width: 110 }} /> : null}
-      {f >= w(126) - 2 ? (
+      {f >= w(116) - 2 ? (
         <div data-el="kingx2" data-kind="content" style={{ position: "absolute", left: 60, right: 120, top: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 20, transform: `scale(${crownK})` }}>
           <Img src={staticFile("emoji/crown.png")} style={{ width: 120, height: 120 }} />
           <div style={{ fontFamily: DISPLAY, fontSize: 96, background: LIME, border: `6px solid ${INK}`, borderRadius: 14, padding: "0 28px", boxShadow: `6px 6px 0 ${INK}`, transform: "rotate(-3deg)" }}>DONO KING</div>
@@ -407,8 +422,8 @@ const Share: React.FC = () => {
 const Cta: React.FC = () => (
   <>
     <Header top="POORI GUIDE CHAHIYE?" main="COMMENT KARO" at={S.cta[0]} size={100} />
-    <CommentBox at={w(133)} dm={99999} />
-    <GuideCard at={S.cta[0] + 4} dm={w(135) + 4} />
+    <CommentBox at={w(123)} dm={99999} />
+    <GuideCard at={S.cta[0] + 4} dm={w(125) + 4} />
   </>
 );
 
@@ -416,7 +431,6 @@ const Visuals: React.FC = () => (
   <>
     <Paper />
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}><Hook /></SceneBlock>
-    <SceneBlock name="king" from={S.king[0]} to={S.king[1]}><King /></SceneBlock>
     {NUMS.map((d) => (
       <SceneBlock key={d.n} name={`n${d.n}`} from={d.s[0]} to={d.s[1]}><NumScene d={d} /></SceneBlock>
     ))}
@@ -450,20 +464,20 @@ const Sounds: React.FC = () => (
     <Audio src={staticFile("music/pulse.wav")} loop volume={(f) => 0.09 * Math.min(1, f / 8) * Math.min(1, Math.max(0, (END - f) / 30))} />
     {Object.values(S).map(([a], i) => (i ? <Sfx key={i} at={a} name="whoosh" volume={0.32} /> : null))}
     <Sfx at={1} name="impact" volume={0.45} />
-    <Sfx at={18} name="ding" volume={0.35} />
-    <Sfx at={w(13)} name="impact" volume={0.55} />
-    <Sfx at={w(6)} name="impact" volume={0.4} />
+    <Sfx at={16} name="ding" volume={0.35} />
+    <Sfx at={w(9)} name="impact" volume={0.55} />
+    <Sfx at={w(4)} name="impact" volume={0.4} />
     <Sfx at={8} name="whoosh" volume={0.3} />
-    {[0, 1, 2, 3, 4, 5].map((i) => <Sfx key={i} at={w(18) + i * 4} name="pop" volume={0.25} />)}
+    {[0, 1, 2, 3, 4, 5].map((i) => <Sfx key={i} at={w(4) + 6 + i * 3} name="pop" volume={0.22} />)}
     {NUMS.flatMap((d) => d.ticks.map(([, at], j) => <Sfx key={`${d.n}-${j}`} at={at} name="pop" volume={0.28} />))}
-    <Sfx at={w(102)} name="glitch" volume={0.35} />
-    <Sfx at={w(112)} name="riser" volume={0.22} />
-    <Sfx at={w(122)} name="click" volume={0.45} />
+    <Sfx at={w(92)} name="glitch" volume={0.35} />
+    <Sfx at={w(102)} name="riser" volume={0.22} />
+    <Sfx at={w(112)} name="click" volume={0.45} />
     {[0, 1, 2, 3].map((i) => <Sfx key={`f${i}`} at={S.share[0] + 10 + i * 6} name="pop" volume={0.25} />)}
-    <Sfx at={w(122) + 4} name="whoosh" volume={0.35} />
-    <Sfx at={w(133)} name="click" volume={0.3} />
-    <Sfx at={w(135) + 4} name="ding" volume={0.4} />
-    <Sfx at={w(126)} name="impact" volume={0.45} />
+    <Sfx at={w(112) + 4} name="whoosh" volume={0.35} />
+    <Sfx at={w(123)} name="click" volume={0.3} />
+    <Sfx at={w(125) + 4} name="ding" volume={0.4} />
+    <Sfx at={w(116)} name="impact" volume={0.45} />
   </>
 );
 

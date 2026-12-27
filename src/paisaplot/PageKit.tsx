@@ -226,7 +226,7 @@ export const CoverFdLoanLime: React.FC = () => (
 );
 
 export const CoverNetworkLime: React.FC = () => (
-  <SeriesCover kicker="paison ki duniya" count="6 LOG" title={["Ye 6 log", "tumhare phone", "mein hain?"]} hook={["karodpati se aage", "powerful banna hai toh"]} chips={["network", "guide"]} pill="comment NETWORK" />
+  <SeriesCover kicker="₹1 crore ka business" count="₹1 CR" title={["Sirf 6", "phone", "number?"]} hook={["kaunse 6?", "tumhare phone mein kitne hain?"]} chips={["network", "guide"]} pill="comment NETWORK" />
 );
 
 export const CoverCopperLime: React.FC = () => (
