@@ -18,7 +18,7 @@ const HATE = "#FF3B4E";
 const T: Theme = {
   part: 6, short: "KKR", logo: "logos/kkr.svg", tiles: "players27/kkr",
   ink: "#fff", accent: "#F2C14E", accent2: "#FBE3A1", dark: "#1A0B33", paper: "#fff",
-  display: DISPLAY, displayWeight: 400, body: BODY, shape: "circle",
+  display: DISPLAY, displayWeight: 400, body: BODY, shape: "raw",
   photoBg: "radial-gradient(circle at 50% 38%, #7A4FC4 0%, #4A2588 55%, #1F0E40 100%)", caption: "chat", header: "chat",
 };
 const K = fan(words, T);

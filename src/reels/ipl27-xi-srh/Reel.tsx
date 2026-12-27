@@ -18,7 +18,7 @@ const OR = "#FF8A1E", BLK = "#0B0B0B";
 const T: Theme = {
   part: 9, short: "SRH", logo: "logos/srh.svg", tiles: "players27/srh",
   ink: "#fff", accent: OR, accent2: "#FFD3A3", dark: BLK, paper: "#fff",
-  display: DISPLAY, displayWeight: 400, body: BODY, shape: "circle",
+  display: DISPLAY, displayWeight: 400, body: BODY, shape: "raw",
   photoBg: "radial-gradient(circle at 50% 38%, #E25A0C 0%, #6A2406 60%, #1A0A02 100%)", caption: "hazard", header: "hazard",
 };
 const K = fan(words, T);

@@ -6,7 +6,7 @@ import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } f
 import { timing, type Word } from "../../timing";
 
 export type Cue = [string, number?];
-export type Shape = "circle" | "card" | "polaroid" | "hex" | "led";
+export type Shape = "circle" | "card" | "polaroid" | "hex" | "led" | "raw";
 export type Theme = {
   part: number; short: string; logo: string; tiles: string;
   ink: string; accent: string; accent2: string; dark: string; paper: string;
@@ -63,6 +63,8 @@ export const fan = (words: Word[], T: Theme) => {
     ) : (
       <Img src={tile(n)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%", filter: dim ? "grayscale(1) brightness(0.6)" : "none" }} />
     );
+    if (shape === "raw")
+      return <div style={{ width: s * 0.865, height: s, borderRadius: 14, overflow: "hidden", boxShadow: "0 10px 26px rgba(0,0,0,0.45)", background: T.photoBg }}>{q ? img : <Img src={tile(n)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: dim ? "grayscale(1) brightness(0.6)" : "none" }} />}</div>;
     if (shape === "circle")
       return <div style={{ width: s, height: s, borderRadius: "50%", overflow: "hidden", border: `${Math.max(4, s * 0.035)}px solid ${ring}`, background: T.photoBg, boxShadow: "0 10px 28px rgba(0,0,0,0.5)" }}>{img}</div>;
     if (shape === "hex")
