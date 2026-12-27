@@ -1,0 +1,17 @@
+# Paisa Plot bank cyber attack (script shown 27 Dec; user said record + final, 27 Dec). One take: danger/hack mood, whisper drops, sharp punches, relief at the RBI rule.
+hook after=0.05    | [dramatic] ग्यारह दिन। छह बैंक। [shocked] सब पर साइबर अटैक! || 11 din. 6 bank. Sab par cyber attack!
+hook after=0.1     | [whispers] एक बैंक से तो... [shocked] बानवे करोड़ उड़ गए! || Ek bank se toh... ₹92 crore ud gaye!
+cliff after=0.15   | [suspenseful] पर एंड तक रुकना... [curious] एक जनवरी से एक रूल आ रहा है, जो तुम्हारा पैसा वापस दिला सकता है। || Par end tak rukna... 1 January se ek rule aa raha hai, jo tumhara paisa wapas dila sakta hai.
+fast after=0.1     | [serious] कोटक। बैंक ऑफ़ महाराष्ट्र। पंजाब एंड सिंध। इंडियन बैंक। बैंक ऑफ़ इंडिया। सी एस बी। || Kotak. Bank of Maharashtra. Punjab & Sind. Indian Bank. Bank of India. CSB.
+punch after=0.1    | [suspenseful] बैंक ऑफ़ महाराष्ट्र में सिर्फ़ चार दिन... ग्यारह सौ तेरह ट्रांज़ैक्शन... [shocked] बानवे करोड़ साफ़! || Bank of Maharashtra mein sirf 4 din... 1,113 transactions... ₹92 crore saaf!
+punch after=0.05   | [worried] बैंक ऑफ़ इंडिया को लॉगिन डिटेल्स लीक होने का शक हुआ... [serious] तो ऑनलाइन पैसा भेजना ही बंद! || Bank of India ko login details leak hone ka shak hua... toh online paisa bhejna hi band!
+punch after=0.15   | [whispers] बैलेंस दिखेगा... [dramatic] पर एक रुपया नहीं जाएगा! || Balance dikhega... par ek rupya nahi jayega!
+cliff after=0.2    | [suspenseful] अब अगर तुम्हारा पैसा फ़्रॉड में गया... [whispers] तो? || Ab agar tumhara paisa fraud mein gaya... toh?
+hook after=0.05    | [excited] आरबीआई का नया रूल। एक जनवरी से। || RBI ka naya rule. 1 January se.
+punch after=0.05   | [confident] पचास हज़ार तक के फ़्रॉड में... पचासी परसेंट, मैक्स पच्चीस हज़ार वापस। || ₹50,000 tak ke fraud mein... 85%, max ₹25,000 wapas.
+punch after=0.1    | [curious] बीस हज़ार गए? [excited] सत्रह हज़ार वापस! || ₹20,000 gaye? ₹17,000 wapas!
+normal after=0.05  | [curious] ओटीपी गलती से बता दिया? [reassuring] तब भी चांस है। || OTP galti se bata diya? Tab bhi chance hai.
+punch after=0.1    | [serious] बस पाँच दिन के अंदर बैंक और उन्नीस सौ तीस पर कंप्लेंट करो। [whispers] लेट किया... तो कुछ नहीं। || Bas 5 din ke andar bank aur 1930 par complaint karo. Late kiya... toh kuch nahi.
+fast after=0.1     | [urgent] आज ही तीन काम। लास्ट दस ट्रांज़ैक्शन देखो। बैंक का पासवर्ड बदलो। [serious] कोई ओटीपी माँगे... फ़ोन काटो! || Aaj hi 3 kaam. Last 10 transactions dekho. Bank ka password badlo. Koi OTP maange... phone kaato!
+normal after=0.05  | [warm] ये रील फ़ैमिली ग्रुप में भेजो। [curious] कमेंट में लिखो, तुम्हारा बैंक कौन सा? || Ye reel family group mein bhejo. Comment mein likho, tumhara bank kaunsa?
+punch after=0.0    | [confident] फ़ॉलो करो पैसा प्लॉट। [suspenseful] अगला अटैक... पहले पता चलेगा। || Follow karo Paisa Plot. Agla attack... pehle pata chalega.
