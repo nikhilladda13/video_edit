@@ -78,6 +78,7 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 
 - **Presenter character (user, 27 Dec 2026):** see `docs/presenter-character.md` (3D character image, the two Gemini guide links for outfits and expressions/lip sync, never the real photo, no Canva generator).
 - **Before every reel, go through `docs/reel-checklist.md` AND `docs/creator-9-skills.md`** (the user's 9 creator skills guide, saved permanently on 22 Dec 2026; show its PASS/FIX list with every script) (all the user's corrections and reference-reel tips in one place). The user asked that every reel remembers all of them.
+- **Hook gate (user, 27 Dec 2026, "not even 5k"): `docs/hook-system.md` + `tools/hook/hookgate.py`.** Built from our 18 reels: hits open with the viewer's rupee gain in the first 4 words + small input + date; flops open with news/loss/recap/no number. No voice is recorded for a hook scoring under 80. Show the gate scores with every script. A/B two PASS hooks as trial reels.
 - **Hook formula (user, 27 Dec 2026): `docs/hook-formula.md`.** Every hook = seedha sawal + suspense (answer held to the end) + a number/proof, from one of its 10 templates; run its 5-point checklist (PASS/FIX) with every script. Never open with an intro.
 - Every new reel script uses `docs/hook-guide.txt` (hook templates + Hook Broadening method) and the story loop in `docs/story-loop.md`.
 - **2027 main format (user, 22 Dec 2026): line-icon business explainer, see `docs/line-icon-format.md`.** Plan new reels around it.
