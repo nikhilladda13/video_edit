@@ -271,3 +271,6 @@ export const CoverJan1RulesLime: React.FC = () => (
     </div>
   </Page>
 );
+export const CoverSalaryDayLime: React.FC = () => (
+  <SeriesCover kicker="salary day rule" title={["salary", "gayab", "kyun?"]} hook={["10 din mein khatam?", "galti kharche ki nahi, order ki hai."]} chips={["transfer", "kharcha"]} pill="sirf 3 transfer" />
+);

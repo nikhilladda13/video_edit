@@ -1,0 +1,9 @@
+# pp-salaryday (user's script, 28 Dec 2026)
+hook after=0.10    | [frustrated] [loud] सैलरी आई... और दस दिन में ग़ायब! [serious] ग़लती ख़र्चे की नहीं है... [mischievously] ऑर्डर की है। || Salary aayi, aur 10 din mein gayab. Galti kharche ki nahi hai, order ki hai.
+punch after=0.30   | [confident] सैलरी वाले दिन... सिर्फ़ तीन ट्रांसफ़र कर दो। [calm] ख़र्चा बाद में। || Salary wale din sirf 3 transfer kar do, kharcha baad mein.
+punch after=0.30   | [firm] पहला ट्रांसफ़र... रेंट और ईएमआई। [serious] ये फ़िक्स्ड है... इससे भागना नहीं है। || Pehla transfer: rent aur EMI. Ye fixed hai, isse bhaagna nahi hai.
+hook after=0.30    | [curious] दूसरा ट्रांसफ़र... सैलरी का बीस परसेंट, अलग अकाउंट में। [excited] पचास हज़ार सैलरी है? तो दस हज़ार! [firm] ये बचत है... इसे छूना नहीं है। [amazed] साल भर में... एक लाख बीस हज़ार अलग हो जाएँगे... [whispers] बिना सोचे। || Dusra transfer: salary ka 20 percent alag account mein. ₹50,000 salary hai toh ₹10,000. Ye bachat hai, ye chhuna nahi hai. Saal bhar mein ₹1,20,000 alag ho jayenge, bina soche.
+punch after=0.30   | [confident] तीसरा ट्रांसफ़र... बिजली, फ़ोन, रिचार्ज... सारे बिल एक साथ। [relieved] ताकि बीच महीने में झटका न लगे। || Teesra transfer: bijli, phone, recharge, saare bill ek saath. Taaki beech mahine mein jhatka na lage.
+soft after=0.35    | [warm] [happy] उसके बाद जो बचा... वो तुम्हारा है। [laughs] बिना गिल्ट के ख़र्च करो! || Uske baad jo bacha, woh tumhara hai. Bina guilt ke kharch karo.
+cliff after=0.35   | [serious] [slowly] रूल याद रखो... पहले ट्रांसफ़र, फिर ख़र्चा। [warning] उल्टा करोगे... तो सैलरी हमेशा ग़ायब होगी। || Rule yaad rakho: pehle transfer, phir kharcha. Ulta karoge toh salary hamesha gayab hogi.
+hook after=0.30    | [curious] कमेंट में बताओ... तुम्हारी सैलरी कितने दिन चलती है? [mischievously] और उस दोस्त को भेजो... जिसकी सैलरी दस दिन में ख़त्म हो जाती है! || Comment mein batao, tumhari salary kitne din chalti hai? Aur us dost ko bhejo jiski salary 10 din mein khatam ho jaati hai.

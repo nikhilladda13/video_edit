@@ -1,0 +1,667 @@
+[
+ {
+  "word": "Salary",
+  "start": 0.279,
+  "end": 0.509
+ },
+ {
+  "word": "aayi,",
+  "start": 0.509,
+  "end": 0.632
+ },
+ {
+  "word": "aur",
+  "start": 0.632,
+  "end": 1.519
+ },
+ {
+  "word": "10",
+  "start": 1.519,
+  "end": 1.778
+ },
+ {
+  "word": "din",
+  "start": 1.778,
+  "end": 1.889
+ },
+ {
+  "word": "mein",
+  "start": 1.926,
+  "end": 2.037
+ },
+ {
+  "word": "gayab.",
+  "start": 2.074,
+  "end": 2.481
+ },
+ {
+  "word": "Galti",
+  "start": 2.898,
+  "end": 3.132
+ },
+ {
+  "word": "kharche",
+  "start": 3.169,
+  "end": 3.429
+ },
+ {
+  "word": "ki",
+  "start": 3.466,
+  "end": 3.54
+ },
+ {
+  "word": "nahi",
+  "start": 3.552,
+  "end": 3.725
+ },
+ {
+  "word": "hai,",
+  "start": 3.762,
+  "end": 4.364
+ },
+ {
+  "word": "order",
+  "start": 4.432,
+  "end": 4.66
+ },
+ {
+  "word": "ki",
+  "start": 4.734,
+  "end": 4.882
+ },
+ {
+  "word": "hai.",
+  "start": 4.919,
+  "end": 5.179
+ },
+ {
+  "word": "Salary",
+  "start": 5.338,
+  "end": 5.605
+ },
+ {
+  "word": "wale",
+  "start": 5.623,
+  "end": 5.864
+ },
+ {
+  "word": "din",
+  "start": 5.901,
+  "end": 6.382
+ },
+ {
+  "word": "sirf",
+  "start": 6.494,
+  "end": 6.701
+ },
+ {
+  "word": "3",
+  "start": 6.701,
+  "end": 6.775
+ },
+ {
+  "word": "transfer",
+  "start": 6.79,
+  "end": 7.271
+ },
+ {
+  "word": "kar",
+  "start": 7.32,
+  "end": 7.419
+ },
+ {
+  "word": "do,",
+  "start": 7.456,
+  "end": 7.642
+ },
+ {
+  "word": "kharcha",
+  "start": 8.058,
+  "end": 8.364
+ },
+ {
+  "word": "baad",
+  "start": 8.401,
+  "end": 8.586
+ },
+ {
+  "word": "mein.",
+  "start": 8.623,
+  "end": 8.808
+ },
+ {
+  "word": "Pehla",
+  "start": 9.234,
+  "end": 9.35
+ },
+ {
+  "word": "transfer:",
+  "start": 9.387,
+  "end": 10.443
+ },
+ {
+  "word": "rent",
+  "start": 10.48,
+  "end": 10.739
+ },
+ {
+  "word": "aur",
+  "start": 10.862,
+  "end": 11.109
+ },
+ {
+  "word": "EMI.",
+  "start": 11.146,
+  "end": 12.072
+ },
+ {
+  "word": "Ye",
+  "start": 12.137,
+  "end": 12.22
+ },
+ {
+  "word": "fixed",
+  "start": 12.257,
+  "end": 12.591
+ },
+ {
+  "word": "hai,",
+  "start": 12.628,
+  "end": 13.109
+ },
+ {
+  "word": "isse",
+  "start": 13.146,
+  "end": 13.331
+ },
+ {
+  "word": "bhaagna",
+  "start": 13.369,
+  "end": 13.702
+ },
+ {
+  "word": "nahi",
+  "start": 13.727,
+  "end": 13.85
+ },
+ {
+  "word": "hai.",
+  "start": 13.887,
+  "end": 14.072
+ },
+ {
+  "word": "Dusra",
+  "start": 14.486,
+  "end": 14.831
+ },
+ {
+  "word": "transfer:",
+  "start": 14.85,
+  "end": 15.683
+ },
+ {
+  "word": "salary",
+  "start": 15.984,
+  "end": 16.581
+ },
+ {
+  "word": "ka",
+  "start": 16.619,
+  "end": 16.693
+ },
+ {
+  "word": "20",
+  "start": 16.693,
+  "end": 16.907
+ },
+ {
+  "word": "percent",
+  "start": 16.952,
+  "end": 17.47
+ },
+ {
+  "word": "alag",
+  "start": 17.526,
+  "end": 17.693
+ },
+ {
+  "word": "account",
+  "start": 17.718,
+  "end": 17.989
+ },
+ {
+  "word": "mein.",
+  "start": 18.026,
+  "end": 18.211
+ },
+ {
+  "word": "₹50,000",
+  "start": 18.5,
+  "end": 19.156
+ },
+ {
+  "word": "salary",
+  "start": 19.156,
+  "end": 19.452
+ },
+ {
+  "word": "hai",
+  "start": 19.563,
+  "end": 19.896
+ },
+ {
+  "word": "toh",
+  "start": 19.933,
+  "end": 20.119
+ },
+ {
+  "word": "₹10,000.",
+  "start": 20.119,
+  "end": 21.296
+ },
+ {
+  "word": "Ye",
+  "start": 21.296,
+  "end": 21.463
+ },
+ {
+  "word": "bachat",
+  "start": 21.512,
+  "end": 21.685
+ },
+ {
+  "word": "hai,",
+  "start": 21.722,
+  "end": 21.981
+ },
+ {
+  "word": "ye",
+  "start": 22.519,
+  "end": 22.588
+ },
+ {
+  "word": "chhuna",
+  "start": 22.588,
+  "end": 22.796
+ },
+ {
+  "word": "nahi",
+  "start": 22.845,
+  "end": 23.019
+ },
+ {
+  "word": "hai.",
+  "start": 23.056,
+  "end": 23.167
+ },
+ {
+  "word": "Saal",
+  "start": 23.167,
+  "end": 23.831
+ },
+ {
+  "word": "bhar",
+  "start": 23.831,
+  "end": 23.979
+ },
+ {
+  "word": "mein",
+  "start": 24.053,
+  "end": 25.016
+ },
+ {
+  "word": "₹1,20,000",
+  "start": 25.157,
+  "end": 25.796
+ },
+ {
+  "word": "alag",
+  "start": 26.062,
+  "end": 26.201
+ },
+ {
+  "word": "ho",
+  "start": 26.238,
+  "end": 26.312
+ },
+ {
+  "word": "jayenge,",
+  "start": 26.349,
+  "end": 26.794
+ },
+ {
+  "word": "bina",
+  "start": 27.21,
+  "end": 27.329
+ },
+ {
+  "word": "soche.",
+  "start": 27.403,
+  "end": 27.847
+ },
+ {
+  "word": "Teesra",
+  "start": 28.19,
+  "end": 28.494
+ },
+ {
+  "word": "transfer:",
+  "start": 28.531,
+  "end": 29.456
+ },
+ {
+  "word": "bijli,",
+  "start": 29.494,
+  "end": 29.975
+ },
+ {
+  "word": "phone,",
+  "start": 30.012,
+  "end": 30.345
+ },
+ {
+  "word": "recharge,",
+  "start": 30.382,
+  "end": 31.012
+ },
+ {
+  "word": "saare",
+  "start": 31.234,
+  "end": 31.679
+ },
+ {
+  "word": "bill",
+  "start": 31.716,
+  "end": 31.827
+ },
+ {
+  "word": "ek",
+  "start": 31.901,
+  "end": 32.049
+ },
+ {
+  "word": "saath.",
+  "start": 32.086,
+  "end": 32.419
+ },
+ {
+  "word": "Taaki",
+  "start": 32.836,
+  "end": 33.077
+ },
+ {
+  "word": "beech",
+  "start": 33.114,
+  "end": 33.299
+ },
+ {
+  "word": "mahine",
+  "start": 33.348,
+  "end": 33.595
+ },
+ {
+  "word": "mein",
+  "start": 33.632,
+  "end": 33.818
+ },
+ {
+  "word": "jhatka",
+  "start": 33.892,
+  "end": 34.188
+ },
+ {
+  "word": "na",
+  "start": 34.262,
+  "end": 34.336
+ },
+ {
+  "word": "lage.",
+  "start": 34.361,
+  "end": 35.003
+ },
+ {
+  "word": "Uske",
+  "start": 35.423,
+  "end": 35.521
+ },
+ {
+  "word": "baad",
+  "start": 35.558,
+  "end": 35.669
+ },
+ {
+  "word": "jo",
+  "start": 35.706,
+  "end": 35.818
+ },
+ {
+  "word": "bacha,",
+  "start": 35.917,
+  "end": 36.882
+ },
+ {
+  "word": "woh",
+  "start": 36.919,
+  "end": 37.031
+ },
+ {
+  "word": "tumhara",
+  "start": 37.068,
+  "end": 37.475
+ },
+ {
+  "word": "hai.",
+  "start": 37.512,
+  "end": 37.919
+ },
+ {
+  "word": "Bina",
+  "start": 38.336,
+  "end": 38.651
+ },
+ {
+  "word": "guilt",
+  "start": 38.725,
+  "end": 38.947
+ },
+ {
+  "word": "ke",
+  "start": 38.984,
+  "end": 39.095
+ },
+ {
+  "word": "kharch",
+  "start": 39.132,
+  "end": 39.318
+ },
+ {
+  "word": "karo.",
+  "start": 39.367,
+  "end": 39.614
+ },
+ {
+  "word": "Rule",
+  "start": 40.068,
+  "end": 40.225
+ },
+ {
+  "word": "yaad",
+  "start": 40.262,
+  "end": 40.447
+ },
+ {
+  "word": "rakho:",
+  "start": 40.521,
+  "end": 41.234
+ },
+ {
+  "word": "pehle",
+  "start": 41.29,
+  "end": 41.531
+ },
+ {
+  "word": "transfer,",
+  "start": 41.568,
+  "end": 42.049
+ },
+ {
+  "word": "phir",
+  "start": 42.304,
+  "end": 42.623
+ },
+ {
+  "word": "kharcha.",
+  "start": 42.66,
+  "end": 43.41
+ },
+ {
+  "word": "Ulta",
+  "start": 43.533,
+  "end": 43.706
+ },
+ {
+  "word": "karoge",
+  "start": 43.756,
+  "end": 44.484
+ },
+ {
+  "word": "toh",
+  "start": 44.521,
+  "end": 44.632
+ },
+ {
+  "word": "salary",
+  "start": 44.669,
+  "end": 44.929
+ },
+ {
+  "word": "hamesha",
+  "start": 45.003,
+  "end": 45.373
+ },
+ {
+  "word": "gayab",
+  "start": 45.41,
+  "end": 45.595
+ },
+ {
+  "word": "hogi.",
+  "start": 45.632,
+  "end": 45.892
+ },
+ {
+  "word": "Comment",
+  "start": 46.338,
+  "end": 46.503
+ },
+ {
+  "word": "mein",
+  "start": 46.521,
+  "end": 46.595
+ },
+ {
+  "word": "batao,",
+  "start": 46.626,
+  "end": 47.503
+ },
+ {
+  "word": "tumhari",
+  "start": 47.54,
+  "end": 47.873
+ },
+ {
+  "word": "salary",
+  "start": 47.947,
+  "end": 48.244
+ },
+ {
+  "word": "kitne",
+  "start": 48.281,
+  "end": 48.577
+ },
+ {
+  "word": "din",
+  "start": 48.595,
+  "end": 48.688
+ },
+ {
+  "word": "chalti",
+  "start": 48.762,
+  "end": 49.058
+ },
+ {
+  "word": "hai?",
+  "start": 49.206,
+  "end": 49.475
+ },
+ {
+  "word": "Aur",
+  "start": 49.615,
+  "end": 49.672
+ },
+ {
+  "word": "us",
+  "start": 49.672,
+  "end": 49.771
+ },
+ {
+  "word": "dost",
+  "start": 49.808,
+  "end": 50.031
+ },
+ {
+  "word": "ko",
+  "start": 50.049,
+  "end": 50.142
+ },
+ {
+  "word": "bhejo",
+  "start": 50.179,
+  "end": 50.882
+ },
+ {
+  "word": "jiski",
+  "start": 50.919,
+  "end": 51.179
+ },
+ {
+  "word": "salary",
+  "start": 51.216,
+  "end": 51.475
+ },
+ {
+  "word": "10",
+  "start": 51.475,
+  "end": 51.808
+ },
+ {
+  "word": "din",
+  "start": 51.808,
+  "end": 51.919
+ },
+ {
+  "word": "mein",
+  "start": 51.956,
+  "end": 52.068
+ },
+ {
+  "word": "khatam",
+  "start": 52.105,
+  "end": 52.29
+ },
+ {
+  "word": "ho",
+  "start": 52.315,
+  "end": 52.389
+ },
+ {
+  "word": "jaati",
+  "start": 52.413,
+  "end": 52.66
+ },
+ {
+  "word": "hai.",
+  "start": 52.697,
+  "end": 52.882
+ }
+]
