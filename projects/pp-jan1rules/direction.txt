@@ -1,0 +1,11 @@
+# pp-jan1rules: 1 January se pehle 8 cheezein check karo (hook gate 100, approved 28 Dec)
+hook after=0.10    | [excited] [loud] पच्चीस हज़ार रुपये... तुम्हारे बच सकते हैं! [serious] एक जनवरी से पहले... ये आठ चीज़ें चेक करो। [mischievously] [whispers] आठवीं कौन सी? || ₹25,000 tumhare bach sakte hain! 1 January se pehle ye 8 cheezein check karo. Aathvi kaunsi?
+punch after=0.30   | [curious] पहली... बैंक ऐप की नोटिफ़िकेशन ऑन है? [serious] क्योंकि पाँच सौ रुपये तक के ट्रांज़ैक्शन का एसएमएस... अब बंद हो सकता है! || Pehli... bank app ki notification on hai? Kyunki ₹500 tak ke transaction ka SMS ab band ho sakta hai.
+punch after=0.30   | [concerned] दूसरी... ऑनलाइन धोखा हुआ? [excited] पचासी परसेंट... या मैक्स पच्चीस हज़ार तक वापस मिल सकते हैं! [firm] तुरंत बैंक को बताओ। || Doosri... online dhokha hua? 85% ya max ₹25,000 tak wapas mil sakte hain. Turant bank ko batao.
+punch after=0.30   | [annoyed] तीसरी... लोन रिकवरी एजेंट रात को कॉल करे? [firm] अब सिर्फ़ सुबह आठ से शाम सात तक अलाउड! || Teesri... loan recovery agent raat ko call kare? Ab sirf subah 8 se shaam 7 tak allowed.
+hook after=0.30    | [suspicious] चौथी... बैंक इंश्योरेंस या म्यूचुअल फ़ंड बेच रहा है? [firm] बिना तुम्हारी कंसेंट के... नहीं! || Chauthi... bank insurance ya mutual fund bech raha hai? Bina tumhari consent ke nahi.
+punch after=0.30   | [curious] पाँचवीं... ऑनलाइन शॉपिंग कंप्लेंट? [confident] अड़तालीस घंटे में जवाब... एक महीने में हल। || Paanchvi... online shopping complaint? 48 ghante mein jawab, 1 mahine mein hal.
+punch after=0.30   | [sighs] छठी... नेटवर्क चौबीस घंटे से ज़्यादा गया? [excited] रिबेट माँगो! || Chhathi... network 24 ghante se zyada gaya? Rebate maango.
+punch after=0.30   | [curious] सातवीं... पुरानी गाड़ी डीलर को दी? [calm] दस दिन सोचने का टाइम है। || Saatvi... purani gaadi dealer ko di? 10 din sochne ka time hai.
+cliff after=0.35   | [suspenseful] [slowly] और आठवीं... सबसे ज़रूरी। [whispers] जिस सिम से व्हाट्सऐप बना... वो सिम फ़ोन में है? [shocked] नहीं है... तो व्हाट्सऐप बंद हो सकता है! || Aur aathvi... sabse zaroori. Jis SIM se WhatsApp bana, wo SIM phone mein hai? Nahi hai... toh WhatsApp band ho sakta hai.
+hook after=0.30    | [urgent] ये रील फ़ैमिली ग्रुप में भेजो... [warm] सबके फ़ोन चेक करवाओ! || Ye reel family group mein bhejo... sabke phone check karwao.

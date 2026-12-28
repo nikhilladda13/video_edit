@@ -1,0 +1,742 @@
+[
+ {
+  "word": "₹25,000",
+  "start": 0.162,
+  "end": 1.388
+ },
+ {
+  "word": "tumhare",
+  "start": 1.388,
+  "end": 1.731
+ },
+ {
+  "word": "bach",
+  "start": 1.803,
+  "end": 1.947
+ },
+ {
+  "word": "sakte",
+  "start": 2.001,
+  "end": 2.235
+ },
+ {
+  "word": "hain!",
+  "start": 2.271,
+  "end": 3.172
+ },
+ {
+  "word": "1",
+  "start": 3.172,
+  "end": 3.244
+ },
+ {
+  "word": "January",
+  "start": 3.244,
+  "end": 3.568
+ },
+ {
+  "word": "se",
+  "start": 3.586,
+  "end": 3.677
+ },
+ {
+  "word": "pehle",
+  "start": 3.749,
+  "end": 4.181
+ },
+ {
+  "word": "ye",
+  "start": 4.217,
+  "end": 4.325
+ },
+ {
+  "word": "8",
+  "start": 4.65,
+  "end": 4.677
+ },
+ {
+  "word": "cheezein",
+  "start": 4.677,
+  "end": 4.902
+ },
+ {
+  "word": "check",
+  "start": 4.938,
+  "end": 5.118
+ },
+ {
+  "word": "karo.",
+  "start": 5.166,
+  "end": 5.649
+ },
+ {
+  "word": "Aathvi",
+  "start": 5.791,
+  "end": 6.088
+ },
+ {
+  "word": "kaunsi?",
+  "start": 6.124,
+  "end": 6.665
+ },
+ {
+  "word": "Pehli...",
+  "start": 6.893,
+  "end": 7.74
+ },
+ {
+  "word": "bank",
+  "start": 7.812,
+  "end": 8.028
+ },
+ {
+  "word": "app",
+  "start": 8.064,
+  "end": 8.172
+ },
+ {
+  "word": "ki",
+  "start": 8.208,
+  "end": 8.28
+ },
+ {
+  "word": "notification",
+  "start": 8.298,
+  "end": 8.821
+ },
+ {
+  "word": "on",
+  "start": 8.857,
+  "end": 8.965
+ },
+ {
+  "word": "hai?",
+  "start": 9.001,
+  "end": 9.541
+ },
+ {
+  "word": "Kyunki",
+  "start": 9.592,
+  "end": 9.756
+ },
+ {
+  "word": "₹500",
+  "start": 9.756,
+  "end": 9.866
+ },
+ {
+  "word": "tak",
+  "start": 10.431,
+  "end": 10.503
+ },
+ {
+  "word": "ke",
+  "start": 10.514,
+  "end": 10.586
+ },
+ {
+  "word": "transaction",
+  "start": 10.605,
+  "end": 11.055
+ },
+ {
+  "word": "ka",
+  "start": 11.091,
+  "end": 11.235
+ },
+ {
+  "word": "SMS",
+  "start": 11.235,
+  "end": 11.895
+ },
+ {
+  "word": "ab",
+  "start": 11.895,
+  "end": 12.28
+ },
+ {
+  "word": "band",
+  "start": 12.352,
+  "end": 12.568
+ },
+ {
+  "word": "ho",
+  "start": 12.568,
+  "end": 12.641
+ },
+ {
+  "word": "sakta",
+  "start": 12.713,
+  "end": 13.001
+ },
+ {
+  "word": "hai.",
+  "start": 13.037,
+  "end": 13.217
+ },
+ {
+  "word": "Doosri...",
+  "start": 13.624,
+  "end": 14.568
+ },
+ {
+  "word": "online",
+  "start": 14.641,
+  "end": 14.929
+ },
+ {
+  "word": "dhokha",
+  "start": 15.001,
+  "end": 15.253
+ },
+ {
+  "word": "hua?",
+  "start": 15.271,
+  "end": 15.505
+ },
+ {
+  "word": "85%",
+  "start": 15.505,
+  "end": 16.974
+ },
+ {
+  "word": "ya",
+  "start": 16.974,
+  "end": 17.082
+ },
+ {
+  "word": "max",
+  "start": 17.154,
+  "end": 17.37
+ },
+ {
+  "word": "₹25,000",
+  "start": 17.604,
+  "end": 18.091
+ },
+ {
+  "word": "tak",
+  "start": 18.091,
+  "end": 18.163
+ },
+ {
+  "word": "wapas",
+  "start": 18.199,
+  "end": 18.523
+ },
+ {
+  "word": "mil",
+  "start": 18.559,
+  "end": 18.74
+ },
+ {
+  "word": "sakte",
+  "start": 18.776,
+  "end": 18.92
+ },
+ {
+  "word": "hain.",
+  "start": 18.938,
+  "end": 19.316
+ },
+ {
+  "word": "Turant",
+  "start": 19.53,
+  "end": 19.686
+ },
+ {
+  "word": "bank",
+  "start": 19.722,
+  "end": 19.938
+ },
+ {
+  "word": "ko",
+  "start": 19.956,
+  "end": 20.046
+ },
+ {
+  "word": "batao.",
+  "start": 20.07,
+  "end": 20.397
+ },
+ {
+  "word": "Teesri...",
+  "start": 20.763,
+  "end": 21.347
+ },
+ {
+  "word": "loan",
+  "start": 21.617,
+  "end": 22.014
+ },
+ {
+  "word": "recovery",
+  "start": 22.05,
+  "end": 22.446
+ },
+ {
+  "word": "agent",
+  "start": 22.494,
+  "end": 22.734
+ },
+ {
+  "word": "raat",
+  "start": 22.77,
+  "end": 22.878
+ },
+ {
+  "word": "ko",
+  "start": 22.914,
+  "end": 23.023
+ },
+ {
+  "word": "call",
+  "start": 23.059,
+  "end": 23.167
+ },
+ {
+  "word": "kare?",
+  "start": 23.214,
+  "end": 23.658
+ },
+ {
+  "word": "Ab",
+  "start": 23.932,
+  "end": 24.001
+ },
+ {
+  "word": "sirf",
+  "start": 24.001,
+  "end": 24.217
+ },
+ {
+  "word": "subah",
+  "start": 24.235,
+  "end": 24.469
+ },
+ {
+  "word": "8",
+  "start": 24.469,
+  "end": 24.722
+ },
+ {
+  "word": "se",
+  "start": 24.722,
+  "end": 24.902
+ },
+ {
+  "word": "shaam",
+  "start": 24.974,
+  "end": 25.262
+ },
+ {
+  "word": "7",
+  "start": 25.478,
+  "end": 25.514
+ },
+ {
+  "word": "tak",
+  "start": 25.514,
+  "end": 25.623
+ },
+ {
+  "word": "allowed.",
+  "start": 25.647,
+  "end": 25.983
+ },
+ {
+  "word": "Chauthi...",
+  "start": 26.388,
+  "end": 27.559
+ },
+ {
+  "word": "bank",
+  "start": 27.595,
+  "end": 27.776
+ },
+ {
+  "word": "insurance",
+  "start": 27.776,
+  "end": 28.279
+ },
+ {
+  "word": "ya",
+  "start": 28.316,
+  "end": 28.496
+ },
+ {
+  "word": "mutual",
+  "start": 28.595,
+  "end": 28.917
+ },
+ {
+  "word": "fund",
+  "start": 28.917,
+  "end": 29.073
+ },
+ {
+  "word": "bech",
+  "start": 29.109,
+  "end": 29.289
+ },
+ {
+  "word": "raha",
+  "start": 29.314,
+  "end": 29.397
+ },
+ {
+  "word": "hai?",
+  "start": 29.415,
+  "end": 29.866
+ },
+ {
+  "word": "Bina",
+  "start": 29.998,
+  "end": 30.083
+ },
+ {
+  "word": "tumhari",
+  "start": 30.154,
+  "end": 30.442
+ },
+ {
+  "word": "consent",
+  "start": 30.478,
+  "end": 30.875
+ },
+ {
+  "word": "ke",
+  "start": 30.911,
+  "end": 31.091
+ },
+ {
+  "word": "nahi.",
+  "start": 31.139,
+  "end": 31.379
+ },
+ {
+  "word": "Paanchvi...",
+  "start": 31.746,
+  "end": 32.623
+ },
+ {
+  "word": "online",
+  "start": 32.785,
+  "end": 33.343
+ },
+ {
+  "word": "shopping",
+  "start": 33.415,
+  "end": 33.74
+ },
+ {
+  "word": "complaint?",
+  "start": 33.758,
+  "end": 34.208
+ },
+ {
+  "word": "48",
+  "start": 34.208,
+  "end": 34.983
+ },
+ {
+  "word": "ghante",
+  "start": 34.983,
+  "end": 35.199
+ },
+ {
+  "word": "mein",
+  "start": 35.235,
+  "end": 35.343
+ },
+ {
+  "word": "jawab,",
+  "start": 35.368,
+  "end": 36.28
+ },
+ {
+  "word": "1",
+  "start": 36.352,
+  "end": 36.394
+ },
+ {
+  "word": "mahine",
+  "start": 36.394,
+  "end": 36.641
+ },
+ {
+  "word": "mein",
+  "start": 36.677,
+  "end": 36.857
+ },
+ {
+  "word": "hal.",
+  "start": 37.001,
+  "end": 37.361
+ },
+ {
+  "word": "Chhathi...",
+  "start": 37.749,
+  "end": 38.704
+ },
+ {
+  "word": "network",
+  "start": 38.776,
+  "end": 39.0
+ },
+ {
+  "word": "24",
+  "start": 39.0,
+  "end": 39.072
+ },
+ {
+  "word": "ghante",
+  "start": 39.352,
+  "end": 39.568
+ },
+ {
+  "word": "se",
+  "start": 39.605,
+  "end": 39.677
+ },
+ {
+  "word": "zyada",
+  "start": 39.695,
+  "end": 39.929
+ },
+ {
+  "word": "gaya?",
+  "start": 39.977,
+  "end": 40.145
+ },
+ {
+  "word": "Rebate",
+  "start": 40.55,
+  "end": 40.848
+ },
+ {
+  "word": "maango.",
+  "start": 40.92,
+  "end": 41.379
+ },
+ {
+  "word": "Saatvi...",
+  "start": 41.379,
+  "end": 42.886
+ },
+ {
+  "word": "purani",
+  "start": 42.886,
+  "end": 43.31
+ },
+ {
+  "word": "gaadi",
+  "start": 43.31,
+  "end": 43.598
+ },
+ {
+  "word": "dealer",
+  "start": 43.598,
+  "end": 43.814
+ },
+ {
+  "word": "ko",
+  "start": 43.85,
+  "end": 43.959
+ },
+ {
+  "word": "di?",
+  "start": 43.995,
+  "end": 44.375
+ },
+ {
+  "word": "10",
+  "start": 44.375,
+  "end": 44.704
+ },
+ {
+  "word": "din",
+  "start": 44.704,
+  "end": 44.812
+ },
+ {
+  "word": "sochne",
+  "start": 44.884,
+  "end": 45.172
+ },
+ {
+  "word": "ka",
+  "start": 45.208,
+  "end": 45.28
+ },
+ {
+  "word": "time",
+  "start": 45.298,
+  "end": 45.46
+ },
+ {
+  "word": "hai.",
+  "start": 45.496,
+  "end": 45.677
+ },
+ {
+  "word": "Aur",
+  "start": 46.091,
+  "end": 46.163
+ },
+ {
+  "word": "aathvi...",
+  "start": 46.271,
+  "end": 47.064
+ },
+ {
+  "word": "sabse",
+  "start": 47.258,
+  "end": 48.019
+ },
+ {
+  "word": "zaroori.",
+  "start": 48.055,
+  "end": 48.668
+ },
+ {
+  "word": "Jis",
+  "start": 48.929,
+  "end": 49.01
+ },
+ {
+  "word": "SIM",
+  "start": 49.072,
+  "end": 49.262
+ },
+ {
+  "word": "se",
+  "start": 49.262,
+  "end": 49.37
+ },
+ {
+  "word": "WhatsApp",
+  "start": 49.406,
+  "end": 49.803
+ },
+ {
+  "word": "bana,",
+  "start": 49.85,
+  "end": 50.541
+ },
+ {
+  "word": "wo",
+  "start": 50.577,
+  "end": 50.686
+ },
+ {
+  "word": "SIM",
+  "start": 50.686,
+  "end": 50.902
+ },
+ {
+  "word": "phone",
+  "start": 50.902,
+  "end": 51.118
+ },
+ {
+  "word": "mein",
+  "start": 51.154,
+  "end": 51.262
+ },
+ {
+  "word": "hai?",
+  "start": 51.298,
+  "end": 51.55
+ },
+ {
+  "word": "Nahi",
+  "start": 51.956,
+  "end": 52.052
+ },
+ {
+  "word": "hai...",
+  "start": 52.124,
+  "end": 52.764
+ },
+ {
+  "word": "toh",
+  "start": 52.782,
+  "end": 52.854
+ },
+ {
+  "word": "WhatsApp",
+  "start": 52.872,
+  "end": 53.268
+ },
+ {
+  "word": "band",
+  "start": 53.305,
+  "end": 53.485
+ },
+ {
+  "word": "ho",
+  "start": 53.503,
+  "end": 53.575
+ },
+ {
+  "word": "sakta",
+  "start": 53.611,
+  "end": 53.845
+ },
+ {
+  "word": "hai.",
+  "start": 53.863,
+  "end": 54.079
+ },
+ {
+  "word": "Ye",
+  "start": 54.458,
+  "end": 54.539
+ },
+ {
+  "word": "reel",
+  "start": 54.575,
+  "end": 54.683
+ },
+ {
+  "word": "family",
+  "start": 54.719,
+  "end": 55.007
+ },
+ {
+  "word": "group",
+  "start": 55.025,
+  "end": 55.187
+ },
+ {
+  "word": "mein",
+  "start": 55.205,
+  "end": 55.277
+ },
+ {
+  "word": "bhejo...",
+  "start": 55.295,
+  "end": 55.908
+ },
+ {
+  "word": "sabke",
+  "start": 56.088,
+  "end": 56.268
+ },
+ {
+  "word": "phone",
+  "start": 56.305,
+  "end": 56.485
+ },
+ {
+  "word": "check",
+  "start": 56.521,
+  "end": 56.629
+ },
+ {
+  "word": "karwao.",
+  "start": 56.683,
+  "end": 56.989
+ }
+]

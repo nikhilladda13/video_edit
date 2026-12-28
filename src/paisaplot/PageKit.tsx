@@ -240,3 +240,4 @@ export const CoverBankLime: React.FC = () => (
 export const CoverPhone15kLime: React.FC = () => (
   <SeriesCover kicker="side hustle" title={["₹15,000", "har mahine", "phone se?"]} hook={["Fiverr · Upwork · Contra"]} pill="comment JUGAAD" />
 );
+export const CoverJan1RulesLime = () => <SeriesCover kicker="1 january se pehle" title={["8 cheezein","check karo"]} hook={["₹25,000 tumhare bach sakte hain"]} pill="aathvi sabse zaroori" />

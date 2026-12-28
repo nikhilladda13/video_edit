@@ -48,7 +48,7 @@ import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
 import { StoryNews1, StoryNews2, StoryNews3, StoryNews4, StoryNews5, StoryNews6 } from "./paisaplot/StoriesNews";
 import { CarouselJan1, CAR_SLIDES } from "./paisaplot/CarouselJan1";
-import { CoverCopperLime, CoverNetworkLime, CoverPhone15kLime, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, Cover12MahineLime, CoverTareekhLime, CoverPmegpLime, CoverHustleLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime, CoverSmartLime, CoverBankLime } from "./paisaplot/PageKit";
+import { CoverCopperLime, CoverNetworkLime, CoverPhone15kLime, CoverJan1RulesLime, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, Cover12MahineLime, CoverTareekhLime, CoverPmegpLime, CoverHustleLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime, CoverSmartLime, CoverBankLime } from "./paisaplot/PageKit";
 import { StoryDay26Big, StoryDay26Trend, StoryDay26Headlines } from "./paisaplot/StoriesMC26";
 import React from "react";
 import { Composition, Folder } from "remotion";
@@ -221,6 +221,7 @@ export const Root: React.FC = () => (
       <Composition id="odc-od-wobble-seam" component={CoverOdWobble} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-network" component={CoverNetworkLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="car-jan1" component={CarouselJan1} width={1080} height={1350} fps={1} durationInFrames={CAR_SLIDES} defaultProps={{}} />
+      <Composition id="cover-pp-jan1rules" component={CoverJan1RulesLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-phone15k" component={CoverPhone15kLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-fdloan" component={CoverFdLoanLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-2026-report" component={Cover2026ReportLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
