@@ -1,7 +1,7 @@
 // Paisa Plot page kit (lime style): profile picture, logo, highlight covers, launch post.
 // Render: npm run page -- pp out/paisa-plot
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import { FONTS } from "../fonts";
 
 export const LIME = "#D8FF3E";
@@ -240,4 +240,34 @@ export const CoverBankLime: React.FC = () => (
 export const CoverPhone15kLime: React.FC = () => (
   <SeriesCover kicker="side hustle" title={["₹15,000", "har mahine", "phone se?"]} hook={["Fiverr · Upwork · Contra"]} pill="comment JUGAAD" />
 );
-export const CoverJan1RulesLime = () => <SeriesCover kicker="1 january se pehle" title={["8 cheezein","check karo"]} hook={["₹25,000 tumhare bach sakte hain"]} pill="aathvi sabse zaroori" />
+export const CoverJan1RulesLime: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 900, display: "flex", flexDirection: "column", height: 1920, padding: "330px 0 310px", boxSizing: "border-box" }}>
+      <div style={{ fontWeight: 700, fontSize: 40, letterSpacing: 2 }}>1 january se pehle<Dot size={12} ml={4} /></div>
+      <div style={{ fontWeight: 800, fontSize: 170, lineHeight: 0.9, letterSpacing: -8, marginTop: 70 }}>
+        <div>8 cheezein</div>
+        <div>check karo</div>
+      </div>
+      <div style={{ display: "flex", gap: 12, marginTop: 90 }}>
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} style={{ width: 101, height: 101, borderRadius: 22, border: `6px solid ${INK}`, background: i === 7 ? INK : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 52, boxSizing: "border-box" }}>
+            {i === 7 ? <Img src={staticFile("emoji/locked.png")} style={{ width: 60, height: 60 }} /> : i + 1}
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: 90, background: INK, color: LIME, borderRadius: 34, padding: "34px 40px" }}>
+        <div style={{ fontWeight: 800, fontSize: 120, lineHeight: 1, letterSpacing: -5 }}>₹25,000</div>
+        <div style={{ fontWeight: 600, fontSize: 52, marginTop: 10 }}>tumhare bach sakte hain</div>
+      </div>
+      <div style={{ flex: 1 }} />
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+        <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>
+          paisa
+          <br />
+          plot<Dot size={20} ml={4} />
+        </div>
+        <div style={{ background: INK, color: LIME, fontWeight: 700, fontSize: 34, padding: "16px 30px", borderRadius: 999 }}>aathvi sabse zaroori</div>
+      </div>
+    </div>
+  </Page>
+);
