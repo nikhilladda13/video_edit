@@ -1,0 +1,14 @@
+# pp-phone15k: approved 27 Dec 2026. Hook gate 100. Voice FZkK3TvQ0pjyDmT8fzIW, eleven_v3.
+hook after=0.10    | [excited] [loud] पंद्रह हज़ार रुपये... हर महीने! [curious] [softer] उसी फ़ोन से... जिस पे तुम दिन भर रील्स देखते हो! || ₹15,000 har mahine... usi phone se jispe tum din bhar reels dekhte ho!
+hook after=0.20    | [serious] फ़र्क़ बस इतना... [slowly] बाक़ी लोग रील्स देखते हैं... [excited] [energetic] और तुम... रील्स से कमाओगे! || Farak bas itna... baaki log reels dekhte hain, tum reels se kamaoge.
+hook after=0.25    | [curious] कैसे? [confident] तीन ऐप्स! [whispers] और एक्सपीरियंस नहीं है? [mischievously] उसका जुगाड़... एंड में। || Kaise? 3 apps. Aur experience nahi hai? Uska jugaad end mein.
+punch after=0.25   | [confident] पहला... फ़ाइवर। || Pehla... Fiverr.
+normal after=0.20 | [confident] रील एडिटिंग का गिग डालो। हर ऑर्डर का अस्सी परसेंट तुम्हारा। [excited] पाँच ऑर्डर... पाँच हज़ार! || Reel editing ka gig daalo. Har order ka 80% tumhara. 5 order... ₹5,000.
+normal after=0.25 | [serious] पर फ़ाइवर पे भीड़ बहुत है। [curious] बड़ा पैसा कहाँ है? || Par Fiverr pe bheed bahut hai. Bada paisa kahan hai?
+punch after=0.20   | [confident] दूसरा... अपवर्क। यहाँ बड़े क्लाइंट ख़ुद काम पोस्ट करते हैं। || Doosra... Upwork. Yahan bade client khud kaam post karte hain.
+normal after=0.20 | [confident] थंबनेल, वेबसाइट... प्रपोज़ल भेजो। [excited] एक प्रोजेक्ट... पाँच हज़ार! || Thumbnail, website... proposal bhejo. Ek project... ₹5,000.
+normal after=0.30 | [whispers] अब तीसरा। इसे बहुत कम लोग जानते हैं। || Ab teesra. Ise bahut kam log jaante hain.
+punch after=0.20   | [excited] कॉन्ट्रा! [confident] यहाँ पे... कमिशन... [excited] ज़ीरो! एक प्रोजेक्ट पाँच हज़ार... पूरा तुम्हारा। || Contra. Yahan commission... zero. Ek project ₹5,000... poora tumhara.
+punch after=0.30   | [excited] पाँच हज़ार, पाँच हज़ार, पाँच हज़ार... [proud] पूरे पंद्रह हज़ार! || ₹5,000, ₹5,000, ₹5,000... poore ₹15,000!
+normal after=0.35   | [curious] अब एक्सपीरियंस का जुगाड़? || Ab experience ka jugaad?
+cliff after=0.10    | [confident] डिटेल में चाहिए तो कमेंट करो... [excited] जुगाड़! [warm] गाइड सीधा डीएम में। || Detail mein chahiye toh comment karo JUGAAD... guide seedha DM mein.
