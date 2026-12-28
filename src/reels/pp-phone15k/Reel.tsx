@@ -3,7 +3,7 @@
 // black / white / gold palette. Numbers bold like the bank reel (Playfair Display Black), heads in Anton.
 // CTA: comment JUGAAD, guide in DM.
 import React from "react";
-import { AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { loadFont as loadPlayfair } from "@remotion/google-fonts/PlayfairDisplay";
 import { paisaPlot } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
@@ -28,8 +28,13 @@ const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 
 const S = {
   hook: [0, w(13)], farak: [w(13), w(27)], apps: [w(27), w(38)], fiverr: [w(38), w(53)], crowd: [w(53), w(64)],
-  upwork: [w(64), w(81)], teesra: [w(81), w(89)], contra: [w(89), w(99)], sum: [w(99), w(104)], cta: [w(104), END],
+  upwork: [w(64), w(81)], teesra: [w(81), w(89)], contra: [w(89), w(99)], cta: [w(99), END],
 } as const;
+
+/* Apple (iOS) emoji images only, never system emoji text (user rule). */
+const E: React.FC<{ n: string; s: number; style?: React.CSSProperties }> = ({ n, s: size, style }) => (
+  <Img src={staticFile(`emoji/${n}.png`)} style={{ width: size, height: size, display: "inline-block", verticalAlign: "middle", ...style }} />
+);
 
 /* ---------------- shared glass pieces ---------------- */
 const Studio: React.FC<{ tint?: string; dark?: number }> = ({ tint = "rgba(120,140,255,0.13)", dark = 0 }) => {
@@ -88,14 +93,14 @@ const Toast: React.FC<{ f: number; at: number; y: number; text: string; sub?: st
 // wallet pill shown from the first app to the sum
 const Wallet: React.FC = () => {
   const f = useCurrentFrame();
-  if (f < S.fiverr[0] || f >= S.sum[0]) return null;
+  if (f < S.fiverr[0] || f >= S.cta[0]) return null;
   const v = interpolate(f, [w(50), w(52) + 6, w(78), w(80) + 6, w(96), w(96) + 8], [0, 5000, 5000, 10000, 10000, 15000], clamp);
   const k = ease(f, S.fiverr[0], 10);
   const bump = [w(52), w(80), w(96)].some((a) => f >= a && f < a + 8) ? 1.12 : 1;
   return (
     <div style={{ position: "absolute", right: 235, top: 268, opacity: k, transform: `scale(${bump})`, transformOrigin: "100% 50%" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 18px", borderRadius: 40, background: "rgba(255,201,60,0.12)", border: `2px solid ${GOLD}` }}>
-        <span style={{ fontSize: 30 }}>💰</span>
+        <E n="money-bag" s={34} />
         <span style={{ fontFamily: NUM, fontWeight: 900, fontSize: 40, color: "#fff" }}>{inr(v)}</span>
       </div>
     </div>
@@ -144,7 +149,7 @@ const Hook: React.FC = () => {
       {f >= w(3) - 2 ? <Phone f={f} at={w(3)} /> : null}
       {f >= w(6) ? (
         <div style={{ position: "absolute", left: 60, right: 140, top: 1300, textAlign: "center", opacity: ease(f, w(6), 10) }}>
-          <span style={{ fontFamily: DISPLAY, fontSize: 52, color: "#fff", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.2)", padding: "6px 22px", borderRadius: 14 }}>📱 ISI PHONE SE</span>
+          <span style={{ fontFamily: DISPLAY, fontSize: 52, color: "#fff", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.2)", padding: "6px 22px", borderRadius: 14 }}><E n="mobile-phone" s={52} style={{ marginRight: 10, marginTop: -8 }} />ISI PHONE SE</span>
         </div>
       ) : null}
     </AbsoluteFill>
@@ -164,7 +169,7 @@ const Farak: React.FC = () => {
       <Phone f={f} at={a - 30} grey={interpolate(f, [w(16), w(16) + 10], [0, 1], clamp)} fillAt={w(23)} y={520} scale={0.95} />
       <div style={{ position: "absolute", left: 70, top: 330, opacity: ease(f, w(16)) * (you ? 0.35 : 1), transform: `translateX(${(1 - ease(f, w(16))) * -80}px)` }}>
         <Kicker text="BAAKI LOG" />
-        <Head text="👀 DEKHTE" size={84} />
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}><E n="eyes" s={80} /><Head text="DEKHTE" size={84} /></div>
         <div style={{ fontFamily: NUM, fontWeight: 900, fontSize: 50, color: "rgba(255,255,255,0.45)" }}>₹0</div>
       </div>
       {you ? (
@@ -210,7 +215,7 @@ const Apps: React.FC = () => {
               <div style={{ fontFamily: DISPLAY, fontSize: 64, color: "#fff" }}>EXPERIENCE:</div>
               <div style={{ fontFamily: NUM, fontWeight: 900, fontSize: 110, color: RED }}>0</div>
             </div>
-            {f >= w(34) ? <div style={{ marginTop: 6, display: "inline-block", padding: "6px 18px", borderRadius: 30, border: `2px solid ${GOLD}`, fontFamily: FONTS.Inter, fontWeight: 800, fontSize: 28, color: GOLD, transform: `scale(${pop(f, w(34))})` }}>🔒 JUGAAD · END MEIN</div> : null}
+            {f >= w(34) ? <div style={{ marginTop: 6, display: "inline-block", padding: "6px 18px", borderRadius: 30, border: `2px solid ${GOLD}`, fontFamily: FONTS.Inter, fontWeight: 800, fontSize: 28, color: GOLD, transform: `scale(${pop(f, w(34))})` }}><E n="locked" s={30} style={{ marginRight: 8, marginTop: -4 }} />JUGAAD · END MEIN</div> : null}
           </div>
         </Glass>
       ) : null}
@@ -282,7 +287,7 @@ const Crowd: React.FC = () => {
           </div>
         );
       })}
-      <Top el="bheed" top={340}><div style={{ transform: `scale(${slam(f, w(56))})`, opacity: f >= w(56) - 1 ? 1 : 0 }}><Head text="BHEED BAHUT HAI 😵" color={RED} size={96} /></div></Top>
+      <Top el="bheed" top={340}><div style={{ transform: `scale(${slam(f, w(56))})`, opacity: f >= w(56) - 1 ? 1 : 0 }}><div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14 }}><Head text="BHEED BAHUT HAI" color={RED} size={96} /><E n="scream" s={90} /></div></div></Top>
       {f >= w(60) ? (
         <div data-el="badapaisa" data-kind="content" style={{ position: "absolute", left: 60, right: 140, top: 760, textAlign: "center", transform: `scale(${slam(f, w(60))})` }}>
           <Kicker text="TOH" />
@@ -314,7 +319,7 @@ const Upwork: React.FC = () => {
       ))}
       {f >= w(76) - 2 ? (
         <div style={{ position: "absolute", left: 150, width: 600, top: 980, display: "flex", justifyContent: "center", transform: `scale(${press ? 0.94 : pop(f, w(76) - 2)})` }}>
-          <div style={{ padding: "22px 60px", borderRadius: 50, background: hired ? GOLD : "#FFFFFF", fontFamily: DISPLAY, fontSize: 56, color: "#000", boxShadow: `0 0 40px ${hired ? GOLD : "#FFFFFF"}33` }}>{hired ? "✓ HIRED!" : "SEND PROPOSAL →"}</div>
+          <div style={{ padding: "22px 60px", borderRadius: 50, background: hired ? GOLD : "#FFFFFF", fontFamily: DISPLAY, fontSize: 56, color: "#000", boxShadow: `0 0 40px ${hired ? GOLD : "#FFFFFF"}33` }}>{hired ? <><E n="check" s={52} style={{ marginRight: 10, marginTop: -8 }} />HIRED!</> : "SEND PROPOSAL →"}</div>
         </div>
       ) : null}
       {f >= w(80) ? <Top top={1150}><div style={{ transform: `scale(${slam(f, w(80))})` }}><Big v="₹5,000" color={GOLD} size={150} /></div></Top> : null}
@@ -329,7 +334,7 @@ const Teesra: React.FC = () => {
   return (
     <AbsoluteFill>
       <Studio dark={0.55} />
-      <Top el="teesra" top={340}><div style={{ opacity: ease(f, S.teesra[0]) }}><Kicker text="AB TEESRA" color={GOLD} /><Head text="🤫" size={110} /></div></Top>
+      <Top el="teesra" top={340}><div style={{ opacity: ease(f, S.teesra[0]) }}><Kicker text="AB TEESRA" color={GOLD} /><div style={{ marginTop: 10 }}><E n="eyes" s={110} /></div></div></Top>
       <div style={{ position: "absolute", left: 0, right: 80, top: 560, display: "flex", justifyContent: "center", transform: `translateX(${shake}px)` }}>
         <div style={{ position: "relative", width: 300, height: 300 }}>
           <Glass x={0} y={0} w={300} h={300} r={70} glow="rgba(255,255,255,0.18)">
@@ -377,75 +382,40 @@ const Contra: React.FC = () => {
   );
 };
 
-const Sum: React.FC = () => {
-  const f = useCurrentFrame();
-  const at = [w(99), w(100), w(101)];
-  const total = f >= w(103);
-  return (
-    <AbsoluteFill>
-      <Studio tint={total ? "rgba(255,201,60,0.25)" : "rgba(120,140,255,0.12)"} />
-      {at.map((a, i) => {
-        const k = pop(f, a);
-        const merge = ease(f, w(102), 10);
-        return (
-          <Glass key={i} el={i === 0 ? "sum0" : undefined} x={150 + (1 - merge) * 0} y={interpolate(merge, [0, 1], [420 + i * 170, 560])} w={600} h={140} r={30} style={{ transform: `scale(${k * (1 - 0.3 * merge)})`, opacity: Math.min(1, k * 1.4) * (1 - merge) }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "100%", padding: "0 34px" }}>
-              <span style={{ fontFamily: DISPLAY, fontSize: 52, color: "rgba(255,255,255,0.75)" }}>{["FIVERR", "UPWORK", "CONTRA"][i]}</span>
-              <span style={{ fontFamily: NUM, fontWeight: 900, fontSize: 70, color: "#fff" }}>₹5,000</span>
-            </div>
-          </Glass>
-        );
-      })}
-      {f >= w(102) ? (
-        <div data-el="total" data-kind="content" style={{ position: "absolute", left: 60, right: 140, top: 560, textAlign: "center", transform: `scale(${total ? slam(f, w(103)) : 0.7})`, opacity: ease(f, w(102), 8) }}>
-          <Kicker text="POORE" color={GOLD} />
-          <Big v={inr(interpolate(f, [w(102), w(103) + 6], [10000, 15000], { ...clamp, easing: Easing.out(Easing.cubic) }))} color={GOLD} size={230} />
-          <Head text="HAR MAHINE" size={80} />
-        </div>
-      ) : null}
-      {total ? Array.from({ length: 22 }).map((_, i) => {
-        const ang = (i / 22) * Math.PI * 2;
-        const k = ease(f, w(103), 20);
-        return <div key={i} style={{ position: "absolute", left: 450 + Math.cos(ang) * 420 * k, top: 760 + Math.sin(ang) * 420 * k, width: 16, height: 16, borderRadius: 4, background: i % 2 ? GOLD : "#fff", opacity: 1 - k * 0.8, transform: `rotate(${f * 12 + i * 20}deg)` }} />;
-      }) : null}
-    </AbsoluteFill>
-  );
-};
-
 const Cta: React.FC = () => {
   const f = useCurrentFrame();
   const a = S.cta[0];
-  const typed = "JUGAAD".slice(0, Math.max(0, Math.min(6, Math.floor((f - w(111)) / 2))));
+  const typed = "JUGAAD".slice(0, Math.max(0, Math.min(6, Math.floor((f - w(106)) / 2))));
   return (
     <AbsoluteFill>
       <Studio />
       <Top el="ctahead"><div style={{ transform: `scale(${slam(f, a)})` }}><Head text="EXPERIENCE KA" size={96} /><Head text="JUGAAD CHAHIYE?" color={GOLD} size={112} /></div></Top>
-      {f >= w(108) - 2 ? (
-        <div style={{ position: "absolute", left: 60, right: 140, top: 560, textAlign: "center", transform: `scale(${slam(f, w(108))})` }}><Kicker text="TOH COMMENT KARO" /></div>
+      {f >= w(103) - 2 ? (
+        <div style={{ position: "absolute", left: 60, right: 140, top: 560, textAlign: "center", transform: `scale(${slam(f, w(103))})` }}><Kicker text="TOH COMMENT KARO" /></div>
       ) : null}
-      {f >= w(108) - 2 ? (
-        <Glass el="comment" x={130} y={620} w={640} h={150} r={75} style={{ opacity: ease(f, w(108), 8) }}>
+      {f >= w(103) - 2 ? (
+        <Glass el="comment" x={130} y={620} w={640} h={150} r={75} style={{ opacity: ease(f, w(103), 8) }}>
           <div style={{ display: "flex", alignItems: "center", height: "100%", padding: "0 40px", gap: 20 }}>
-            <span style={{ fontSize: 50 }}>💬</span>
+            <E n="speech-balloon" s={60} />
             <span style={{ fontFamily: DISPLAY, fontSize: 86, color: GOLD }}>{typed}<span style={{ opacity: f % 20 < 10 ? 1 : 0, color: "#fff" }}>|</span></span>
           </div>
         </Glass>
       ) : null}
-      {f >= w(112) - 2 ? (
-        <Glass el="dm" x={130} y={840} w={640} h={260} r={34} glow="gold" style={{ transform: `translateY(${(1 - pop(f, w(112))) * -80}px)`, opacity: Math.min(1, pop(f, w(112)) * 1.4) }}>
+      {f >= w(107) - 2 ? (
+        <Glass el="dm" x={130} y={840} w={640} h={260} r={34} glow="gold" style={{ transform: `translateY(${(1 - pop(f, w(107))) * -80}px)`, opacity: Math.min(1, pop(f, w(107)) * 1.4) }}>
           <div style={{ display: "flex", alignItems: "center", gap: 26, padding: 34 }}>
             <div style={{ width: 130, height: 170, borderRadius: 16, background: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
               <div style={{ fontFamily: DISPLAY, fontSize: 40, color: "#000" }}>PDF</div>
               <div style={{ width: 80, height: 8, background: GOLD, marginTop: 10 }} />
             </div>
             <div>
-              <Kicker text="DM MEIN ✓" color={GOLD} />
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}><Kicker text="DM MEIN" color={GOLD} /><E n="check" s={30} /></div>
               <div style={{ fontFamily: DISPLAY, fontSize: 60, color: "#fff", lineHeight: 1.05 }}>₹15,000 SIDE HUSTLE GUIDE</div>
             </div>
           </div>
         </Glass>
       ) : null}
-      <div style={{ position: "absolute", left: 60, right: 140, top: 1190, textAlign: "center", opacity: ease(f, w(114), 10), fontFamily: FONTS.Inter, fontWeight: 700, fontSize: 34, color: "rgba(255,255,255,0.75)" }}>Follow @the.paisa.plot</div>
+      <div style={{ position: "absolute", left: 60, right: 140, top: 1190, textAlign: "center", opacity: ease(f, w(109), 10), fontFamily: FONTS.Inter, fontWeight: 700, fontSize: 34, color: "rgba(255,255,255,0.75)" }}>Follow @the.paisa.plot</div>
     </AbsoluteFill>
   );
 };
@@ -476,7 +446,6 @@ const Visuals: React.FC = () => (
     <SceneBlock name="upwork" from={S.upwork[0]} to={S.upwork[1]}><Upwork /></SceneBlock>
     <SceneBlock name="teesra" from={S.teesra[0]} to={S.teesra[1]}><Teesra /></SceneBlock>
     <SceneBlock name="contra" from={S.contra[0]} to={S.contra[1]}><Contra /></SceneBlock>
-    <SceneBlock name="sum" from={S.sum[0]} to={S.sum[1]}><Sum /></SceneBlock>
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}><Cta /></SceneBlock>
     <Wallet />
   </AbsoluteFill>
@@ -499,11 +468,9 @@ const Sounds: React.FC = () => (
     <Sfx at={w(87)} name="riser" volume={0.3} />
     <Sfx at={w(93)} name="impact" volume={0.6} />
     <Sfx at={w(96)} name="ding" volume={0.35} />
-    {[w(99), w(100), w(101)].map((a, i) => <Sfx key={`s${i}`} at={a} name="pop" volume={0.35} />)}
-    <Sfx at={w(103)} name="boom" volume={0.5} />
-    <Sfx at={w(104)} name="impact" volume={0.4} />
-    {[0, 1, 2, 3, 4, 5].map((i) => <Sfx key={`k${i}`} at={w(111) + i * 2} name="click" volume={0.25} />)}
-    <Sfx at={w(112)} name="ding" volume={0.45} />
+    <Sfx at={w(99)} name="impact" volume={0.4} />
+    {[0, 1, 2, 3, 4, 5].map((i) => <Sfx key={`k${i}`} at={w(106) + i * 2} name="click" volume={0.25} />)}
+    <Sfx at={w(107)} name="ding" volume={0.45} />
   </>
 );
 

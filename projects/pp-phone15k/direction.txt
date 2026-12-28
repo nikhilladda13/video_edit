@@ -9,5 +9,4 @@ punch after=0.20   | [excited] दूसरा... अपवर्क! [confident
 punch after=0.20   | [confident] थंबनेल, वेबसाइट... प्रपोज़ल भेजो। [excited] [loud] एक प्रोजेक्ट... पाँच हज़ार! || Thumbnail, website... proposal bhejo. Ek project... ₹5,000.
 hook after=0.30    | [whispers] [suspenseful] अब तीसरा... इसे बहुत कम लोग जानते हैं... || Ab teesra. Ise bahut kam log jaante hain.
 punch after=0.20   | [excited] कॉन्ट्रा! [confident] यहाँ पे... कमिशन... [excited] [shouting] ज़ीरो! [proud] एक प्रोजेक्ट पाँच हज़ार... पूरा तुम्हारा! || Contra. Yahan commission... zero. Ek project ₹5,000... poora tumhara.
-punch after=0.30   | [excited] पाँच हज़ार! पाँच हज़ार! पाँच हज़ार... [shouting] [proud] पूरे पंद्रह हज़ार!! || ₹5,000, ₹5,000, ₹5,000... poore ₹15,000!
 hook after=0.35    | [mischievously] [curious] एक्सपीरियंस का जुगाड़ चाहिए? [excited] तो कमेंट करो... [loud] जुगाड़! [warm] गाइड सीधा डीएम में। || Experience ka jugaad chahiye? Toh comment karo JUGAAD... guide seedha DM mein.
