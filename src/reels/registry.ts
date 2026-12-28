@@ -33,6 +33,7 @@ import * as r_pp_goldsilver from "./pp-goldsilver/Reel";
 import * as r_pp_1croremath from "./pp-1croremath/Reel";
 import * as r_pp_fdloan from "./pp-fdloan/Reel";
 import * as r_pp_network from "./pp-network/Reel";
+import * as r_pp_phone15k from "./pp-phone15k/Reel";
 import * as r_pp_copper from "./pp-copper/Reel";
 import * as r_od_wobble from "./od-wobble-seam/Reel";
 import * as r_pp_views from "./pp-views/Reel";
@@ -115,6 +116,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-1croremath", Component: r_pp_1croremath.Reel, durationInFrames: r_pp_1croremath.durationInFrames },
   { id: "pp-fdloan", Component: r_pp_fdloan.Reel, durationInFrames: r_pp_fdloan.durationInFrames },
   { id: "pp-network", Component: r_pp_network.Reel, durationInFrames: r_pp_network.durationInFrames },
+  { id: "pp-phone15k", Component: r_pp_phone15k.Reel, durationInFrames: r_pp_phone15k.durationInFrames },
   { id: "pp-copper", Component: r_pp_copper.Reel, durationInFrames: r_pp_copper.durationInFrames },
   { id: "od-wobble-seam", Component: r_od_wobble.Reel, durationInFrames: r_od_wobble.durationInFrames },
   { id: "pp-views", Component: r_pp_views.Reel, durationInFrames: r_pp_views.durationInFrames },

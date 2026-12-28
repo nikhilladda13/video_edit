@@ -236,3 +236,7 @@ export const CoverCopperLime: React.FC = () => (
 export const CoverBankLime: React.FC = () => (
   <SeriesCover kicker="bank cyber attack" count="₹92 CR" title={["11 din.", "6 bank.", "hack!"]} hook={["ek bank se ₹92 crore gaye…", "1 Jan se paisa wapas?"]} chips={["hack", "paisa wapas"]} pill="end tak dekho" />
 );
+
+export const CoverPhone15kLime: React.FC = () => (
+  <SeriesCover kicker="phone se side hustle" count="₹15,000" title={["₹15,000", "har mahine", "phone se?"]} hook={["Fiverr, Upwork, Contra", "aur experience ka jugaad"]} chips={["freelance", "guide"]} pill="comment JUGAAD" />
+);

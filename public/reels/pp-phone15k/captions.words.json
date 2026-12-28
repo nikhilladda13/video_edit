@@ -1,577 +1,597 @@
 [
-  {
-    "word": "₹15,000",
-    "start": 0.22,
-    "end": 1.887
-  },
-  {
-    "word": "har",
-    "start": 1.887,
-    "end": 1.967
-  },
-  {
-    "word": "mahine...",
-    "start": 2.02,
-    "end": 2.5
-  },
-  {
-    "word": "usi",
-    "start": 2.95,
-    "end": 3.043
-  },
-  {
-    "word": "phone",
-    "start": 3.083,
-    "end": 3.363
-  },
-  {
-    "word": "se",
-    "start": 3.443,
-    "end": 4.113
-  },
-  {
-    "word": "jispe",
-    "start": 4.193,
-    "end": 4.513
-  },
-  {
-    "word": "tum",
-    "start": 4.553,
-    "end": 4.673
-  },
-  {
-    "word": "din",
-    "start": 4.713,
-    "end": 4.833
-  },
-  {
-    "word": "bhar",
-    "start": 4.913,
-    "end": 5.073
-  },
-  {
-    "word": "reels",
-    "start": 5.113,
-    "end": 5.393
-  },
-  {
-    "word": "dekhte",
-    "start": 5.433,
-    "end": 5.753
-  },
-  {
-    "word": "ho!",
-    "start": 5.773,
-    "end": 6.01
-  },
-  {
-    "word": "Farak",
-    "start": 6.183,
-    "end": 6.553
-  },
-  {
-    "word": "bas",
-    "start": 6.593,
-    "end": 6.673
-  },
-  {
-    "word": "itna...",
-    "start": 6.713,
-    "end": 7.603
-  },
-  {
-    "word": "baaki",
-    "start": 7.675,
-    "end": 7.923
-  },
-  {
-    "word": "log",
-    "start": 8.003,
-    "end": 8.163
-  },
-  {
-    "word": "reels",
-    "start": 8.243,
-    "end": 8.563
-  },
-  {
-    "word": "dekhte",
-    "start": 8.603,
-    "end": 8.963
-  },
-  {
-    "word": "hain,",
-    "start": 9.003,
-    "end": 9.533
-  },
-  {
-    "word": "tum",
-    "start": 9.683,
-    "end": 10.67
-  },
-  {
-    "word": "reels",
-    "start": 10.71,
-    "end": 10.91
-  },
-  {
-    "word": "se",
-    "start": 10.95,
-    "end": 11.11
-  },
-  {
-    "word": "kamaoge.",
-    "start": 11.15,
-    "end": 11.63
-  },
-  {
-    "word": "Kaise?",
-    "start": 11.943,
-    "end": 12.823
-  },
-  {
-    "word": "3",
-    "start": 13.143,
-    "end": 13.21
-  },
-  {
-    "word": "apps.",
-    "start": 13.21,
-    "end": 13.543
-  },
-  {
-    "word": "Aur",
-    "start": 13.993,
-    "end": 14.059
-  },
-  {
-    "word": "experience",
-    "start": 14.059,
-    "end": 14.566
-  },
-  {
-    "word": "nahi",
-    "start": 14.593,
-    "end": 14.726
-  },
-  {
-    "word": "hai?",
-    "start": 14.766,
-    "end": 14.886
-  },
-  {
-    "word": "Uska",
-    "start": 15.336,
-    "end": 15.476
-  },
-  {
-    "word": "jugaad",
-    "start": 15.516,
-    "end": 16.036
-  },
-  {
-    "word": "end",
-    "start": 16.316,
-    "end": 16.756
-  },
-  {
-    "word": "mein.",
-    "start": 16.796,
-    "end": 17.156
-  },
-  {
-    "word": "Pehla...",
-    "start": 17.576,
-    "end": 18.484
-  },
-  {
-    "word": "Fiverr.",
-    "start": 18.524,
-    "end": 19.084
-  },
-  {
-    "word": "Reel",
-    "start": 19.434,
-    "end": 19.674
-  },
-  {
-    "word": "editing",
-    "start": 19.701,
-    "end": 19.994
-  },
-  {
-    "word": "ka",
-    "start": 20.034,
-    "end": 20.154
-  },
-  {
-    "word": "gig",
-    "start": 20.194,
-    "end": 20.314
-  },
-  {
-    "word": "daalo.",
-    "start": 20.394,
-    "end": 21.034
-  },
-  {
-    "word": "Har",
-    "start": 21.087,
-    "end": 21.194
-  },
-  {
-    "word": "order",
-    "start": 21.234,
-    "end": 21.474
-  },
-  {
-    "word": "ka",
-    "start": 21.494,
-    "end": 21.594
-  },
-  {
-    "word": "80%",
-    "start": 22.194,
-    "end": 22.388
-  },
-  {
-    "word": "tumhara.",
-    "start": 22.388,
-    "end": 22.904
-  },
-  {
-    "word": "5",
-    "start": 23.31,
-    "end": 23.391
-  },
-  {
-    "word": "order...",
-    "start": 23.391,
-    "end": 24.04
-  },
-  {
-    "word": "₹5,000.",
-    "start": 24.1,
-    "end": 24.84
-  },
-  {
-    "word": "Par",
-    "start": 25.101,
-    "end": 25.181
-  },
-  {
-    "word": "Fiverr",
-    "start": 25.194,
-    "end": 25.514
-  },
-  {
-    "word": "pe",
-    "start": 25.594,
-    "end": 25.754
-  },
-  {
-    "word": "bheed",
-    "start": 25.754,
-    "end": 26.181
-  },
-  {
-    "word": "bahut",
-    "start": 26.181,
-    "end": 26.394
-  },
-  {
-    "word": "hai.",
-    "start": 26.434,
-    "end": 26.924
-  },
-  {
-    "word": "Bada",
-    "start": 27.06,
-    "end": 27.244
-  },
-  {
-    "word": "paisa",
-    "start": 27.244,
-    "end": 27.564
-  },
-  {
-    "word": "kahan",
-    "start": 27.584,
-    "end": 27.684
-  },
-  {
-    "word": "hai?",
-    "start": 27.704,
-    "end": 27.894
-  },
-  {
-    "word": "Doosra...",
-    "start": 28.216,
-    "end": 29.154
-  },
-  {
-    "word": "Upwork.",
-    "start": 29.207,
-    "end": 29.714
-  },
-  {
-    "word": "Yahan",
-    "start": 29.927,
-    "end": 30.324
-  },
-  {
-    "word": "bade",
-    "start": 30.604,
-    "end": 30.716
-  },
-  {
-    "word": "client",
-    "start": 30.716,
-    "end": 30.884
-  },
-  {
-    "word": "khud",
-    "start": 30.924,
-    "end": 31.124
-  },
-  {
-    "word": "kaam",
-    "start": 31.164,
-    "end": 31.364
-  },
-  {
-    "word": "post",
-    "start": 31.404,
-    "end": 31.604
-  },
-  {
-    "word": "karte",
-    "start": 31.664,
-    "end": 31.924
-  },
-  {
-    "word": "hain.",
-    "start": 31.944,
-    "end": 32.114
-  },
-  {
-    "word": "Thumbnail,",
-    "start": 32.386,
-    "end": 32.874
-  },
-  {
-    "word": "website...",
-    "start": 32.914,
-    "end": 33.594
-  },
-  {
-    "word": "proposal",
-    "start": 33.794,
-    "end": 34.314
-  },
-  {
-    "word": "bhejo.",
-    "start": 34.354,
-    "end": 35.084
-  },
-  {
-    "word": "Ek",
-    "start": 35.297,
-    "end": 35.377
-  },
-  {
-    "word": "project...",
-    "start": 35.404,
-    "end": 36.075
-  },
-  {
-    "word": "₹5,000.",
-    "start": 36.075,
-    "end": 36.544
-  },
-  {
-    "word": "Ab",
-    "start": 37.603,
-    "end": 37.683
-  },
-  {
-    "word": "teesra.",
-    "start": 37.704,
-    "end": 38.674
-  },
-  {
-    "word": "Ise",
-    "start": 38.727,
-    "end": 38.914
-  },
-  {
-    "word": "bahut",
-    "start": 38.967,
-    "end": 39.154
-  },
-  {
-    "word": "kam",
-    "start": 39.234,
-    "end": 39.394
-  },
-  {
-    "word": "log",
-    "start": 39.434,
-    "end": 39.554
-  },
-  {
-    "word": "jaante",
-    "start": 39.634,
-    "end": 39.954
-  },
-  {
-    "word": "hain.",
-    "start": 39.994,
-    "end": 40.114
-  },
-  {
-    "word": "Contra.",
-    "start": 40.486,
-    "end": 41.434
-  },
-  {
-    "word": "Yahan",
-    "start": 41.647,
-    "end": 42.554
-  },
-  {
-    "word": "commission...",
-    "start": 42.607,
-    "end": 43.114
-  },
-  {
-    "word": "zero.",
-    "start": 43.564,
-    "end": 43.772
-  },
-  {
-    "word": "Ek",
-    "start": 44.009,
-    "end": 44.352
-  },
-  {
-    "word": "project",
-    "start": 44.392,
-    "end": 44.514
-  },
-  {
-    "word": "₹5,000...",
-    "start": 44.514,
-    "end": 44.672
-  },
-  {
-    "word": "poora",
-    "start": 45.832,
-    "end": 45.992
-  },
-  {
-    "word": "tumhara.",
-    "start": 46.012,
-    "end": 46.279
-  },
-  {
-    "word": "₹5,000,",
-    "start": 46.279,
-    "end": 46.512
-  },
-  {
-    "word": "₹5,000,",
-    "start": 46.81,
-    "end": 47.94
-  },
-  {
-    "word": "₹5,000...",
-    "start": 47.94,
-    "end": 49.07
-  },
-  {
-    "word": "poore",
-    "start": 49.424,
-    "end": 49.672
-  },
-  {
-    "word": "₹15,000!",
-    "start": 49.672,
-    "end": 51.332
-  },
-  {
-    "word": "Ab",
-    "start": 51.332,
-    "end": 51.421
-  },
-  {
-    "word": "experience",
-    "start": 51.554,
-    "end": 52.301
-  },
-  {
-    "word": "ka",
-    "start": 52.341,
-    "end": 52.461
-  },
-  {
-    "word": "jugaad?",
-    "start": 52.501,
-    "end": 52.941
-  },
-  {
-    "word": "Detail",
-    "start": 53.363,
-    "end": 53.611
-  },
-  {
-    "word": "mein",
-    "start": 53.651,
-    "end": 53.771
-  },
-  {
-    "word": "chahiye",
-    "start": 53.811,
-    "end": 54.011
-  },
-  {
-    "word": "toh",
-    "start": 54.051,
-    "end": 54.171
-  },
-  {
-    "word": "comment",
-    "start": 54.198,
-    "end": 54.411
-  },
-  {
-    "word": "karo",
-    "start": 54.464,
-    "end": 55.131
-  },
-  {
-    "word": "JUGAAD...",
-    "start": 55.281,
-    "end": 56.091
-  },
-  {
-    "word": "guide",
-    "start": 56.368,
-    "end": 56.541
-  },
-  {
-    "word": "seedha",
-    "start": 56.581,
-    "end": 56.861
-  },
-  {
-    "word": "DM",
-    "start": 56.901,
-    "end": 57.181
-  },
-  {
-    "word": "mein.",
-    "start": 57.221,
-    "end": 57.341
-  }
+ {
+  "word": "₹15,000",
+  "start": 0.152,
+  "end": 1.761
+ },
+ {
+  "word": "har",
+  "start": 1.761,
+  "end": 1.857
+ },
+ {
+  "word": "mahine...",
+  "start": 1.928,
+  "end": 2.43
+ },
+ {
+  "word": "usi",
+  "start": 2.834,
+  "end": 2.917
+ },
+ {
+  "word": "phone",
+  "start": 2.989,
+  "end": 3.204
+ },
+ {
+  "word": "se",
+  "start": 3.276,
+  "end": 3.778
+ },
+ {
+  "word": "jispe",
+  "start": 3.85,
+  "end": 4.137
+ },
+ {
+  "word": "tum",
+  "start": 4.173,
+  "end": 4.281
+ },
+ {
+  "word": "din",
+  "start": 4.317,
+  "end": 4.424
+ },
+ {
+  "word": "bhar",
+  "start": 4.496,
+  "end": 4.639
+ },
+ {
+  "word": "reels",
+  "start": 4.675,
+  "end": 4.926
+ },
+ {
+  "word": "dekhte",
+  "start": 4.962,
+  "end": 5.213
+ },
+ {
+  "word": "ho!",
+  "start": 5.249,
+  "end": 5.429
+ },
+ {
+  "word": "Farak",
+  "start": 5.612,
+  "end": 5.94
+ },
+ {
+  "word": "bas",
+  "start": 5.976,
+  "end": 6.048
+ },
+ {
+  "word": "itna...",
+  "start": 6.101,
+  "end": 6.828
+ },
+ {
+  "word": "baaki",
+  "start": 6.864,
+  "end": 7.115
+ },
+ {
+  "word": "log",
+  "start": 7.187,
+  "end": 7.734
+ },
+ {
+  "word": "reels",
+  "start": 7.877,
+  "end": 8.164
+ },
+ {
+  "word": "dekhte",
+  "start": 8.236,
+  "end": 8.559
+ },
+ {
+  "word": "hain...",
+  "start": 8.577,
+  "end": 9.106
+ },
+ {
+  "word": "Aur",
+  "start": 9.236,
+  "end": 9.308
+ },
+ {
+  "word": "tum?",
+  "start": 9.332,
+  "end": 9.933
+ },
+ {
+  "word": "Tum",
+  "start": 9.969,
+  "end": 10.148
+ },
+ {
+  "word": "reels",
+  "start": 10.22,
+  "end": 10.578
+ },
+ {
+  "word": "se",
+  "start": 10.596,
+  "end": 10.668
+ },
+ {
+  "word": "kamaoge!",
+  "start": 10.698,
+  "end": 11.224
+ },
+ {
+  "word": "Kaise?",
+  "start": 11.456,
+  "end": 12.074
+ },
+ {
+  "word": "3",
+  "start": 12.361,
+  "end": 12.467
+ },
+ {
+  "word": "apps.",
+  "start": 12.467,
+  "end": 12.998
+ },
+ {
+  "word": "Aur",
+  "start": 13.06,
+  "end": 13.117
+ },
+ {
+  "word": "experience",
+  "start": 13.117,
+  "end": 13.572
+ },
+ {
+  "word": "nahi",
+  "start": 13.62,
+  "end": 13.787
+ },
+ {
+  "word": "hai?",
+  "start": 13.823,
+  "end": 14.343
+ },
+ {
+  "word": "Uska",
+  "start": 14.747,
+  "end": 14.835
+ },
+ {
+  "word": "jugaad",
+  "start": 14.871,
+  "end": 15.866
+ },
+ {
+  "word": "end",
+  "start": 15.902,
+  "end": 16.01
+ },
+ {
+  "word": "mein.",
+  "start": 16.046,
+  "end": 16.369
+ },
+ {
+  "word": "Pehla...",
+  "start": 16.736,
+  "end": 17.549
+ },
+ {
+  "word": "Fiverr.",
+  "start": 17.585,
+  "end": 18.347
+ },
+ {
+  "word": "Reel",
+  "start": 18.591,
+  "end": 18.742
+ },
+ {
+  "word": "editing",
+  "start": 18.766,
+  "end": 19.029
+ },
+ {
+  "word": "ka",
+  "start": 19.065,
+  "end": 19.136
+ },
+ {
+  "word": "gig",
+  "start": 19.154,
+  "end": 19.316
+ },
+ {
+  "word": "daalo.",
+  "start": 19.352,
+  "end": 19.961
+ },
+ {
+  "word": "Har",
+  "start": 20.033,
+  "end": 20.177
+ },
+ {
+  "word": "order",
+  "start": 20.248,
+  "end": 20.535
+ },
+ {
+  "word": "ka",
+  "start": 20.571,
+  "end": 20.679
+ },
+ {
+  "word": "80%",
+  "start": 21.486,
+  "end": 21.598
+ },
+ {
+  "word": "tumhara.",
+  "start": 21.598,
+  "end": 21.899
+ },
+ {
+  "word": "5",
+  "start": 22.493,
+  "end": 22.529
+ },
+ {
+  "word": "order...",
+  "start": 22.529,
+  "end": 22.816
+ },
+ {
+  "word": "₹5,000.",
+  "start": 23.085,
+  "end": 24.259
+ },
+ {
+  "word": "Par",
+  "start": 24.259,
+  "end": 24.331
+ },
+ {
+  "word": "Fiverr",
+  "start": 24.363,
+  "end": 24.722
+ },
+ {
+  "word": "pe",
+  "start": 24.794,
+  "end": 25.224
+ },
+ {
+  "word": "bheed",
+  "start": 25.309,
+  "end": 26.016
+ },
+ {
+  "word": "bahut",
+  "start": 26.016,
+  "end": 26.256
+ },
+ {
+  "word": "hai.",
+  "start": 26.291,
+  "end": 26.399
+ },
+ {
+  "word": "Toh",
+  "start": 26.803,
+  "end": 26.874
+ },
+ {
+  "word": "bada",
+  "start": 26.874,
+  "end": 27.172
+ },
+ {
+  "word": "paisa",
+  "start": 27.172,
+  "end": 28.159
+ },
+ {
+  "word": "kahan",
+  "start": 28.183,
+  "end": 28.374
+ },
+ {
+  "word": "hai?",
+  "start": 28.41,
+  "end": 28.661
+ },
+ {
+  "word": "Doosra...",
+  "start": 28.95,
+  "end": 29.71
+ },
+ {
+  "word": "Upwork.",
+  "start": 29.782,
+  "end": 30.284
+ },
+ {
+  "word": "Yahan",
+  "start": 30.688,
+  "end": 30.76
+ },
+ {
+  "word": "bade",
+  "start": 30.982,
+  "end": 31.075
+ },
+ {
+  "word": "client",
+  "start": 31.075,
+  "end": 31.215
+ },
+ {
+  "word": "khud",
+  "start": 31.251,
+  "end": 31.395
+ },
+ {
+  "word": "kaam",
+  "start": 31.413,
+  "end": 31.574
+ },
+ {
+  "word": "post",
+  "start": 31.61,
+  "end": 31.789
+ },
+ {
+  "word": "karte",
+  "start": 31.843,
+  "end": 32.075
+ },
+ {
+  "word": "hain.",
+  "start": 32.076,
+  "end": 32.318
+ },
+ {
+  "word": "Thumbnail,",
+  "start": 32.622,
+  "end": 33.205
+ },
+ {
+  "word": "website...",
+  "start": 33.241,
+  "end": 34.21
+ },
+ {
+  "word": "proposal",
+  "start": 34.246,
+  "end": 34.533
+ },
+ {
+  "word": "bhejo.",
+  "start": 34.551,
+  "end": 34.784
+ },
+ {
+  "word": "Ek",
+  "start": 35.187,
+  "end": 35.259
+ },
+ {
+  "word": "project...",
+  "start": 35.273,
+  "end": 35.848
+ },
+ {
+  "word": "₹5,000.",
+  "start": 35.848,
+  "end": 36.25
+ },
+ {
+  "word": "Ab",
+  "start": 37.362,
+  "end": 37.434
+ },
+ {
+  "word": "teesra.",
+  "start": 37.444,
+  "end": 38.359
+ },
+ {
+  "word": "Ise",
+  "start": 38.406,
+  "end": 38.574
+ },
+ {
+  "word": "bahut",
+  "start": 38.622,
+  "end": 38.789
+ },
+ {
+  "word": "kam",
+  "start": 38.861,
+  "end": 39.004
+ },
+ {
+  "word": "log",
+  "start": 39.04,
+  "end": 39.148
+ },
+ {
+  "word": "jaante",
+  "start": 39.22,
+  "end": 39.507
+ },
+ {
+  "word": "hain.",
+  "start": 39.525,
+  "end": 39.785
+ },
+ {
+  "word": "Contra.",
+  "start": 40.118,
+  "end": 40.987
+ },
+ {
+  "word": "Yahan",
+  "start": 41.178,
+  "end": 41.274
+ },
+ {
+  "word": "pe",
+  "start": 41.345,
+  "end": 42.054
+ },
+ {
+  "word": "commission...",
+  "start": 42.126,
+  "end": 43.283
+ },
+ {
+  "word": "zero!",
+  "start": 43.534,
+  "end": 44.0
+ },
+ {
+  "word": "Ek",
+  "start": 44.404,
+  "end": 44.475
+ },
+ {
+  "word": "project",
+  "start": 44.491,
+  "end": 44.617
+ },
+ {
+  "word": "₹5,000...",
+  "start": 44.617,
+  "end": 44.778
+ },
+ {
+  "word": "poora",
+  "start": 45.675,
+  "end": 45.855
+ },
+ {
+  "word": "tumhara.",
+  "start": 45.891,
+  "end": 46.063
+ },
+ {
+  "word": "₹5,000,",
+  "start": 46.063,
+  "end": 46.213
+ },
+ {
+  "word": "₹5,000,",
+  "start": 46.213,
+  "end": 48.153
+ },
+ {
+  "word": "₹5,000...",
+  "start": 48.153,
+  "end": 49.824
+ },
+ {
+  "word": "poore",
+  "start": 49.824,
+  "end": 50.115
+ },
+ {
+  "word": "₹15,000!",
+  "start": 50.332,
+  "end": 52.061
+ },
+ {
+  "word": "Ab",
+  "start": 52.061,
+  "end": 52.869
+ },
+ {
+  "word": "experience",
+  "start": 52.917,
+  "end": 53.443
+ },
+ {
+  "word": "ka",
+  "start": 53.479,
+  "end": 53.551
+ },
+ {
+  "word": "jugaad?",
+  "start": 53.569,
+  "end": 54.017
+ },
+ {
+  "word": "Detail",
+  "start": 54.396,
+  "end": 54.618
+ },
+ {
+  "word": "mein",
+  "start": 54.654,
+  "end": 54.761
+ },
+ {
+  "word": "chahiye",
+  "start": 54.797,
+  "end": 54.977
+ },
+ {
+  "word": "toh",
+  "start": 55.013,
+  "end": 55.12
+ },
+ {
+  "word": "comment",
+  "start": 55.144,
+  "end": 55.335
+ },
+ {
+  "word": "karo",
+  "start": 55.383,
+  "end": 56.08
+ },
+ {
+  "word": "JUGAAD...",
+  "start": 56.218,
+  "end": 56.865
+ },
+ {
+  "word": "guide",
+  "start": 57.081,
+  "end": 57.224
+ },
+ {
+  "word": "seedha",
+  "start": 57.296,
+  "end": 57.511
+ },
+ {
+  "word": "DM",
+  "start": 57.583,
+  "end": 57.87
+ },
+ {
+  "word": "mein.",
+  "start": 57.906,
+  "end": 58.085
+ }
 ]
