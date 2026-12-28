@@ -4,15 +4,20 @@
 // Faceless: the jars and the notes do the acting. Apple emoji only. No green.
 import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { loadFont as loadPlayfair } from "@remotion/google-fonts/PlayfairDisplay";
+import { loadFont as loadLilita } from "@remotion/google-fonts/LilitaOne";
+import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
+import { loadFont as loadMarker } from "@remotion/google-fonts/PermanentMarker";
 import { paisaPlot } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
 import { Sfx } from "../../motion";
-import { FONTS, DISPLAY } from "../../fonts";
 import { timing } from "../../timing";
 import words from "../../../public/reels/pp-salaryday/captions.words.json";
 
-const NUM = loadPlayfair("normal", { weights: ["900"], subsets: ["latin"] }).fontFamily;
+const HEAD = loadLilita("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
+const BODY = loadOutfit("normal", { weights: ["600", "800", "900"], subsets: ["latin"] }).fontFamily;
+const MARK = loadMarker("normal", { weights: ["400"], subsets: ["latin"] }).fontFamily;
+const NUM = HEAD, DISPLAY = HEAD;
+const FONTS = { Inter: BODY };
 export const t = timing(words);
 export const AUDIO = "reels/pp-salaryday/vo.wav";
 const w = (i: number) => t.at(i, 0);
@@ -20,7 +25,7 @@ const LAST = words[words.length - 1].end;
 const END = Math.round((LAST + 0.8) * 30);
 export const durationInFrames = END;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const INK = "#16171A", RED = "#E8384F", ORANGE = "#FF7A1A", NOTE = "#C9BFA8", NOTE2 = "#A89D84";
+const INK = "#16171A", RED = "#E8384F", ORANGE = "#2E5BFF", NOTE = "#C9BFA8", NOTE2 = "#A89D84";
 const ease = (f: number, a: number, d = 14) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 const pop = (f: number, a: number, d = 12) => (a <= 0 ? 1 : interpolate(f, [a - 2, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.8)) }));
 const slam = (f: number, a: number) => interpolate(f, [a - 1, a + 6], [1.8, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -58,8 +63,9 @@ const Kitchen: React.FC<{ dim?: number }> = ({ dim = 0 }) => (
 );
 
 const Tag: React.FC<{ text: string; f: number; at: number; top?: number; size?: number; dark?: boolean; el?: string }> = ({ text, f, at, top = 250, size = 54, dark, el }) => (
-  <div data-el={el} data-kind={el ? "content" : undefined} style={{ position: "absolute", left: 60, right: 140, top, display: "flex", justifyContent: "center", opacity: f < at - 2 ? 0 : 1, transform: `scale(${pop(f, at)})` }}>
-    <div style={{ background: dark ? INK : "#fff", color: dark ? "#fff" : INK, fontFamily: FONTS.Inter, fontWeight: 800, fontSize: size, padding: "14px 30px", borderRadius: 16, boxShadow: "0 10px 30px rgba(0,0,0,0.25)", textAlign: "center", lineHeight: 1.15 }}>{text}</div>
+  <div data-el={el} data-kind={el ? "content" : undefined} style={{ position: "absolute", left: 60, right: 140, top, display: "flex", justifyContent: "center", opacity: f < at - 2 ? 0 : 1, transform: `scale(${pop(f, at)}) rotate(-1.5deg)` }}>
+    <div style={{ position: "relative", background: dark ? INK : "#FFE45C", color: dark ? "#FFE45C" : INK, fontFamily: HEAD, fontSize: size, padding: "12px 34px 8px", borderRadius: 4, boxShadow: "0 8px 18px rgba(0,0,0,0.18)", textAlign: "center", lineHeight: 1.1, letterSpacing: 1,
+      clipPath: "polygon(0 6%, 3% 0, 97% 4%, 100% 0, 99% 94%, 96% 100%, 4% 96%, 0 100%)" }}>{text}</div>
   </div>
 );
 
@@ -74,14 +80,16 @@ const Note: React.FC<{ x: number; y: number; r?: number; s?: number; o?: number 
 /** salary stack in front of the jars; shrinks as transfers happen */
 const Stack: React.FC<{ f: number; count: number; glow?: number }> = ({ f, count, glow = 0 }) => (
   <div data-el="stack" data-kind="content" style={{ position: "absolute", left: 335, top: 1250, width: 290, height: 170 }}>
-    <div style={{ position: "absolute", inset: -30, borderRadius: 40, background: `radial-gradient(closest-side, rgba(255,122,26,${0.45 * glow}), transparent)` }} />
+    <div style={{ position: "absolute", inset: -30, borderRadius: 40, background: `radial-gradient(closest-side, rgba(46,91,255,${0.45 * glow}), transparent)` }} />
     {Array.from({ length: Math.max(0, Math.round(count)) }).map((_, i) => (
       <Note key={i} x={60 + ((i * 7) % 11) - 5} y={90 - i * 9} r={((i * 13) % 9) - 4} />
     ))}
   </div>
 );
 
-const Jar: React.FC<{ i: number; f: number; fill: number; label: string; extra?: React.ReactNode; hot?: boolean }> = ({ i, f, fill, label, extra, hot }) => {
+const Jar: React.FC<{ i: number; f: number; fill: number; label: string; extra?: React.ReactNode; hot?: boolean; revealAt?: number }> = ({ i, f, fill, label, extra, hot, revealAt }) => {
+  const shown = revealAt !== undefined && f >= revealAt;
+  const rk = shown ? pop(f, revealAt!) : 1;
   const x = JX[i];
   return (
     <div data-el={`jar${i}`} data-kind="content" style={{ position: "absolute", left: x, top: JY, width: JW, height: JH }}>
@@ -94,10 +102,10 @@ const Jar: React.FC<{ i: number; f: number; fill: number; label: string; extra?:
       {/* glass */}
       <div style={{ position: "absolute", inset: 0, borderRadius: "34px 34px 40px 40px", border: `5px solid ${hot ? ORANGE : "rgba(255,255,255,0.95)"}`, background: "linear-gradient(90deg, rgba(255,255,255,0.35), rgba(255,255,255,0.08) 40%, rgba(255,255,255,0.3))", boxShadow: "0 18px 30px rgba(0,0,0,0.18)" }} />
       <div style={{ position: "absolute", left: 30, top: 30, width: 18, height: JH - 90, borderRadius: 9, background: "rgba(255,255,255,0.55)" }} />
-      {/* label */}
-      <div style={{ position: "absolute", left: 14, right: 14, top: 120, background: "#BFE3E8", border: "3px solid #8CC7CF", borderRadius: 10, padding: "10px 4px", textAlign: "center", fontFamily: FONTS.Inter, fontWeight: 900, fontSize: 26, color: INK, transform: "rotate(-2deg)" }}>
-        <div style={{ fontFamily: NUM, fontSize: 40, lineHeight: 1 }}>{i + 1}</div>
-        {label}
+      {/* label: masking tape + marker, "?" until the voice names it */}
+      <div style={{ position: "absolute", left: 6, right: 6, top: 110, background: "#F4EFE3", borderRadius: 4, padding: "10px 4px 6px", textAlign: "center", transform: `rotate(${i % 2 ? 2 : -2}deg) scale(${rk})`, boxShadow: "0 3px 6px rgba(0,0,0,0.15)" }}>
+        <div style={{ fontFamily: HEAD, fontSize: 42, lineHeight: 1, color: ORANGE }}>{i + 1}</div>
+        <div style={{ fontFamily: MARK, fontSize: shown ? 30 : 60, lineHeight: 1.1, color: shown ? INK : "#9A968C" }}>{shown ? label : "?"}</div>
       </div>
       {extra}
     </div>
@@ -225,7 +233,7 @@ const Jars: React.FC = () => {
         )}
       </div>
       {[0, 1, 2].map((i) => (
-        <Jar key={i} i={i} f={f} fill={fill(i)} label={LABEL[i]} hot={hot === i}
+        <Jar key={i} i={i} f={f} fill={fill(i)} label={LABEL[i]} hot={hot === i} revealAt={[w(28), w(42), w(70)][i]}
           extra={f >= T[i] + 20 ? <div style={{ position: "absolute", top: -60, left: 0, right: 0, textAlign: "center", transform: `scale(${pop(f, T[i] + 20)})` }}><E n="check" s={70} /></div> : null} />
       ))}
       {T.map((a, i) => <Fly key={i} f={f} a={a} i={i} />)}
@@ -314,10 +322,12 @@ const Captions: React.FC = () => {
   if (words[i].end + 0.5 < s) return null;
   const g = Math.floor(i / 3) * 3;
   return (
-    <div style={{ position: "absolute", left: 60, right: 140, top: 1470, display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
-      {words.slice(g, g + 3).map((x, j) => (
-        <span key={j} style={{ fontFamily: FONTS.Inter, fontWeight: 900, fontSize: 58, color: g + j === i ? ORANGE : "#fff", WebkitTextStroke: "2px #111", textShadow: "0 4px 10px rgba(0,0,0,0.5)" }}>{x.word.replace(/[.,!?:…]+$/g, "")}</span>
-      ))}
+    <div style={{ position: "absolute", left: 60, right: 140, top: 1470, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: INK, borderRadius: 22, padding: "10px 24px", display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}>
+        {words.slice(g, g + 3).map((x, j) => (
+          <span key={j} style={{ fontFamily: BODY, fontWeight: 900, fontSize: 54, color: g + j === i ? "#FFE45C" : "#fff" }}>{x.word.replace(/[.,!?:…]+$/g, "")}</span>
+        ))}
+      </div>
     </div>
   );
 };
