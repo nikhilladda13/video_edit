@@ -502,12 +502,12 @@
  {
   "word": "₹5,000,",
   "start": 46.213,
-  "end": 48.153
+  "end": 47.77
  },
  {
   "word": "₹5,000...",
-  "start": 48.153,
-  "end": 49.824
+  "start": 47.77,
+  "end": 49.596
  },
  {
   "word": "poore",
@@ -516,82 +516,67 @@
  },
  {
   "word": "₹15,000!",
-  "start": 50.332,
-  "end": 52.061
+  "start": 50.115,
+  "end": 50.969
  },
  {
-  "word": "Ab",
-  "start": 52.061,
-  "end": 52.869
- },
- {
-  "word": "experience",
-  "start": 52.917,
-  "end": 53.443
+  "word": "Experience",
+  "start": 51.985,
+  "end": 52.42
  },
  {
   "word": "ka",
-  "start": 53.479,
-  "end": 53.551
+  "start": 52.491,
+  "end": 52.599
  },
  {
-  "word": "jugaad?",
-  "start": 53.569,
-  "end": 54.017
+  "word": "jugaad",
+  "start": 52.617,
+  "end": 52.922
  },
  {
-  "word": "Detail",
-  "start": 54.396,
-  "end": 54.618
+  "word": "chahiye?",
+  "start": 52.958,
+  "end": 53.613
  },
  {
-  "word": "mein",
-  "start": 54.654,
-  "end": 54.761
- },
- {
-  "word": "chahiye",
-  "start": 54.797,
-  "end": 54.977
- },
- {
-  "word": "toh",
-  "start": 55.013,
-  "end": 55.12
+  "word": "Toh",
+  "start": 53.677,
+  "end": 53.756
  },
  {
   "word": "comment",
-  "start": 55.144,
-  "end": 55.335
+  "start": 53.804,
+  "end": 54.079
  },
  {
   "word": "karo",
-  "start": 55.383,
-  "end": 56.08
+  "start": 54.115,
+  "end": 54.689
  },
  {
   "word": "JUGAAD...",
-  "start": 56.218,
-  "end": 56.865
+  "start": 54.752,
+  "end": 55.263
  },
  {
   "word": "guide",
-  "start": 57.081,
-  "end": 57.224
+  "start": 55.666,
+  "end": 55.822
  },
  {
   "word": "seedha",
-  "start": 57.296,
-  "end": 57.511
+  "start": 55.893,
+  "end": 56.324
  },
  {
   "word": "DM",
-  "start": 57.583,
-  "end": 57.87
+  "start": 56.36,
+  "end": 56.611
  },
  {
   "word": "mein.",
-  "start": 57.906,
-  "end": 58.085
+  "start": 56.647,
+  "end": 56.826
  }
 ]

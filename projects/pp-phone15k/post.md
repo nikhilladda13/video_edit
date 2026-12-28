@@ -8,8 +8,7 @@
 2️⃣ Upwork: bade client khud kaam post karte hain
 3️⃣ Contra: freelancer se 0% commission
 
-Experience nahi hai? Uska jugaad guide mein hai.
-👇 Comment karo "JUGAAD", full guide (links + step-by-step) seedha DM mein.
+Experience ka jugaad chahiye? 👇 Comment karo "JUGAAD", full guide (links + step-by-step) seedha DM mein.
 
 Ye reel us dost ko bhejo jo din bhar scroll karta hai 😅
 
