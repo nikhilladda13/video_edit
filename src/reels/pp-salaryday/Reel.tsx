@@ -39,6 +39,7 @@ const S = { hook: [0, w(15)], three: [w(15), w(26)], jars: [w(26), w(96)], rule:
 const T = [w(28), w(42), w(70)]; // the moment each jar receives its notes
 const JX = [95, 365, 635]; // jar left x, width 230
 const JY = 820, JW = 230, JH = 360;
+const APPEAR = [w(26), w(38), w(68)]; // each jar comes on screen only when its transfer is named
 const LABEL = ["RENT + EMI", "BACHAT 20%", "SAARE BILL"];
 
 /* ---------------- kitchen ---------------- */
@@ -167,11 +168,6 @@ const Three: React.FC = () => {
       <div style={{ position: "absolute", left: 60, right: 140, top: 360, textAlign: "center", fontFamily: DISPLAY, fontSize: 120, color: INK, lineHeight: 1, transform: `scale(${slam(f, w(18))})`, opacity: f < w(18) - 2 ? 0 : 1 }}>
         SIRF <span style={{ color: ORANGE }}>3</span> TRANSFER
       </div>
-      {[0, 1, 2].map((i) => (
-        <div key={i} style={{ opacity: f < w(19) + i * 5 ? 0 : 1, transform: `translateY(${(1 - pop(f, w(19) + i * 5)) * 120}px)` }}>
-          <Jar i={i} f={f} fill={0} label={LABEL[i]} />
-        </div>
-      ))}
       {f >= w(23) ? <Tag text="KHARCHA BAAD MEIN" f={f} at={w(23)} top={560} size={50} dark /> : null}
       <Stack f={f} count={8} />
     </AbsoluteFill>
@@ -233,8 +229,12 @@ const Jars: React.FC = () => {
         )}
       </div>
       {[0, 1, 2].map((i) => (
-        <Jar key={i} i={i} f={f} fill={fill(i)} label={LABEL[i]} hot={hot === i} revealAt={[w(28), w(42), w(70)][i]}
-          extra={f >= T[i] + 20 ? <div style={{ position: "absolute", top: -60, left: 0, right: 0, textAlign: "center", transform: `scale(${pop(f, T[i] + 20)})` }}><E n="check" s={70} /></div> : null} />
+        f < APPEAR[i] - 2 ? null : (
+          <div key={i} style={{ transform: `translateY(${(1 - pop(f, APPEAR[i])) * 160}px)`, opacity: ease(f, APPEAR[i] - 2, 6) }}>
+            <Jar i={i} f={f} fill={fill(i)} label={LABEL[i]} hot={hot === i} revealAt={[w(28), w(42), w(70)][i]}
+              extra={f >= T[i] + 20 ? <div style={{ position: "absolute", top: -60, left: 0, right: 0, textAlign: "center", transform: `scale(${pop(f, T[i] + 20)})` }}><E n="check" s={70} /></div> : null} />
+          </div>
+        )
       ))}
       {T.map((a, i) => <Fly key={i} f={f} a={a} i={i} />)}
       <Stack f={f} count={left} glow={step === 3 ? 0.6 + 0.4 * Math.sin(f / 5) : 0} />
@@ -340,7 +340,7 @@ const Sounds: React.FC = () => (
     <Sfx at={w(6) + 6} name="glitch" volume={0.35} />
     <Sfx at={w(12)} name="impact" volume={0.5} />
     <Sfx at={w(18)} name="impact" volume={0.4} />
-    {[0, 1, 2].map((i) => <Sfx key={`j${i}`} at={w(19) + i * 5} name="pop" volume={0.3} />)}
+    {[w(26), w(38), w(68)].map((a, i) => <Sfx key={`j${i}`} at={a} name="pop" volume={0.35} />)}
     {T.map((a, i) => (
       <React.Fragment key={i}>
         <Sfx at={a} name="whoosh" volume={0.35} />
