@@ -1,0 +1,3 @@
+# Sources: pp-jan1rules
+- Moneycontrol, "Financial changes from January 1, 2027: Know what changes for bank customers, UPI users and taxpayers" (28 Dec 2026): https://www.moneycontrol.com/news/business/personal-finance/financial-changes-from-january-1-2027-know-what-changes-for-bank-customers-upi-users-and-taxpayers-14111143.html
+  SMS ≤ ₹500 optional for banks; fraud compensation 85% or ₹25,000 (losses up to ₹50,000); recovery agents 8 am–7 pm + 1 day notice; misselling consent; e-commerce 48 h / 1 month; SIM-binding WhatsApp/Telegram; TRAI rebate > 24 h outage; used vehicle 10-day reconsideration.
