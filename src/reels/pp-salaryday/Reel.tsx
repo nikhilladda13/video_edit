@@ -1,402 +1,277 @@
-// Reel "pp-salaryday": Salary day rule (script by the user, 28 Dec 2026).
-// Template "Bank app": the story plays inside a banking-app phone on a deep-violet stage.
-// Salary credit, balance draining, 3 scheduled transfers built one by one as they are spoken, savings chart,
-// bills paid, free-to-spend balance. Kinetic type around the phone. Fonts Unbounded + Manrope (new for this page).
-// Apple emoji only. No green.
+// Reel "pp-salaryday" (Paisa Plot): Salary day rule, script by the user (28 Dec 2026).
+// Page template (same as the hits 52 hafte / 12 mahine): Priya character, real ₹100 notes, lime stickers, chapter header.
+// The 3 transfers appear one by one, only when the voice names them.
 import React from "react";
-import { AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { loadFont as loadUnbounded } from "@remotion/google-fonts/Unbounded";
-import { loadFont as loadManrope } from "@remotion/google-fonts/Manrope";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { paisaPlot } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
-import { Sfx } from "../../motion";
-import { timing } from "../../timing";
+import { MusicBed, Sfx, Shake } from "../../motion";
+import { ALERT, Chip, DISPLAY, Headline, INK, LIME, MONO, MUTED, PAPER, PlotFrame, Sticker, type Surface } from "../../paisaplot/Plot";
+import { Person, RoomBG, ShopBG, StageBG, StreetBG } from "../../paisaplot/People";
 import words from "../../../public/reels/pp-salaryday/captions.words.json";
 
-const HEAD = loadUnbounded("normal", { weights: ["700", "900"], subsets: ["latin"] }).fontFamily;
-const UI = loadManrope("normal", { weights: ["600", "700", "800"], subsets: ["latin"] }).fontFamily;
-export const t = timing(words);
 export const AUDIO = "reels/pp-salaryday/vo.wav";
-const w = (i: number) => t.at(i, 0);
 const LAST = words[words.length - 1].end;
-const END = Math.round((LAST + 0.8) * 30);
+const END = Math.round((LAST + 1.0) * 30);
 export const durationInFrames = END;
+const F = (s: number) => Math.round(s * 30);
+const W = (i: number) => F(words[i].start);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const pop = (f: number, at: number) => interpolate(f, [at, at + 8], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.8)) });
+const rnd = (s: number) => { const x = Math.sin(s * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+const WHITE = "#FFFFFF";
+const KEYS = /^(salary|10|gayab|order|3|transfer|rent|emi|fixed|20|percent|₹50,000|₹10,000|bachat|₹1,20,000|bijli|phone|recharge|bill|jhatka|tumhara|guilt|rule|pehle|phir|kharcha|ulta|comment|kitne|dost|bhejo)[.,!?:]*$/i;
 
-const BG1 = "#120C2E", BG2 = "#2A1563", VIOLET = "#7C5CFF", PINK = "#FF4D8D", GOLD = "#FFC83D", RED = "#FF4D5E", WHITE = "#FFFFFF";
-const APP = "#0E0B1F", CARD = "#1C1838", MUTED = "#9C97C4";
-const ease = (f: number, a: number, d = 14) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-const pop = (f: number, a: number, d = 12) => (a <= 0 ? 1 : interpolate(f, [a - 2, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.7)) }));
-const slam = (f: number, a: number) => interpolate(f, [a - 1, a + 6], [1.7, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-const vis = (f: number, a: number) => (f < a - 2 ? 0 : 1);
-const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
-
-const E: React.FC<{ n: string; s: number; style?: React.CSSProperties }> = ({ n, s, style }) => (
-  <Img src={staticFile(`emoji/${n}.png`)} style={{ width: s, height: s, display: "inline-block", verticalAlign: "middle", ...style }} />
+const S = {
+  hook: [0, W(15)], three: [W(15), W(26)], t1: [W(26), W(38)], t2: [W(38), W(59)], year: [W(59), W(68)],
+  t3: [W(68), W(84)], free: [W(84), W(96)], rule: [W(96), W(110)], cta: [W(110), END],
+} as const;
+const CH = 9;
+const PRIYA = { shirt: "#E8564A", pants: "#2C3E66", hair: "long" as const };
+const Frame: React.FC<{ s: keyof typeof S; surface: Surface; ch: number; label: string }> = ({ s, surface, ch, label }) => (
+  <PlotFrame surface={surface} chapter={ch} chapters={CH} label={label} from={S[s][0]} total={S[s][1] - S[s][0]} />
 );
 
-/* ---------------- stage ---------------- */
-const Stage: React.FC<{ red?: number }> = ({ red = 0 }) => {
+/** Big slam card. */
+const Slam: React.FC<{ at: number; text: string; top: number; size?: number; sub?: string; bg?: string; c?: string; left?: number; width?: number }> = ({ at, text, top, size = 170, sub, bg = LIME, c = INK, left = 90, width = 760 }) => {
   const f = useCurrentFrame();
+  if (f < at) return null;
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 50% 35%, ${BG2}, ${BG1} 70%)` }}>
-      <div style={{ position: "absolute", left: -200 + Math.sin(f / 50) * 40, top: 300, width: 700, height: 700, borderRadius: 350, background: VIOLET, opacity: 0.25, filter: "blur(120px)" }} />
-      <div style={{ position: "absolute", right: -220, top: 1100 + Math.cos(f / 60) * 40, width: 650, height: 650, borderRadius: 325, background: PINK, opacity: 0.18, filter: "blur(130px)" }} />
-      <div style={{ position: "absolute", inset: 0, opacity: 0.12, backgroundImage: "radial-gradient(rgba(255,255,255,0.6) 1.5px, transparent 1.5px)", backgroundSize: "44px 44px" }} />
-      <div style={{ position: "absolute", inset: 0, background: RED, opacity: red * 0.35 }} />
-    </AbsoluteFill>
-  );
-};
-
-/* big kinetic headline above the phone */
-const Head: React.FC<{ children: React.ReactNode; f: number; at: number; size?: number; el?: string; top?: number }> = ({ children, f, at, size = 76, el, top = 240 }) => (
-  <div data-el={el} data-kind={el ? "content" : undefined} style={{ position: "absolute", left: 60, right: 140, top, textAlign: "center", fontFamily: HEAD, fontWeight: 900, fontSize: size, lineHeight: 1.05, color: WHITE, letterSpacing: -1,
-    opacity: vis(f, at), transform: `translateY(${(1 - ease(f, at, 10)) * 40}px)` }}>{children}</div>
-);
-
-/* phone shell */
-const PX = 200, PY = 440, PW = 600, PH = 1000;
-const Phone: React.FC<{ children: React.ReactNode; shake?: number }> = ({ children, shake = 0 }) => (
-  <div data-el="phone" data-kind="content" style={{ position: "absolute", left: PX, top: PY, width: PW, height: PH, borderRadius: 70, background: "#05040C", padding: 14, boxSizing: "border-box",
-    boxShadow: "0 40px 90px rgba(0,0,0,0.55), 0 0 0 3px #3A3560, 0 0 80px rgba(124,92,255,0.35)", transform: `translateX(${shake}px)` }}>
-    <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 58, background: APP, overflow: "hidden", fontFamily: UI, color: WHITE }}>
-      <div style={{ position: "absolute", left: 40, right: 40, top: 22, display: "flex", justifyContent: "space-between", fontWeight: 800, fontSize: 24, zIndex: 5 }}>
-        <span>9:41</span>
-        <span>5G</span>
-      </div>
-      <div style={{ width: 150, height: 34, borderRadius: 17, background: "#000", position: "absolute", left: "50%", marginLeft: -75, top: 18, zIndex: 6 }} />
-      {children}
-    </div>
-  </div>
-);
-
-const AppHeader: React.FC<{ title: string; sub?: string }> = ({ title, sub }) => (
-  <div style={{ position: "absolute", left: 36, right: 36, top: 80 }}>
-    <div style={{ fontSize: 22, fontWeight: 700, color: MUTED }}>{sub ?? "Paisa Bank"}</div>
-    <div style={{ fontSize: 38, fontWeight: 800 }}>{title}</div>
-  </div>
-);
-
-/* ---------------- scenes ---------------- */
-const SPENDS: [string, string, number][] = [["pizza", "Khana order", 640], ["shopping-bags", "Online shopping", 3499], ["car", "Cab", 380], ["camera-with-flash", "Weekend plan", 2200], ["trolley", "Grocery", 1850], ["pizza", "Khana order", 720]];
-
-const Hook: React.FC = () => {
-  const f = useCurrentFrame();
-  const d0 = w(3), d1 = w(6) + 4;
-  const bal = interpolate(f, [d0, d1], [50000, 0], { ...clamp, easing: Easing.in(Easing.quad) });
-  const zero = f >= d1;
-  const day = Math.round(interpolate(f, [d0, d1], [1, 10], clamp));
-  const shake = zero && f < d1 + 12 ? Math.sin(f * 2.7) * 14 : 0;
-  return (
-    <AbsoluteFill>
-      <Stage red={zero ? ease(f, d1, 6) * (1 - ease(f, d1 + 10, 20)) : 0} />
-      <Head el="title" f={f} at={0} size={54}>SALARY GAYAB<br />KYUN HO JAATI HAI?</Head>
-      <Phone shake={shake}>
-        <AppHeader title="Salary account" sub={`${day} tareekh`} />
-        <div style={{ position: "absolute", left: 24, right: 24, top: interpolate(pop(f, 4), [0, 1], [-160, 170]), borderRadius: 28, background: "rgba(255,255,255,0.12)", padding: "18px 22px", display: "flex", gap: 16, alignItems: "center", opacity: 1 - ease(f, d0, 10) }}>
-          <E n="bank" s={60} />
-          <div><div style={{ fontSize: 22, color: MUTED, fontWeight: 700 }}>Credited</div><div style={{ fontSize: 30, fontWeight: 800 }}>Salary ₹50,000 aa gayi!</div></div>
-        </div>
-        <div style={{ position: "absolute", left: 36, right: 36, top: 300, borderRadius: 34, padding: "26px 30px", background: zero ? "linear-gradient(135deg,#5A1020,#2A0A14)" : `linear-gradient(135deg, ${VIOLET}, #4B2BD6)` }}>
-          <div style={{ fontSize: 24, fontWeight: 700, opacity: 0.8 }}>Balance</div>
-          <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 88, letterSpacing: -3, color: zero ? RED : WHITE }}>{inr(bal)}</div>
-        </div>
-        <div style={{ position: "absolute", left: 36, right: 36, top: 520 }}>
-          {SPENDS.map(([e, l, a], k) => {
-            const at = d0 + k * ((d1 - d0) / SPENDS.length);
-            if (f < at - 1) return null;
-            return (
-              <div key={k} style={{ display: "flex", alignItems: "center", gap: 16, height: 64, opacity: ease(f, at, 6), transform: `translateX(${(1 - ease(f, at, 8)) * 60}px)` }}>
-                <E n={e} s={42} /><span style={{ flex: 1, fontSize: 26, fontWeight: 700 }}>{l}</span><span style={{ fontSize: 26, fontWeight: 800, color: PINK }}>−₹{a.toLocaleString("en-IN")}</span>
-              </div>
-            );
-          })}
-        </div>
-      </Phone>
-      {f >= w(6) ? (
-        <div data-el="gayab" data-kind="content" style={{ position: "absolute", left: 60, right: 140, top: 1200, textAlign: "center", transform: `scale(${slam(f, w(6))}) rotate(-4deg)` }}>
-          <span style={{ background: RED, color: WHITE, fontFamily: HEAD, fontWeight: 900, fontSize: 56, padding: "10px 28px", borderRadius: 18 }}>10 DIN MEIN GAYAB</span>
-        </div>
-      ) : null}
-      {f >= w(7) ? (
-        <AbsoluteFill style={{ background: "rgba(10,6,30,0.86)", opacity: ease(f, w(7), 6) }}>
-          <div style={{ position: "absolute", left: 60, right: 140, top: 600, textAlign: "center", fontFamily: HEAD, fontWeight: 900, color: WHITE }}>
-            <div style={{ fontSize: 58, opacity: 0.85 }}>GALTI <span style={{ textDecoration: "line-through", textDecorationColor: RED, textDecorationThickness: 9 }}>KHARCHE</span> KI NAHI</div>
-            {f >= w(12) ? <div style={{ fontSize: 160, lineHeight: 1.05, marginTop: 30, color: GOLD, transform: `scale(${slam(f, w(12))})` }}>ORDER<br />KI!</div> : null}
-          </div>
-        </AbsoluteFill>
-      ) : null}
-    </AbsoluteFill>
-  );
-};
-
-const Three: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill>
-      <Stage />
-      <Head el="t3" f={f} at={w(15)} size={56}>SALARY WALE DIN</Head>
-      <div data-el="three" data-kind="content" style={{ position: "absolute", left: 60, right: 140, top: 480, textAlign: "center", fontFamily: HEAD, fontWeight: 900, color: WHITE, opacity: vis(f, w(18)) }}>
-        <div style={{ fontSize: 420, lineHeight: 1, color: GOLD, transform: `scale(${slam(f, w(19))})`, textShadow: "0 20px 60px rgba(255,200,61,0.35)" }}>3</div>
-        <div style={{ fontSize: 86, marginTop: -10 }}>TRANSFER</div>
-      </div>
-      {f >= w(23) ? (
-        <div style={{ position: "absolute", left: 60, right: 140, top: 1180, textAlign: "center", opacity: ease(f, w(23), 8) }}>
-          <span style={{ border: `4px solid ${PINK}`, color: WHITE, fontFamily: HEAD, fontWeight: 700, fontSize: 44, padding: "12px 28px", borderRadius: 999 }}>kharcha baad mein</span>
-        </div>
-      ) : null}
-    </AbsoluteFill>
-  );
-};
-
-/* the scheduled-transfers list that builds up, one row per spoken transfer */
-const ROWS = [
-  { at: 28, icon: "house", name: "Rent + EMI", note: "fixed", color: VIOLET },
-  { at: 44, icon: "money-bag", name: "Bachat account", note: "20%", color: GOLD },
-  { at: 73, icon: "zap", name: "Saare bill", note: "ek saath", color: PINK },
-];
-const Schedule: React.FC<{ f: number; top: number; upto: number; settled?: boolean }> = ({ f, top, upto, settled }) => (
-  <div style={{ position: "absolute", left: 30, right: 30, top }}>
-    <div style={{ fontSize: 22, fontWeight: 800, color: MUTED, marginBottom: 10 }}>SALARY DAY · AUTO TRANSFER</div>
-    {ROWS.slice(0, upto).map((r, k) => {
-      const a = settled ? -100 : w(r.at);
-      return (
-        <div key={k} style={{ display: "flex", alignItems: "center", gap: 14, background: CARD, borderRadius: 22, padding: "12px 18px", marginBottom: 10, borderLeft: `8px solid ${r.color}`,
-          opacity: ease(f, a, 8), transform: `translateY(${(1 - ease(f, a, 10)) * 40}px)` }}>
-          <E n={r.icon} s={42} />
-          <div style={{ flex: 1 }}><div style={{ fontSize: 26, fontWeight: 800 }}>{k + 1}. {r.name}</div><div style={{ fontSize: 20, color: MUTED, fontWeight: 700 }}>{r.note}</div></div>
-          {f >= a + 16 ? <E n="check" s={38} style={{ transform: `scale(${pop(f, a + 16)})` }} /> : null}
-        </div>
-      );
-    })}
-  </div>
-);
-
-/* swipe-to-schedule sheet */
-const Sheet: React.FC<{ f: number; at: number; to: string; amount: React.ReactNode; icon: string; color: string; top?: number }> = ({ f, at, to, amount, icon, color, top = 520 }) => {
-  const k = ease(f, at + 6, 16);
-  const done = f >= at + 22;
-  return (
-    <div style={{ position: "absolute", left: 20, right: 20, top, borderRadius: 36, background: "#231E45", padding: "22px 26px", boxShadow: "0 -20px 40px rgba(0,0,0,0.4)", transform: `translateY(${(1 - ease(f, at - 4, 10)) * 500}px)` }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <E n={icon} s={54} />
-        <div><div style={{ fontSize: 20, color: MUTED, fontWeight: 700 }}>Bhejo</div><div style={{ fontSize: 32, fontWeight: 800 }}>{to}</div></div>
-      </div>
-      <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 52, margin: "12px 0", color }}>{amount}</div>
-      <div style={{ position: "relative", height: 72, borderRadius: 36, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
-        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${12 + k * 88}%`, background: color, opacity: 0.9, borderRadius: 36 }} />
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, fontWeight: 800, color: done ? APP : WHITE }}>{done ? "Scheduled" : "Swipe to schedule  >>>"}</div>
-      </div>
+    <div data-el="card" data-kind="content" style={{ position: "absolute", top, left, width, textAlign: "center", transform: `scale(${pop(f, at)}) rotate(-2deg)` }}>
+      <span style={{ display: "inline-block", background: bg, color: c, fontFamily: DISPLAY, fontSize: size, lineHeight: 1.05, padding: "0 28px", border: `6px solid ${INK}`, borderRadius: 18, boxShadow: `12px 12px 0 ${INK}` }}>{text}</span>
+      {sub && <div style={{ marginTop: 18, fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 3, color: INK }}><span style={{ background: WHITE, padding: "4px 14px", borderRadius: 8, border: `3px solid ${INK}` }}>{sub}</span></div>}
     </div>
   );
 };
 
-const Transfers: React.FC = () => {
+// ---------- real ₹100 notes ----------
+const NOTE = staticFile("notes/100-front.png");
+const noteStyle = (x: number, y: number, i: number, w: number): React.CSSProperties => ({
+  position: "absolute", left: x + (rnd(i + x) - 0.5) * 16, top: y, width: w, transform: `perspective(900px) rotateX(60deg) rotate(${(rnd(i * 3 + x) - 0.5) * 7}deg)`, filter: "drop-shadow(0 5px 2px rgba(0,0,0,0.4))",
+});
+/** Notes drop in one by one from `at`. */
+const Stack: React.FC<{ n: number; x: number; base: number; at: number; step?: number; w?: number; gap?: number; label?: string; lc?: string }> = ({ n, x, base, at, step = 1, w = 300, gap = 13, label, lc = INK }) => {
   const f = useCurrentFrame();
-  const step = f < w(38) ? 0 : f < w(68) ? 1 : 2;
-  const heads = ["PEHLA TRANSFER", "DUSRA TRANSFER", "TEESRA TRANSFER"];
-  const headAt = [w(26), w(38), w(68)][step];
-  const chartAt = w(59);
-  const showChart = step === 1 && f >= chartAt - 2;
-  const upto = f >= w(73) ? 3 : f >= w(44) ? 2 : f >= w(28) ? 1 : 0;
-  const listTop = 160;
-  const below = listTop + 50 + upto * 92; // first free y under the list
+  if (f < at) return null;
+  const shown = Math.min(n, Math.floor((f - at) / step) + 1);
   return (
-    <AbsoluteFill>
-      <Stage />
-      <Head key={step} el={`h${step}`} f={f} at={headAt} size={58}>
-        <span style={{ color: [VIOLET, GOLD, PINK][step] }}>{step + 1}.</span> {heads[step]}
-      </Head>
-      <Phone>
-        <AppHeader title="Transfers" />
-        <Schedule f={f} top={listTop} upto={upto} />
-        {step === 0 && f >= w(28) - 4 ? <Sheet f={f} at={w(28)} to="Rent + EMI" amount={<span style={{ fontSize: 44 }}>Fixed kharcha</span>} icon="house" color={VIOLET} top={420} /> : null}
-        {step === 0 && f >= w(31) ? (
-          <div style={{ position: "absolute", left: 30, right: 30, top: 800, textAlign: "center", fontSize: 34, fontWeight: 800, color: RED, opacity: ease(f, w(31), 8) }}><E n="locked" s={44} /> bhaagna nahi hai</div>
-        ) : null}
-        {step === 1 && !showChart && f >= w(42) - 4 ? (
-          <Sheet f={f} at={w(42)} to="Bachat account" icon="money-bag" color={GOLD} top={below + 20}
-            amount={f < w(47) ? <span>Salary ka 20%</span> : <span><span style={{ color: MUTED, fontSize: 34 }}>₹50,000 →</span> <span style={{ display: "inline-block", transform: `scale(${slam(f, w(51))})` }}>{f >= w(51) - 2 ? "₹10,000" : "..."}</span></span>} />
-        ) : null}
-        {step === 1 && !showChart && f >= w(55) ? (
-          <div style={{ position: "absolute", left: 30, right: 30, top: 890, textAlign: "center", fontSize: 32, fontWeight: 800, color: RED, opacity: ease(f, w(55), 8) }}><E n="prohibited" s={40} /> ye chhuna nahi hai</div>
-        ) : null}
-        {showChart ? (
-          <div data-el="chart" data-kind="content" style={{ position: "absolute", left: 24, right: 24, top: below + 10, borderRadius: 34, background: CARD, padding: "20px 22px 24px", opacity: ease(f, chartAt, 8) }}>
-            <div style={{ fontSize: 22, color: MUTED, fontWeight: 800 }}>BACHAT · 12 MAHINE</div>
-            <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 64, color: GOLD }}>{inr(interpolate(f, [chartAt, w(62) + 8], [10000, 120000], { ...clamp, easing: Easing.out(Easing.quad) }))}</div>
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 8, height: 230, marginTop: 8 }}>
-              {Array.from({ length: 12 }).map((_, m) => (
-                <div key={m} style={{ flex: 1, height: ease(f, chartAt + m * 3, 10) * (16 + (m + 1) * 17), borderRadius: 8, background: `linear-gradient(${GOLD}, #FF9F1C)` }} />
-              ))}
-            </div>
-            {f >= w(66) ? <div style={{ marginTop: 12, fontSize: 30, fontWeight: 800, opacity: ease(f, w(66), 8) }}>bina soche <E n="sparkles" s={36} /></div> : null}
-          </div>
-        ) : null}
-        {step === 2 ? (
-          <div style={{ position: "absolute", left: 24, right: 24, top: below + 10 }}>
-            {[["zap", 70, "Bijli bill"], ["mobile-phone", 71, "Phone bill"], ["battery", 72, "Recharge"]].map(([n, at, l]) => {
-              const a = w(at as number);
-              if (f < a - 2) return null;
-              return (
-                <div key={n as string} style={{ display: "flex", alignItems: "center", gap: 16, background: "#231E45", borderRadius: 22, padding: "12px 18px", marginBottom: 10, transform: `scale(${pop(f, a)})` }}>
-                  <E n={n as string} s={44} /><span style={{ flex: 1, fontSize: 28, fontWeight: 800 }}>{l as string}</span>
-                  {f >= w(74) ? <span style={{ fontSize: 22, fontWeight: 900, color: APP, background: PINK, borderRadius: 10, padding: "6px 12px", transform: `rotate(-6deg) scale(${pop(f, w(74))})` }}>PAID</span> : null}
-                </div>
-              );
-            })}
-            {f >= w(81) ? <div style={{ textAlign: "center", fontSize: 28, fontWeight: 800, color: GOLD, marginTop: 6, opacity: ease(f, w(81), 8) }}>beech mahine jhatka nahi <E n="zap" s={34} /></div> : null}
-          </div>
-        ) : null}
-      </Phone>
-    </AbsoluteFill>
-  );
-};
-
-const Free: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill>
-      <Stage />
-      <Head el="free" f={f} at={w(84)} size={50}>JO BACHA...<br /><span style={{ color: GOLD }}>WOH TUMHARA</span></Head>
-      <Phone>
-        <AppHeader title="Free to spend" />
-        <div style={{ position: "absolute", left: 30, right: 30, top: 170, borderRadius: 34, padding: "28px 30px", background: `linear-gradient(135deg, ${PINK}, ${VIOLET})`, opacity: vis(f, w(87)), transform: `scale(${pop(f, w(87))})` }}>
-          <div style={{ fontSize: 24, fontWeight: 800, opacity: 0.85 }}>3 transfer ke baad</div>
-          <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 60, lineHeight: 1.1 }}>Kharch karo <E n="party" s={64} /></div>
-        </div>
-        <Schedule f={f} top={440} upto={3} settled />
-      </Phone>
-      {f >= w(91) ? (
-        <div data-el="guilt" data-kind="content" style={{ position: "absolute", left: 60, right: 140, top: 1200, textAlign: "center", transform: `scale(${slam(f, w(91))}) rotate(-3deg)` }}>
-          <span style={{ background: GOLD, color: APP, fontFamily: HEAD, fontWeight: 900, fontSize: 56, padding: "10px 28px", borderRadius: 18 }}>BINA GUILT!</span>
-        </div>
-      ) : null}
-    </AbsoluteFill>
-  );
-};
-
-const Rule: React.FC = () => {
-  const f = useCurrentFrame();
-  const flip = f >= w(103);
-  const k = ease(f, w(103), 10);
-  const line = (txt: string, n: string, y: number, c: string, at: number) => (
-    <div style={{ position: "absolute", left: 60, right: 140, top: y, display: "flex", alignItems: "center", gap: 26, opacity: vis(f, at), transform: `translateX(${(1 - ease(f, at, 10)) * -80}px)` }}>
-      <div style={{ width: 130, height: 130, borderRadius: 65, background: c, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: HEAD, fontWeight: 900, fontSize: 70, color: APP, flexShrink: 0 }}>{n}</div>
-      <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 70, color: WHITE, lineHeight: 1 }}>{txt}</div>
+    <div>
+      {Array.from({ length: shown }, (_, i) => {
+        const land = at + i * step, k = interpolate(f, [land, land + 5], [1, 0], { ...clamp, easing: Easing.in(Easing.quad) });
+        return <Img key={i} src={NOTE} style={noteStyle(x, base - i * gap - k * 160, i, w)} />;
+      })}
+      {label && <div style={{ position: "absolute", left: x - 30, width: w + 60, top: base + 70, textAlign: "center", fontFamily: MONO, fontWeight: 800, fontSize: 28, color: lc }}>{label}</div>}
     </div>
   );
-  return (
-    <AbsoluteFill>
-      <Stage red={flip ? k * 0.8 : 0} />
-      <Head el="rule" f={f} at={w(96)} size={52}>RULE YAAD RAKHO <E n="pin" s={56} style={{ marginTop: -12 }} /></Head>
-      {line("PEHLE TRANSFER", "1", interpolate(k, [0, 1], [520, 800]), flip ? RED : GOLD, w(99))}
-      {line("PHIR KHARCHA", "2", interpolate(k, [0, 1], [800, 520]), flip ? RED : VIOLET, w(101))}
-      {flip ? (
-        <div data-el="ulta" data-kind="content" style={{ position: "absolute", left: 60, right: 140, top: 1110, textAlign: "center", fontFamily: HEAD, fontWeight: 900, fontSize: 68, color: WHITE, opacity: vis(f, w(106)), transform: `scale(${slam(f, w(106))})` }}>
-          ULTA? SALARY GAYAB <E n="money-wings" s={76} style={{ marginTop: -14 }} />
-        </div>
-      ) : null}
-    </AbsoluteFill>
-  );
 };
-
-const Cta: React.FC = () => {
+/** A full stack that empties between a and b: notes fly up and away. */
+const Drain: React.FC<{ n: number; x: number; base: number; a: number; b: number; w?: number; gap?: number }> = ({ n, x, base, a, b, w = 300, gap = 13 }) => {
   const f = useCurrentFrame();
-  const q = "Tumhari salary kitne din chalti hai?";
-  const n = Math.floor(interpolate(f, [w(113), w(118) + 4], [0, q.length], clamp));
-  const share = f >= w(119);
   return (
-    <AbsoluteFill>
-      <Stage />
-      <Head el="cta" f={f} at={w(110)} size={52}>{share ? "US DOST KO BHEJO" : "COMMENT MEIN BATAO"}</Head>
-      <Phone>
-        <AppHeader title={share ? "Share" : "Comments"} sub="the.paisa.plot" />
-        {!share ? (
-          <div style={{ position: "absolute", left: 24, right: 24, top: 180 }}>
-            <div style={{ background: CARD, borderRadius: 26, padding: "22px 24px", fontSize: 38, fontWeight: 800, minHeight: 110, lineHeight: 1.25 }}>{q.slice(0, n)}{n < q.length && f % 16 < 8 ? "|" : ""}</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 20 }}>
-              {["5 din", "10 din", "20 din", "poora mahina"].map((x, i) => (
-                <div key={x} style={{ fontSize: 30, fontWeight: 800, padding: "12px 22px", borderRadius: 999, background: i === 1 ? GOLD : "rgba(255,255,255,0.1)", color: i === 1 ? APP : WHITE, opacity: vis(f, w(118) + i * 3), transform: `scale(${pop(f, w(118) + i * 3)})` }}>{x}</div>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div style={{ position: "absolute", left: 24, right: 24, top: 180 }}>
-            <div style={{ background: CARD, borderRadius: 26, padding: 22, display: "flex", gap: 18, alignItems: "center", transform: `scale(${pop(f, w(119))})` }}>
-              <div style={{ width: 90, height: 90, borderRadius: 45, background: `linear-gradient(135deg, ${PINK}, ${VIOLET})`, display: "flex", alignItems: "center", justifyContent: "center" }}><E n="flushed" s={60} /></div>
-              <div style={{ flex: 1 }}><div style={{ fontSize: 30, fontWeight: 800 }}>Wo dost</div><div style={{ fontSize: 19, color: MUTED, fontWeight: 700 }}>salary 10 din mein khatam</div></div>
-              <div style={{ background: f >= w(123) ? GOLD : VIOLET, color: f >= w(123) ? APP : WHITE, fontWeight: 900, fontSize: 26, padding: "12px 20px", borderRadius: 16 }}>{f >= w(123) + 6 ? "Sent" : "Send"}</div>
-            </div>
-            {f >= w(123) ? <div style={{ textAlign: "center", marginTop: 50, transform: `scale(${pop(f, w(123))})` }}><E n="send" s={180} /></div> : null}
-          </div>
-        )}
-      </Phone>
-    </AbsoluteFill>
+    <>
+      {Array.from({ length: n }, (_, i) => {
+        const j = n - 1 - i; // top note leaves first
+        const t0 = a + (j / n) * (b - a);
+        const k = interpolate(f, [t0, t0 + 10], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
+        if (k >= 1) return null;
+        const st = noteStyle(x + k * (rnd(i) - 0.3) * 700, base - i * gap - k * 900, i, w);
+        return <Img key={i} src={NOTE} style={{ ...st, opacity: 1 - k * 0.6 }} />;
+      })}
+    </>
+  );
+};
+const NoteRain: React.FC<{ at: number }> = ({ at }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  return (
+    <>
+      {Array.from({ length: 20 }, (_, i) => {
+        const t0 = at + Math.floor(rnd(i) * 24), y = (f - t0) * (22 + rnd(i + 4) * 14) - 250;
+        if (f < t0 || y > 2000) return null;
+        return <Img key={i} src={NOTE} style={{ position: "absolute", left: rnd(i + 7) * 900 - 60, top: y, width: 220, transform: `rotate(${(f - t0) * (rnd(i + 2) - 0.5) * 9}deg) rotateX(${(f - t0) * 8}deg)`, opacity: 0.95 }} />;
+      })}
+    </>
   );
 };
 
-const S = { hook: [0, w(15)], three: [w(15), w(26)], tr: [w(26), w(84)], free: [w(84), w(96)], rule: [w(96), w(110)], cta: [w(110), END] } as const;
+// ---------- bills card ----------
+const BillRow: React.FC<{ at: number; l: string; em: string; paid: number }> = ({ at, l, em, paid }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  return (
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: MONO, fontWeight: 800, fontSize: 40, color: INK, padding: "10px 0", borderBottom: "2px dashed #CFCBC2", opacity: interpolate(f, [at, at + 4], [0, 1], clamp) }}>
+      <span><Img src={staticFile(`emoji/${em}.png`)} style={{ width: 48, height: 48, verticalAlign: "middle", marginRight: 12 }} />{l}</span>
+      {f >= paid && <span style={{ background: LIME, border: `3px solid ${INK}`, borderRadius: 8, padding: "0 10px", fontSize: 26, transform: `rotate(-6deg) scale(${pop(f, paid)})` }}>PAID</span>}
+    </div>
+  );
+};
+const Bills: React.FC = () => {
+  const f = useCurrentFrame();
+  const a = S.t3[0];
+  const slide = interpolate(f, [a, a + 12], [-700, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  return (
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left: 90, top: 520, width: 560, transform: `translateY(${slide}px) rotate(-2deg)`, background: "#FBFAF6", padding: "30px 36px 34px", border: `4px solid ${INK}`, boxShadow: `12px 12px 0 ${INK}`, borderRadius: 6 }}>
+      <div style={{ textAlign: "center", fontFamily: MONO, fontWeight: 800, fontSize: 30, color: INK }}>SALARY WALE DIN</div>
+      <div style={{ textAlign: "center", fontFamily: MONO, fontSize: 22, color: MUTED, marginBottom: 10 }}>SAARE BILL · EK SAATH</div>
+      <BillRow at={W(70)} l="BIJLI" em="zap" paid={W(75)} />
+      <BillRow at={W(71)} l="PHONE" em="mobile-phone" paid={W(75) + 4} />
+      <BillRow at={W(72)} l="RECHARGE" em="battery" paid={W(75) + 8} />
+    </div>
+  );
+};
+
+/** Numbered card (rule and A/B/C). */
+const Row: React.FC<{ at: number; n: string; l: string; top: number; size?: number; bg?: string; c?: string; w?: number; left?: number }> = ({ at, n, l, top, size = 70, bg = WHITE, c = INK, w = 600, left = 90 }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  return (
+    <div data-el="card" data-kind="content" style={{ position: "absolute", left, width: w, top, borderRadius: 20, background: bg, border: `5px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, display: "flex", alignItems: "center", gap: 26, padding: "14px 28px", transform: `scale(${pop(f, at)})` }}>
+      <span style={{ fontFamily: DISPLAY, fontSize: size * 1.25, color: c, lineHeight: 1 }}>{n}</span><span style={{ fontFamily: DISPLAY, fontSize: size, color: c, lineHeight: 1 }}>{l}</span>
+    </div>
+  );
+};
+
+const RuleRows: React.FC = () => {
+  const f = useCurrentFrame();
+  const flip = f >= W(103);
+  const k = interpolate(f, [W(103), W(103) + 10], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  return (
+    <>
+      <Shake at={W(106)} strength={14}>
+        <div style={{ position: "absolute", inset: 0 }}>
+          <div style={{ position: "absolute", inset: 0, transform: `translateY(${k * 190}px)` }}><Row at={W(99)} n="1" l="PEHLE TRANSFER" top={520} size={66} w={640} bg={flip ? ALERT : LIME} c={flip ? WHITE : INK} /></div>
+          <div style={{ position: "absolute", inset: 0, transform: `translateY(${-k * 190}px)` }}><Row at={W(101)} n="2" l="PHIR KHARCHA" top={710} size={66} w={640} bg={flip ? ALERT : WHITE} c={flip ? WHITE : INK} /></div>
+        </div>
+      </Shake>
+      {flip && <Sticker at={W(103)} text="ULTA KIYA?" top={920} left={110} rotate={-3} tone="ink" size={44} />}
+      <Slam at={W(106)} text="SALARY GAYAB!" top={1030} left={60} width={640} size={96} bg={ALERT} c={WHITE} />
+    </>
+  );
+};
+
 const Visuals: React.FC = () => (
   <>
-    <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}><Hook /></SceneBlock>
-    <SceneBlock name="three" from={S.three[0]} to={S.three[1]}><Three /></SceneBlock>
-    <SceneBlock name="transfers" from={S.tr[0]} to={S.tr[1]}><Transfers /></SceneBlock>
-    <SceneBlock name="free" from={S.free[0]} to={S.free[1]}><Free /></SceneBlock>
-    <SceneBlock name="rule" from={S.rule[0]} to={S.rule[1]}><Rule /></SceneBlock>
-    <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}><Cta /></SceneBlock>
+    {/* 1 hook: salary gayab */}
+    <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
+      <Frame s="hook" surface="ink" ch={1} label="SALARY DAY RULE" />
+      <StageBG from={-10} />
+      <Headline surface="ink" size={108} top={330} align="center" lines={[[{ t: "SALARY GAYAB", at: -12, accent: true }], [{ t: "KYUN HO JAATI HAI?", at: -12 }]]} />
+      <Drain n={20} x={520} base={1300} a={W(3)} b={W(6) + 2} />
+      <Slam at={W(6)} text="10 DIN MEIN ₹0" top={700} size={110} bg={ALERT} c={WHITE} />
+      <Sticker at={W(7)} text="GALTI KHARCHE KI NAHI..." top={900} left={420} rotate={3} tone="ink" size={36} />
+      <Slam at={W(12)} text="ORDER KI!" top={1010} left={380} width={520} size={110} />
+      <Person {...PRIYA} x={270} feet={1400} h={520} pose="shrug" mouth="o" worried at={-12} />
+    </SceneBlock>
+
+    {/* 2 sirf 3 transfer (nothing named yet) */}
+    <SceneBlock name="three" from={S.three[0]} to={S.three[1]}>
+      <Frame s="three" surface="paper" ch={2} label="SALARY WALE DIN" />
+      <RoomBG from={S.three[0] - 15} night={false} />
+      <Headline surface="paper" size={130} top={340} align="center" lines={[[{ t: "SALARY WALE DIN", at: S.three[0] + 1 }], [{ t: "SIRF", at: W(18) }, { t: "3 TRANSFER", at: W(19), accent: true }]]} />
+      <Sticker at={W(23)} text="KHARCHA BAAD MEIN" top={760} left={450} rotate={-3} tone="alert" size={44} />
+      <Stack n={16} x={560} base={1260} at={S.three[0]} step={1} w={280} label="SALARY ₹50,000" />
+      <Person {...PRIYA} x={270} feet={1400} h={500} pose="point" mouth="smile" at={S.three[0] - 15} />
+    </SceneBlock>
+
+    {/* 3 transfer 1: rent + EMI */}
+    <SceneBlock name="t1" from={S.t1[0]} to={S.t1[1]}>
+      <Frame s="t1" surface="paper" ch={3} label="PEHLA TRANSFER" />
+      <RoomBG from={S.t1[0] - 15} night={false} />
+      <Headline surface="paper" size={110} top={330} align="left" lines={[[{ t: "TRANSFER", at: S.t1[0] + 2 }, { t: "#1", at: S.t1[0] + 2, accent: true }]]} />
+      <Slam at={W(28)} text="RENT + EMI" top={520} size={130} />
+      <Sticker at={W(31)} text="FIXED. ISSE BHAAGNA NAHI" top={760} left={330} rotate={2} tone="ink" size={38} />
+      <Stack n={7} x={560} base={1260} at={W(28)} step={2} w={260} label="RENT + EMI" />
+      <Person {...PRIYA} x={250} feet={1400} h={480} pose="hold" mouth="flat" at={S.t1[0] - 15} />
+    </SceneBlock>
+
+    {/* 4 transfer 2: 20% bachat */}
+    <SceneBlock name="t2" from={S.t2[0]} to={S.t2[1]}>
+      <Frame s="t2" surface="paper" ch={4} label="DUSRA TRANSFER" />
+      <StreetBG from={S.t2[0] - 15} />
+      <Headline surface="paper" size={110} top={330} align="left" lines={[[{ t: "TRANSFER", at: S.t2[0] + 2 }, { t: "#2", at: S.t2[0] + 2, accent: true }]]} />
+      <Slam at={W(42)} text="20% BACHAT" top={500} size={130} />
+      <Sticker at={W(47)} text="₹50,000 SALARY" top={720} left={110} rotate={-3} tone="ink" size={40} />
+      <Sticker at={W(51)} text="= ₹10,000 ALAG" top={720} left={500} rotate={3} tone="lime" size={44} />
+      <Sticker at={W(56)} text="YE CHHUNA NAHI!" top={860} left={420} rotate={-2} tone="alert" size={44} />
+      <Stack n={4} x={600} base={1260} at={W(51)} step={3} w={240} label="BACHAT ACCOUNT" />
+      <Person {...PRIYA} x={290} feet={1400} h={460} pose="hold" mouth="smile" at={S.t2[0] - 15} />
+    </SceneBlock>
+
+    {/* 5 a year of it */}
+    <SceneBlock name="year" from={S.year[0]} to={S.year[1]}>
+      <Frame s="year" surface="ink" ch={5} label="SAAL BHAR MEIN" />
+      <StageBG from={S.year[0] - 15} />
+      <Headline surface="ink" size={90} top={330} align="center" lines={[[{ t: "SAAL BHAR MEIN", at: S.year[0] + 1 }]]} />
+      <Slam at={W(62)} text="₹1,20,000" sub="12 × ₹10,000" top={470} size={160} />
+      <Sticker at={W(66)} text="BINA SOCHE" top={800} left={500} rotate={3} tone="lime" size={46} />
+      <Stack n={30} x={560} base={1290} at={S.year[0]} step={1} w={280} />
+      <Person {...PRIYA} x={290} feet={1400} h={520} pose="cheer" mouth="grin" at={S.year[0] - 15} />
+    </SceneBlock>
+
+    {/* 6 transfer 3: bills */}
+    <SceneBlock name="t3" from={S.t3[0]} to={S.t3[1]}>
+      <Frame s="t3" surface="paper" ch={6} label="TEESRA TRANSFER" />
+      <ShopBG from={S.t3[0] - 15} />
+      <Headline surface="paper" size={110} top={330} align="left" lines={[[{ t: "TRANSFER", at: S.t3[0] + 2 }, { t: "#3", at: S.t3[0] + 2, accent: true }]]} />
+      <Bills />
+      <Sticker at={W(81)} text="BEECH MAHINE JHATKA NAHI" top={1010} left={100} rotate={-2} tone="ink" size={36} />
+      <Person {...PRIYA} x={800} feet={1400} h={440} pose="point" mouth="smile" at={S.t3[0] - 15} flip />
+    </SceneBlock>
+
+    {/* 7 what's left is yours */}
+    <SceneBlock name="free" from={S.free[0]} to={S.free[1]}>
+      <Frame s="free" surface="paper" ch={7} label="JO BACHA" />
+      <StreetBG from={S.free[0] - 15} />
+      <Headline surface="paper" size={130} top={340} align="center" lines={[[{ t: "JO BACHA...", at: S.free[0] + 1 }], [{ t: "WOH", at: W(88) }, { t: "TUMHARA", at: W(89), accent: true }]]} />
+      <NoteRain at={W(91)} />
+      <Sticker at={W(91)} text="BINA GUILT KHARCH KARO" top={720} left={300} rotate={-3} tone="lime" size={42} />
+      <Person {...PRIYA} x={460} feet={1400} h={520} pose="cheer" mouth="grin" at={S.free[0] - 15} bubble={{ text: "party!", at: W(92), side: "right", tone: "lime" }} />
+    </SceneBlock>
+
+    {/* 8 the rule, then flipped */}
+    <SceneBlock name="rule" from={S.rule[0]} to={S.rule[1]}>
+      <Frame s="rule" surface="paper" ch={8} label="RULE YAAD RAKHO" />
+      <Headline surface="paper" size={120} top={330} align="left" lines={[[{ t: "RULE:", at: S.rule[0] + 2, accent: true }]]} />
+      <RuleRows />
+      <Person {...PRIYA} x={800} feet={1400} h={420} pose="think" mouth="smile" at={S.rule[0] - 15} flip />
+    </SceneBlock>
+
+    {/* 9 comment + share */}
+    <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
+      <Frame s="cta" surface="ink" ch={9} label="TUMHARI BAARI" />
+      <Headline surface="ink" size={100} top={330} align="left" lines={[[{ t: "TUMHARI SALARY", at: S.cta[0] + 2 }], [{ t: "KITNE DIN?", at: W(115), accent: true }]]} />
+      <Row at={W(116)} n="A" l="10 DIN" top={620} size={64} w={420} />
+      <Row at={W(117)} n="B" l="20 DIN" top={780} size={64} w={420} />
+      <Row at={W(118)} n="C" l="POORA MAHINA" top={940} size={64} w={600} />
+      <Sticker at={W(110)} text="COMMENT KARO ↓" top={560} left={560} rotate={3} tone="alert" size={38} />
+      <Sticker at={W(121)} text="DOST KO BHEJO" top={1110} left={120} rotate={-2} tone="lime" size={46} />
+      <Person {...PRIYA} x={820} feet={1400} h={420} pose="point" mouth="grin" at={S.cta[0] - 15} flip />
+    </SceneBlock>
   </>
 );
 
-/* captions: one word at a time, big, glowing, under the phone */
-const Captions: React.FC = () => {
-  const f = useCurrentFrame();
-  const s = f / 30;
-  const i = words.findIndex((x, k) => x.start <= s && (k === words.length - 1 || s < words[k + 1].start));
-  if (i < 0 || words[i].end + 0.4 < s) return null;
-  const k = ease(f, Math.round(words[i].start * 30), 4);
-  return (
-    <div style={{ position: "absolute", left: 60, right: 140, top: 1462, textAlign: "center" }}>
-      <span style={{ display: "inline-block", fontFamily: HEAD, fontWeight: 900, fontSize: 60, color: WHITE, textShadow: `0 0 30px ${VIOLET}, 0 6px 14px rgba(0,0,0,0.6)`, transform: `scale(${0.85 + 0.15 * k})` }}>
-        {words[i].word.replace(/[.,!?:…]+$/g, "")}
-      </span>
-    </div>
-  );
-};
-
 const Sounds: React.FC = () => (
   <>
-    <Audio src={staticFile("music/pulse.wav")} loop volume={(f) => 0.08 * Math.min(1, f / 8) * Math.min(1, Math.max(0, (END - f) / 30))} />
-    <Sfx at={6} name="ding" volume={0.4} />
-    {SPENDS.map((_, k) => <Sfx key={`s${k}`} at={Math.round(w(3) + k * ((w(6) + 4 - w(3)) / SPENDS.length))} name="tick" volume={0.25} />)}
-    <Sfx at={w(6) + 4} name="glitch" volume={0.4} />
-    <Sfx at={w(12)} name="impact" volume={0.5} />
-    <Sfx at={w(19)} name="boom" volume={0.4} />
-    {[w(28), w(42), w(70)].map((a, i) => (
-      <React.Fragment key={i}>
-        <Sfx at={a - 4} name="whoosh" volume={0.35} />
-        <Sfx at={a + 22} name="ding" volume={0.35} />
-      </React.Fragment>
-    ))}
-    <Sfx at={w(31)} name="click" volume={0.4} />
-    <Sfx at={w(51)} name="impact" volume={0.45} />
-    <Sfx at={w(59)} name="riser" volume={0.3} />
-    <Sfx at={w(62) + 8} name="ding" volume={0.45} />
-    <Sfx at={w(74)} name="pop" volume={0.4} />
-    <Sfx at={w(87)} name="pop" volume={0.4} />
-    <Sfx at={w(91)} name="impact" volume={0.4} />
-    <Sfx at={w(103)} name="rewind" volume={0.4} />
-    <Sfx at={w(106)} name="boom" volume={0.4} />
-    <Sfx at={w(110)} name="whoosh" volume={0.3} />
-    <Sfx at={w(119)} name="pop" volume={0.4} />
-    <Sfx at={w(123) + 6} name="whoosh" volume={0.4} />
+    <MusicBed src="music/plotbeat.wav" volume={0.1} total={END} />
+    <Sfx at={F(0.05)} name="impact" volume={0.45} />
+    {Array.from({ length: 6 }, (_, i) => <Sfx key={"d" + i} at={W(3) + i * 4} name="whoosh" volume={0.15} />)}
+    <Sfx at={W(6)} name="glitch" volume={0.4} />
+    <Sfx at={W(12)} name="impact" volume={0.5} />
+    {[S.three, S.t1, S.t2, S.year, S.t3, S.free, S.rule, S.cta].map((x, i) => <Sfx key={"w" + i} at={x[0]} name="whoosh" />)}
+    <Sfx at={W(19)} name="boom" volume={0.4} />
+    {[23, 28, 31, 42, 47, 51, 56, 66, 70, 71, 72, 81, 91, 99, 101, 116, 117, 118, 121].map((i) => <Sfx key={"p" + i} at={W(i)} name="pop" volume={0.35} />)}
+    <Sfx at={W(62)} name="ding" volume={0.5} />
+    {[0, 4, 8].map((d) => <Sfx key={"pd" + d} at={W(75) + d} name="click" volume={0.35} />)}
+    <Sfx at={W(103)} name="rewind" volume={0.4} />
+    <Sfx at={W(106)} name="boom" volume={0.5} />
   </>
 );
 
 export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
+    <AbsoluteFill style={{ background: PAPER }} />
     <Visuals />
-    <Captions />
+    <Chip words={words} keys={KEYS} top={1430} />
     <Sounds />
   </ReelFrame>
 );
