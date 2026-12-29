@@ -1,0 +1,25 @@
+{
+ "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+ "sourceSize": [
+  1800,
+  2000
+ ],
+ "fps": 30,
+ "duration": 1,
+ "holds": [
+  {
+   "kind": "hold",
+   "start": 0,
+   "end": 1,
+   "scrollY": 0,
+   "phrases": {
+    "Auto Loans Interest Rates": [
+     476,
+     1021,
+     1166,
+     50
+    ]
+   }
+  }
+ ]
+}

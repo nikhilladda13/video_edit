@@ -29,6 +29,7 @@
     "@remotion/renderer": "4.0.538",
     "@remotion/three": "4.0.538",
     "@types/three": "0.171.0",
+    "puppeteer-core": "^23.11.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "remotion": "4.0.538",

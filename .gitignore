@@ -10,3 +10,4 @@ __pycache__
 tools/models
 public/reels/*/_raw.*
 tools/.venv-cbx
+work/
