@@ -8,8 +8,8 @@ import { loadFont } from "@remotion/google-fonts/BricolageGrotesque";
 import { MusicBed, Sfx, CountUp } from "../../motion";
 
 const FONT = loadFont("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] }).fontFamily;
-/** Extra hold on the "Introducing..." line so people can read it (user, 29 Dec 2026). */
-const HOLD = 45;
+/** The "Introducing..." slide types in slower (no freeze) so people can read it (user, 29 Dec 2026). */
+const HOLD = 60;
 export const durationInFrames = 330 + HOLD;
 const LIME = "#D8FF3E", INK = "#121212", PAPER = "#F2EEE4";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -44,7 +44,7 @@ const S1: React.FC = () => {
   return (
     <AbsoluteFill style={blurOut(f, 40)}>
       <div style={{ position: "absolute", left: 0, width: 1080, top: 905, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 88, letterSpacing: -2.5, color: INK }}>
-        <Type text="A new beginning" at={4} per={1.1} />
+        <Type text="Money, made simple" at={4} per={0.95} />
         <span style={{ display: "inline-block", color: INK, transform: `scale(${back(f, 24, 8)})`, transformOrigin: "50% 80%" }}>!</span>
         <span style={{ display: "inline-block", width: 18, height: 18, borderRadius: 18, background: LIME, border: `3px solid ${INK}`, marginLeft: 6, transform: `scale(${back(f, 26, 8)})`, verticalAlign: "top", marginTop: 8 }} />
       </div>
@@ -90,25 +90,25 @@ const S2: React.FC = () => {
 const S3: React.FC = () => {
   const f = useCurrentFrame();
   const L: React.CSSProperties = { display: "block", fontFamily: FONT, fontWeight: 700, fontSize: 70, letterSpacing: -2, lineHeight: "84px", color: INK };
-  const hi = io(f, 146, 9);
+  const hi = io(f, 196, 12);
   const keepIg = f >= 160 + HOLD; // the word "Instagram" stays and turns into the logo
   const others = blurOut(f, 160 + HOLD, 6);
   const igK = inout(f, 162 + HOLD, 8);
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 0, width: 1080, top: 790, textAlign: "center" }}>
-        <span style={{ ...L, ...others }}><Type text="Introducing our new" at={112} per={0.55} /></span>
+      <div style={{ position: "absolute", left: 0, width: 1080, top: 790, textAlign: "center", transform: `scale(${interpolate(f, [110, 220], [0.97, 1.04], clamp)})` }}>
+        <span style={{ ...L, ...others }}><Type text="Introducing our" at={112} per={1.3} /></span>
         <span style={L}>
-          <span style={{ display: "inline-block", opacity: keepIg ? 1 - igK : 1, transform: `scale(${1 - igK * 0.6})`, filter: `blur(${igK * 6}px)` }}><Type text="Instagram" at={122} per={0.6} grad /></span>
-          <span style={others}><Type text=" page" at={128} per={0.6} /></span>
+          <span style={{ display: "inline-block", opacity: keepIg ? 1 - igK : 1, transform: `scale(${1 - igK * 0.6})`, filter: `blur(${igK * 6}px)` }}><Type text="Instagram" at={134} per={1.4} grad /></span>
+          <span style={others}><Type text=" page" at={148} per={1.4} /></span>
         </span>
-        <span style={{ ...L, ...others }}><Type text="where every rupee" at={134} per={0.55} /></span>
+        <span style={{ ...L, ...others }}><Type text="where every rupee" at={158} per={1.2} /></span>
         <span style={{ ...L, ...others }}>
           <span style={{ position: "relative", display: "inline-block" }}>
             <span style={{ position: "absolute", left: -10, right: -10, top: 8, bottom: 4, background: LIME, borderRadius: 12, transformOrigin: "left", transform: `scaleX(${hi})` }} />
-            <span style={{ position: "relative" }}><Type text="becomes a story" at={142} per={0.55} /></span>
+            <span style={{ position: "relative" }}><Type text="becomes a story" at={180} per={1.1} /></span>
           </span>
-          <Type text="." at={150} />
+          <Type text="." at={197} />
         </span>
       </div>
     </AbsoluteFill>
@@ -239,7 +239,7 @@ export const Reel: React.FC = () => {
         <Late />
       </Sequence>
       <MusicBed src="music/pulse.wav" volume={0.35} total={durationInFrames} />
-      {([[0, "pop"], [6, "tick"], [24, "pop"], [46, "whoosh"], [62, "tick"], [74, "tick"], [86, "tick"], [98, "ding"], [112, "whoosh"], [146, "pop"], [162, "whoosh"], [172, "pop"], [186, "whoosh"], [CLICK, "click"], [CLICK + 2, "ding"], [240, "whoosh"], [262, "riser"], [280, "rise"]] as const).map(([t, n], i) => (
+      {([[0, "pop"], [6, "tick"], [24, "pop"], [46, "whoosh"], [62, "tick"], [74, "tick"], [86, "tick"], [98, "ding"], [112, "whoosh"], [196, "pop"], [162, "whoosh"], [172, "pop"], [186, "whoosh"], [CLICK, "click"], [CLICK + 2, "ding"], [240, "whoosh"], [262, "riser"], [280, "rise"]] as const).map(([t, n], i) => (
         <Sfx key={i} at={t >= 160 ? t + HOLD : t} name={n} volume={0.35} />
       ))}
     </AbsoluteFill>
