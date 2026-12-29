@@ -10,7 +10,9 @@ import { MusicBed, Sfx, CountUp } from "../../motion";
 const FONT = loadFont("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] }).fontFamily;
 /** The "Introducing..." slide types in slower (no freeze) so people can read it (user, 29 Dec 2026). */
 const HOLD = 60;
-export const durationInFrames = 330 + HOLD;
+/** Two more words in the wheel (user: Saving, Investing, Tax, Business, Stories, Paisa). */
+const EXTRA = 14;
+export const durationInFrames = 330 + HOLD + EXTRA;
 const LIME = "#D8FF3E", INK = "#121212", PAPER = "#F2EEE4";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const io = (f: number, a: number, d = 8) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -58,14 +60,14 @@ const S1: React.FC = () => {
 };
 
 // ---------- 2. word wheel (46-112)
-const WORDS = ["Saving", "Investing", "Business", "Stories"];
+const WORDS = ["Saving", "Investing", "Tax", "Business", "Stories", "Paisa"];
 const S2: React.FC = () => {
   const f = useCurrentFrame();
   const t = f - 46;
-  const pos = interpolate(t, [0, 16, 28, 40, 52], [-0.35, 0, 1, 2, 3], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const pos = interpolate(t, [0, 14, 24, 34, 44, 54, 64], [-0.35, 0, 1, 2, 3, 4, 5], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const sel = 1 - io(f, 60, 6); // selection box only on the first word, like the reference
   return (
-    <AbsoluteFill style={{ ...blurOut(f, 104), }}>
+    <AbsoluteFill style={{ ...blurOut(f, 116), }}>
       <div style={{ opacity: io(f, 46, 6) }}>
         {WORDS.map((w, i) => {
           const d = i - pos;
@@ -217,6 +219,18 @@ const S5: React.FC = () => {
   );
 };
 
+const Mid: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      {f >= 110 && f < 172 + HOLD && <S3 />}
+      <Sequence from={HOLD} layout="none">
+        <Late />
+      </Sequence>
+    </>
+  );
+};
+
 const Late: React.FC = () => {
   const f = useCurrentFrame();
   return (
@@ -233,14 +247,13 @@ export const Reel: React.FC = () => {
     <AbsoluteFill>
       <BG />
       {f < 48 && <S1 />}
-      {f >= 44 && f < 114 && <S2 />}
-      {f >= 110 && f < 172 + HOLD && <S3 />}
-      <Sequence from={HOLD} layout="none">
-        <Late />
+      {f >= 44 && f < 126 && <S2 />}
+      <Sequence from={EXTRA} layout="none">
+        <Mid />
       </Sequence>
       <MusicBed src="music/pulse.wav" volume={0.35} total={durationInFrames} />
-      {([[0, "pop"], [6, "tick"], [24, "pop"], [46, "whoosh"], [62, "tick"], [74, "tick"], [86, "tick"], [98, "ding"], [112, "whoosh"], [196, "pop"], [162, "whoosh"], [172, "pop"], [186, "whoosh"], [CLICK, "click"], [CLICK + 2, "ding"], [240, "whoosh"], [262, "riser"], [280, "rise"]] as const).map(([t, n], i) => (
-        <Sfx key={i} at={t >= 160 ? t + HOLD : t} name={n} volume={0.35} />
+      {([[0, "pop"], [6, "tick"], [24, "pop"], [46, "whoosh"], [60, "tick"], [70, "tick"], [80, "tick"], [90, "tick"], [100, "tick"], [110, "ding"], [112, "whoosh"], [196, "pop"], [162, "whoosh"], [172, "pop"], [186, "whoosh"], [CLICK, "click"], [CLICK + 2, "ding"], [240, "whoosh"], [262, "riser"], [280, "rise"]] as const).map(([t, n], i) => (
+        <Sfx key={i} at={t >= 160 ? t + HOLD + EXTRA : t >= 112 ? t + EXTRA : t} name={n} volume={0.35} />
       ))}
     </AbsoluteFill>
   );
