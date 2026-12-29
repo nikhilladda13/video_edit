@@ -1,136 +1,187 @@
-// Reel "pp-intro" (@the.paisa.plot): page intro, after the user's reference (editora.mov intro, 29 Dec 2026):
-// "a new beginning" -> word wheel -> "introducing my new account" with highlight -> IG logo morphs into the
-// profile card -> cursor taps Follow -> Following -> dark end with glow and the name. Our words, our brand.
+// Reel "pp-intro" (@the.paisa.plot): page intro, a beat-for-beat remake of the user's reference (editora.mov intro,
+// 11 s): "A new beginning!" -> word wheel with a selection box -> "Introducing..." with gradient "Instagram" and a
+// highlight -> the Instagram logo grows into the real profile card -> cursor taps Follow -> Following -> card zooms
+// and blurs -> black, lime streaks, name, glow. Profile data = the real account (Windsor, 29 Dec 2026).
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
-import { DISPLAY } from "../../fonts";
-import { INK, LIME, PAPER, MUTED } from "../../paisaplot/Plot";
-import { MusicBed, Sfx } from "../../motion";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { loadFont } from "@remotion/google-fonts/BricolageGrotesque";
+import { MusicBed, Sfx, CountUp } from "../../motion";
 
-export const durationInFrames = 360;
+const FONT = loadFont("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] }).fontFamily;
+export const durationInFrames = 330;
+const LIME = "#D8FF3E", INK = "#121212", PAPER = "#F2EEE4";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const io = (f: number, a: number, d = 8) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-const back = (f: number, a: number, d = 10) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.7)) });
-const FONT = DISPLAY;
+const inout = (f: number, a: number, d = 8) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+const back = (f: number, a: number, d = 10) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+const IG_GRAD = "linear-gradient(90deg, #F58529 0%, #DD2A7B 45%, #8134AF 75%, #515BD4 100%)";
 
-/** Word typed in letter by letter with a soft blur, like the reference. */
-const Type: React.FC<{ text: string; at: number; per?: number; color?: string; hi?: boolean }> = ({ text, at, per = 1.2, color = INK, hi }) => {
+/** Letters fade in from blur, one after another (the reference's type-on). */
+const Type: React.FC<{ text: string; at: number; per?: number; style?: React.CSSProperties; grad?: boolean }> = ({ text, at, per = 1, style, grad }) => {
   const f = useCurrentFrame();
   return (
-    <span style={{ position: "relative", display: "inline-block", whiteSpace: "pre" }}>
-      {hi && <span style={{ position: "absolute", left: -8, right: -8, top: 6, bottom: 2, background: LIME, borderRadius: 8, transformOrigin: "left", transform: `scaleX(${io(f, at, 10)})` }} />}
+    <span style={{ whiteSpace: "pre", ...style }}>
       {text.split("").map((c, i) => {
-        const k = io(f, at + i * per, 6);
-        return <span key={i} style={{ position: "relative", color, opacity: k, filter: `blur(${(1 - k) * 8}px)` }}>{c}</span>;
+        const k = io(f, at + i * per, 7);
+        return <span key={i} style={{ opacity: k, filter: `blur(${(1 - k) * 10}px)`, display: "inline-block", transform: `translateY(${(1 - k) * 8}px)`, ...(grad ? { backgroundImage: IG_GRAD, backgroundSize: `${text.length * 100}% 100%`, backgroundPosition: `${(i / Math.max(1, text.length - 1)) * 100}% 0`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } : {}) }}>{c === " " ? "\u00A0" : c}</span>;
       })}
     </span>
   );
 };
+/** Out: soft blur + fade (the reference never hard-cuts). */
+const blurOut = (f: number, a: number, d = 7) => { const k = inout(f, a, d); return { opacity: 1 - k, filter: `blur(${k * 16}px)` }; };
 
-const Dot: React.FC<{ x: number; y: number; at: number; s?: number }> = ({ x, y, at, s = 22 }) => {
-  const f = useCurrentFrame();
-  return <div style={{ position: "absolute", left: x - s / 2, top: y - s / 2, width: s, height: s, borderRadius: s, background: LIME, border: `3px solid ${INK}`, transform: `scale(${back(f, at)})` }} />;
-};
+const BG: React.FC = () => (
+  <AbsoluteFill style={{ background: `radial-gradient(70% 45% at 50% 47%, #FFFDF7 0%, ${PAPER} 55%, #E4DFD3 100%)` }} />
+);
 
-// ---- scene 1: "Ek nayi shuruaat!" (0-50)
+// ---------- 1. "A new beginning!" (0-46)
 const S1: React.FC = () => {
   const f = useCurrentFrame();
-  const out = 1 - io(f, 44, 6);
+  const spin = f * 9;
   return (
-    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: out, filter: `blur(${(1 - out) * 12}px)` }}>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 104, letterSpacing: -2 }}>
-        <Type text="Ek " at={4} /><Type text="nayi shuruaat" at={10} /><Type text="!" at={30} color="#7A8F00" />
+    <AbsoluteFill style={blurOut(f, 40)}>
+      <div style={{ position: "absolute", left: 0, width: 1080, top: 905, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 88, letterSpacing: -2.5, color: INK }}>
+        <Type text="A new beginning" at={4} per={1.1} />
+        <span style={{ display: "inline-block", color: INK, transform: `scale(${back(f, 24, 8)})`, transformOrigin: "50% 80%" }}>!</span>
+        <span style={{ display: "inline-block", width: 18, height: 18, borderRadius: 18, background: LIME, border: `3px solid ${INK}`, marginLeft: 6, transform: `scale(${back(f, 26, 8)})`, verticalAlign: "top", marginTop: 8 }} />
       </div>
-      <Dot x={540 - 330} y={890} at={0} />
+      {/* dot + dotted loader before the word types in */}
+      <div style={{ position: "absolute", left: 300, top: 920, width: 20, height: 20, borderRadius: 20, background: LIME, border: `3px solid ${INK}`, transform: `scale(${back(f, 0, 6) * (1 - io(f, 6, 5))})` }} />
+      <svg width={160} height={160} style={{ position: "absolute", left: 460, top: 870, opacity: 1 - io(f, 4, 6), transform: `rotate(${spin}deg)` }}>
+        <circle cx={80} cy={80} r={60} fill="none" stroke={INK} strokeOpacity={0.25} strokeWidth={4} strokeDasharray="2 14" strokeLinecap="round" />
+      </svg>
     </AbsoluteFill>
   );
 };
 
-// ---- scene 2: word wheel (50-125)
-const WORDS = ["Saving", "Investing", "Tax", "Business", "Paisa"];
+// ---------- 2. word wheel (46-112)
+const WORDS = ["Saving", "Investing", "Business", "Stories"];
 const S2: React.FC = () => {
   const f = useCurrentFrame();
-  const t = f - 50;
-  const pos = interpolate(t, [0, 12, 26, 40, 54, 68], [-0.6, 0, 1, 2, 3, 4], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const out = 1 - io(f, 118, 7);
+  const t = f - 46;
+  const pos = interpolate(t, [0, 16, 28, 40, 52], [-0.35, 0, 1, 2, 3], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const sel = 1 - io(f, 60, 6); // selection box only on the first word, like the reference
   return (
-    <AbsoluteFill style={{ opacity: out * io(f, 50, 6), filter: `blur(${(1 - out) * 12}px)` }}>
-      {WORDS.map((w, i) => {
-        const d = i - pos;
-        const a = Math.max(0, 1 - Math.abs(d) * 0.75);
-        const last = i === WORDS.length - 1;
-        return (
-          <div key={w} style={{ position: "absolute", left: 0, width: 1080, top: 900 + d * 130 - 70, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 120 - Math.min(1, Math.abs(d)) * 40, letterSpacing: -2, color: last && Math.abs(d) < 0.3 ? INK : INK, opacity: a, filter: `blur(${Math.min(1, Math.abs(d)) * 6}px)` }}>
-            {last && Math.abs(d) < 0.3 ? <span style={{ background: LIME, padding: "0 18px", borderRadius: 12 }}>{w}</span> : w}
-          </div>
-        );
-      })}
-      <div style={{ position: "absolute", left: 150, top: 892, width: 22, height: 22, borderRadius: 22, background: LIME, border: `3px solid ${INK}` }} />
+    <AbsoluteFill style={{ ...blurOut(f, 104), }}>
+      <div style={{ opacity: io(f, 46, 6) }}>
+        {WORDS.map((w, i) => {
+          const d = i - pos;
+          const ad = Math.min(1.4, Math.abs(d));
+          return (
+            <div key={w} style={{ position: "absolute", left: 0, width: 1080, top: 905 + d * 112, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 100 - Math.min(1, ad) * 22, letterSpacing: -2.5, lineHeight: "110px", color: INK, opacity: Math.max(0, 1 - ad * 0.72), filter: `blur(${Math.min(1, ad) * 5}px)` }}>
+              {w}
+            </div>
+          );
+        })}
+        {/* selection box with handles */}
+        <div style={{ position: "absolute", left: 540 - 205, top: 898, width: 410, height: 124, border: `2px solid ${INK}`, borderRadius: 4, opacity: sel * io(f, 50, 5), transform: `scale(${0.9 + 0.1 * io(f, 50, 6)})` }}>
+          {[[-6, -6], [400, -6], [-6, 114], [400, 114]].map(([x, y], i) => <div key={i} style={{ position: "absolute", left: x, top: y, width: 10, height: 10, background: "#fff", border: `2px solid ${INK}` }} />)}
+        </div>
+        <div style={{ position: "absolute", left: 250, top: 952, width: 20, height: 20, borderRadius: 20, background: LIME, border: `3px solid ${INK}` }} />
+      </div>
     </AbsoluteFill>
   );
 };
 
-// ---- scene 3: "Introducing Paisa Plot..." (125-205)
+// ---------- 3. "Introducing ..." (112-168)
 const S3: React.FC = () => {
   const f = useCurrentFrame();
-  const out = 1 - io(f, 198, 7);
-  const L: React.CSSProperties = { fontFamily: FONT, fontWeight: 900, fontSize: 78, letterSpacing: -1.5, lineHeight: 1.14 };
+  const L: React.CSSProperties = { display: "block", fontFamily: FONT, fontWeight: 700, fontSize: 70, letterSpacing: -2, lineHeight: "84px", color: INK };
+  const hi = io(f, 146, 9);
+  const keepIg = f >= 160; // the word "Instagram" stays and turns into the logo
+  const others = blurOut(f, 160, 6);
+  const igK = inout(f, 162, 8);
   return (
-    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", opacity: out * io(f, 125, 4), filter: `blur(${(1 - out) * 12}px)` }}>
-      <div style={L}><Type text="Introducing " at={126} per={0.8} /><Type text="Paisa Plot" at={138} per={1} color="#7A8F00" /></div>
-      <div style={L}><Type text="har din paise ki" at={150} per={0.8} /></div>
-      <div style={L}><Type text="ek " at={164} /><Type text="kaam ki baat" at={168} per={0.9} hi /><Type text="." at={182} /></div>
-      <div style={{ ...L, fontSize: 44, color: MUTED, marginTop: 24 }}><Type text="Seedhe numbers mein." at={180} per={0.7} color={MUTED} /></div>
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: 0, width: 1080, top: 790, textAlign: "center" }}>
+        <span style={{ ...L, ...others }}><Type text="Introducing our new" at={112} per={0.55} /></span>
+        <span style={L}>
+          <span style={{ display: "inline-block", opacity: keepIg ? 1 - igK : 1, transform: `scale(${1 - igK * 0.6})`, filter: `blur(${igK * 6}px)` }}><Type text="Instagram" at={122} per={0.6} grad /></span>
+          <span style={others}><Type text=" page" at={128} per={0.6} /></span>
+        </span>
+        <span style={{ ...L, ...others }}><Type text="where every rupee" at={134} per={0.55} /></span>
+        <span style={{ ...L, ...others }}>
+          <span style={{ position: "relative", display: "inline-block" }}>
+            <span style={{ position: "absolute", left: -10, right: -10, top: 8, bottom: 4, background: LIME, borderRadius: 12, transformOrigin: "left", transform: `scaleX(${hi})` }} />
+            <span style={{ position: "relative" }}><Type text="becomes a story" at={142} per={0.55} /></span>
+          </span>
+          <Type text="." at={150} />
+        </span>
+      </div>
     </AbsoluteFill>
   );
 };
 
-// ---- scene 4: IG logo -> profile card -> follow (205-300)
+// ---------- 4. logo -> real profile card -> follow (166-262)
 const IgLogo: React.FC<{ s: number }> = ({ s }) => (
-  <div style={{ width: s, height: s, borderRadius: s * 0.28, background: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-    <div style={{ width: s * 0.62, height: s * 0.62, borderRadius: s * 0.19, border: `${s * 0.07}px solid #fff`, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div style={{ width: s * 0.26, height: s * 0.26, borderRadius: s, border: `${s * 0.07}px solid #fff` }} />
-      <div style={{ position: "absolute", right: s * 0.06, top: s * 0.05, width: s * 0.07, height: s * 0.07, borderRadius: s, background: "#fff" }} />
+  <div style={{ width: s, height: s, borderRadius: s * 0.28, background: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 12px 30px rgba(0,0,0,0.25)" }}>
+    <div style={{ width: s * 0.62, height: s * 0.62, borderRadius: s * 0.19, border: `${s * 0.065}px solid #fff`, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ width: s * 0.27, height: s * 0.27, borderRadius: s, border: `${s * 0.065}px solid #fff` }} />
+      <div style={{ position: "absolute", right: s * 0.05, top: s * 0.05, width: s * 0.07, height: s * 0.07, borderRadius: s, background: "#fff" }} />
     </div>
   </div>
 );
-const CLICK = 268;
+const Emo: React.FC<{ n: string }> = ({ n }) => <Img src={staticFile(`emoji/${n}.png`)} style={{ width: 30, height: 30, verticalAlign: "-5px", marginLeft: 8 }} />;
+const CLICK = 228;
 const S4: React.FC = () => {
   const f = useCurrentFrame();
-  const logoIn = back(f, 204, 10);
-  const grow = io(f, 222, 12);          // dark card grows out of the logo
-  const fill = io(f, 232, 10);          // card content fades in
-  const out = 1 - io(f, 296, 6);
-  const W = interpolate(grow, [0, 1], [190, 900]), H = interpolate(grow, [0, 1], [190, 560]);
+  const logo = back(f, 164, 10);
+  const box = inout(f, 172, 12);              // dark box appears around the logo
+  const wide = inout(f, 186, 12);             // box widens into the card
+  const content = io(f, 192, 10);
+  const zoom = inout(f, 240, 14);             // after the follow, the card zooms and blurs (reference)
+  const out = inout(f, 252, 8);
+  const W = interpolate(wide, [0, 1], [420, 940]) , H = interpolate(wide, [0, 1], [300, 600]);
   const following = f >= CLICK;
-  const press = interpolate(f, [CLICK - 3, CLICK, CLICK + 4], [1, 0.92, 1], clamp);
-  const cx = interpolate(f, [244, CLICK - 2], [880, 330], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const cy = interpolate(f, [244, CLICK - 2], [1560, 1095], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const ring = io(f, CLICK, 12);
+  const press = interpolate(f, [CLICK - 3, CLICK, CLICK + 4], [1, 0.93, 1], clamp);
+  const cx = interpolate(f, [204, CLICK - 2], [860, 300], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const cy = interpolate(f, [204, CLICK - 2], [1500, 1112], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const ring = io(f, CLICK, 14);
+  const stat = (n: number, label: string, at: number) => (
+    <div style={{ textAlign: "left" }}>
+      <div style={{ fontWeight: 700, fontSize: 36 }}><CountUp to={n} at={at} dur={22} /></div>
+      <div style={{ fontWeight: 500, fontSize: 26, color: "#E6E6E6" }}>{label}</div>
+    </div>
+  );
   return (
-    <AbsoluteFill style={{ opacity: out }}>
-      <div style={{ position: "absolute", left: 540 - W / 2, top: 960 - H / 2, width: W, height: H, borderRadius: interpolate(grow, [0, 1], [54, 40]), background: grow > 0 ? "#16161A" : "transparent", boxShadow: grow > 0 ? "0 30px 80px rgba(0,0,0,0.35)" : "none", transform: `scale(${grow > 0 ? 1 : logoIn})`, overflow: "hidden" }}>
-        {fill < 1 && <div style={{ position: "absolute", left: W / 2 - 95, top: H / 2 - 95 - grow * 150, opacity: 1 - fill, transform: `scale(${1 - grow * 0.4}) rotate(${(1 - logoIn) * -20}deg)` }}><IgLogo s={190} /></div>}
-        <div style={{ position: "absolute", inset: 0, padding: "34px 44px", opacity: fill, fontFamily: FONT, color: "#fff" }}>
-          <div style={{ textAlign: "center", fontWeight: 800, fontSize: 36 }}>the.paisa.plot ⌄</div>
-          <div style={{ display: "flex", alignItems: "center", gap: 34, marginTop: 34 }}>
-            <div style={{ width: 150, height: 150, borderRadius: 150, background: LIME, border: "4px solid #333", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 64, color: INK }}>₹</div>
+    <AbsoluteFill style={{ opacity: 1 - out, filter: `blur(${out * 14 + zoom * 3}px)` }}>
+      <div style={{ position: "absolute", left: 540 - W / 2, top: 960 - H / 2, width: W, height: H, borderRadius: 34, background: "#0C0E12", opacity: box, transform: `scale(${(0.85 + 0.15 * box) * (1 + zoom * 0.18)})`, boxShadow: "0 30px 80px rgba(0,0,0,0.28)", overflow: "hidden", fontFamily: FONT, color: "#fff" }}>
+        <div style={{ position: "absolute", inset: 0, padding: "38px 40px", opacity: content }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 34 }}>
+            <Img src={staticFile("brand/pp/profile.png")} style={{ width: 176, height: 176, borderRadius: 176, flexShrink: 0 }} />
             <div>
-              <div style={{ fontWeight: 800, fontSize: 34 }}>Paisa Plot | Money, Simple</div>
-              <div style={{ display: "flex", gap: 14, marginTop: 16 }}>
-                {["Saving", "Investing", "Business"].map((c) => <span key={c} style={{ fontSize: 24, fontWeight: 700, background: "#2A2A30", borderRadius: 8, padding: "6px 12px" }}>{c}</span>)}
+              <div style={{ fontWeight: 800, fontSize: 40, letterSpacing: -0.5 }}>the.paisa.plot <span style={{ fontSize: 28 }}>⌄</span></div>
+              <div style={{ fontWeight: 600, fontSize: 28, marginTop: 4 }}>Paisa Plot | Money Stories</div>
+              <div style={{ display: "flex", gap: 52, marginTop: 14 }}>
+                {stat(19, "posts", 196)}{stat(1793, "followers", 198)}{stat(6, "following", 200)}
               </div>
             </div>
           </div>
-          <div style={{ fontSize: 28, marginTop: 30, color: "#D8D8D8" }}>Paisa samjho. Seedhe numbers ke saath.</div>
-          <div style={{ display: "flex", gap: 16, marginTop: 40 }}>
-            <div style={{ flex: 1, height: 78, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 32, background: following ? LIME : "#4F5BFF", color: following ? INK : "#fff", transform: `scale(${press})`, boxShadow: following ? `0 0 0 ${ring * 14}px rgba(216,255,62,${0.5 * (1 - ring)})` : "none" }}>{following ? "Following ✓" : "Follow"}</div>
-            <div style={{ flex: 1, height: 78, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 32, background: "#2A2A30" }}>Message</div>
+          <div style={{ fontWeight: 500, fontSize: 28, lineHeight: "41px", marginTop: 26, color: "#F2F2F2" }}>
+            <div>Money, but make it a story<Emo n="book-open" /></div>
+            <div>The real math behind every rupee<Emo n="abacus" /></div>
+            <div>New episode every day at 7 PM<Emo n="clapper" /></div>
+            <div style={{ color: "#8EA2FF", display: "flex", alignItems: "center", gap: 10 }}>
+              <svg width={28} height={28} viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="#8EA2FF" strokeWidth={2.2} strokeLinecap="round" /></svg>
+              www.youtube.com/@the.paisaplot
+            </div>
+          </div>
+          <div style={{ display: "flex", gap: 16, marginTop: 28 }}>
+            <div style={{ flex: 1, height: 74, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 30, background: following ? LIME : "#4A5DF9", color: following ? INK : "#fff", transform: `scale(${press})`, boxShadow: following ? `0 0 0 ${ring * 16}px rgba(216,255,62,${0.55 * (1 - ring)})` : "none" }}>{following ? "Following" : "Follow"}</div>
+            <div style={{ flex: 1, height: 74, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 30, background: "#2A2C33" }}>Message</div>
           </div>
         </div>
       </div>
-      {f >= 244 && (
-        <svg width={70} height={90} viewBox="0 0 24 30" style={{ position: "absolute", left: cx, top: cy, transform: `scale(${interpolate(f, [CLICK - 3, CLICK, CLICK + 4], [1, 0.85, 1], clamp)})`, filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.3))" }}>
+      {/* the logo sits in the box, then fades as the card fills */}
+      <div style={{ position: "absolute", left: 540 - 95, top: 960 - 95, transform: `scale(${logo * (1 - wide * 0.5)}) rotate(${(1 - logo) * -25 + (1 - box) * 0}deg)`, opacity: 1 - content }}><IgLogo s={190} /></div>
+      {/* burst on the tap */}
+      {f >= CLICK && f < CLICK + 14 && [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+        const a = (i / 8) * Math.PI * 2, r = 60 + ring * 70;
+        return <div key={i} style={{ position: "absolute", left: 330 + Math.cos(a) * r * 1.6 - 5, top: 1130 + Math.sin(a) * r * 0.6 - 5, width: 10, height: 10, borderRadius: 10, background: LIME, opacity: 1 - ring }} />;
+      })}
+      {f >= 204 && (
+        <svg width={64} height={82} viewBox="0 0 24 30" style={{ position: "absolute", left: cx, top: cy, transform: `scale(${interpolate(f, [CLICK - 3, CLICK, CLICK + 4], [1, 0.85, 1], clamp)})`, opacity: io(f, 204, 5), filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.3))" }}>
           <path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 17 L20 17 Z" fill="#fff" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
         </svg>
       )}
@@ -138,21 +189,27 @@ const S4: React.FC = () => {
   );
 };
 
-// ---- scene 5: dark end with glow (296-360)
+// ---------- 5. black end: streaks, name, glow (258-330)
 const S5: React.FC = () => {
   const f = useCurrentFrame();
-  const k = io(f, 298, 8);
-  const bar = interpolate(f, [300, 314], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const g = io(f, 312, 20);
+  const k = io(f, 256, 6);
+  const t = f - 262;
+  const streak = (sign: number) => {
+    const a = interpolate(t, [0, 22], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+    const len = interpolate(t, [0, 10, 22], [24, 120, 0], clamp);
+    const ang = -30 + a * 200 * sign;
+    const r = 10 + a * 140;
+    return <div style={{ position: "absolute", left: 540 + Math.cos((ang * Math.PI) / 180) * r * sign - 7, top: 960 + Math.sin((ang * Math.PI) / 180) * r - len / 2, width: 14, height: len, borderRadius: 14, background: LIME, transform: `rotate(${ang + 20}deg)`, opacity: t < 0 ? 0 : 1 }} />;
+  };
+  const glow = io(f, 284, 26);
   return (
-    <AbsoluteFill style={{ background: "#0B0B0C", opacity: k }}>
-      <div style={{ position: "absolute", left: 300, top: -520, width: 900, height: 700, borderRadius: "50%", background: LIME, filter: "blur(140px)", opacity: 0.75 * g }} />
-      <div style={{ position: "absolute", right: -420, bottom: -300, width: 760, height: 1000, borderRadius: "50%", background: LIME, filter: "blur(150px)", opacity: 0.7 * g }} />
-      {f < 318 && <div style={{ position: "absolute", left: 540 - 26, top: 950, width: 52, height: 20, borderRadius: 20, background: LIME, transform: `rotate(${bar * 80}deg) scale(${1 - io(f, 314, 4)})` }} />}
-      <div style={{ position: "absolute", left: 0, width: 1080, top: 900, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 92, color: "#fff", letterSpacing: -1 }}>
-        <Type text="the.paisa.plot" at={316} per={1} color="#fff" />
+    <AbsoluteFill style={{ background: "#050505", opacity: k }}>
+      <div style={{ position: "absolute", left: 180, top: -560, width: 900, height: 760, borderRadius: "50%", background: LIME, filter: "blur(150px)", opacity: 0.8 * glow }} />
+      <div style={{ position: "absolute", right: -460, bottom: -360, width: 820, height: 1100, borderRadius: "50%", background: LIME, filter: "blur(160px)", opacity: 0.75 * glow }} />
+      {t >= 0 && t < 24 && <>{streak(1)}{streak(-1)}</>}
+      <div style={{ position: "absolute", left: 0, width: 1080, top: 915, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 84, letterSpacing: -2.5, color: "#fff" }}>
+        <Type text="the paisa plot" at={280} per={0.9} /><Type text="." at={293} style={{ color: LIME }} />
       </div>
-      <div style={{ position: "absolute", left: 0, width: 1080, top: 1020, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 40, color: LIME, opacity: io(f, 334, 8) }}>Follow karo. Paisa samjho.</div>
     </AbsoluteFill>
   );
 };
@@ -160,15 +217,16 @@ const S5: React.FC = () => {
 export const Reel: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(80% 60% at 50% 45%, #FFFFFF 0%, ${PAPER} 60%, #E2DDD1 100%)` }}>
-      {f < 52 && <S1 />}
-      {f >= 50 && f < 127 && <S2 />}
-      {f >= 125 && f < 207 && <S3 />}
-      {f >= 203 && f < 304 && <S4 />}
-      {f >= 296 && <S5 />}
+    <AbsoluteFill>
+      <BG />
+      {f < 48 && <S1 />}
+      {f >= 44 && f < 114 && <S2 />}
+      {f >= 110 && f < 172 && <S3 />}
+      {f >= 162 && f < 262 && <S4 />}
+      {f >= 254 && <S5 />}
       <MusicBed src="music/pulse.wav" volume={0.35} total={durationInFrames} />
-      {[[0, "pop"], [10, "tick"], [50, "whoosh"], [64, "tick"], [78, "tick"], [92, "tick"], [106, "ding"], [125, "whoosh"], [168, "pop"], [204, "pop"], [222, "whoosh"], [CLICK, "click"], [CLICK + 2, "ding"], [298, "whoosh"], [316, "rise"]].map(([t, n], i) => (
-        <Sfx key={i} at={t as number} name={n as "pop"} volume={0.35} />
+      {([[0, "pop"], [6, "tick"], [24, "pop"], [46, "whoosh"], [62, "tick"], [74, "tick"], [86, "tick"], [98, "ding"], [112, "whoosh"], [146, "pop"], [162, "whoosh"], [172, "pop"], [186, "whoosh"], [CLICK, "click"], [CLICK + 2, "ding"], [240, "whoosh"], [262, "riser"], [280, "rise"]] as const).map(([t, n], i) => (
+        <Sfx key={i} at={t} name={n} volume={0.35} />
       ))}
     </AbsoluteFill>
   );
