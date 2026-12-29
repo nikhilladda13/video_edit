@@ -6,13 +6,14 @@ import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/BricolageGrotesque";
 import { MusicBed, Sfx, CountUp } from "../../motion";
+import { PPEndGraphic } from "../../paisaplot/EndGraphic";
 
 const FONT = loadFont("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] }).fontFamily;
 /** The "Introducing..." slide types in slower (no freeze) so people can read it (user, 29 Dec 2026). */
 const HOLD = 60;
 /** Two more words in the wheel (user: Saving, Investing, Tax, Business, Stories, Paisa). */
 const EXTRA = 14;
-export const durationInFrames = 330 + HOLD + EXTRA;
+export const durationInFrames = 336 + HOLD + EXTRA;
 const LIME = "#D8FF3E", INK = "#121212", PAPER = "#F2EEE4";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const io = (f: number, a: number, d = 8) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -193,31 +194,7 @@ const S4: React.FC = () => {
   );
 };
 
-// ---------- 5. black end: streaks, name, glow (258-330)
-const S5: React.FC = () => {
-  const f = useCurrentFrame();
-  const k = io(f, 256, 6);
-  const t = f - 262;
-  const streak = (sign: number) => {
-    const a = interpolate(t, [0, 22], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-    const len = interpolate(t, [0, 10, 22], [24, 120, 0], clamp);
-    const ang = -30 + a * 200 * sign;
-    const r = 10 + a * 140;
-    return <div style={{ position: "absolute", left: 540 + Math.cos((ang * Math.PI) / 180) * r * sign - 7, top: 960 + Math.sin((ang * Math.PI) / 180) * r - len / 2, width: 14, height: len, borderRadius: 14, background: LIME, transform: `rotate(${ang + 20}deg)`, opacity: t < 0 ? 0 : 1 }} />;
-  };
-  const glow = io(f, 284, 26);
-  return (
-    <AbsoluteFill style={{ background: "#050505", opacity: k }}>
-      <div style={{ position: "absolute", left: 180, top: -560, width: 900, height: 760, borderRadius: "50%", background: LIME, filter: "blur(150px)", opacity: 0.8 * glow }} />
-      <div style={{ position: "absolute", right: -460, bottom: -360, width: 820, height: 1100, borderRadius: "50%", background: LIME, filter: "blur(160px)", opacity: 0.75 * glow }} />
-      {t >= 0 && t < 24 && <>{streak(1)}{streak(-1)}</>}
-      <Img src={staticFile("brand/pp/profile.png")} style={{ position: "absolute", left: 540 - 140, top: 600, width: 280, height: 280, borderRadius: 280, boxShadow: "0 0 60px rgba(216,255,62,0.35)", opacity: io(f, 276, 8), transform: `scale(${back(f, 276, 12)})` }} />
-      <div style={{ position: "absolute", left: 0, width: 1080, top: 935, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 84, letterSpacing: -2.5, color: "#fff" }}>
-        <Type text="the paisa plot" at={280} per={0.9} /><Type text="." at={293} style={{ color: LIME }} />
-      </div>
-    </AbsoluteFill>
-  );
-};
+// ---------- 5. end graphic in the cover colour (shared: src/paisaplot/EndGraphic.tsx)
 
 const Mid: React.FC = () => {
   const f = useCurrentFrame();
@@ -236,7 +213,7 @@ const Late: React.FC = () => {
   return (
     <>
       {f >= 162 && f < 262 && <S4 />}
-      {f >= 254 && <S5 />}
+      <Sequence from={254} layout="none"><PPEndGraphic /></Sequence>
     </>
   );
 };
