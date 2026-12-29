@@ -9,6 +9,9 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 /** Slot-style digit roll. Non-digits (₹ , . % space letters) stay fixed. `dur` = frames until the last digit lands. */
 export const Roll: React.FC<{ text: string; at: number; dur?: number; spins?: number }> = ({ text, at, dur = 18, spins = 1 }) => {
   const f = useCurrentFrame();
+  // Frame-1 rule (user, 29 Dec 2026: 52 hafte v2 opened on a wrong "₹8,56,522" mid-roll, 136 views):
+  // a number that is on screen from the reel's first frame (at <= 0) shows its real value, no roll.
+  if (at <= 0) return <span style={{ whiteSpace: "pre" }}>{text}</span>;
   const chars = Array.from(text);
   const digitIdx = chars.map((c, i) => (/\d/.test(c) ? i : -1)).filter((i) => i >= 0);
   return (
@@ -35,6 +38,7 @@ export const Roll: React.FC<{ text: string; at: number; dur?: number; spins?: nu
 /** Count from 0 (or `from`) to `to` between `at` and `at + dur`. */
 export const CountUp: React.FC<{ to: number; at: number; dur?: number; from?: number; format?: (n: number) => string }> = ({ to, at, dur = 20, from = 0, format = (n) => n.toLocaleString("en-IN") }) => {
   const f = useCurrentFrame();
+  if (at <= 0) return <span style={{ fontVariantNumeric: "tabular-nums" }}>{format(to)}</span>;
   const n = interpolate(f, [at, at + dur], [from, to], { ...clamp, easing: Easing.out(Easing.cubic) });
   return <span style={{ fontVariantNumeric: "tabular-nums" }}>{format(Math.round(n))}</span>;
 };
