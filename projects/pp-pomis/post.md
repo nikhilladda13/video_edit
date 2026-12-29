@@ -50,4 +50,4 @@ Subscribe karo Paisa Plot.
 Tags: post office monthly income scheme, pomis, post office mis, mis scheme 2027, post office scheme, monthly income scheme, 9250 per month, post office scheme for senior citizens, sarkari scheme, fixed income scheme, post office interest rate, paisa plot
 
 ## Cover Check (feed size)
-01 Blink PASS (₹9,250 har mahine) · 02 Ad PASS (no logo, no sale text) · 03 Word PASS (number biggest) · 04 One-thing PASS · 05 Odd number PASS (₹9,250 exact, 5 saal) · 06 Payoff PASS (reel opens on ₹9,250 stamp) · 07 Feed PASS (lime series) · 08 Real-or-styled PASS (no image)
+01 Blink PASS (₹9,250 har mahine) · Empty space PASS (frame full, 3:4 crop full) · 02 Ad PASS (no logo, no sale text) · 03 Word PASS (number biggest) · 04 One-thing PASS · 05 Odd number PASS (₹9,250 exact, 5 saal) · 06 Payoff PASS (reel opens on ₹9,250 stamp) · 07 Feed PASS (lime series) · 08 Real-or-styled PASS (no image)

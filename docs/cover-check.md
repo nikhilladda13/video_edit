@@ -47,3 +47,7 @@ How mine will look different · Fully real or fully styled?
 ## The AI check prompt (run it on every cover, strictly)
 For each of the 8 tests: PASS or FAIL, one sentence why, and the smallest fix. End with the one fix that makes the biggest
 difference and a score out of 8. Be strict. Don't soften it.
+
+
+## No empty space (user, 29 Dec 2026)
+The cover fills the frame top to bottom; no empty middle. Check the full 9:16 and the 3:4 grid crop (y 240–1680).
