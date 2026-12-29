@@ -3,12 +3,14 @@
 // highlight -> the Instagram logo grows into the real profile card -> cursor taps Follow -> Following -> card zooms
 // and blurs -> black, lime streaks, name, glow. Profile data = the real account (Windsor, 29 Dec 2026).
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { loadFont } from "@remotion/google-fonts/BricolageGrotesque";
 import { MusicBed, Sfx, CountUp } from "../../motion";
 
 const FONT = loadFont("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] }).fontFamily;
-export const durationInFrames = 330;
+/** Extra hold on the "Introducing..." line so people can read it (user, 29 Dec 2026). */
+const HOLD = 45;
+export const durationInFrames = 330 + HOLD;
 const LIME = "#D8FF3E", INK = "#121212", PAPER = "#F2EEE4";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const io = (f: number, a: number, d = 8) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -89,9 +91,9 @@ const S3: React.FC = () => {
   const f = useCurrentFrame();
   const L: React.CSSProperties = { display: "block", fontFamily: FONT, fontWeight: 700, fontSize: 70, letterSpacing: -2, lineHeight: "84px", color: INK };
   const hi = io(f, 146, 9);
-  const keepIg = f >= 160; // the word "Instagram" stays and turns into the logo
-  const others = blurOut(f, 160, 6);
-  const igK = inout(f, 162, 8);
+  const keepIg = f >= 160 + HOLD; // the word "Instagram" stays and turns into the logo
+  const others = blurOut(f, 160 + HOLD, 6);
+  const igK = inout(f, 162 + HOLD, 8);
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", left: 0, width: 1080, top: 790, textAlign: "center" }}>
@@ -207,10 +209,21 @@ const S5: React.FC = () => {
       <div style={{ position: "absolute", left: 180, top: -560, width: 900, height: 760, borderRadius: "50%", background: LIME, filter: "blur(150px)", opacity: 0.8 * glow }} />
       <div style={{ position: "absolute", right: -460, bottom: -360, width: 820, height: 1100, borderRadius: "50%", background: LIME, filter: "blur(160px)", opacity: 0.75 * glow }} />
       {t >= 0 && t < 24 && <>{streak(1)}{streak(-1)}</>}
-      <div style={{ position: "absolute", left: 0, width: 1080, top: 915, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 84, letterSpacing: -2.5, color: "#fff" }}>
+      <Img src={staticFile("brand/pp/profile.png")} style={{ position: "absolute", left: 540 - 140, top: 600, width: 280, height: 280, borderRadius: 280, boxShadow: "0 0 60px rgba(216,255,62,0.35)", opacity: io(f, 276, 8), transform: `scale(${back(f, 276, 12)})` }} />
+      <div style={{ position: "absolute", left: 0, width: 1080, top: 935, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 84, letterSpacing: -2.5, color: "#fff" }}>
         <Type text="the paisa plot" at={280} per={0.9} /><Type text="." at={293} style={{ color: LIME }} />
       </div>
     </AbsoluteFill>
+  );
+};
+
+const Late: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      {f >= 162 && f < 262 && <S4 />}
+      {f >= 254 && <S5 />}
+    </>
   );
 };
 
@@ -221,12 +234,13 @@ export const Reel: React.FC = () => {
       <BG />
       {f < 48 && <S1 />}
       {f >= 44 && f < 114 && <S2 />}
-      {f >= 110 && f < 172 && <S3 />}
-      {f >= 162 && f < 262 && <S4 />}
-      {f >= 254 && <S5 />}
+      {f >= 110 && f < 172 + HOLD && <S3 />}
+      <Sequence from={HOLD} layout="none">
+        <Late />
+      </Sequence>
       <MusicBed src="music/pulse.wav" volume={0.35} total={durationInFrames} />
       {([[0, "pop"], [6, "tick"], [24, "pop"], [46, "whoosh"], [62, "tick"], [74, "tick"], [86, "tick"], [98, "ding"], [112, "whoosh"], [146, "pop"], [162, "whoosh"], [172, "pop"], [186, "whoosh"], [CLICK, "click"], [CLICK + 2, "ding"], [240, "whoosh"], [262, "riser"], [280, "rise"]] as const).map(([t, n], i) => (
-        <Sfx key={i} at={t} name={n} volume={0.35} />
+        <Sfx key={i} at={t >= 160 ? t + HOLD : t} name={n} volume={0.35} />
       ))}
     </AbsoluteFill>
   );
