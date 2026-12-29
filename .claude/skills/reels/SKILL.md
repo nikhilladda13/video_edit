@@ -79,11 +79,14 @@ It writes `captions.words.json` and `mouth.json`. Read the report:
    - `illustrated` / `pixel`: needs the user's own sheet (see "Avatars" below). Write the `poseCues` list by hand: `{ at: <seconds>, pose: "<name or cell number>" }`, changing pose every 2-4 s to match what is said. Use the sheet in `src/avatars/sheets.ts`.
    - `none` for no character. Render with `avatar` set in the registry/variant, or change the default in the reel's `Reel` props.
    If they want another avatar style by default, change `avatar = "flat"` in the reel's props.
-4. `npm run typecheck`. Fix errors.
+4. **Square Explainer kit, every reel (user, 29 Dec 2026, no need to ask):** follow `.claude/skills/square-explainer-fastcut/SKILL.md` (top note). For every rate, price, news or brand that is said, capture its real page with `bash tools/sqkit/capture.sh <id> work/<id>/pages/*.json`, LOOK at the still, and show it with `SqUIInsert` + yellow `marks` landing on the spoken word. Use its list blocks (a different design for each list), `SqCounterStage` / `Roll` for numbers, 4-5 `Glitch` cuts at most (never into a dark full-stage block), a cut every ~1.5 s with each visual >= 0.75 s, `public/sfx/sq/` sounds below the voice. Wrap blocks in `<SqShot>` (`src/sqkit/Shot.tsx`); demo `src/reels/sqkit-demo/Reel.tsx`. Brand, rolling numbers and the end graphic still apply.
+5. `npm run typecheck`. Fix errors.
 
 ## Step 5: Render
 
 `npm run render -- <id>` -> `out/<id>.mp4`. (Remotion renders the voice in. First render downloads fonts and a headless browser; that is normal.)
+
+After the render: scan each glitch cut for a black frame (`signalstats` YAVG < 10 right after the cut) and fix dropped frames with `tools/sqkit/repair_frames.py`.
 
 ## Step 6: Self-check  (never skip, never show before this passes)
 
