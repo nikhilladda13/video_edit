@@ -105,7 +105,7 @@ const S4: React.FC = () => {
   const following = f >= CLICK;
   const press = interpolate(f, [CLICK - 3, CLICK, CLICK + 4], [1, 0.92, 1], clamp);
   const cx = interpolate(f, [244, CLICK - 2], [880, 330], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const cy = interpolate(f, [244, CLICK - 2], [1560, 1150], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const cy = interpolate(f, [244, CLICK - 2], [1560, 1095], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const ring = io(f, CLICK, 12);
   return (
     <AbsoluteFill style={{ opacity: out }}>
