@@ -1,0 +1,11 @@
+# pp-pomis (approved 29 Dec 2026): Post Office Monthly Income Scheme
+hook after=0.10    | [excited] [loud] नौ हज़ार दो सौ पचास रुपये हर महीने मिलेंगे... पाँच साल तक! [curious] पर कौन सी सरकारी स्कीम देती है? || ₹9,250 har mahine milenge, 5 saal tak! Par kaunsi sarkari scheme deti hai?
+punch after=0.25   | [confident] [proud] पोस्ट ऑफ़िस मंथली इनकम स्कीम। || Post Office Monthly Income Scheme.
+normal after=0.25  | [curious] अकाउंट कहाँ खुलेगा? [calm] नज़दीकी पोस्ट ऑफ़िस में। || Account kahan khulega? Nazdeeki post office mein.
+fast after=0.25    | [curious] कितना डाल सकते हो? [firm] कम से कम एक हज़ार रुपये। अकेले के नाम पे मैक्सिमम नौ लाख। [excited] और जॉइंट अकाउंट में पंद्रह लाख तक! || Kitna daal sakte ho? Kam se kam ₹1,000. Akele ke naam pe maximum ₹9 lakh. Aur joint account mein ₹15 lakh tak.
+punch after=0.30   | [confident] ब्याज अभी सात दशमलव चार परसेंट सालाना... [happy] हर महीने सीधा अकाउंट में। || Byaaj abhi 7.4% saalana, har mahine seedha account mein.
+hook after=0.25    | [mischievously] अब हिसाब देखो। [calm] तीन लाख डाले... तो हर महीने अठारह सौ पचास। || Ab hisaab dekho. ₹3 lakh daale... toh har mahine ₹1,850.
+hook after=0.25    | [excited] नौ लाख... तो हर महीने पचपन सौ पचास। || ₹9 lakh... toh har mahine ₹5,550.
+hook after=0.35    | [amazed] [excited] और जॉइंट में पंद्रह लाख... तो हर महीने नौ हज़ार दो सौ पचास! || Aur joint mein ₹15 lakh... toh har mahine ₹9,250!
+cliff after=0.35   | [serious] [slowly] पर ध्यान दो... ये ब्याज टैक्स-फ़्री नहीं है। तुम्हारे स्लैब से टैक्स लगेगा। [warning] और पैसा पाँच साल के लिए लॉक होता है। || Par dhyaan do: ye byaaj tax-free nahi hai. Tumhare slab se tax lagega. Aur paisa 5 saal ke liye lock hota hai.
+soft after=0.30    | [warm] मम्मी-पापा को भेजो... जिन्हें हर महीने फ़िक्स्ड इनकम चाहिए। [happy] और फ़ॉलो करो पैसा प्लॉट! || Mummy-papa ko bhejo, jinhe har mahine fixed income chahiye. Aur follow karo Paisa Plot.

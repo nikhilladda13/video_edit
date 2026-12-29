@@ -301,3 +301,27 @@ export const CoverSalaryDayLime: React.FC = () => (
     </div>
   </Page>
 );
+export const CoverPomisLime: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 900, display: "flex", flexDirection: "column", height: 1920, padding: "330px 0 310px", boxSizing: "border-box" }}>
+      <div style={{ fontWeight: 700, fontSize: 40, letterSpacing: 2 }}>sarkari scheme<Dot size={12} ml={4} /></div>
+      <div style={{ marginTop: 70, background: INK, color: LIME, borderRadius: 34, padding: "30px 40px 36px" }}>
+        <div style={{ fontWeight: 600, fontSize: 54 }}>har mahine</div>
+        <div style={{ fontWeight: 800, fontSize: 230, lineHeight: 0.95, letterSpacing: -10 }}>₹9,250</div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 150, lineHeight: 0.9, letterSpacing: -7, marginTop: 70 }}>
+        <div>5 saal</div>
+        <div>tak.</div>
+      </div>
+      <div style={{ flex: 1 }} />
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+        <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>
+          paisa
+          <br />
+          plot<Dot size={20} ml={4} />
+        </div>
+        <div style={{ background: INK, color: LIME, fontWeight: 700, fontSize: 34, padding: "16px 30px", borderRadius: 999 }}>kaunsi scheme?</div>
+      </div>
+    </div>
+  </Page>
+);

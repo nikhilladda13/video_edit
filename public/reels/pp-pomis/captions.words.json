@@ -1,0 +1,587 @@
+[
+  {
+    "word": "₹9,250",
+    "start": 0.22,
+    "end": 2.017
+  },
+  {
+    "word": "har",
+    "start": 2.017,
+    "end": 2.097
+  },
+  {
+    "word": "mahine",
+    "start": 2.123,
+    "end": 2.39
+  },
+  {
+    "word": "milenge,",
+    "start": 2.43,
+    "end": 3.248
+  },
+  {
+    "word": "5",
+    "start": 3.248,
+    "end": 3.35
+  },
+  {
+    "word": "saal",
+    "start": 3.75,
+    "end": 3.99
+  },
+  {
+    "word": "tak!",
+    "start": 4.097,
+    "end": 4.39
+  },
+  {
+    "word": "Par",
+    "start": 4.84,
+    "end": 4.92
+  },
+  {
+    "word": "kaunsi",
+    "start": 5.067,
+    "end": 5.587
+  },
+  {
+    "word": "sarkari",
+    "start": 5.627,
+    "end": 5.827
+  },
+  {
+    "word": "scheme",
+    "start": 5.867,
+    "end": 6.067
+  },
+  {
+    "word": "deti",
+    "start": 6.147,
+    "end": 6.427
+  },
+  {
+    "word": "hai?",
+    "start": 6.447,
+    "end": 6.547
+  },
+  {
+    "word": "Post",
+    "start": 6.807,
+    "end": 6.935
+  },
+  {
+    "word": "Office",
+    "start": 7.375,
+    "end": 7.56
+  },
+  {
+    "word": "Monthly",
+    "start": 7.56,
+    "end": 7.775
+  },
+  {
+    "word": "Income",
+    "start": 7.805,
+    "end": 7.975
+  },
+  {
+    "word": "Scheme.",
+    "start": 7.975,
+    "end": 8.3
+  },
+  {
+    "word": "Account",
+    "start": 8.645,
+    "end": 8.858
+  },
+  {
+    "word": "kahan",
+    "start": 8.911,
+    "end": 9.058
+  },
+  {
+    "word": "khulega?",
+    "start": 9.078,
+    "end": 9.73
+  },
+  {
+    "word": "Nazdeeki",
+    "start": 9.948,
+    "end": 10.358
+  },
+  {
+    "word": "post",
+    "start": 10.398,
+    "end": 10.678
+  },
+  {
+    "word": "office",
+    "start": 10.678,
+    "end": 10.958
+  },
+  {
+    "word": "mein.",
+    "start": 10.958,
+    "end": 11.158
+  },
+  {
+    "word": "Kitna",
+    "start": 11.448,
+    "end": 11.698
+  },
+  {
+    "word": "daal",
+    "start": 11.738,
+    "end": 11.858
+  },
+  {
+    "word": "sakte",
+    "start": 11.918,
+    "end": 12.138
+  },
+  {
+    "word": "ho?",
+    "start": 12.158,
+    "end": 12.938
+  },
+  {
+    "word": "Kam",
+    "start": 13.08,
+    "end": 13.138
+  },
+  {
+    "word": "se",
+    "start": 13.138,
+    "end": 13.218
+  },
+  {
+    "word": "kam",
+    "start": 13.231,
+    "end": 13.498
+  },
+  {
+    "word": "₹1,000.",
+    "start": 13.498,
+    "end": 14.06
+  },
+  {
+    "word": "Akele",
+    "start": 14.431,
+    "end": 14.738
+  },
+  {
+    "word": "ke",
+    "start": 14.758,
+    "end": 14.858
+  },
+  {
+    "word": "naam",
+    "start": 14.898,
+    "end": 15.018
+  },
+  {
+    "word": "pe",
+    "start": 15.058,
+    "end": 15.178
+  },
+  {
+    "word": "maximum",
+    "start": 15.218,
+    "end": 15.818
+  },
+  {
+    "word": "₹9",
+    "start": 15.898,
+    "end": 16.172
+  },
+  {
+    "word": "lakh.",
+    "start": 16.172,
+    "end": 16.858
+  },
+  {
+    "word": "Aur",
+    "start": 16.927,
+    "end": 17.007
+  },
+  {
+    "word": "joint",
+    "start": 17.058,
+    "end": 17.338
+  },
+  {
+    "word": "account",
+    "start": 17.391,
+    "end": 17.658
+  },
+  {
+    "word": "mein",
+    "start": 17.698,
+    "end": 17.818
+  },
+  {
+    "word": "₹15",
+    "start": 17.818,
+    "end": 18.258
+  },
+  {
+    "word": "lakh",
+    "start": 18.258,
+    "end": 18.458
+  },
+  {
+    "word": "tak.",
+    "start": 18.565,
+    "end": 18.938
+  },
+  {
+    "word": "Byaaj",
+    "start": 19.26,
+    "end": 19.588
+  },
+  {
+    "word": "abhi",
+    "start": 19.641,
+    "end": 19.828
+  },
+  {
+    "word": "7.4%",
+    "start": 19.828,
+    "end": 21.148
+  },
+  {
+    "word": "saalana,",
+    "start": 21.148,
+    "end": 21.908
+  },
+  {
+    "word": "har",
+    "start": 21.975,
+    "end": 22.041
+  },
+  {
+    "word": "mahine",
+    "start": 22.041,
+    "end": 22.388
+  },
+  {
+    "word": "seedha",
+    "start": 22.428,
+    "end": 22.708
+  },
+  {
+    "word": "account",
+    "start": 22.761,
+    "end": 23.028
+  },
+  {
+    "word": "mein.",
+    "start": 23.068,
+    "end": 23.268
+  },
+  {
+    "word": "Ab",
+    "start": 23.713,
+    "end": 23.768
+  },
+  {
+    "word": "hisaab",
+    "start": 23.768,
+    "end": 24.128
+  },
+  {
+    "word": "dekho.",
+    "start": 24.208,
+    "end": 24.688
+  },
+  {
+    "word": "₹3",
+    "start": 25.288,
+    "end": 25.341
+  },
+  {
+    "word": "lakh",
+    "start": 25.341,
+    "end": 25.448
+  },
+  {
+    "word": "daale...",
+    "start": 25.528,
+    "end": 26.088
+  },
+  {
+    "word": "toh",
+    "start": 26.288,
+    "end": 26.608
+  },
+  {
+    "word": "har",
+    "start": 26.648,
+    "end": 26.728
+  },
+  {
+    "word": "mahine",
+    "start": 26.781,
+    "end": 27.288
+  },
+  {
+    "word": "₹1,850.",
+    "start": 27.288,
+    "end": 29.878
+  },
+  {
+    "word": "₹9",
+    "start": 29.878,
+    "end": 30.111
+  },
+  {
+    "word": "lakh...",
+    "start": 30.111,
+    "end": 30.928
+  },
+  {
+    "word": "toh",
+    "start": 30.968,
+    "end": 31.128
+  },
+  {
+    "word": "har",
+    "start": 31.168,
+    "end": 31.248
+  },
+  {
+    "word": "mahine",
+    "start": 31.301,
+    "end": 31.728
+  },
+  {
+    "word": "₹5,550.",
+    "start": 31.728,
+    "end": 33.658
+  },
+  {
+    "word": "Aur",
+    "start": 33.658,
+    "end": 33.738
+  },
+  {
+    "word": "joint",
+    "start": 33.805,
+    "end": 34.165
+  },
+  {
+    "word": "mein",
+    "start": 34.205,
+    "end": 34.405
+  },
+  {
+    "word": "₹15",
+    "start": 34.405,
+    "end": 34.885
+  },
+  {
+    "word": "lakh...",
+    "start": 34.885,
+    "end": 35.605
+  },
+  {
+    "word": "toh",
+    "start": 35.775,
+    "end": 36.095
+  },
+  {
+    "word": "har",
+    "start": 36.135,
+    "end": 36.215
+  },
+  {
+    "word": "mahine",
+    "start": 36.295,
+    "end": 37.055
+  },
+  {
+    "word": "₹9,250!",
+    "start": 37.055,
+    "end": 38.42
+  },
+  {
+    "word": "Par",
+    "start": 38.892,
+    "end": 38.972
+  },
+  {
+    "word": "dhyaan",
+    "start": 38.985,
+    "end": 39.305
+  },
+  {
+    "word": "do:",
+    "start": 39.385,
+    "end": 39.705
+  },
+  {
+    "word": "ye",
+    "start": 39.8,
+    "end": 40.095
+  },
+  {
+    "word": "byaaj",
+    "start": 40.135,
+    "end": 40.575
+  },
+  {
+    "word": "tax-free",
+    "start": 40.655,
+    "end": 41.135
+  },
+  {
+    "word": "nahi",
+    "start": 41.188,
+    "end": 41.375
+  },
+  {
+    "word": "hai.",
+    "start": 41.415,
+    "end": 42.175
+  },
+  {
+    "word": "Tumhare",
+    "start": 42.215,
+    "end": 42.575
+  },
+  {
+    "word": "slab",
+    "start": 42.615,
+    "end": 42.895
+  },
+  {
+    "word": "se",
+    "start": 42.935,
+    "end": 43.055
+  },
+  {
+    "word": "tax",
+    "start": 43.095,
+    "end": 43.295
+  },
+  {
+    "word": "lagega.",
+    "start": 43.348,
+    "end": 43.855
+  },
+  {
+    "word": "Aur",
+    "start": 44.275,
+    "end": 44.355
+  },
+  {
+    "word": "paisa",
+    "start": 44.373,
+    "end": 44.693
+  },
+  {
+    "word": "5",
+    "start": 45.093,
+    "end": 45.125
+  },
+  {
+    "word": "saal",
+    "start": 45.125,
+    "end": 45.253
+  },
+  {
+    "word": "ke",
+    "start": 45.333,
+    "end": 45.453
+  },
+  {
+    "word": "liye",
+    "start": 45.453,
+    "end": 45.473
+  },
+  {
+    "word": "lock",
+    "start": 45.473,
+    "end": 45.893
+  },
+  {
+    "word": "hota",
+    "start": 45.933,
+    "end": 46.213
+  },
+  {
+    "word": "hai.",
+    "start": 46.253,
+    "end": 46.423
+  },
+  {
+    "word": "Mummy-papa",
+    "start": 46.913,
+    "end": 47.493
+  },
+  {
+    "word": "ko",
+    "start": 47.533,
+    "end": 47.613
+  },
+  {
+    "word": "bhejo,",
+    "start": 47.633,
+    "end": 48.473
+  },
+  {
+    "word": "jinhe",
+    "start": 48.513,
+    "end": 48.713
+  },
+  {
+    "word": "har",
+    "start": 48.766,
+    "end": 48.873
+  },
+  {
+    "word": "mahine",
+    "start": 48.926,
+    "end": 49.273
+  },
+  {
+    "word": "fixed",
+    "start": 49.353,
+    "end": 49.673
+  },
+  {
+    "word": "income",
+    "start": 49.733,
+    "end": 49.993
+  },
+  {
+    "word": "chahiye.",
+    "start": 50.033,
+    "end": 50.713
+  },
+  {
+    "word": "Aur",
+    "start": 50.855,
+    "end": 50.935
+  },
+  {
+    "word": "follow",
+    "start": 50.953,
+    "end": 51.193
+  },
+  {
+    "word": "karo",
+    "start": 51.273,
+    "end": 51.513
+  },
+  {
+    "word": "Paisa",
+    "start": 51.633,
+    "end": 51.993
+  },
+  {
+    "word": "Plot.",
+    "start": 52.033,
+    "end": 52.473
+  }
+]
