@@ -5,7 +5,7 @@ import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { paisaPlot } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
-import { MusicBed, Sfx, Shake } from "../../motion";
+import { MusicBed, Sfx, Shake, Roll } from "../../motion";
 import { Chip, DISPLAY, INK, LIME, MONO, MUTED, PAPER, PlotFrame, type Surface } from "../../paisaplot/Plot";
 import words from "../../../public/reels/pp-pomis/captions.words.json";
 
@@ -50,7 +50,7 @@ const Stamp: React.FC<{ at: number; top: number; left: number; w: number; h: num
   );
 };
 /** Round postmark that thumps down. */
-const Postmark: React.FC<{ at: number; top: number; left: number; size?: number; top1: string; mid: string; color?: string; rot?: number }> = ({ at, top, left, size = 260, top1, mid, color = RED, rot = -14 }) => {
+const Postmark: React.FC<{ at: number; top: number; left: number; size?: number; top1: string; mid: React.ReactNode; color?: string; rot?: number }> = ({ at, top, left, size = 260, top1, mid, color = RED, rot = -14 }) => {
   const f = useCurrentFrame();
   if (f < at - 1) return null;
   return (
@@ -85,7 +85,8 @@ const Mail: React.FC<{ at: number; n?: number; toX?: number; toY?: number }> = (
         if (f < t0 || (toX !== undefined && k >= 1)) return null;
         const x0 = -300, y0 = 700 + ((i * 137) % 500);
         const x = toX !== undefined ? x0 + (toX - x0) * k : -300 + k * 1500, y = toY !== undefined ? y0 + (toY - y0) * k - Math.sin(k * Math.PI) * 200 : y0 - Math.sin(k * Math.PI) * 160;
-        return <Envelope key={i} x={x} y={y} w={190} rot={-15 + k * 30 + i * 4} />;
+        const sc = toX !== undefined ? interpolate(k, [0.7, 1], [1, 0], clamp) : 1;
+        return <div key={i} style={{ position: "absolute", left: 0, top: 0, transform: `scale(${sc})`, transformOrigin: `${x + 95}px ${y + 60}px` }}><Envelope x={x} y={y} w={190} rot={-15 + k * 30 + i * 4} /></div>;
       })}
     </>
   );
@@ -112,18 +113,20 @@ const BookRow: React.FC<{ at: number; payAt: number; dep: string; pay: string; t
   if (f < at - 1) return null;
   return (
     <div data-el="row" data-kind="content" style={{ position: "absolute", left: 90, width: 760, top, height: 150, display: "flex", alignItems: "center", background: hot && f >= payAt ? LIME : WHITE, border: `5px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, borderRadius: 16, transform: `scale(${pop(f, at)})` }}>
-      <div style={{ flex: 1, textAlign: "center", fontFamily: DISPLAY, fontSize: 78, color: INK }}>{dep}</div>
+      <div style={{ flex: 1, textAlign: "center", fontFamily: DISPLAY, fontSize: 78, color: INK }}><Roll text={dep} at={at} dur={14} /></div>
       <div style={{ fontFamily: DISPLAY, fontSize: 60, color: MUTED }}>→</div>
       <div style={{ flex: 1.25, textAlign: "center", fontFamily: DISPLAY, fontSize: 84, color: hot ? INK : RED, opacity: f >= payAt ? 1 : 0.15 }}>
-        {f >= payAt ? <span style={{ display: "inline-block", transform: `scale(${pop(f, payAt)})` }}>{pay}</span> : "₹ ?"}
+        {f >= payAt ? <Roll text={pay} at={payAt} dur={20} /> : "₹ ?"}
         <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 24, color: INK, marginLeft: 6 }}>{f >= payAt ? "/MAHINA" : ""}</span>
       </div>
     </div>
   );
 };
+const STARTS = new Set<number>(Object.values(S).map((x) => x[0]));
 const Big: React.FC<{ at: number; top: number; size?: number; children: React.ReactNode; color?: string; el?: string }> = ({ at, top, size = 120, children, color = INK, el = "headline" }) => {
   const f = useCurrentFrame();
   if (f < at - 1) return null;
+  if (STARTS.has(at)) return <div data-el={el} data-kind="content" style={{ position: "absolute", left: 60, width: 820, top, textAlign: "center", fontFamily: DISPLAY, fontSize: size, lineHeight: 1.02, color }}>{children}</div>;
   return <div data-el={el} data-kind="content" style={{ position: "absolute", left: 60, width: 820, top, textAlign: "center", fontFamily: DISPLAY, fontSize: size, lineHeight: 1.02, color, opacity: ease(f, at, 6), transform: `translateY(${(1 - ease(f, at, 8)) * 30}px)` }}>{children}</div>;
 };
 /** Paper texture lines (passbook ruled page). */
@@ -140,9 +143,9 @@ const Visuals: React.FC = () => (
       <Mail at={4} n={8} />
       <Stamp at={-10} top={340} left={110} w={720} h={460} rot={-3} bg={LIME}>
         <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 4 }}>HAR MAHINE</div>
-        <div style={{ fontFamily: DISPLAY, fontSize: 210, lineHeight: 1, color: INK }}>₹9,250</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 210, lineHeight: 1, color: INK }}><Roll text="₹9,250" at={0} dur={22} /></div>
       </Stamp>
-      <Postmark at={W(4)} top={640} left={620} size={250} top1="TAK" mid="5 SAAL" />
+      <Postmark at={W(4)} top={640} left={620} size={250} top1="TAK" mid={<Roll text="5 SAAL" at={W(4)} dur={10} />} />
       <MonthMail at={6} />
       <Big at={W(7)} top={1180} size={80}>KAUNSI <span style={{ background: RED, color: WHITE, padding: "0 14px" }}>SARKARI</span> SCHEME?</Big>
     </SceneBlock>
@@ -171,15 +174,15 @@ const Visuals: React.FC = () => (
       <Big at={S.limits[0]} top={330} size={100}>KITNA DAALOGE?</Big>
       <Stamp at={W(32)} top={480} left={90} w={380} h={300} rot={-4} el="s1">
         <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 28, letterSpacing: 3 }}>MINIMUM</div>
-        <div style={{ fontFamily: DISPLAY, fontSize: 110, lineHeight: 1 }}>₹1,000</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 110, lineHeight: 1 }}><Roll text="₹1,000" at={W(32)} dur={16} /></div>
       </Stamp>
       <Stamp at={W(38)} top={520} left={500} w={360} h={300} rot={3} el="s2">
         <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 26, letterSpacing: 2 }}>AKELE · MAX</div>
-        <div style={{ fontFamily: DISPLAY, fontSize: 100, lineHeight: 1 }}>₹9 LAKH</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 100, lineHeight: 1 }}><Roll text="₹9 LAKH" at={W(38)} dur={12} /></div>
       </Stamp>
       <Stamp at={W(44)} top={870} left={170} w={600} h={330} rot={-2} bg={LIME} el="s3">
         <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 3 }}>JOINT ACCOUNT · MAX</div>
-        <div style={{ fontFamily: DISPLAY, fontSize: 150, lineHeight: 1 }}>₹15 LAKH</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 150, lineHeight: 1 }}><Roll text="₹15 LAKH" at={W(44)} dur={14} /></div>
       </Stamp>
     </SceneBlock>
 
@@ -197,7 +200,7 @@ const Visuals: React.FC = () => (
       <BookRow at={W(59)} payAt={W(65)} dep="₹3 LAKH" pay="₹1,850" top={500} />
       <BookRow at={W(66)} payAt={W(71)} dep="₹9 LAKH" pay="₹5,550" top={700} />
       <BookRow at={W(72)} payAt={W(80)} dep="₹15 LAKH" pay="₹9,250" top={900} hot />
-      <Postmark at={W(80) + 4} top={1060} left={600} size={230} top1="JOINT" mid="₹9,250" />
+      <Postmark at={W(80) + 4} top={1060} left={600} size={230} top1="JOINT" mid={<Roll text="₹9,250" at={W(80) + 4} dur={16} />} />
       <Mail at={W(80)} n={6} />
     </SceneBlock>
 
@@ -227,7 +230,7 @@ const MonthMail: React.FC<{ at: number }> = ({ at }) => {
         const x = 90 + (i % 3) * 250, y = 880 + Math.floor(i / 3) * 150;
         return (
           <div key={m} style={{ position: "absolute", left: 0, top: 0, transform: `translateY(${(1 - pop(f, a)) * 80}px)`, opacity: ease(f, a, 4) }}>
-            <Envelope x={x} y={y} w={210} rot={(i % 2 ? 3 : -3)} label={`${m} · ₹9,250`} />
+            <Envelope x={x} y={y} w={210} rot={(i % 2 ? 3 : -3)} label={f < a + 12 ? `${m} · ₹${String(Math.round(interpolate(f, [a, a + 12], [0, 9250], clamp))).replace(/(\d)(\d{3})$/, "$1,$2")}` : `${m} · ₹9,250`} />
           </div>
         );
       })}
@@ -261,7 +264,7 @@ const RateScene: React.FC = () => {
     <>
       <Big at={S.rate[0]} top={330} size={96} color={PAPER}>BYAAJ ABHI</Big>
       <Stamp at={W(49)} top={470} left={150} w={640} h={420} rot={-3} bg={LIME} edge={INK}>
-        <div style={{ fontFamily: DISPLAY, fontSize: 230, lineHeight: 1 }}>7.4%</div>
+        <div style={{ fontFamily: DISPLAY, fontSize: 230, lineHeight: 1 }}><Roll text="7.4%" at={W(49)} dur={18} /></div>
         <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 36, letterSpacing: 4 }}>SAALANA</div>
       </Stamp>
       {f >= W(51) && (
@@ -300,7 +303,7 @@ const WarnScene: React.FC = () => {
       {f >= W(96) && (
         <div data-el="lock" data-kind="content" style={{ position: "absolute", left: 160, top: 990, display: "flex", alignItems: "center", gap: 22, background: INK, borderRadius: 20, padding: "18px 34px", transform: `scale(${pop(f, W(96))}) rotate(-2deg)` }}>
           <E n="locked" s={100} />
-          <span style={{ fontFamily: DISPLAY, fontSize: 90, color: PAPER }}>5 SAAL <span style={{ color: LIME }}>LOCK</span></span>
+          <span style={{ fontFamily: DISPLAY, fontSize: 90, color: PAPER }}><Roll text="5" at={W(96)} dur={10} /> SAAL <span style={{ color: LIME }}>LOCK</span></span>
         </div>
       )}
     </>

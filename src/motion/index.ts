@@ -8,3 +8,4 @@ export { CompareBars, StatSlam, Pill, type BarRow } from "./Stats";
 export { BigCaptions } from "./Captions";
 export { Sfx, MusicBed, SoundTrack, type SfxName } from "./Sfx";
 export { CommentCta } from "./Cta";
+export { Roll, CountUp } from "./Roll";

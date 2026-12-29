@@ -59,3 +59,8 @@ Go through this before the script, before the voice, before the render and befor
 - Skip rate < 50%, average watch > 10 s, shares > 0, saves. Compare with the ₹1 crore reel and learn from it.
 
 - Character reels (Person from src/paisaplot/People.tsx): render with `--concurrency=1`. With 4, Chrome drops the character for single frames (it "blinks"); verified on pp-52hafte, 22 Dec 2026.
+
+## Rolling numbers + no blink (user, 29 Dec 2026: asked every day, must be automatic)
+- [ ] Every ₹ amount, % and count rolls: digits scroll or count up from 0, landing on the spoken word (`src/motion/Roll.tsx`). No static pop-in numbers.
+- [ ] No blink: first frame of every scene already shows its headline/background; nothing vanishes in one frame (fade/move out); no opacity flicker.
+- [ ] Render with `--concurrency=1`. In the self-check, look at the frames just before and after each scene cut.
