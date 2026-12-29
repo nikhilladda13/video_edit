@@ -272,5 +272,32 @@ export const CoverJan1RulesLime: React.FC = () => (
   </Page>
 );
 export const CoverSalaryDayLime: React.FC = () => (
-  <SeriesCover kicker="salary day rule" title={["salary", "gayab", "kyun?"]} hook={["10 din mein khatam?", "galti kharche ki nahi, order ki hai."]} chips={["transfer", "kharcha"]} pill="sirf 3 transfer" />
+  <Page w={1080} h={1920}>
+    <div style={{ width: 900, display: "flex", flexDirection: "column", height: 1920, padding: "330px 0 310px", boxSizing: "border-box" }}>
+      <div style={{ fontWeight: 700, fontSize: 40, letterSpacing: 2 }}>salary day rule<Dot size={12} ml={4} /></div>
+      <div style={{ fontWeight: 800, fontSize: 176, lineHeight: 0.9, letterSpacing: -8, marginTop: 70 }}>
+        <div>salary</div>
+        <div>gayab</div>
+        <div>kyun?</div>
+      </div>
+      <div style={{ display: "flex", gap: 18, marginTop: 80 }}>
+        {[1, 2, 3].map((n) => (
+          <div key={n} style={{ width: 150, height: 150, borderRadius: 30, border: `7px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 90, boxSizing: "border-box" }}>?</div>
+        ))}
+      </div>
+      <div style={{ marginTop: 70, background: INK, color: LIME, borderRadius: 34, padding: "30px 40px" }}>
+        <div style={{ fontWeight: 800, fontSize: 104, lineHeight: 1, letterSpacing: -4 }}>sirf 3 transfer</div>
+        <div style={{ fontWeight: 600, fontSize: 48, marginTop: 10 }}>salary wale din</div>
+      </div>
+      <div style={{ flex: 1 }} />
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+        <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>
+          paisa
+          <br />
+          plot<Dot size={20} ml={4} />
+        </div>
+        <div style={{ background: INK, color: LIME, fontWeight: 700, fontSize: 34, padding: "16px 30px", borderRadius: 999 }}>10 din mein khatam?</div>
+      </div>
+    </div>
+  </Page>
 );
