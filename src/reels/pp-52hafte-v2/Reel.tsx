@@ -102,13 +102,13 @@ const Cal: React.FC<{ at: number; top: number; title: string; head: string; rows
 };
 
 /* ---------- the 52-cell chart ---------- */
-const CELL_W = 200, CELL_H = 64;
-const Board: React.FC<{ at: number; top: number; left?: number; scale?: number; crossed?: [number, number][]; allAt?: number; blur?: number; cascade?: number }> = ({ at, top, left = 70, scale = 1, crossed = [], allAt, blur = 0, cascade = 1 }) => {
+const Board: React.FC<{ at: number; top: number; left?: number; cw?: number; chh?: number; fs?: number; crossed?: [number, number][]; allAt?: number; blur?: number; cascade?: number }> = ({ at, top, left = 70, cw = 200, chh = 64, fs = 40, crossed = [], allAt, blur = 0, cascade = 1 }) => {
+  const CELL_W = cw, CELL_H = chh;
   const f = useCurrentFrame();
   if (f < at - 1) return null;
   const cx = new Map(crossed);
   return (
-    <div data-el="board" data-kind="content" style={{ position: "absolute", left, top, width: 4 * CELL_W + 20, transform: `scale(${scale})`, transformOrigin: "top left", filter: blur ? `blur(${blur}px)` : undefined, background: WHITE, border: `6px solid ${INK}`, borderRadius: 20, padding: 10, boxShadow: `12px 12px 0 ${INK}` }}>
+    <div data-el="board" data-kind="content" style={{ position: "absolute", left, top, width: 4 * CELL_W + 32, filter: blur ? `blur(${blur}px)` : undefined, background: WHITE, border: `6px solid ${INK}`, borderRadius: 20, padding: 10, boxShadow: `12px 12px 0 ${INK}` }}>
       <div style={{ display: "grid", gridTemplateColumns: `repeat(4, ${CELL_W - 6}px)`, gap: 6 }}>
         {Array.from({ length: 52 }, (_, i) => {
           const a = at + Math.floor(i * cascade);
@@ -116,11 +116,11 @@ const Board: React.FC<{ at: number; top: number; left?: number; scale?: number; 
           const done = x !== undefined && f >= x;
           const k = x !== undefined ? ease(f, x, 6) : 0;
           return (
-            <div key={i} style={{ position: "relative", height: CELL_H, borderRadius: 10, border: `3px solid ${INK}`, background: done ? LIME : i >= 48 ? "#FFE3DD" : PAPER, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: 40, color: INK, opacity: f >= a ? 1 : 0, transform: `scale(${f >= a ? pop(f, a) : 0})` }}>
+            <div key={i} style={{ position: "relative", height: CELL_H, borderRadius: 10, border: `3px solid ${INK}`, background: done ? LIME : i >= 48 ? "#FFE3DD" : PAPER, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontSize: fs, color: INK, opacity: f >= a ? 1 : 0, transform: `scale(${f >= a ? pop(f, a) : 0})` }}>
               {inr((i + 1) * 100)}
               {done && (
                 <svg width={CELL_W - 12} height={CELL_H - 6} style={{ position: "absolute", inset: 0 }}>
-                  <line x1={14} y1={CELL_H - 18} x2={14 + (CELL_W - 46) * k} y2={CELL_H - 18 - (CELL_H - 34) * k} stroke={ALERT} strokeWidth={7} strokeLinecap="round" />
+                  <line x1={14} y1={CELL_H * 0.72} x2={14 + (CELL_W - 46) * k} y2={CELL_H * 0.72 - CELL_H * 0.45 * k} stroke={ALERT} strokeWidth={6} strokeLinecap="round" />
                 </svg>
               )}
             </div>
@@ -139,10 +139,10 @@ const Visuals: React.FC = () => (
     {/* 1 hook */}
     <SceneBlock name="hook" from={S.hook[0]} to={S.hook[1]}>
       <Frame s="hook" surface="paper" ch={1} label="52 HAFTE · 2027" />
-      <MoneyCard at={-10} text="₹1,37,800" top={330} sub="2027 MEIN" />
+      <MoneyCard at={-10} text="₹1,37,800" top={362} sub="2027 MEIN" />
       <HookStairs />
       <Person {...RAHUL} x={820} feet={1380} h={470} pose="point" mouth="grin" at={-12} flip />
-      <Sticker at={W(0)} text="₹100 SE SHURU" top={640} left={90} tone="ink" size={44} />
+      <Sticker at={W(0)} text="₹100 SE SHURU" top={700} left={90} tone="ink" size={44} />
       <DecStamp at={W(7)} />
       <Sticker at={W(13)} text="END TAK RUKNA 👇" top={1290} left={90} tone="lime" size={40} rotate={-3} />
     </SceneBlock>
@@ -150,7 +150,7 @@ const Visuals: React.FC = () => (
     {/* 2 the plan: +₹100 every week */}
     <SceneBlock name="plan" from={S.plan[0]} to={S.plan[1]}>
       <Frame s="plan" surface="paper" ch={2} label="PLAN" />
-      <Title top={330} size={96}>HAR HAFTE <span style={{ background: LIME, padding: "0 12px" }}>+₹100</span></Title>
+      <Title top={362} size={96}>HAR HAFTE <span style={{ background: LIME, padding: "0 12px" }}>+₹100</span></Title>
       <WeekChip at={W(21)} n={1} amt="₹100" top={470} left={90} />
       <WeekChip at={W(24)} n={2} amt="₹200" top={470} left={490} />
       <Stairs from={S.plan[0]} top={640} h={640} showTo={(f) => (f < W(23) ? 0 : f < W(26) ? 1 : f < W(27) ? 2 : interpolate(f, [W(27), W(31)], [2, 52], clamp))} />
@@ -160,7 +160,7 @@ const Visuals: React.FC = () => (
     {/* 3 January */}
     <SceneBlock name="jan" from={S.jan[0]} to={S.jan[1]}>
       <Frame s="jan" surface="paper" ch={3} label="JANUARY" />
-      <Cal at={S.jan[0]} top={340} title="JANUARY" head={LIME}
+      <Cal at={S.jan[0]} top={370} title="JANUARY" head={LIME}
         rows={[{ l: "HAFTA 1", r: "₹100", at: W(33) }, { l: "HAFTA 2", r: "₹200", at: W(33) + 3 }, { l: "HAFTA 3", r: "₹300", at: W(33) + 6 }, { l: "HAFTA 4", r: "₹400", at: W(33) + 9 }]}
         total={{ at: W(35), value: 1000 }} />
       <Emoji name="pizza" size={190} at={W(37)} left={120} top={1000} />
@@ -171,13 +171,13 @@ const Visuals: React.FC = () => (
     {/* 4 December */}
     <SceneBlock name="dec" from={S.dec[0]} to={S.dec[1]}>
       <Frame s="dec" surface="ink" ch={4} label="DECEMBER" />
-      <Title top={330} size={110} color={PAPER}>PHIR AAYA <span style={{ color: ALERT }}>DECEMBER</span></Title>
-      <Emoji name="ring" size={120} at={W(44)} left={150} top={575} />
-      <Emoji name="shopping-bags" size={120} at={W(45)} left={410} top={575} />
-      <Emoji name="party" size={120} at={W(46)} left={670} top={575} />
+      <Title top={362} size={110} color={PAPER}>PHIR AAYA <span style={{ color: ALERT }}>DECEMBER</span></Title>
+      <Emoji name="ring" size={120} at={W(44)} left={150} top={630} />
+      <Emoji name="shopping-bags" size={120} at={W(45)} left={410} top={630} />
+      <Emoji name="party" size={120} at={W(46)} left={670} top={630} />
       <Shake at={W(52)} strength={16}>
         <div style={{ position: "absolute", inset: 0 }}>
-          <Cal at={W(47)} top={730} title="DECEMBER BILL" head={ALERT}
+          <Cal at={W(47)} top={790} title="DECEMBER BILL" head={ALERT}
             rows={[{ l: "HAFTA 49", r: "₹4,900", at: W(48) }, { l: "HAFTA 50", r: "₹5,000", at: W(48) + 3 }, { l: "HAFTA 51", r: "₹5,100", at: W(49) }, { l: "HAFTA 52", r: "₹5,200", at: W(50) }]}
             total={{ at: W(52), value: 20200, color: ALERT }} />
         </div>
@@ -187,8 +187,8 @@ const Visuals: React.FC = () => (
     {/* 5 Rahul quits */}
     <SceneBlock name="quit" from={S.quit[0]} to={S.quit[1]}>
       <Frame s="quit" surface="paper" ch={5} label="HAAR" />
-      <Title top={330} size={104}>RAHUL NE <span style={{ color: ALERT }}>HAAR MAAN LI</span></Title>
-      <Stairs from={S.quit[0]} top={560} h={500} showTo={() => 52} />
+      <Title top={362} size={104}>RAHUL NE <span style={{ color: ALERT }}>HAAR MAAN LI</span></Title>
+      <Stairs from={S.quit[0]} top={620} h={420} showTo={() => 52} />
       <QuitStamp at={W(56)} />
       <Person {...RAHUL} x={790} feet={1380} h={380} pose="cross" mouth="sad" worried at={S.quit[0] - 15} flip />
     </SceneBlock>
@@ -196,7 +196,7 @@ const Visuals: React.FC = () => (
     {/* 6 ulta */}
     <SceneBlock name="ulta" from={S.ulta[0]} to={S.ulta[1]}>
       <Frame s="ulta" surface="paper" ch={6} label="ULTA" />
-      <Title top={330} size={110}>ULTA CHALO?</Title>
+      <Title top={362} size={110}>ULTA CHALO?</Title>
       <Stairs from={S.ulta[0]} top={500} h={420} showTo={() => 52} flipAt={W(59) + 4} />
       <MoneyCard at={W(62)} text="₹20,200" top={980} size={150} sub="JANUARY MEIN" />
     </SceneBlock>
@@ -204,42 +204,42 @@ const Visuals: React.FC = () => (
     {/* 7 the chart */}
     <SceneBlock name="chart" from={S.chart[0]} to={S.chart[1]}>
       <Frame s="chart" surface="paper" ch={7} label="ASLI JUGAAD" />
-      <Title top={318} size={66}>52 KHAANE · <span style={{ background: LIME, padding: "0 10px" }}>₹100 → ₹5,200</span></Title>
-      <Board at={S.chart[0] - 14} top={420} crossed={CROSS} cascade={0.5} />
-      <CellTag at={W(84)} text="TIGHT HAFTA" top={392} left={300} tone="ink" />
-      <CellTag at={W(87)} text="BONUS AAYA!" top={1250} left={600} tone="alert" />
+      <Title top={362} size={66}>52 KHAANE · <span style={{ background: LIME, padding: "0 10px" }}>₹100 → ₹5,200</span></Title>
+      <Board at={S.chart[0] - 14} top={470} left={96} cw={182} chh={56} fs={36} crossed={CROSS} cascade={0.5} />
+      <CellTag at={W(84)} text="TIGHT HAFTA → ₹100" top={1338} left={70} tone="ink" />
+      <CellTag at={W(87)} text="BONUS → ₹5,200" top={1338} left={500} tone="alert" />
     </SceneBlock>
 
     {/* 8 win */}
     <SceneBlock name="win" from={S.win[0]} to={S.win[1]}>
       <Frame s="win" surface="paper" ch={8} label="DECEMBER? EASY" />
-      <MoneyCard at={S.win[0] - 10} text="₹1,37,800" top={330} size={170} sub="52/52 KHAANE" />
-      <Board at={S.win[0] - 10} top={640} left={70} scale={0.62} allAt={S.win[0] - 30} cascade={0} />
+      <MoneyCard at={S.win[0] - 10} text="₹1,37,800" top={362} size={170} sub="52/52 KHAANE" />
+      <Board at={S.win[0] - 10} top={660} left={66} cw={108} chh={42} fs={21} allAt={S.win[0] - 30} cascade={0} />
       <Person {...RAHUL} x={780} feet={1380} h={520} pose="cheer" mouth="grin" at={S.win[0] - 15} flip bubble={{ text: "December?\neasy!", at: W(91), side: "left", tone: "lime" }} />
     </SceneBlock>
 
     {/* 9 CTA: comment CHART */}
     <SceneBlock name="cta" from={S.cta[0]} to={S.cta[1]}>
       <Frame s="cta" surface="paper" ch={9} label="CHART CHAHIYE?" />
-      <Title top={320} size={104}>YE CHART CHAHIYE?</Title>
-      <Board at={S.cta[0] - 10} top={470} left={130} scale={0.85} blur={7} cascade={0} />
-      <Emoji name="locked" size={220} at={S.cta[0] - 8} left={360} top={640} />
+      <Title top={362} size={104}>YE CHART CHAHIYE?</Title>
+      <Board at={S.cta[0] - 10} top={490} left={150} cw={170} chh={42} fs={28} blur={7} cascade={0} />
+      <Emoji name="locked" size={200} at={S.cta[0] - 8} left={400} top={720} />
       <CommentPill at={W(98)} />
-      <Emoji name="send" size={130} at={W(102)} left={740} top={980} />
-      <Sticker at={W(105)} text="₹100 SE SHURU · 1 JAN" top={1300} left={130} tone="ink" size={42} rotate={-2} />
+      <Emoji name="send" size={100} at={W(102)} left={700} top={1296} />
+      <Sticker at={W(105)} text="₹100 SE SHURU · 1 JAN" top={1310} left={110} tone="ink" size={38} rotate={-2} />
     </SceneBlock>
   </>
 );
 
 const HookStairs: React.FC = () => (
-  <Stairs from={0} top={760} h={500} showTo={(f) => interpolate(f, [4, 40], [0, 52], { ...clamp, easing: Easing.out(Easing.cubic) })} />
+  <Stairs from={0} top={850} h={430} showTo={(f) => interpolate(f, [4, 40], [0, 52], { ...clamp, easing: Easing.out(Easing.cubic) })} />
 );
 const DecStamp: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const k = interpolate(f, [at, at + 5], [2.2, 1], { ...clamp, easing: Easing.in(Easing.quad) });
   return (
-    <div data-el="stamp" data-kind="content" style={{ position: "absolute", left: 360, top: 840, transform: `rotate(-12deg) scale(${k})`, border: `8px solid ${ALERT}`, borderRadius: 18, padding: "6px 22px", color: ALERT, fontFamily: DISPLAY, fontSize: 84, background: "rgba(255,255,255,0.85)" }}>
+    <div data-el="stamp" data-kind="content" style={{ position: "absolute", left: 470, top: 700, transform: `rotate(-6deg) scale(${k})`, border: `7px solid ${ALERT}`, borderRadius: 18, padding: "2px 18px", color: ALERT, fontFamily: DISPLAY, fontSize: 64, background: "rgba(255,255,255,0.85)" }}>
       DECEMBER?!
     </div>
   );
@@ -249,7 +249,7 @@ const QuitStamp: React.FC<{ at: number }> = ({ at }) => {
   if (f < at) return null;
   const k = interpolate(f, [at, at + 5], [2.2, 1], { ...clamp, easing: Easing.in(Easing.quad) });
   return (
-    <div data-el="stamp" data-kind="content" style={{ position: "absolute", left: 120, top: 720, transform: `rotate(-10deg) scale(${k})`, border: `10px solid ${ALERT}`, borderRadius: 20, padding: "8px 26px", color: ALERT, fontFamily: DISPLAY, fontSize: 80, background: "rgba(255,255,255,0.9)" }}>
+    <div data-el="stamp" data-kind="content" style={{ position: "absolute", left: 80, top: 1110, transform: `rotate(-5deg) scale(${k})`, border: `8px solid ${ALERT}`, borderRadius: 20, padding: "2px 22px", color: ALERT, fontFamily: DISPLAY, fontSize: 70, background: "rgba(255,255,255,0.9)" }}>
       CHALLENGE ✗
     </div>
   );
@@ -265,14 +265,14 @@ const WeekChip: React.FC<{ at: number; n: number; amt: string; top: number; left
   );
 };
 const CellTag: React.FC<{ at: number; text: string; top: number; left: number; tone: "ink" | "alert" }> = ({ at, text, top, left, tone }) => (
-  <Sticker at={at} text={text} top={top} left={left} tone={tone} size={40} rotate={-4} />
+  <Sticker at={at} text={text} top={top} left={left} tone={tone} size={36} rotate={-3} />
 );
 const CommentPill: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const big = f >= W(100);
   return (
-    <div data-el="comment" data-kind="content" style={{ position: "absolute", left: 90, top: 1120, display: "flex", alignItems: "center", gap: 18, background: INK, borderRadius: 26, padding: "16px 30px", transform: `scale(${pop(f, at) * (big ? 1 + 0.06 * Math.sin((f - W(100)) / 4) : 1)}) rotate(-2deg)` }}>
+    <div data-el="comment" data-kind="content" style={{ position: "absolute", left: 90, top: 1160, display: "flex", alignItems: "center", gap: 18, background: INK, borderRadius: 26, padding: "16px 30px", transform: `scale(${pop(f, at) * (big ? 1 + 0.06 * Math.sin((f - W(100)) / 4) : 1)}) rotate(-2deg)` }}>
       <Img src={staticFile("emoji/speech-balloon.png")} style={{ width: 90, height: 90 }} />
       <span style={{ fontFamily: DISPLAY, fontSize: 80, color: PAPER }}>COMMENT <span style={{ background: LIME, color: INK, padding: "0 14px", borderRadius: 10 }}>CHART</span></span>
     </div>
