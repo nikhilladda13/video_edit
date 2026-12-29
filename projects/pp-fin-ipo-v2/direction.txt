@@ -1,0 +1,13 @@
+# Paisa Plot: finance IPO 2026, v2 (29 Dec 2026 prices). Voice FZkK3TvQ0pjyDmT8fzIW (eleven_v3). Sources: script-v2.md.
+hook after=0.05    | [excited] दस हज़ार... तुम्हारे पंद्रह हज़ार एक सौ अस्सी भी बन सकते थे... [suspenseful] या चार हज़ार उनसठ। [curious] आईपीओ का ट्रैप कैसे पकड़ो? || ₹10,000 tumhare ₹15,180 bhi ban sakte the... ya ₹4,059. IPO ka trap kaise pakdo?
+punch after=0.06   | [curious] इस साल पंद्रह फ़ाइनेंस कंपनी के आईपीओ आए। [mischievously] ट्रैप कौन से थे? || Is saal 15 finance company ke IPO aaye. Trap kaunse the?
+normal after=0.05  | [serious] पहले बुरा हिसाब। पंद्रह में से सिर्फ़ पाँच... लिस्टिंग के दाम से ऊपर। [sad] बाकी दस नीचे। || Pehle bura hisaab. 15 mein se sirf 5 listing ke daam se upar. Baaki 10 neeche.
+normal after=0.05  | [storytelling] एसबीआई फ़ंड्स: लिस्टिंग दिन दस हज़ार लगाए... [sad] आज आठ हज़ार एक सौ छियासठ। || SBI Funds: listing din ₹10,000 lagaye... aaj ₹8,166.
+punch after=0.05   | [serious] मनीव्यू: आठ हज़ार दो सौ तिरानवे। || Moneyview: ₹8,293.
+punch after=0.06   | [shocked] टर्टलमिंट: दस हज़ार के... आज सिर्फ़ चार हज़ार उनसठ। || Turtlemint: ₹10,000 ke aaj sirf ₹4,059.
+normal after=0.05  | [curious] क्यों गिरे? [serious] एक: रूल्स। सितंबर में आईआरडीएआई ने कमीशन बदलने की बात की... और टर्टलमिंट गिर गया। || Kyun gire? Ek: rules. September mein IRDAI ne commission badalne ki baat ki... aur Turtlemint gir gaya.
+normal after=0.06  | [serious] दो: मूड। महँगा क्रूड और वेस्ट एशिया की टेंशन ने पूरा मार्केट दबाया। || Do: mood. Mehenga crude aur West Asia ki tension ne poora market dabaya.
+punch after=0.06   | [suspenseful] और जीतने वाला... [excited] किश्त! दस हज़ार के पंद्रह हज़ार एक सौ अस्सी। || Aur jeetne wala... Kissht! ₹10,000 ke ₹15,180.
+normal after=0.05  | [curious] क्यों? [confident] दाम। किश्त का आईपीओ सस्ता था, बुक वैल्यू का सिर्फ़ एक दशमलव चार गुना। || Kyun? Daam. Kissht ka IPO sasta tha, book value ka sirf 1.4 guna.
+punch after=0.06   | [firm] ट्रैप पकड़ने का तरीका: लिस्टिंग की भीड़ में मत कूदो। पहले दाम देखो, फिर अप्लाई करो। || Trap pakadne ka tarika: listing ki bheed mein mat kudo. Pehle daam dekho, phir apply karo.
+normal after=0.10  | [warm] अगला आईपीओ आए तो: अप्लाई करोगे या रुको? कमेंट करो। [mischievously] उस दोस्त को भेजो जो हर आईपीओ में अप्लाई करता है। || Agla IPO aaye toh: apply karoge ya ruko? Comment karo. Us dost ko bhejo jo har IPO mein apply karta hai.

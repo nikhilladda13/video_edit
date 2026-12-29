@@ -54,6 +54,7 @@ import * as r_pp_52hafte from "./pp-52hafte/Reel";
 import * as r_pp_52hafte_v2 from "./pp-52hafte-v2/Reel";
 import * as r_pp_intro from "./pp-intro/Reel";
 import * as r_sqkit_demo from "./sqkit-demo/Reel";
+import * as r_pp_fin_ipo_v2 from "./pp-fin-ipo-v2/Reel";
 import * as r_pp_12mahine from "./pp-12mahine/Reel";
 import * as r_pp_pmegp from "./pp-pmegp/Reel";
 import * as r_pp_smartfacts from "./pp-smartfacts/Reel";
@@ -144,6 +145,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-52hafte-v2", Component: r_pp_52hafte_v2.Reel, durationInFrames: r_pp_52hafte_v2.durationInFrames },
   { id: "pp-intro", Component: r_pp_intro.Reel, durationInFrames: r_pp_intro.durationInFrames },
   { id: "sqkit-demo", Component: r_sqkit_demo.Reel, durationInFrames: r_sqkit_demo.durationInFrames },
+  { id: "pp-fin-ipo-v2", Component: r_pp_fin_ipo_v2.Reel, durationInFrames: r_pp_fin_ipo_v2.durationInFrames },
   { id: "pp-12mahine-v2", Component: r_pp_12mahine_v2.Reel, durationInFrames: r_pp_12mahine_v2.durationInFrames },
   { id: "pp-tareekh", Component: r_pp_tareekh.Reel, durationInFrames: r_pp_tareekh.durationInFrames },
   { id: "pp-1000hustle", Component: r_pp_1000hustle.Reel, durationInFrames: r_pp_1000hustle.durationInFrames },
