@@ -321,3 +321,24 @@ export const CoverPomisLime: React.FC = () => (
     </div>
   </Page>
 );
+
+export const CoverHafte52Rahul: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "300px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
+      <div style={{ fontWeight: 700, fontSize: 46, letterSpacing: 2 }}>52 hafte challenge<Dot size={14} ml={4} /></div>
+      <div style={{ background: INK, color: LIME, borderRadius: 40, padding: "34px 44px 44px" }}>
+        <div style={{ fontWeight: 600, fontSize: 70 }}>2027 mein</div>
+        <div style={{ fontWeight: 800, fontSize: 196, lineHeight: 0.95, letterSpacing: -10 }}>₹1,37,800</div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 176, lineHeight: 0.9, letterSpacing: -8 }}>₹100 se shuru.</div>
+      <div style={{ border: `8px solid ${INK}`, borderRadius: 36, padding: "26px 40px", fontWeight: 800, fontSize: 92, lineHeight: 0.98, letterSpacing: -4 }}>
+        december mein
+        <br />
+        kaise bachoge?
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>
+        paisa plot<Dot size={20} ml={4} />
+      </div>
+    </div>
+  </Page>
+);
