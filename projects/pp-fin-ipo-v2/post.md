@@ -9,7 +9,7 @@
 🔻 Turtlemint: ₹4,059 (−59.4%)
 ✅ Kissht: ₹15,180 (+51.8%)
 
-Baaki: Fibe +5.5% · InCred +1.5% · Veritas −4.2% · Aye Finance −14.5% · ARCIL −15.1% · Gaja −30.8%
+Baaki 11: NSE +41.5% · EAAA +13.0% · Fibe +5.5% · InCred +1.5% · Veritas −4.2% · Augmont −6.0% · Aye Finance −14.5% · ARCIL −15.1% · Shah Investor's −21.2% · Manipal Payment −21.6% · Gaja −30.8%
 
 Kyun? IRDAI ka commission wala paper, mehenga crude, West Asia tension. Aur Kissht ka IPO sasta tha: book value ka sirf 1.4 guna.
 Trap pakadne ka tarika: listing ki bheed mein mat kudo. Pehle daam dekho, phir apply.
@@ -38,4 +38,4 @@ Tags: ipo 2026, ipo trap, ipo listing loss, sbi funds management share, turtlemi
 ## Sources
 - Moneycontrol, 22 Dec 2026: https://www.moneycontrol.com/news/business/banks/financial-services-firms-fail-to-deliver-on-bourses-since-listing-14109233.html
 - Prices 29 Dec 2026 close: Yahoo Finance chart API (NSE/BSE), Groww stock pages shown on screen.
-- Listing-day closes: Moneycontrol (SBI Funds, Kissht, Turtlemint, Moneyview, Fibe, ARCIL, InCred, Veritas, Aye), Yahoo first daily close for Gaja (₹168.70, 26 Aug 2026). Svatantra left out (first trade 29 Dec).
+- Listing-day closes: Moneycontrol (SBI Funds, Kissht, Turtlemint, Moneyview, Fibe, ARCIL, InCred, Veritas, Aye), Yahoo first daily close for Gaja (₹168.70), NSE (₹1,818), EAAA (₹1,727.80), Shah Investor's (₹173.79), Manipal Payment (₹345.15), Augmont (₹908.15). The 15 = ipocentral 2026 list, finance IPOs listed 1 Jan–18 Dec (Manipal Payment and Augmont counted as finance to match Moneycontrol's 15; Svatantra listed 23 Dec, left out).

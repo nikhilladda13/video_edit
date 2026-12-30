@@ -68,8 +68,9 @@ const Tag: React.FC<{ at: number; text: string; top: number; c?: string; bg?: st
 
 /** every 2026 finance IPO we could price: % from listing-day close to 29 Dec 2026 close */
 const ROWS: [string, number][] = [
-  ["Kissht", 51.8], ["Fibe", 5.5], ["InCred", 1.5], ["Veritas", -4.2], ["Aye Finance", -14.5],
-  ["ARCIL", -15.1], ["Moneyview", -17.1], ["SBI Funds", -18.3], ["Gaja", -30.8], ["Turtlemint", -59.4],
+  ["Kissht", 51.8], ["NSE", 41.5], ["EAAA Alts", 13.0], ["Fibe", 5.5], ["InCred", 1.5],
+  ["Veritas", -4.2], ["Augmont", -6.0], ["Aye Finance", -14.5], ["ARCIL", -15.1], ["Moneyview", -17.1],
+  ["SBI Funds", -18.3], ["Shah Investor's", -21.2], ["Manipal Payment", -21.6], ["Gaja", -30.8], ["Turtlemint", -59.4],
 ];
 const Bars: React.FC<{ s0: number }> = ({ s0 }) => {
   const f = useCurrentFrame() + F(s0);
@@ -77,21 +78,21 @@ const Bars: React.FC<{ s0: number }> = ({ s0 }) => {
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", top: TOP + 30, left: 0, right: 0, textAlign: "center", fontFamily: DISPLAY, fontSize: 64, color: "#FFFFFF" }}>LISTING DIN SE AAJ TAK</div>
-      <div style={{ position: "absolute", top: TOP + 110, left: 0, right: 0, textAlign: "center", fontFamily: DISPLAY, fontSize: 30, color: "#9A9A9A", opacity: io(f, F(W(28)), 8) }}>
-        15 MEIN SIRF 5 UPAR (MONEYCONTROL, 21 DEC) · NEECHE: JINKA DAAM MILA, 29 DEC CLOSE
+      <div style={{ position: "absolute", top: TOP + 100, left: 0, right: 0, textAlign: "center", fontFamily: DISPLAY, fontSize: 28, color: "#9A9A9A" }}>
+        15 FINANCE IPO (1 JAN–18 DEC) · LISTING DIN KA CLOSE → 29 DEC CLOSE
       </div>
       {ROWS.map(([name, pct], i) => {
         const up = pct > 0;
         const nUp = ROWS.filter((r) => r[1] > 0).length;
-        const at = up ? upAt + i * 4 : downAt + (i - nUp) * 4;
+        const at = up ? upAt + i * 4 : downAt + (i - nUp) * 3;
         const k = io(f, at, 9);
-        const w = (Math.abs(pct) / 60) * 440 * k;
-        const y = TOP + 175 + i * 76;
+        const w = (Math.abs(pct) / 60) * 400 * k;
+        const y = TOP + 150 + i * 50 + (up ? 0 : 14);
         return (
-          <div key={name} style={{ position: "absolute", top: y, left: 130, width: 820, height: 62, display: "flex", alignItems: "center", opacity: Math.min(1, k * 1.5) }}>
-            <div style={{ width: 230, fontFamily: DISPLAY, fontSize: 40, color: "#FFFFFF", textAlign: "right", paddingRight: 18 }}>{name}</div>
-            <div style={{ width: Math.max(6, w), height: 46, background: up ? LIME : ALERT, borderRadius: 8 }} />
-            <div style={{ marginLeft: 14, fontFamily: DISPLAY, fontSize: 42, color: up ? LIME : ALERT, whiteSpace: "nowrap" }}>
+          <div key={name} style={{ position: "absolute", top: y, left: 110, width: 860, height: 44, display: "flex", alignItems: "center", opacity: Math.min(1, k * 1.5) }}>
+            <div style={{ width: 300, fontFamily: DISPLAY, fontSize: 34, color: "#FFFFFF", textAlign: "right", paddingRight: 16, whiteSpace: "nowrap" }}>{name}</div>
+            <div style={{ width: Math.max(6, w), height: 34, background: up ? LIME : ALERT, borderRadius: 8 }} />
+            <div style={{ marginLeft: 12, fontFamily: DISPLAY, fontSize: 34, color: up ? LIME : ALERT, whiteSpace: "nowrap" }}>
               {up ? "+" : "−"}{(Math.abs(pct) * k).toFixed(1)}%
             </div>
           </div>
