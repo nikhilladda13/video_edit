@@ -1,0 +1,25 @@
+{
+ "url": "https://groww.in/stocks/turtlemint-fintech-solutions-ltd",
+ "sourceSize": [
+  1800,
+  2000
+ ],
+ "fps": 30,
+ "duration": 1,
+ "holds": [
+  {
+   "kind": "hold",
+   "start": 0,
+   "end": 1,
+   "scrollY": 0,
+   "phrases": {
+    "Turtlemint Fintech Solutions": [
+     96,
+     594,
+     1536,
+     64
+    ]
+   }
+  }
+ ]
+}
