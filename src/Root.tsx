@@ -13,7 +13,7 @@ import { PackStyle, PACK_FRAMES, STYLE_COUNT } from "./templates/bank/StylePack"
 import { PackStyle2, PACK2_FRAMES, STYLE2_COUNT } from "./templates/bank/StylePack2";
 import { CharShowcase, CHAR_FRAMES } from "./templates/char/Presenter";
 import { sampleProps, sampleOddsProps, SAMPLE_FRAMES } from "./templates/depth/sample";
-import { PackCover, PackDaily, PackWeekly, PackMonthly, PackDate } from "./paisaplot/SavingsPack";
+import { PackCover, PackDaily, PackWeekly, PackMonthly, PackDate, PackHustle } from "./paisaplot/SavingsPack";
 import { CoverOdWobble } from "./reels/od-wobble-seam/Cover";
 import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
 import { CoverS1P1 } from "./paisaplot/Cover";
@@ -217,6 +217,7 @@ export const Root: React.FC = () => (
       <Composition id="dm-pack-2" component={PackWeekly} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="dm-pack-3" component={PackMonthly} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="dm-pack-4" component={PackDate} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="dm-pack-5" component={PackHustle} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-copper" component={CoverCopperLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-wobble-seam" component={CoverOdWobble} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-network" component={CoverNetworkLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />

@@ -50,12 +50,12 @@ const Totals: React.FC<{ label: string; total: number }> = ({ label, total }) =>
 
 export const PackCover: React.FC = () => (
   <AbsoluteFill style={{ background: LIME, alignItems: "center" }}>
-    <div style={{ width: 960, marginTop: 150, display: "flex", flexDirection: "column", height: 1700 }}>
+    <div style={{ width: 960, marginTop: 130, display: "flex", flexDirection: "column", height: 1720 }}>
       <div style={{ alignSelf: "flex-start", background: INK, color: LIME, fontFamily: MONO, fontWeight: 800, fontSize: 30, padding: "12px 26px", borderRadius: 999 }}>FREE · 2027 SAVING PACK</div>
-      <div style={{ fontFamily: DISPLAY, fontSize: 150, lineHeight: 0.92, color: INK, marginTop: 40 }}>4 saving<br />challenges.<br />1 pack.</div>
+      <div style={{ fontFamily: DISPLAY, fontSize: 150, lineHeight: 0.92, color: INK, marginTop: 40 }}>5 money<br />challenges.<br />1 pack.</div>
       <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: INK, marginTop: 40, lineHeight: 1.45 }}>Pick the one that fits your pocket. Print the chart, stick it on the wall, tick a box every time you save.</div>
       <div style={{ marginTop: 50, display: "flex", flexDirection: "column", gap: 18 }}>
-        {[["01", "₹1 a day, 365 days", 66795], ["02", "₹100 more every week", 137800], ["03", "₹1,000 more every month", 78000], ["04", "₹10 × the date", 57380]].map(([n, t, v]) => (
+        {[["01", "₹1 a day, 365 days", 66795], ["02", "₹100 more every week", 137800], ["03", "₹1,000 more every month", 78000], ["04", "₹10 × the date", 57380], ["05", "₹1,000 side hustle", 24000]].map(([n, t, v]) => (
           <div key={n as string} style={{ display: "flex", alignItems: "center", gap: 22, background: "#FFFDF8", border: `5px solid ${INK}`, borderRadius: 18, padding: "18px 24px" }}>
             <div style={{ fontFamily: DISPLAY, fontSize: 52, color: INK }}>{n}</div>
             <div style={{ flex: 1, fontFamily: MONO, fontWeight: 800, fontSize: 32, color: INK }}>{t}</div>
@@ -73,14 +73,14 @@ export const PackCover: React.FC = () => (
 );
 
 export const PackDaily: React.FC = () => (
-  <Shell page="1/4" kicker="365 DAYS · ₹1 MORE A DAY" tag="2027" title="THE ₹1 CHALLENGE" lines={<>Every day, cross out any one number. Save that many rupees.<br />Tight day? Pick ₹1. Salary day? Pick ₹365.</>}>
+  <Shell page="1/5" kicker="365 DAYS · ₹1 MORE A DAY" tag="2027" title="THE ₹1 CHALLENGE" lines={<>Every day, cross out any one number. Save that many rupees.<br />Tight day? Pick ₹1. Salary day? Pick ₹365.</>}>
     <Grid cells={Array.from({ length: 365 }, (_, i) => String(i + 1))} cols={15} h={33} fs={19} hi={364} />
     <Totals label="ALL 365 DONE =" total={66795} />
   </Shell>
 );
 
 export const PackWeekly: React.FC = () => (
-  <Shell page="2/4" kicker="52 WEEKS · ₹100 MORE EVERY WEEK" tag="2027" title="THE 52-WEEK CHALLENGE" lines={<>Week 1 save ₹100, week 2 ₹200 ... week 52 ₹5,200.<br />Tip: do it in reverse, the big weeks first while the energy is high.</>}>
+  <Shell page="2/5" kicker="52 WEEKS · ₹100 MORE EVERY WEEK" tag="2027" title="THE 52-WEEK CHALLENGE" lines={<>Week 1 save ₹100, week 2 ₹200 ... week 52 ₹5,200.<br />Tip: do it in reverse, the big weeks first while the energy is high.</>}>
     <Grid cells={Array.from({ length: 52 }, (_, i) => `WK ${i + 1}\n${inr((i + 1) * 100)}`)} cols={4} h={72} fs={24} hi={51} />
     <Totals label="ALL 52 WEEKS =" total={137800} />
   </Shell>
@@ -88,15 +88,22 @@ export const PackWeekly: React.FC = () => (
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 export const PackMonthly: React.FC = () => (
-  <Shell page="3/4" kicker="12 MONTHS · ₹1,000 MORE EVERY MONTH" tag="2027" title="THE 12-MONTH CHALLENGE" lines={<>January ₹1,000, February ₹2,000 ... December ₹12,000.<br />December is the hard one, so you can also start from ₹12,000 and go down.</>}>
+  <Shell page="3/5" kicker="12 MONTHS · ₹1,000 MORE EVERY MONTH" tag="2027" title="THE 12-MONTH CHALLENGE" lines={<>January ₹1,000, February ₹2,000 ... December ₹12,000.<br />December is the hard one, so you can also start from ₹12,000 and go down.</>}>
     <Grid cells={MONTHS.map((m, i) => `${m}\n${inr((i + 1) * 1000)}`)} cols={3} h={190} fs={44} hi={11} />
     <Totals label="ALL 12 MONTHS =" total={78000} />
   </Shell>
 );
 
 export const PackDate: React.FC = () => (
-  <Shell page="4/4" kicker="EVERY DAY · ₹10 × TODAY'S DATE" tag="2027" title="THE DATE CHALLENGE" lines={<>On the 5th save ₹50, on the 20th ₹200, on the 31st ₹310.<br />One chart per month. A 31-day month adds up to ₹4,960.</>}>
+  <Shell page="4/5" kicker="EVERY DAY · ₹10 × TODAY'S DATE" tag="2027" title="THE DATE CHALLENGE" lines={<>On the 5th save ₹50, on the 20th ₹200, on the 31st ₹310.<br />One chart per month. A 31-day month adds up to ₹4,960.</>}>
     <Grid cells={Array.from({ length: 31 }, (_, i) => `${i + 1}\n${inr((i + 1) * 10)}`)} cols={5} h={128} fs={32} hi={30} />
     <Totals label="FULL YEAR 2027 =" total={57380} />
+  </Shell>
+);
+
+export const PackHustle: React.FC = () => (
+  <Shell page="5/5" kicker="12 MONTHS · ₹1,000 START, ₹2,000 A MONTH" tag="2027" title="THE ₹1,000 SIDE HUSTLE" lines={<>Put ₹1,000 into a small skill (mehndi, tuition, tiffin, reselling), not a bank.<br />Example: ₹2,000 a month. Tick each month you earn. An example, not a guarantee.</>}>
+    <Grid cells={MONTHS.map((m, i) => `${m}\n+${inr(2000)}\n= ${inr((i + 1) * 2000)}`)} cols={3} h={190} fs={38} hi={11} />
+    <Totals label="DECEMBER TOTAL =" total={24000} />
   </Shell>
 );
