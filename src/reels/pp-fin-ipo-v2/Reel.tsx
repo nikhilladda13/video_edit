@@ -27,7 +27,7 @@ const PRICE = (w: number): [number, number, number, number] => [84, 672, w, 92];
 /** one shot from a to b (seconds, absolute); children get shot-local seconds */
 const Shot: React.FC<{ a: number; b: number; glitch?: boolean; children: React.ReactNode }> = ({ a, b, glitch, children }) => (
   <Sequence from={F(a)} durationInFrames={Math.max(1, F(b) - F(a))} layout="none">
-    <AbsoluteFill><SqShot dur={b - a} offset={a} stage="#000000" glitch={glitch}>{children}</SqShot></AbsoluteFill>
+    <AbsoluteFill><SqShot dur={b - a} offset={a} stage="#000000" cam="none" glitch={glitch}>{children}</SqShot></AbsoluteFill>
   </Sequence>
 );
 
@@ -44,16 +44,60 @@ const Header: React.FC = () => {
 };
 
 /** big rupee tag inside the square, rolls in on the spoken word */
-const Tag: React.FC<{ at: number; text: string; top: number; c?: string; bg?: string; size?: number; label?: string }> = ({ at, text, top, c = INK, bg = LIME, size = 150, label }) => {
+const Tag: React.FC<{ at: number; text: string; top: number; c?: string; bg?: string; size?: number; label?: string; pct?: string }> = ({ at, text, top, c = INK, bg = LIME, size = 150, label, pct }) => {
   const f = useCurrentFrame();
   const k = io(f, F(at), 7);
+  const kp = io(f, F(at) + 10, 7);
+  const up = pct?.startsWith("+");
   return (
     <div style={{ position: "absolute", top: TOP + top, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", opacity: k, transform: `translateY(${(1 - k) * 40}px) rotate(-2deg)` }}>
       {label ? <div style={{ fontFamily: DISPLAY, fontSize: 46, color: "#FFFFFF", marginBottom: 6 }}>{label}</div> : null}
-      <div style={{ background: bg, color: c, fontFamily: DISPLAY, fontSize: size, lineHeight: 1, padding: "14px 36px", borderRadius: 22 }}>
-        <Roll text={text} at={F(at)} dur={16} />
+      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+        <div style={{ background: bg, color: c, fontFamily: DISPLAY, fontSize: size, lineHeight: 1, padding: "14px 36px", borderRadius: 22 }}>
+          <Roll text={text} at={F(at)} dur={16} />
+        </div>
+        {pct ? (
+          <div style={{ border: `6px solid ${up ? LIME : ALERT}`, color: up ? LIME : ALERT, fontFamily: DISPLAY, fontSize: size * 0.55, lineHeight: 1, padding: "12px 20px", borderRadius: 18, opacity: kp, transform: `scale(${0.7 + 0.3 * kp})` }}>
+            {up ? "▲" : "▼"} <Roll text={pct} at={F(at) + 10} dur={14} />
+          </div>
+        ) : null}
       </div>
     </div>
+  );
+};
+
+/** every 2026 finance IPO we could price: % from listing-day close to 29 Dec 2026 close */
+const ROWS: [string, number][] = [
+  ["Kissht", 51.8], ["Fibe", 5.5], ["InCred", 1.5], ["Veritas", -4.2], ["Aye Finance", -14.5],
+  ["ARCIL", -15.1], ["Moneyview", -17.1], ["SBI Funds", -18.3], ["Gaja", -30.8], ["Turtlemint", -59.4],
+];
+const Bars: React.FC<{ s0: number }> = ({ s0 }) => {
+  const f = useCurrentFrame() + F(s0);
+  const upAt = F(W(32)), downAt = F(W(38));
+  return (
+    <AbsoluteFill>
+      <div style={{ position: "absolute", top: TOP + 30, left: 0, right: 0, textAlign: "center", fontFamily: DISPLAY, fontSize: 64, color: "#FFFFFF" }}>LISTING DIN SE AAJ TAK</div>
+      <div style={{ position: "absolute", top: TOP + 110, left: 0, right: 0, textAlign: "center", fontFamily: DISPLAY, fontSize: 30, color: "#9A9A9A", opacity: io(f, F(W(28)), 8) }}>
+        15 MEIN SIRF 5 UPAR (MONEYCONTROL, 21 DEC) · NEECHE: JINKA DAAM MILA, 29 DEC CLOSE
+      </div>
+      {ROWS.map(([name, pct], i) => {
+        const up = pct > 0;
+        const nUp = ROWS.filter((r) => r[1] > 0).length;
+        const at = up ? upAt + i * 4 : downAt + (i - nUp) * 4;
+        const k = io(f, at, 9);
+        const w = (Math.abs(pct) / 60) * 440 * k;
+        const y = TOP + 175 + i * 76;
+        return (
+          <div key={name} style={{ position: "absolute", top: y, left: 130, width: 820, height: 62, display: "flex", alignItems: "center", opacity: Math.min(1, k * 1.5) }}>
+            <div style={{ width: 230, fontFamily: DISPLAY, fontSize: 40, color: "#FFFFFF", textAlign: "right", paddingRight: 18 }}>{name}</div>
+            <div style={{ width: Math.max(6, w), height: 46, background: up ? LIME : ALERT, borderRadius: 8 }} />
+            <div style={{ marginLeft: 14, fontFamily: DISPLAY, fontSize: 42, color: up ? LIME : ALERT, whiteSpace: "nowrap" }}>
+              {up ? "+" : "−"}{(Math.abs(pct) * k).toFixed(1)}%
+            </div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
   );
 };
 
@@ -151,24 +195,25 @@ const Visuals: React.FC = () => (
     {/* 1 hook */}
     <Shot a={0} b={W(14)}><Hook /></Shot>
     {/* 2 fifteen IPOs → 5 up / 10 down */}
-    <Shot a={W(14)} b={W(41)}><Dots a={W(16)} splitAt={W(32)} s0={W(14)} /></Shot>
+    <Shot a={W(14)} b={W(25)}><Dots a={W(16)} splitAt={99} s0={W(14)} /></Shot>
+    <Shot a={W(25)} b={W(41)}><Bars s0={W(25)} /></Shot>
     {/* 3 SBI Funds real page */}
     <Shot a={W(41)} b={W(49)} glitch>
       <SqUIInsert durationSec={W(49) - W(41)} src={G.sbi} sourceSize={[1800, 2000]} crop={CROP} w={840} caption="groww.in · 29 Dec 2026" captionAt={0.2} captionTop
         marks={[{ in: 0.2, rect: [84, 604, 470, 56], style: "underline" }, { in: W(48) - W(41) - 0.05, rect: PRICE(186) }]} />
-      <Tag at={W(48) - W(41)} text="₹8,166" top={800} bg={ALERT} c="#FFFFFF" size={130} />
+      <Tag at={W(48) - W(41)} text="₹8,166" top={800} bg={ALERT} c="#FFFFFF" size={130} pct="−18.3%" />
     </Shot>
     {/* 4 Moneyview */}
     <Shot a={W(49)} b={W(51)}>
       <SqUIInsert durationSec={W(51) - W(49)} src={G.mv} sourceSize={[1800, 2000]} crop={CROP} w={840} clipping tilt={1.4} caption="groww.in" captionAt={0.1} captionTop
         marks={[{ in: W(50) - W(49) - 0.05, rect: PRICE(160) }]} />
-      <Tag at={W(50) - W(49)} text="₹8,293" top={800} bg={ALERT} c="#FFFFFF" size={130} />
+      <Tag at={W(50) - W(49)} text="₹8,293" top={800} bg={ALERT} c="#FFFFFF" size={130} pct="−17.1%" />
     </Shot>
     {/* 5 Turtlemint */}
     <Shot a={W(51)} b={W(57)} glitch>
       <SqUIInsert durationSec={W(57) - W(51)} src={G.tm} sourceSize={[1800, 2000]} crop={CROP} w={840} caption="groww.in · 29 Dec 2026" captionAt={0.2} captionTop
         marks={[{ in: 0.2, rect: [84, 604, 520, 56], style: "underline" }, { in: W(56) - W(51) - 0.05, rect: PRICE(160) }]} />
-      <Tag at={W(56) - W(51)} text="₹4,059" top={800} bg={ALERT} c="#FFFFFF" size={140} />
+      <Tag at={W(56) - W(51)} text="₹4,059" top={800} bg={ALERT} c="#FFFFFF" size={130} pct="−59.4%" />
     </Shot>
     {/* 6 why: centre word, then IRDAI rule */}
     <Shot a={W(57)} b={W(59)}><SqCenterWord durationSec={W(59) - W(57)} text="KYUN?" inAt={0} /></Shot>
@@ -184,16 +229,16 @@ const Visuals: React.FC = () => (
     </Shot>
     {/* 8 winner reveal */}
     <Shot a={W(87)} b={W(91)}><SqCenterWord durationSec={W(91) - W(87)} text="KISSHT" inAt={W(90) - W(87)} sub="jeetne wala" /></Shot>
-    <Shot a={W(91)} b={W(94)} glitch>
-      <SqUIInsert durationSec={W(94) - W(91)} src={G.ki} sourceSize={[1800, 2000]} crop={CROP} w={840} caption="groww.in · OnEMI (Kissht)" captionAt={0.1} captionTop
+    <Shot a={W(91)} b={W(96)} glitch>
+      <SqUIInsert durationSec={W(96) - W(91)} src={G.ki} sourceSize={[1800, 2000]} crop={CROP} w={840} caption="groww.in · OnEMI (Kissht)" captionAt={0.1} captionTop
         marks={[{ in: W(93) - W(91) - 0.05, rect: PRICE(176) }]} />
-      <Tag at={W(93) - W(91)} text="₹15,180" top={800} size={140} />
+      <Tag at={W(93) - W(91)} text="₹15,180" top={800} size={130} pct="+51.8%" />
     </Shot>
     {/* 9 why Kissht: price */}
-    <Shot a={W(94)} b={W(107)}>
-      <SqDocInsert durationSec={W(107) - W(94)} brand="DAAM SASTA THA" title="Kissht (OnEMI) IPO valuation" source="Moneycontrol, 22 Dec 2026"
+    <Shot a={W(96)} b={W(107)}>
+      <SqDocInsert durationSec={W(107) - W(96)} brand="DAAM SASTA THA" title="Kissht (OnEMI) IPO valuation" source="Moneycontrol, 22 Dec 2026"
         quote="…valued at around 1.4 times its FY25 price-to-book value." inAt={0.3} />
-      <Tag at={W(105) - W(94)} text="1.4x BOOK" top={800} size={110} />
+      <Tag at={W(105) - W(96)} text="1.4x BOOK" top={800} size={110} />
     </Shot>
     {/* 10 how to catch the trap: tree */}
     <Shot a={W(107)} b={W(123)}>

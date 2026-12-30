@@ -4,10 +4,12 @@
 ₹10,000 ke ₹15,180 bhi ban sakte the... ya ₹4,059 😳 2026 ke finance IPO mein ye hi trap tha 👇
 
 15 finance IPO aaye, sirf 5 listing ke daam se upar. ₹10,000 listing din lagaye toh aaj:
-🔻 SBI Funds: ₹8,166
-🔻 Moneyview: ₹8,293
-🔻 Turtlemint: ₹4,059
-✅ Kissht: ₹15,180
+🔻 SBI Funds: ₹8,166 (−18.3%)
+🔻 Moneyview: ₹8,293 (−17.1%)
+🔻 Turtlemint: ₹4,059 (−59.4%)
+✅ Kissht: ₹15,180 (+51.8%)
+
+Baaki: Fibe +5.5% · InCred +1.5% · Veritas −4.2% · Aye Finance −14.5% · ARCIL −15.1% · Gaja −30.8%
 
 Kyun? IRDAI ka commission wala paper, mehenga crude, West Asia tension. Aur Kissht ka IPO sasta tha: book value ka sirf 1.4 guna.
 Trap pakadne ka tarika: listing ki bheed mein mat kudo. Pehle daam dekho, phir apply.
@@ -35,4 +37,5 @@ Tags: ipo 2026, ipo trap, ipo listing loss, sbi funds management share, turtlemi
 
 ## Sources
 - Moneycontrol, 22 Dec 2026: https://www.moneycontrol.com/news/business/banks/financial-services-firms-fail-to-deliver-on-bourses-since-listing-14109233.html
-- Prices 29 Dec 2026 close: Yahoo Finance chart API (NSE), Groww stock pages shown on screen.
+- Prices 29 Dec 2026 close: Yahoo Finance chart API (NSE/BSE), Groww stock pages shown on screen.
+- Listing-day closes: Moneycontrol (SBI Funds, Kissht, Turtlemint, Moneyview, Fibe, ARCIL, InCred, Veritas, Aye), Yahoo first daily close for Gaja (₹168.70, 26 Aug 2026). Svatantra left out (first trade 29 Dec).
