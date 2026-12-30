@@ -309,7 +309,10 @@ export const CoverIpoTrapLime: React.FC = () => (
         <div style={{ fontWeight: 600, fontSize: 70 }}>₹10,000 ke</div>
         <div style={{ fontWeight: 800, fontSize: 250, lineHeight: 0.95, letterSpacing: -12 }}>₹4,059?</div>
       </div>
-      <div style={{ fontWeight: 800, fontSize: 168, lineHeight: 0.9, letterSpacing: -8 }}>10 IPO neeche.</div>
+      <div>
+        <div style={{ fontWeight: 600, fontSize: 66 }}>15 finance IPO mein se</div>
+        <div style={{ fontWeight: 800, fontSize: 176, lineHeight: 0.9, letterSpacing: -9, whiteSpace: "nowrap" }}>10 neeche.</div>
+      </div>
       <div style={{ border: `8px solid ${INK}`, borderRadius: 36, padding: "26px 40px", fontWeight: 800, fontSize: 96, lineHeight: 0.98, letterSpacing: -4 }}>
         trap kaise
         <br />
