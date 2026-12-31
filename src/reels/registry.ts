@@ -75,6 +75,7 @@ import * as r_od_one_per_team from "./od-one-per-team/Reel";
 import * as r_od_ind_zim_squad from "./od-ind-zim-squad/Reel";
 import * as r_od_zim_opening from "./od-zim-opening/Reel";
 import * as r_od_jaiswal_case from "./od-jaiswal-case/Reel";
+import * as r_od_no1_tie from "./od-no1-tie/Reel";
 import * as r_od_rcb_spin from "./od-rcb-spin/Reel";
 import * as r_od_abhishek32 from "./od-abhishek32/Reel";
 // <new-reel-imports>
@@ -170,6 +171,7 @@ export const REELS: ReelEntry[] = [
   { id: "od-ind-zim-squad", Component: r_od_ind_zim_squad.Reel, durationInFrames: r_od_ind_zim_squad.durationInFrames },
   { id: "od-zim-opening", Component: r_od_zim_opening.Reel, durationInFrames: r_od_zim_opening.durationInFrames },
   { id: "od-jaiswal-case", Component: r_od_jaiswal_case.Reel, durationInFrames: r_od_jaiswal_case.durationInFrames },
+  { id: "od-no1-tie", Component: r_od_no1_tie.Reel, durationInFrames: r_od_no1_tie.durationInFrames },
   { id: "od-rcb-spin", Component: r_od_rcb_spin.Reel, durationInFrames: r_od_rcb_spin.durationInFrames },
   { id: "od-abhishek32", Component: r_od_abhishek32.Reel, durationInFrames: r_od_abhishek32.durationInFrames },
   // <new-reel-entries>

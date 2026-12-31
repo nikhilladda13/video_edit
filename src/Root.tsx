@@ -21,6 +21,7 @@ import { NandiMood, NandiNet, NandiWhy, NANDI_MOOD_FRAMES, NANDI_NET_FRAMES, NAN
 import { CoverBbl16M3 } from "./reels/bbl16-m3/Cover";
 import { CoverIpl27XiRcb } from "./reels/ipl27-xi-rcb/Cover";
 import { CoverIpl27XiMi } from "./reels/ipl27-xi-mi/Cover";
+import { CoverOdNo1Tie } from "./reels/od-no1-tie/Cover";
 import { CoverIpl27XiCsk } from "./reels/ipl27-xi-csk/Cover";
 import { CoverIpl27XiGt } from "./reels/ipl27-xi-gt/Cover";
 import { CoverIpl27XiDc } from "./reels/ipl27-xi-dc/Reel";
@@ -134,6 +135,7 @@ export const Root: React.FC = () => (
     <Folder name="OD-Covers">
       <Composition id="odc-ipl27-pathirana" component={CoverIpl27Pathirana} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-rcb" component={CoverIpl27XiRcb} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-od-no1-tie" component={CoverOdNo1Tie} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-mi" component={CoverIpl27XiMi} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-csk" component={CoverIpl27XiCsk} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-vaibhav15" component={CoverVaibhav15} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />

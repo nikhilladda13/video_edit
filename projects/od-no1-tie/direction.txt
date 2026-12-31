@@ -1,0 +1,11 @@
+# Odds Decoded: joint No.1 T20I batters (31 Dec 2026). Facts: SportsTiger + Express Tribune, 30 Dec 2026 (see sources.md). Voice sn7mAnvZeuPFc6BMDLeX, eleven_v3.
+# Pitch plan: HIGH = hook, "Ishan Kishan!", "dono se aage"; LOW (whisper) = "asli dhamaka", "teesra naam", the Abhishek fall; rising eagerness into the CTA.
+punch after=0.05   | [excited] [intense] आठ सौ तिरासी... वर्सेस... आठ सौ तिरासी! [shocked] पाकिस्तान ने इंडिया के नंबर वन की बराबरी कर ली! || 883 vs 883! Pakistan ne India ke No.1 ki barabari kar li.
+cliff after=0.10   | [whispers] [mysterious] पर असली धमाका... तीसरे नंबर पे है। || Par asli dhamaka teesre number pe hai.
+hook after=0.05    | [curious] अभिषेक शर्मा... आठ सौ तिरानवे पे थे। [suspenseful] फिर श्रीलंका सीरीज़: अड़तालीस... फिर दो... [disappointed] फिर सिर्फ़ छह। || Abhishek Sharma 893 pe the. Phir Sri Lanka series: 48, phir 2, phir sirf 6.
+punch after=0.05   | [sad] दस पॉइंट गए... [intense] और साहिबज़ादा फ़रहान बराबर! [impressed] इस साल सोलह मैच, छह सौ सत्तानवे रन, स्ट्राइक रेट एक सौ छप्पन! || 10 point gaye... aur Sahibzada Farhan barabar. Is saal 16 match, 697 run, strike rate 156.
+cliff after=0.08   | [whispers] अब तीसरा नाम... [suspenseful] एक महीने पहले आठ सौ बासठ... [excited] आज आठ सौ बयासी! || Ab teesra naam. Ek mahine pehle 862... aaj 882.
+punch after=0.05   | [excited] [proud] ईशान किशन! [amazed] सिर्फ़ एक पॉइंट पीछे! || Ishan Kishan! Sirf 1 point peeche!
+hook after=0.05    | [amazed] मतलब दुनिया के टॉप थ्री बैटर... सिर्फ़ एक पॉइंट के अंदर! [proud] और उनमें दो इंडियन! || Matlab duniya ke top 3 batter, sirf 1 point ke andar. Aur unme 2 Indian.
+hook after=0.05    | [eager] [excited] किशन की अगली एक अच्छी पारी... [intense] और वो दोनों से आगे! || Kishan ki agli ek achhi pari... aur wo dono se aage.
+punch after=0.00   | [curious] [eager] तो आठ सौ तिरासी की कुर्सी पे अकेला कौन बैठेगा? [excited] कमेंट करो: अभिषेक, फ़रहान... या किशन! || Toh 883 ki kursi pe akela kaun baithega? Comment karo: ABHISHEK, FARHAN ya KISHAN.
