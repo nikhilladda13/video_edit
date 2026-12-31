@@ -379,6 +379,33 @@ export const StoryTelegramFollow: React.FC = () => (
   </Page>
 );
 
+// YouTube community post (square): same Telegram ask
+export const YtPostTelegram: React.FC = () => (
+  <Page w={1080} h={1080}>
+    <div style={{ width: 940, display: "flex", flexDirection: "column", height: 1080, padding: "70px 0 70px", boxSizing: "border-box", justifyContent: "space-between" }}>
+      <div style={{ fontWeight: 700, fontSize: 40, letterSpacing: 2 }}>the paisa plot<Dot size={12} ml={4} /> ab telegram pe</div>
+      <div style={{ background: INK, color: LIME, borderRadius: 36, padding: "30px 40px", display: "flex", alignItems: "center", gap: 32 }}>
+        <svg width={150} height={150} viewBox="0 0 100 100" style={{ flexShrink: 0 }}>
+          <circle cx={50} cy={50} r={50} fill="#29A9EB" />
+          <path d="M22 49 L74 28 C77 27 79 29 78 32 L70 72 C69 75 66 76 63 74 L50 64 L43 71 C41 73 39 72 39 70 L40 59 L66 36 L35 55 L23 51 C20 50 20 50 22 49 Z" fill="#FFFFFF" />
+        </svg>
+        <div>
+          <div style={{ fontWeight: 600, fontSize: 54 }}>join karo</div>
+          <div style={{ fontWeight: 800, fontSize: 116, lineHeight: 0.95, letterSpacing: -5 }}>Telegram</div>
+        </div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 58, lineHeight: 1.15, letterSpacing: -2 }}>
+        <div>✓ saari PDF aur charts</div>
+        <div>✓ reel ki poori LIST</div>
+        <div>✓ ek hi jagah, free</div>
+      </div>
+      <div style={{ border: `7px dashed ${INK}`, borderRadius: 30, padding: "22px 0", textAlign: "center", fontWeight: 800, fontSize: 56, letterSpacing: -1 }}>
+        👆 link upar post mein
+      </div>
+    </div>
+  </Page>
+);
+
 export const CoverAmeer10: React.FC = () => (
   <Page w={1080} h={1920}>
     <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "300px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
