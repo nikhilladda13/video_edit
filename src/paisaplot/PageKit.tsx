@@ -346,6 +346,39 @@ export const CoverIpoTrapV3: React.FC = () => (
   </Page>
 );
 
+// IG story: send followers to the Telegram channel. The dashed box is where the user drops the IG link sticker.
+export const StoryTelegramFollow: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "260px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
+      <div style={{ fontWeight: 700, fontSize: 46, letterSpacing: 2 }}>the paisa plot<Dot size={14} ml={4} /> ab telegram pe</div>
+      <div style={{ background: INK, color: LIME, borderRadius: 40, padding: "40px 44px 46px", display: "flex", alignItems: "center", gap: 36 }}>
+        <svg width={190} height={190} viewBox="0 0 100 100" style={{ flexShrink: 0 }}>
+          <circle cx={50} cy={50} r={50} fill="#29A9EB" />
+          <path d="M22 49 L74 28 C77 27 79 29 78 32 L70 72 C69 75 66 76 63 74 L50 64 L43 71 C41 73 39 72 39 70 L40 59 L66 36 L35 55 L23 51 C20 50 20 50 22 49 Z" fill="#FFFFFF" />
+        </svg>
+        <div>
+          <div style={{ fontWeight: 600, fontSize: 64 }}>join karo</div>
+          <div style={{ fontWeight: 800, fontSize: 132, lineHeight: 0.95, letterSpacing: -6 }}>Telegram</div>
+        </div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 70, lineHeight: 1.12, letterSpacing: -2 }}>
+        <div>✓ saari PDF aur charts</div>
+        <div>✓ reel ki poori LIST</div>
+        <div>✓ ek hi jagah, free</div>
+      </div>
+      <div>
+        <div style={{ fontWeight: 800, fontSize: 64, marginBottom: 22 }}>👇 yahan tap karo</div>
+        <div style={{ border: `8px dashed ${INK}`, borderRadius: 36, height: 190, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 70, letterSpacing: -2 }}>
+          t.me/thepaisaplot
+        </div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>
+        follow karo<Dot size={20} ml={4} />
+      </div>
+    </div>
+  </Page>
+);
+
 export const CoverAmeer10: React.FC = () => (
   <Page w={1080} h={1920}>
     <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "300px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
