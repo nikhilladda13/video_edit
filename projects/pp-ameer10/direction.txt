@@ -1,0 +1,13 @@
+# Paisa Plot: 10 cheezein jin pe ameer log paisa lagate hain (remake of user-sent reel DgfBHt1NqUW, own words). Voice FZkK3TvQ0pjyDmT8fzIW (eleven_v3).
+hook after=0.05    | [curious] ये दस चीज़ों पे अमीर लोग पैसा लगाने से कभी नहीं डरते। || Ye 10 cheezon pe ameer log paisa lagane se kabhi nahi darte.
+punch after=0.05   | [serious] एक: हेल्थ इंश्योरेंस। एक हॉस्पिटल का बिल सालों की बचत खा सकता है। || Ek: health insurance. Ek hospital ka bill saalon ki bachat kha sakta hai.
+punch after=0.05   | [warm] दो: टर्म इंश्योरेंस। फ़ैमिली तुम पे डिपेंड है, तो पहले उनकी सुरक्षा। || Do: term insurance. Family tum pe depend hai, toh pehle unki suraksha.
+punch after=0.05   | [serious] तीन: इमरजेंसी फ़ंड। कम से कम छह महीने का खर्चा अलग, ताकि इन्वेस्टमेंट ना तोड़ना पड़े। || Teen: emergency fund. Kam se kam 6 mahine ka kharcha alag, taaki investment na todna pade.
+punch after=0.05   | [confident] चार: लॉन्ग टर्म इन्वेस्टिंग। हर महीने, सालों तक। कंपाउंडिंग को टाइम दो। || Chaar: long-term investing. Har mahine, saalon tak. Compounding ko time do.
+punch after=0.05   | [warm] पाँच: अपनी सेहत। अच्छा खाना, एक्सरसाइज़, रेगुलर चेकअप। || Paanch: apni sehat. Achha khana, exercise, regular checkup.
+punch after=0.05   | [confident] छह: रोज़ यूज़ होने वाली चीज़ें। अच्छा बिस्तर, अच्छे जूते, अच्छा लैपटॉप। || Chhe: roz use hone wali cheezein. Achha bistar, achhe joote, achha laptop.
+normal after=0.05  | [curious] सात: टाइम बचाने वाली चीज़ें। जो काम टाइम खाता है, उसके लिए पैसा दो... और वो टाइम बड़े काम पे लगाओ। || Saat: time bachane wali cheezein. Jo kaam time khaata hai, uske liye paisa do... aur woh time bade kaam pe lagao.
+punch after=0.05   | [serious] आठ: पैसे की समझ। सीखते रहो, और ज़रूरत पे सही सलाह लो। || Aath: paise ki samajh. Seekhte raho, aur zaroorat pe sahi salah lo.
+punch after=0.05   | [warm] नौ: अच्छे लोग। सही नेटवर्क पे टाइम और पैसा दोनों। || Nau: achhe log. Sahi network pe time aur paisa dono.
+punch after=0.06   | [excited] और दस: सबसे बेस्ट इन्वेस्टमेंट... खुद पे। नई स्किल, नई इनकम। || Aur das: sabse best investment... khud pe. Nayi skill, nayi income.
+normal after=0.10  | [warm] ये लिस्ट सेव करो। इनमें से कितनी तुम करते हो? कमेंट में नंबर लिखो। || Ye list save karo. Inmein se kitni tum karte ho? Comment mein number likho.
