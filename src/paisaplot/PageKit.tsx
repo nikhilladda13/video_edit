@@ -406,6 +406,43 @@ export const YtPostTelegram: React.FC = () => (
   </Page>
 );
 
+// IG story: Telegram + YouTube, one dashed box per link sticker
+const TG_ICON = (sz: number) => (
+  <svg width={sz} height={sz} viewBox="0 0 100 100" style={{ flexShrink: 0 }}>
+    <circle cx={50} cy={50} r={50} fill="#29A9EB" />
+    <path d="M22 49 L74 28 C77 27 79 29 78 32 L70 72 C69 75 66 76 63 74 L50 64 L43 71 C41 73 39 72 39 70 L40 59 L66 36 L35 55 L23 51 C20 50 20 50 22 49 Z" fill="#FFFFFF" />
+  </svg>
+);
+const YT_ICON = (sz: number) => (
+  <svg width={sz} height={sz * 0.72} viewBox="0 0 100 72" style={{ flexShrink: 0 }}>
+    <rect x={0} y={0} width={100} height={72} rx={18} fill="#FF0000" />
+    <path d="M40 20 L68 36 L40 52 Z" fill="#FFFFFF" />
+  </svg>
+);
+const LinkRow: React.FC<{ icon: React.ReactNode; top: string; name: string; url: string; why: string }> = ({ icon, top, name, url, why }) => (
+  <div>
+    <div style={{ background: INK, color: LIME, borderRadius: 36, padding: "26px 36px", display: "flex", alignItems: "center", gap: 30 }}>
+      {icon}
+      <div>
+        <div style={{ fontWeight: 600, fontSize: 46 }}>{top}</div>
+        <div style={{ fontWeight: 800, fontSize: 100, lineHeight: 0.95, letterSpacing: -4 }}>{name}</div>
+      </div>
+    </div>
+    <div style={{ fontWeight: 700, fontSize: 44, margin: "18px 4px 14px" }}>{why}</div>
+    <div style={{ border: `7px dashed ${INK}`, borderRadius: 30, height: 130, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 52, letterSpacing: -1 }}>👆 {url}</div>
+  </div>
+);
+export const StoryTgYtFollow: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "250px 0 280px", boxSizing: "border-box", justifyContent: "space-between" }}>
+      <div style={{ fontWeight: 800, fontSize: 92, lineHeight: 0.92, letterSpacing: -4 }}>paisa plot<Dot size={22} ml={4} /><br /><span style={{ fontWeight: 600, fontSize: 56, letterSpacing: 0 }}>ab yahan bhi milo</span></div>
+      <LinkRow icon={TG_ICON(150)} top="join karo" name="Telegram" url="t.me/+TSdzrvDew5o1M2I1" why="saari PDF, charts aur LIST" />
+      <LinkRow icon={YT_ICON(150)} top="subscribe karo" name="YouTube" url="youtube.com/@the.paisaplot" why="saari reels ek jagah" />
+      <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>follow karo<Dot size={20} ml={4} /></div>
+    </div>
+  </Page>
+);
+
 export const CoverAmeer10: React.FC = () => (
   <Page w={1080} h={1920}>
     <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "300px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
