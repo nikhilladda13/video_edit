@@ -1,269 +1,256 @@
 // Reel "pp-ameer10" (Paisa Plot): 10 cheezein jin pe ameer log kanjoosi nahi karte. Script v3 approved 31 Dec 2026.
-// Template "Glass Stack" (new, premium fintech look): ink background with a slow lime glow, a frosted card per point
-// that rises in and pushes the previous one back into a stack, a 10-pill progress bar, clean Poppins/Inter type,
-// box-less karaoke captions. Hook holds the ₹20 item back to #2 and "sabse sasti" back to #10 (open loops);
-// locked ghost cards tease what is coming; ends on an Instagram-style comment "LIST" → DM mock, then loops to ₹20.
+// Template "Keynote" (user picked look 2 of 3 sample frames, 31 Dec): Apple-launch style. Near-black gradient,
+// hairline grid, soft moving light, one lime accent. Each point = lime label, a huge white-to-grey hero line that
+// blurs into focus, a grey sub line and a glass UI card with a line icon inside a progress ring (n/10).
+// Open loops: the ₹20 item is held to #2, "sabse sasti" to #10 (locked cards tease them); ends on an
+// Instagram-style comment "LIST" → DM mock, then loops back to ₹20.
 import React from "react";
-import { AbsoluteFill, Audio, Easing, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
 import { paisaPlot } from "../../presets";
 import { ReelFrame, type ReelProps } from "../../components";
 import { MusicBed, Roll } from "../../motion";
 import { INK, LIME } from "../../paisaplot/Plot";
 import { PPEndGraphic } from "../../paisaplot/EndGraphic";
-import { FONTS, MONO } from "../../fonts";
+import { FONTS } from "../../fonts";
 import words from "../../../public/reels/pp-ameer10/captions.words.json";
 
 export const AUDIO = "reels/pp-ameer10/vo.wav";
-const POP = FONTS.Poppins, IN = FONTS.Inter;
+const IN = FONTS.Inter;
 const W = (i: number) => words[i].start;
 const F = (s: number) => Math.round(s * 30);
 const END_AT = W(132) + 0.2; // end graphic lands on "aaj"; the last words play over its lime fade-in
-const END_FR = 70;
-export const durationInFrames = F(END_AT) + END_FR;
+export const durationInFrames = F(END_AT) + 70;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const io = (f: number, a: number, d = 9) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-const sp = (f: number, a: number, damping = 16) => (f < a ? 0 : spring({ frame: f - a, fps: 30, config: { damping, stiffness: 140, mass: 0.8 } }));
+const sp = (f: number, a: number, damping = 18) => (f < a ? 0 : spring({ frame: f - a, fps: 30, config: { damping, stiffness: 150, mass: 0.8 } }));
 const KEYS = /^(₹20|₹2|lakh|₹1,000|₹2\.3|10|2027|kanjoosi|list|dm|khud|sasti|kamaau|aaj)$/i;
+const HERO_GRAD: React.CSSProperties = { background: "linear-gradient(180deg, #FFFFFF 0%, #B4B8C0 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" };
 
-type Item = { n: number; at: number; sub: number; emoji: string; title: string; line: string; num?: string; tag: string; note?: string };
+// ---------------------------------------------------------------- line icons (48 grid, white stroke)
+const P = (d: string) => <path d={d} />;
+const ICONS: Record<string, React.ReactNode> = {
+  shield: <>{P("M24 5 L39 11 V23 C39 32 32 39 24 43 C16 39 9 32 9 23 V11 Z")}{P("M24 17 V31 M17 24 H31")}</>,
+  umbrella: <>{P("M6 24 C6 14 14 7 24 7 C34 7 42 14 42 24 Z")}{P("M24 24 V38 C24 42 18 42 18 38")}{P("M24 4 V7")}</>,
+  safe: <>{P("M8 10 H40 V38 H8 Z")}{P("M24 18 A6 6 0 1 1 23.99 18 Z")}{P("M24 24 L28 20 M12 38 V42 M36 38 V42")}</>,
+  chart: <>{P("M8 40 H42 M8 40 V8")}{P("M13 32 L21 24 L27 29 L39 15")}{P("M32 15 H39 V22")}</>,
+  heart: <>{P("M24 40 C10 31 6 24 6 17 C6 11 11 7 16 7 C20 7 23 9 24 12 C25 9 28 7 32 7 C37 7 42 11 42 17 C42 24 38 31 24 40 Z")}{P("M12 22 H18 L21 17 L25 27 L28 22 H36")}</>,
+  bag: <>{P("M10 16 H38 L36 42 H12 Z")}{P("M17 16 V13 C17 9 20 6 24 6 C28 6 31 9 31 13 V16")}{P("M19 26 L23 30 L30 22")}</>,
+  clock: <>{P("M24 8 A16 16 0 1 1 23.99 8 Z")}{P("M24 15 V24 L30 28")}{P("M20 4 H28")}</>,
+  book: <>{P("M24 12 C19 8 12 8 6 10 V38 C12 36 19 36 24 40 C29 36 36 36 42 38 V10 C36 8 29 8 24 12 Z")}{P("M24 12 V40")}</>,
+  people: <>{P("M17 20 A6 6 0 1 1 16.99 20 Z")}{P("M33 22 A5 5 0 1 1 32.99 22 Z")}{P("M6 40 C6 32 11 28 17 28 C23 28 28 32 28 40")}{P("M27 30 C29 29 31 28 33 28 C38 28 42 31 42 38")}</>,
+  rocket: <>{P("M24 4 C32 10 34 20 30 32 H18 C14 20 16 10 24 4 Z")}{P("M24 18 A3 3 0 1 1 23.99 18 Z")}{P("M18 32 L12 38 L16 26 M30 32 L36 38 L32 26 M21 36 L24 44 L27 36")}</>,
+  lock: <>{P("M12 22 H36 V42 H12 Z")}{P("M17 22 V15 C17 10 20 7 24 7 C28 7 31 10 31 15 V22")}{P("M24 30 V35")}</>,
+};
+const Icon: React.FC<{ name: string; size: number; color?: string }> = ({ name, size, color = "#FFFFFF" }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" fill="none" stroke={color} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">{ICONS[name]}</svg>
+);
+
+type Item = { n: number; at: number; sub: number; icon: string; label: string; hero: string; heroNum?: boolean; line: string; card: string; cardNum?: boolean; small: string };
 const ITEMS: Item[] = [
-  { n: 1, at: W(30), sub: W(33), emoji: "bandage", title: "Health insurance", line: "1 hospital bill = saalon ki bachat", tag: "SURAKSHA" },
-  { n: 2, at: W(43), sub: W(47), emoji: "locked", title: "PM Suraksha Bima", line: "₹20 / saal → ₹2 lakh cover", num: "₹2 lakh", tag: "SURAKSHA", note: "Accident death/disability cover · Source: PIB" },
-  { n: 3, at: W(56), sub: W(59), emoji: "money-bag", title: "Emergency fund", line: "6 mahine ka kharcha alag", tag: "SURAKSHA" },
-  { n: 4, at: W(64), sub: W(66), emoji: "chart-increasing", title: "SIP", line: "₹1,000 × 10 saal ≈ ₹2.3 lakh", num: "₹2.3 lakh", tag: "GROWTH", note: "12% saalana maan ke · estimate, guarantee nahi" },
-  { n: 5, at: W(84), sub: W(85), emoji: "heart", title: "Sehat", line: "Health hi asli wealth", tag: "LIFESTYLE" },
-  { n: 6, at: W(86), sub: W(90), emoji: "shopping-bags", title: "Roz ki cheezein", line: "Joote, bistar: quality lo", tag: "LIFESTYLE" },
-  { n: 7, at: W(94), sub: W(95), emoji: "stopwatch", title: "Time", line: "Ghanton ka kaam → kisi aur se", tag: "LIFESTYLE" },
-  { n: 8, at: W(102), sub: W(103), emoji: "book-open", title: "Paise ki samajh", line: "Seekhte raho", tag: "MINDSET" },
-  { n: 9, at: W(106), sub: W(107), emoji: "speech-balloon", title: "Achhe log", line: "Sahi network", tag: "MINDSET" },
-  { n: 10, at: W(115), sub: W(117), emoji: "rocket", title: "Khud pe", line: "Nayi skill = nayi kamaai", tag: "MINDSET" },
+  { n: 1, at: W(30), sub: W(33), icon: "shield", label: "Suraksha", hero: "Health insurance", line: "Ek hospital bill...", card: "Saalon ki bachat", small: "ek hi bill mein khatam" },
+  { n: 2, at: W(43), sub: W(47), icon: "umbrella", label: "PM Suraksha Bima", hero: "₹2 lakh", heroNum: true, line: "accident cover, sirf", card: "₹20 / saal", cardNum: true, small: "bank se auto-debit · Source: PIB" },
+  { n: 3, at: W(56), sub: W(59), icon: "safe", label: "Emergency fund", hero: "6 mahine", heroNum: true, line: "ka kharcha alag", card: "Investment safe", small: "mushkil waqt mein todna nahi padega" },
+  { n: 4, at: W(64), sub: W(66), icon: "chart", label: "SIP", hero: "₹2.3 lakh", heroNum: true, line: "₹1,000 mahina × 10 saal", card: "12% maan ke", small: "estimate hai, guarantee nahi" },
+  { n: 5, at: W(84), sub: W(85), icon: "heart", label: "Lifestyle", hero: "Sehat", line: "Health hi asli wealth", card: "Pehla investment", small: "khud ki body" },
+  { n: 6, at: W(86), sub: W(90), icon: "bag", label: "Lifestyle", hero: "Roz ki cheezein", line: "Joote aur bistar", card: "Quality > sasta", small: "baar-baar khareedna nahi" },
+  { n: 7, at: W(94), sub: W(95), icon: "clock", label: "Lifestyle", hero: "Time", line: "Ghanton wala kaam", card: "Kisi aur se karwao", small: "tum kamaai pe dhyan do" },
+  { n: 8, at: W(102), sub: W(103), icon: "book", label: "Mindset", hero: "Paise ki samajh", line: "Seekhte raho", card: "Roz thoda", small: "sahi salah lo" },
+  { n: 9, at: W(106), sub: W(107), icon: "people", label: "Mindset", hero: "Achhe log", line: "Sahi network", card: "Jaise log", small: "waisi soch" },
+  { n: 10, at: W(115), sub: W(117), icon: "rocket", label: "Sabse sasti, sabse kamaau", hero: "Khud pe", line: "Nayi skill", card: "Nayi skill", small: "= nayi kamaai" },
 ];
 const HOOK_END = ITEMS[0].at;
 const REHOOK = W(73);
 const TEN_TEASE = W(109);
 const CTA = W(119);
 const LOOP = W(128);
-// moments that push the current card back (next card, a tease or the CTA)
-const CARD_AT = [...ITEMS.map((it) => it.at), W(23), W(78), TEN_TEASE];
-const PUSH = [...CARD_AT, REHOOK, CTA].sort((a, b) => a - b);
-const nextPush = (t: number) => PUSH.find((p) => p > t + 0.01) ?? 999;
 const activeAt = (f: number) => ITEMS.filter((it) => f >= F(it.at)).length;
 
-const CARD = { x: 90, y: 470, w: 900, h: 760 };
-
-// ---------------------------------------------------------------- background
-const Bg: React.FC = () => {
+// ---------------------------------------------------------------- scene window: everything inside fades out before the next scene starts
+const Scene: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({ a, b, children }) => {
   const f = useCurrentFrame();
-  const bx = 300 + Math.sin(f / 70) * 160, by = 520 + Math.cos(f / 90) * 120;
+  if (f < F(a) - 1 || f >= F(b)) return null;
+  const out = interpolate(f, [F(b) - 6, F(b)], [1, 0], clamp);
   return (
-    <AbsoluteFill style={{ background: "#0A0B08" }}>
-      <div style={{ position: "absolute", left: bx - 520, top: by - 520, width: 1040, height: 1040, borderRadius: 520, background: "radial-gradient(circle, rgba(216,255,62,0.20) 0%, rgba(216,255,62,0.05) 45%, transparent 70%)", filter: "blur(30px)" }} />
-      <div style={{ position: "absolute", right: -300, bottom: 200, width: 800, height: 800, borderRadius: 400, background: "radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 65%)" }} />
-      <AbsoluteFill style={{
-        backgroundImage: "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
-        backgroundSize: "90px 90px", backgroundPosition: `0 ${(f * 0.4) % 90}px`,
-        maskImage: "radial-gradient(ellipse at 50% 45%, black 10%, transparent 65%)", WebkitMaskImage: "radial-gradient(ellipse at 50% 45%, black 10%, transparent 65%)",
-      }} />
-    </AbsoluteFill>
+    <AbsoluteFill style={{ opacity: out, transform: `translateY(${(1 - out) * -24}px)`, filter: out < 1 ? `blur(${(1 - out) * 8}px)` : undefined }}>{children}</AbsoluteFill>
   );
 };
-
-// ---------------------------------------------------------------- header: title + 10-pill progress
-const Header: React.FC = () => {
+/** Apple-style reveal: blur to sharp, small rise */
+const Reveal: React.FC<{ at: number; top: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ at, top, children, style }) => {
   const f = useCurrentFrame();
-  const act = activeAt(f);
-  const k = io(f, 0, 10);
+  const k = at <= 0 ? 1 : io(f, F(at), 12);
+  if (f < F(at) - 1) return null;
   return (
-    <div style={{ position: "absolute", top: 250, left: 90, right: 90, opacity: k }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-        <div style={{ fontFamily: IN, fontWeight: 800, fontSize: 38, color: "#FFFFFF", letterSpacing: "-0.01em" }}>Ameer log ki list</div>
-        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 34, color: act ? LIME : "#6B6B6B" }}>
-          {String(act).padStart(2, "0")}<span style={{ color: "#6B6B6B" }}> / 10</span>
-        </div>
+    <div style={{ position: "absolute", top, left: 60, right: 60, textAlign: "center", opacity: k, filter: k < 1 ? `blur(${(1 - k) * 16}px)` : undefined, transform: `translateY(${(1 - k) * 36}px) scale(${0.96 + 0.04 * k})`, ...style }}>{children}</div>
+  );
+};
+const Label: React.FC<{ at: number; text: React.ReactNode; top?: number }> = ({ at, text, top = 470 }) => (
+  <Reveal at={at} top={top}><div style={{ fontFamily: IN, fontWeight: 600, fontSize: 42, color: LIME }}>{text}</div></Reveal>
+);
+const heroSize = (text: string) => (text.length <= 4 ? 250 : text.length <= 7 ? 200 : text.length <= 10 ? 160 : text.length <= 13 ? 128 : 112);
+const Hero: React.FC<{ at: number; text: string; num?: boolean; top?: number; size?: number; roll?: boolean }> = ({ at, text, num, top = 540, size, roll }) => {
+  const s = size ?? heroSize(text);
+  return (
+    <Reveal at={at} top={top}>
+      <div style={{ fontFamily: IN, fontWeight: 800, fontSize: s, lineHeight: 1.02, letterSpacing: num && roll !== false ? "-0.03em" : "-0.055em", paddingBottom: 10,
+        ...(num && roll !== false ? { color: "#F4F5F7", textShadow: "0 20px 60px rgba(0,0,0,0.5)" } : HERO_GRAD) }}>
+        {num && roll !== false ? <Roll text={text} at={F(at)} dur={16} /> : text}
       </div>
-      <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
-        {ITEMS.map((it) => {
-          const fill = io(f, F(it.at), 10);
-          return (
-            <div key={it.n} style={{ flex: 1, height: 10, borderRadius: 5, background: "rgba(255,255,255,0.12)", overflow: "hidden" }}>
-              <div style={{ width: `${fill * 100}%`, height: "100%", background: LIME, boxShadow: fill ? "0 0 12px rgba(216,255,62,0.6)" : undefined }} />
-            </div>
-          );
-        })}
+    </Reveal>
+  );
+};
+const Sub: React.FC<{ at: number; text: React.ReactNode; top?: number }> = ({ at, text, top = 800 }) => (
+  <Reveal at={at} top={top}><div style={{ fontFamily: IN, fontWeight: 500, fontSize: 50, color: "rgba(255,255,255,0.6)" }}>{text}</div></Reveal>
+);
+/** glass UI card: icon in a lime progress ring + big line + small line */
+const Card: React.FC<{ at: number; icon: string; ring: number; big: React.ReactNode; small: string; top?: number; dashed?: boolean; shake?: boolean }> = ({ at, icon, ring, big, small, top = 905, dashed, shake }) => {
+  const f = useCurrentFrame();
+  const k = sp(f, F(at));
+  if (f < F(at) - 1) return null;
+  const r = 42, C = 2 * Math.PI * r;
+  const ringK = io(f, F(at) + 4, 16);
+  const sx = shake ? Math.sin(f * 1.4) * 3 : 0;
+  return (
+    <div style={{ position: "absolute", top, left: 130, right: 130, height: 290, borderRadius: 52, background: "linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035))",
+      border: dashed ? "1.5px dashed rgba(216,255,62,0.5)" : "1px solid rgba(255,255,255,0.14)", boxShadow: "0 30px 90px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1)",
+      display: "flex", alignItems: "center", padding: "0 48px", gap: 40, opacity: Math.min(1, k * 1.5), transform: `translate(${sx}px, ${(1 - k) * 120}px) scale(${0.94 + 0.06 * k})` }}>
+      <div style={{ position: "relative", width: 170, height: 170, flexShrink: 0 }}>
+        <svg width={170} height={170} viewBox="0 0 100 100" style={{ position: "absolute", inset: 0 }}>
+          <circle cx={50} cy={50} r={r} stroke="rgba(255,255,255,0.12)" strokeWidth={6} fill="none" />
+          <circle cx={50} cy={50} r={r} stroke={LIME} strokeWidth={6} fill="none" strokeDasharray={C} strokeDashoffset={C * (1 - ring * ringK)} strokeLinecap="round" transform="rotate(-90 50 50)" />
+        </svg>
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name={icon} size={82} /></div>
+      </div>
+      <div style={{ minWidth: 0 }}>
+        <div style={{ fontFamily: IN, fontWeight: 800, fontSize: 62, color: "#FFFFFF", letterSpacing: "-0.03em", lineHeight: 1.05 }}>{big}</div>
+        {small ? <div style={{ fontFamily: IN, fontWeight: 500, fontSize: 32, color: "rgba(255,255,255,0.5)", marginTop: 12 }}>{small}</div> : null}
       </div>
     </div>
   );
 };
 
-// ---------------------------------------------------------------- glass card shell (enter + push-back stack motion)
-const glass: React.CSSProperties = {
-  position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, borderRadius: 56,
-  background: "linear-gradient(160deg, #23261A 0%, #15170F 55%, #191B12 100%)",
-  border: "1.5px solid rgba(255,255,255,0.14)", boxShadow: "0 40px 120px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.12)",
-  overflow: "hidden",
-};
-const Stacked: React.FC<{ at: number; children: React.ReactNode }> = ({ at, children }) => {
+// ---------------------------------------------------------------- background + header
+const Bg: React.FC = () => {
   const f = useCurrentFrame();
-  const p1 = nextPush(at), p2 = nextPush(p1);
-  if (f < F(at) - 1 || f >= F(p2) + 10) return null;
-  const k = sp(f, F(at));
-  const e1 = sp(f, F(p1), 20), e2 = sp(f, F(p2), 20);
-  const y = (1 - k) * 320 - e1 * 70 - e2 * 50;
-  const s = 1 - e1 * 0.07 - e2 * 0.05;
-  const byCard = CARD_AT.some((c) => Math.abs(c - p1) < 0.01);
-  const op = Math.min(1, k * 4) * (1 - e1 * (byCard ? 0.45 : 1)) * (1 - e2);
+  const lx = 50 + Math.sin(f / 80) * 12;
   return (
-    <AbsoluteFill style={{ opacity: op, transform: `perspective(1600px) translateY(${y}px) rotateX(${(1 - k) * 16}deg) scale(${s})`, transformOrigin: "50% 30%", filter: e1 > 0.05 ? `blur(${e1 * 3}px)` : undefined }}>
-      {children}
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at ${lx}% 18%, #25272C 0%, #111214 45%, #050506 100%)` }}>
+      <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "120px 120px",
+        maskImage: "radial-gradient(ellipse at 50% 40%, black 0%, transparent 70%)", WebkitMaskImage: "radial-gradient(ellipse at 50% 40%, black 0%, transparent 70%)" }} />
+      <div style={{ position: "absolute", left: 540 - 450, top: 560 - 450, width: 900, height: 900, borderRadius: 450, background: "radial-gradient(circle, rgba(216,255,62,0.07) 0%, transparent 65%)", transform: `scale(${1 + Math.sin(f / 50) * 0.05})` }} />
     </AbsoluteFill>
   );
 };
-
-const ItemCard: React.FC<{ it: Item }> = ({ it }) => {
+const Header: React.FC = () => {
   const f = useCurrentFrame();
-  const t = io(f, F(it.at) + 4, 10);
-  const s = io(f, F(it.sub), 10);
-  const tick = sp(f, F(it.sub) + 4, 11);
-  const float = Math.sin((f - F(it.at)) / 14) * 6;
-  const parts = it.num ? it.line.split(it.num) : [it.line];
+  const act = activeAt(f);
   return (
-    <Stacked at={it.at}>
-      <div style={glass}>
-        <div style={{ position: "absolute", top: 44, left: 56, fontFamily: MONO, fontWeight: 700, fontSize: 36, color: LIME }}>№ {String(it.n).padStart(2, "0")}</div>
-        <div style={{ position: "absolute", top: 46, right: 56, fontFamily: MONO, fontWeight: 500, fontSize: 26, letterSpacing: 4, color: "rgba(255,255,255,0.5)", border: "1.5px solid rgba(255,255,255,0.18)", borderRadius: 30, padding: "4px 18px" }}>{it.tag}</div>
-        {/* icon */}
-        <div style={{ position: "absolute", top: 120, left: CARD.w / 2 - 170, width: 340, height: 340, borderRadius: 170, background: "radial-gradient(circle, rgba(216,255,62,0.22) 0%, rgba(216,255,62,0.04) 55%, transparent 72%)",
-          display: "flex", alignItems: "center", justifyContent: "center", transform: `translateY(${float}px)` }}>
-          <Img src={staticFile(`emoji/${it.emoji}.png`)} style={{ width: 210, height: 210, filter: "drop-shadow(0 24px 30px rgba(0,0,0,0.55))" }} />
-          <div style={{ position: "absolute", right: 34, bottom: 40, width: 92, height: 92, borderRadius: 46, background: LIME, border: "7px solid #15170F",
-            display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${tick})`, boxShadow: "0 0 30px rgba(216,255,62,0.55)" }}>
-            <svg width={48} height={48} viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke={INK} strokeWidth={3.4} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </div>
-        </div>
-        {/* title + line */}
-        <div style={{ position: "absolute", top: 478, left: 40, right: 40, textAlign: "center", fontFamily: POP, fontWeight: 800, fontSize: it.title.length > 14 ? 82 : 96, lineHeight: 1.05,
-          color: "#FFFFFF", letterSpacing: "-0.02em", opacity: t, transform: `translateY(${(1 - t) * 30}px)` }}>{it.title}</div>
-        <div style={{ position: "absolute", top: 600, left: 120, right: 120, height: 1.5, background: "rgba(255,255,255,0.12)", transform: `scaleX(${s})` }} />
-        <div style={{ position: "absolute", top: 628, left: 40, right: 40, textAlign: "center", fontFamily: IN, fontWeight: 600, fontSize: 46, color: "#C9C9C2", opacity: s, transform: `translateY(${(1 - s) * 20}px)` }}>
-          {parts[0]}
-          {it.num ? <span style={{ background: LIME, color: INK, fontWeight: 800, padding: "2px 16px", borderRadius: 12 }}><Roll text={it.num} at={F(it.sub) + 8} dur={14} /></span> : null}
-          {parts[1] ?? ""}
-        </div>
-        {it.note ? <div style={{ position: "absolute", bottom: 22, left: 0, right: 0, textAlign: "center", fontFamily: IN, fontWeight: 500, fontSize: 24, color: "rgba(255,255,255,0.42)", opacity: s }}>{it.note}</div> : null}
+    <div style={{ position: "absolute", top: 250, left: 90, right: 90, opacity: io(f, 0, 10) }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontFamily: IN, fontWeight: 600, fontSize: 32, color: "rgba(255,255,255,0.55)" }}>
+        <span>10 cheezein jin pe ameer log paisa lagate hain</span>
+        <span style={{ color: "#FFFFFF" }}>{String(act).padStart(2, "0")} <span style={{ opacity: 0.4 }}>/ 10</span></span>
       </div>
-    </Stacked>
-  );
-};
-
-/** a locked card that teases a point before it is revealed */
-const GhostCard: React.FC<{ at: number; n: number; label: string; labelAt: number; pill?: string; pillAt?: number }> = ({ at, n, label, labelAt, pill, pillAt = 0 }) => {
-  const f = useCurrentFrame();
-  const l = io(f, F(labelAt), 10);
-  const p = sp(f, F(pillAt), 12);
-  const shake = n === 10 && f >= F(TEN_TEASE) ? Math.sin(f * 1.3) * 3 : 0;
-  return (
-    <Stacked at={at}>
-      <div style={{ ...glass, borderStyle: "dashed", borderColor: "rgba(216,255,62,0.45)", transform: `translateX(${shake}px)` }}>
-        <div style={{ position: "absolute", top: 44, left: 56, fontFamily: MONO, fontWeight: 700, fontSize: 36, color: LIME }}>№ {String(n).padStart(2, "0")}</div>
-        <div style={{ position: "absolute", top: 46, right: 56, fontFamily: MONO, fontWeight: 500, fontSize: 26, letterSpacing: 4, color: "rgba(255,255,255,0.5)" }}>LOCKED</div>
-        <div style={{ position: "absolute", top: 150, left: CARD.w / 2 - 130, width: 260, height: 260, borderRadius: 130, background: "rgba(255,255,255,0.05)", border: "1.5px solid rgba(255,255,255,0.12)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Img src={staticFile("emoji/locked.png")} style={{ width: 150, height: 150, opacity: 0.9 }} />
-        </div>
-        <div style={{ position: "absolute", top: 470, left: 40, right: 40, textAlign: "center", fontFamily: POP, fontWeight: 800, fontSize: 86, color: "#FFFFFF", letterSpacing: "-0.02em", opacity: l, transform: `translateY(${(1 - l) * 24}px)` }}>{label}</div>
-        {pill ? (
-          <div style={{ position: "absolute", top: 600, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${p})` }}>
-            <div style={{ background: LIME, color: INK, fontFamily: POP, fontWeight: 800, fontSize: 56, padding: "8px 30px", borderRadius: 18 }}>{pill}</div>
+      <div style={{ display: "flex", gap: 8, marginTop: 20 }}>
+        {ITEMS.map((it) => (
+          <div key={it.n} style={{ flex: 1, height: 5, borderRadius: 3, background: "rgba(255,255,255,0.14)", overflow: "hidden" }}>
+            <div style={{ width: `${io(f, F(it.at), 12) * 100}%`, height: "100%", background: LIME }} />
           </div>
-        ) : null}
+        ))}
       </div>
-    </Stacked>
+    </div>
   );
 };
 
-// ---------------------------------------------------------------- hook (kinetic type, no card)
-const Line: React.FC<{ at: number; until: number; top: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ at, until, top, children, style }) => {
-  const f = useCurrentFrame();
-  if (f < F(at) - 1 || f >= F(until) + 6) return null;
-  const k = at <= 0 ? 1 : sp(f, F(at), 15);
-  const out = interpolate(f, [F(until), F(until) + 6], [1, 0], clamp);
-  return (
-    <div style={{ position: "absolute", top, left: 60, right: 60, textAlign: "center", opacity: Math.min(1, k * 1.3) * out, transform: `translateY(${(1 - k) * 50 - (1 - out) * 30}px)`, ...style }}>{children}</div>
-  );
-};
-const Hook: React.FC = () => {
-  const f = useCurrentFrame();
-  const strike = io(f, F(W(16)) + 6, 10);
-  return (
-    <>
-      {/* frame 1: ₹20 rolls in big */}
-      <Line at={0} until={W(3)} top={600}><div style={{ fontFamily: POP, fontWeight: 900, fontSize: 330, lineHeight: 1, color: LIME, letterSpacing: "-0.04em" }}><Roll text="₹20" at={0} dur={12} /></div></Line>
-      <Line at={0} until={W(3)} top={950}><div style={{ fontFamily: IN, fontWeight: 600, fontSize: 64, color: "rgba(255,255,255,0.8)" }}>saal ka</div></Line>
-      {/* ₹2 lakh cover */}
-      <Line at={W(3)} until={W(8)} top={560}><div style={{ fontFamily: IN, fontWeight: 600, fontSize: 56, color: "rgba(255,255,255,0.7)" }}><span style={{ color: LIME, fontWeight: 800 }}>₹20</span> saal ka, aur</div></Line>
-      <Line at={W(3)} until={W(8)} top={660}><div style={{ fontFamily: POP, fontWeight: 900, fontSize: 200, lineHeight: 1, color: "#FFFFFF", letterSpacing: "-0.04em" }}><Roll text="₹2,00,000" at={F(W(3))} dur={18} /></div></Line>
-      <Line at={W(6)} until={W(8)} top={900}><span style={{ background: LIME, color: INK, fontFamily: POP, fontWeight: 800, fontSize: 64, padding: "8px 30px", borderRadius: 18 }}>ka cover</span></Line>
-      {/* 2027 · 10 cheezein · kanjoosi nahi */}
-      <Line at={W(8)} until={W(19)} top={560}><div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 44, letterSpacing: 6, color: LIME }}>2027 · AMEER LOG</div></Line>
-      <Line at={W(13)} until={W(19)} top={650}><div style={{ fontFamily: POP, fontWeight: 900, fontSize: 210, lineHeight: 1, color: "#FFFFFF", letterSpacing: "-0.04em" }}><Roll text="10" at={F(W(13))} dur={12} /></div></Line>
-      <Line at={W(13)} until={W(19)} top={870}><div style={{ fontFamily: POP, fontWeight: 800, fontSize: 92, color: "#FFFFFF", letterSpacing: "-0.02em" }}>cheezein</div></Line>
-      <Line at={W(16)} until={W(19)} top={1000}>
-        <span style={{ position: "relative", fontFamily: IN, fontWeight: 700, fontSize: 60, color: "rgba(255,255,255,0.75)" }}>
-          jin pe <span style={{ position: "relative", color: "#FFFFFF" }}>kanjoosi<span style={{ position: "absolute", left: -6, right: -6, top: "52%", height: 8, borderRadius: 4, background: LIME, transform: `scaleX(${strike})`, transformOrigin: "left" }} /></span> nahi
-        </span>
-      </Line>
-      {/* question */}
-      <Line at={W(19)} until={W(23)} top={620}><div style={{ fontFamily: POP, fontWeight: 900, fontSize: 230, lineHeight: 1, color: LIME }}>?</div></Line>
-      <Line at={W(19)} until={W(23)} top={880}><div style={{ fontFamily: POP, fontWeight: 800, fontSize: 96, color: "#FFFFFF", letterSpacing: "-0.02em", lineHeight: 1.05 }}>Tum kitni<br />karte ho?</div></Line>
-    </>
-  );
-};
-const ReHook: React.FC = () => (
+// ---------------------------------------------------------------- scenes
+const lime = (t: string) => <span style={{ color: LIME, WebkitTextFillColor: LIME }}>{t}</span>;
+const HookScenes: React.FC = () => (
   <>
-    <Line at={REHOOK} until={W(78)} top={600}><div style={{ fontFamily: POP, fontWeight: 900, fontSize: 210, lineHeight: 1, color: LIME }}>? / 4</div></Line>
-    <Line at={REHOOK} until={W(78)} top={860}><div style={{ fontFamily: POP, fontWeight: 800, fontSize: 96, color: "#FFFFFF", letterSpacing: "-0.02em", lineHeight: 1.05 }}>Ab tak kitni<br />karte ho?</div></Line>
+    <Scene a={0} b={W(3)}>
+      <Hero at={0} text="₹20" num top={620} size={330} />
+      <Sub at={0} text="saal ka" top={980} />
+    </Scene>
+    <Scene a={W(3)} b={W(8)}>
+      <Label at={W(3)} text="Accident cover" />
+      <Hero at={W(3)} text="₹2,00,000" num size={190} />
+      <Sub at={W(6)} text="milega" top={790} />
+    </Scene>
+    <Scene a={W(8)} b={W(19)}>
+      <Label at={W(8)} text="2027" />
+      <Hero at={W(13)} text="10 cheezein" size={170} />
+      <Sub at={W(15)} text={<>jin pe ameer log {lime("kanjoosi")} nahi karenge</>} top={780} />
+    </Scene>
+    <Scene a={W(19)} b={W(23)}>
+      <Hero at={W(19)} text="Tum kitni" size={170} top={600} roll={false} />
+      <Sub at={W(20)} text="karte ho?" top={820} />
+    </Scene>
+    <Scene a={W(23)} b={HOOK_END}>
+      <Label at={W(23)} text="Locked" />
+      <Hero at={W(23)} text="₹20 wali cheez?" size={120} top={560} />
+      <Card at={W(25)} icon="lock" ring={0.2} big={<>Number {lime("02")} pe</>} small="pehle number 1" dashed />
+    </Scene>
   </>
 );
-
-// ---------------------------------------------------------------- CTA: Instagram-style comment → DM mock, then loop
-const Cta: React.FC = () => {
-  const f = useCurrentFrame();
-  if (f < F(CTA) - 1 || f >= F(LOOP) + 6) return null;
-  const a = sp(f, F(CTA), 15), c = sp(f, F(W(122)), 14), d = sp(f, F(W(125)), 14);
-  const out = interpolate(f, [F(LOOP) - 5, F(LOOP)], [1, 0], clamp);
-  const typed = "LIST".slice(0, Math.max(0, Math.min(4, Math.floor((f - F(W(122))) / 2))));
+const ItemScene: React.FC<{ it: Item; b: number }> = ({ it, b }) => {
+  const big = it.cardNum ? <Roll text={it.card} at={F(it.sub) + 6} dur={14} /> : it.card;
+  const subTop = Math.round(540 + heroSize(it.hero) * 1.05 + 36);
   return (
-    <AbsoluteFill style={{ opacity: out }}>
-      <div style={{ position: "absolute", top: 520, left: 0, right: 0, textAlign: "center", fontFamily: POP, fontWeight: 800, fontSize: 92, color: "#FFFFFF", letterSpacing: "-0.02em", opacity: a, transform: `translateY(${(1 - a) * 40}px)` }}>Poori list chahiye?</div>
-      {/* comment box */}
-      <div style={{ position: "absolute", top: 680, left: 110, right: 110, height: 130, borderRadius: 65, background: "rgba(255,255,255,0.08)", border: "1.5px solid rgba(255,255,255,0.18)",
-        display: "flex", alignItems: "center", padding: "0 22px", gap: 22, opacity: c, transform: `translateY(${(1 - c) * 50}px)` }}>
-        <div style={{ width: 86, height: 86, borderRadius: 43, background: LIME, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: POP, fontWeight: 900, fontSize: 34, color: INK }}>TU</div>
-        <div style={{ flex: 1, fontFamily: IN, fontWeight: 800, fontSize: 58, color: "#FFFFFF" }}>{typed}<span style={{ opacity: f % 20 < 10 ? 1 : 0, color: LIME }}>|</span></div>
-        <div style={{ fontFamily: IN, fontWeight: 800, fontSize: 40, color: LIME }}>Post</div>
-      </div>
-      {/* DM bubble */}
-      <div style={{ position: "absolute", top: 880, left: 110, right: 110, display: "flex", justifyContent: "flex-end", opacity: d, transform: `translateY(${(1 - d) * 50}px)` }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 18, background: "linear-gradient(135deg, #D8FF3E, #B7E01E)", borderRadius: "44px 44px 10px 44px", padding: "24px 34px" }}>
-          <Img src={staticFile("emoji/send.png")} style={{ width: 70, height: 70 }} />
-          <div style={{ fontFamily: POP, fontWeight: 800, fontSize: 54, color: INK }}>List DM mein aayegi</div>
-        </div>
-      </div>
-    </AbsoluteFill>
+    <Scene a={it.at} b={b}>
+      <Label at={it.at} text={<><span style={{ color: "rgba(255,255,255,0.5)" }}>{String(it.n).padStart(2, "0")} · </span>{it.label}</>} />
+      <Hero at={it.at + 0.05} text={it.hero} num={it.heroNum} />
+      <Sub at={it.sub - 0.2} text={it.line} top={subTop} />
+      <Card at={it.sub} icon={it.icon} ring={it.n / 10} big={big} small={it.small} top={subTop + 110} />
+    </Scene>
   );
 };
-const Loop: React.FC = () => {
+const ReHookScenes: React.FC = () => (
+  <>
+    <Scene a={REHOOK} b={W(78)}>
+      <Label at={REHOOK} text="Ab tak" />
+      <Hero at={REHOOK} text="? / 4" size={250} />
+      <Sub at={REHOOK + 0.3} text="kitni karte ho?" />
+    </Scene>
+    <Scene a={W(78)} b={ITEMS[4].at}>
+      <Label at={W(78)} text="Ruko..." />
+      <Hero at={W(79)} text="#10" size={260} roll={false} />
+      <Card at={W(81)} icon="lock" ring={1} big={<>Sabse {lime("sasti")}</>} small="end mein batata hoon" dashed />
+    </Scene>
+    <Scene a={TEN_TEASE} b={ITEMS[9].at}>
+      <Label at={TEN_TEASE} text="Aur das..." />
+      <Hero at={TEN_TEASE} text="#10" size={260} roll={false} />
+      <Card at={W(111)} icon="lock" ring={1} big={<>Sabse sasti...</>} small="sabse kamaau" dashed shake />
+    </Scene>
+  </>
+);
+const CtaScene: React.FC = () => {
   const f = useCurrentFrame();
-  if (f < F(LOOP) - 1) return null;
-  const al = sp(f, F(W(131)) + 4, 11);
+  const c = sp(f, F(W(122))), d = sp(f, F(W(125)));
+  const typed = "LIST".slice(0, Math.max(0, Math.min(4, Math.floor((f - F(W(122))) / 2))));
   return (
-    <>
-      <Line at={LOOP + 0.1} until={END_AT + 3} top={560}><div style={{ fontFamily: POP, fontWeight: 900, fontSize: 300, lineHeight: 1, color: LIME, letterSpacing: "-0.04em" }}>₹20</div></Line>
-      <Line at={W(129) + 0.2} until={END_AT + 3} top={880}><div style={{ fontFamily: IN, fontWeight: 700, fontSize: 64, color: "rgba(255,255,255,0.8)" }}>wala kaam</div></Line>
-      <Line at={W(131)} until={END_AT + 3} top={980}><span style={{ background: LIME, color: INK, fontFamily: POP, fontWeight: 900, fontSize: 96, padding: "6px 34px", borderRadius: 22 }}>aaj hi karo</span></Line>
-      <div style={{ position: "absolute", top: 1140, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${al})` }}>
-        <Img src={staticFile("emoji/alarm-clock.png")} style={{ width: 120, height: 120 }} />
+    <Scene a={CTA} b={LOOP}>
+      <Label at={CTA} text="Free" />
+      <Hero at={CTA} text="Poori list?" size={150} />
+      <div style={{ position: "absolute", top: 800, left: 120, right: 120, height: 130, borderRadius: 65, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.18)",
+        display: "flex", alignItems: "center", padding: "0 22px", gap: 22, opacity: Math.min(1, c * 1.5), transform: `translateY(${(1 - c) * 60}px)` }}>
+        <div style={{ width: 86, height: 86, borderRadius: 43, background: "linear-gradient(135deg, #3A3D45, #1C1E22)", border: "1px solid rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: IN, fontWeight: 800, fontSize: 30, color: "#fff" }}>Tum</div>
+        <div style={{ flex: 1, fontFamily: IN, fontWeight: 800, fontSize: 58, color: "#FFFFFF" }}>{typed}<span style={{ opacity: f % 20 < 10 ? 1 : 0, color: LIME }}>|</span></div>
+        <div style={{ fontFamily: IN, fontWeight: 700, fontSize: 38, color: LIME }}>Post</div>
       </div>
-    </>
+      <div style={{ position: "absolute", top: 990, left: 120, right: 120, display: "flex", justifyContent: "flex-end", opacity: Math.min(1, d * 1.5), transform: `translateY(${(1 - d) * 60}px)` }}>
+        <div style={{ background: LIME, borderRadius: "44px 44px 10px 44px", padding: "26px 38px", fontFamily: IN, fontWeight: 800, fontSize: 50, color: INK }}>List aapke DM mein ✓</div>
+      </div>
+    </Scene>
+  );
+};
+const LoopScene: React.FC = () => {
+  const f = useCurrentFrame();
+  const p = sp(f, F(W(131)), 14);
+  return (
+    <Scene a={LOOP} b={END_AT + 2}>
+      <Hero at={LOOP} text="₹20" size={330} top={560} roll={false} />
+      <Sub at={W(129) + 0.2} text="wala kaam" top={920} />
+      <div style={{ position: "absolute", top: 1030, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${p})` }}>
+        <div style={{ background: LIME, color: INK, fontFamily: IN, fontWeight: 800, fontSize: 80, padding: "10px 40px", borderRadius: 24, letterSpacing: "-0.02em" }}>aaj hi karo</div>
+      </div>
+    </Scene>
   );
 };
 
@@ -280,25 +267,25 @@ const Captions: React.FC = () => {
   const g = groups[gi];
   const k = io(f, F(words[g[0]].start), 5);
   return (
-    <div style={{ position: "absolute", top: 1330, left: 60, right: 60, textAlign: "center", fontFamily: IN, fontWeight: 800, fontSize: 60, letterSpacing: "-0.01em",
-      textShadow: "0 4px 18px rgba(0,0,0,0.9)", opacity: k, transform: `translateY(${(1 - k) * 12}px)` }}>
+    <div style={{ position: "absolute", top: 1330, left: 60, right: 60, textAlign: "center", fontFamily: IN, fontWeight: 700, fontSize: 56, letterSpacing: "-0.01em",
+      textShadow: "0 4px 18px rgba(0,0,0,0.9)", opacity: k, transform: `translateY(${(1 - k) * 10}px)` }}>
       {g.map((i, n) => {
         const raw = words[i].word.replace(/[.,!?…:]+$/, "");
         const on = words[i].start <= t + 0.02;
-        return <span key={i} style={{ marginLeft: n ? 16 : 0, color: !on ? "rgba(255,255,255,0.35)" : KEYS.test(raw) ? LIME : "#FFFFFF" }}>{raw}</span>;
+        return <span key={i} style={{ marginLeft: n ? 14 : 0, color: !on ? "rgba(255,255,255,0.3)" : KEYS.test(raw) ? LIME : "#FFFFFF" }}>{raw}</span>;
       })}
     </div>
   );
 };
 
-// ---------------------------------------------------------------- sound
+// ---------------------------------------------------------------- sound (soft, keynote-like)
 const SFX: [number, string, number][] = [
-  [0, "whoosh_deep", 0.1], [W(3), "rise", 0.08], [W(8), "whoosh_soft", 0.08], [W(13), "key_1", 0.1], [W(16), "marker", 0.09],
-  [W(19), "pop", 0.08], [W(23), "whoosh_soft", 0.08], [W(27), "click", 0.09],
-  ...ITEMS.flatMap((it, i): [number, string, number][] => [[it.at - 0.05, "whoosh_soft", 0.09], [it.at, `key_${(i % 3) + 1}`, 0.08], [it.sub + 0.13, "tick", 0.07]]),
-  [REHOOK, "whoosh_soft", 0.08], [W(78), "click", 0.09], [TEN_TEASE, "rise", 0.09], [ITEMS[9].at, "slam", 0.1],
-  [CTA, "whoosh_deep", 0.08], [W(122), "key_2", 0.1], [W(125), "swipe", 0.09],
-  [LOOP, "whoosh_soft", 0.08], [W(131), "pop", 0.1], [END_AT, "whoosh_deep", 0.1],
+  [0, "whoosh_deep", 0.09], [W(3), "rise", 0.07], [W(8), "whoosh_soft", 0.07], [W(13), "click", 0.08], [W(19), "whoosh_soft", 0.07],
+  [W(23), "whoosh_soft", 0.07], [W(25), "click", 0.08],
+  ...ITEMS.flatMap((it): [number, string, number][] => [[it.at - 0.05, "whoosh_soft", 0.08], [it.sub, "click", 0.07]]),
+  [REHOOK, "whoosh_soft", 0.07], [W(78), "click", 0.08], [TEN_TEASE, "rise", 0.08], [ITEMS[9].at, "whoosh_deep", 0.09],
+  [CTA, "whoosh_soft", 0.07], [W(122), "key_2", 0.09], [W(125), "swipe", 0.08],
+  [LOOP, "whoosh_soft", 0.07], [W(131), "pop", 0.08], [END_AT, "whoosh_deep", 0.09],
 ];
 const Sounds: React.FC = () => (
   <>
@@ -309,24 +296,16 @@ const Sounds: React.FC = () => (
   </>
 );
 
-const Visuals: React.FC = () => (
-  <>
-    <Bg />
-    <GhostCard at={W(23)} n={2} label="₹20 wali cheez?" labelAt={W(23)} pill="№ 02 pe" pillAt={W(27)} />
-    {ITEMS.map((it) => <ItemCard key={it.n} it={it} />)}
-    <GhostCard at={W(78)} n={10} label="Ruko..." labelAt={W(78)} pill="Sabse sasti" pillAt={W(81)} />
-    <GhostCard at={TEN_TEASE} n={10} label="Sabse sasti..." labelAt={W(111)} pill="Sabse kamaau" pillAt={W(113)} />
-    <Hook />
-    <ReHook />
-    <Cta />
-    <Loop />
-  </>
-);
-
+const nextOf = (i: number) => (i === 3 ? REHOOK : i === 8 ? TEN_TEASE : i === 9 ? CTA : ITEMS[i + 1].at);
 export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
     <AbsoluteFill style={{ background: "#000000" }} />
-    <Visuals />
+    <Bg />
+    <HookScenes />
+    {ITEMS.map((it, i) => <ItemScene key={it.n} it={it} b={nextOf(i)} />)}
+    <ReHookScenes />
+    <CtaScene />
+    <LoopScene />
     <Header />
     <Captions />
     <Sequence from={F(END_AT)} layout="none"><AbsoluteFill><PPEndGraphic /></AbsoluteFill></Sequence>
