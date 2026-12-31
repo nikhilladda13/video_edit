@@ -594,3 +594,21 @@ export const StoryThanks1M: React.FC = () => (
     </div>
   </Page>
 );
+
+// Thank-you story with the user's own Facebook dashboard screenshot (31 Dec 2026).
+export const StoryThanksShot: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 920, height: 1920, padding: "250px 0 250px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+      <div>
+        <div style={{ fontWeight: 700, fontSize: 44 }}>facebook pe, sirf 30 din mein<Dot size={14} ml={4} /></div>
+        <div style={{ fontWeight: 800, fontSize: 176, lineHeight: 0.9, letterSpacing: -8, marginTop: 14, whiteSpace: "nowrap", display: "flex", alignItems: "center" }}>1M views<Img src={staticFile("emoji/folded-hands-160.png")} style={{ width: 130, height: 130, verticalAlign: "-0.08em", marginLeft: 14 }} /></div>
+      </div>
+      <div style={{ width: 840, alignSelf: "center", background: "#fff", borderRadius: 40, border: `8px solid ${INK}`, overflow: "hidden", boxShadow: "16px 16px 0 #111", transform: "rotate(-1.5deg)" }}>
+        <Img src={staticFile("stories/fb-dashboard-30d.jpg")} style={{ width: "100%", display: "block" }} />
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 104, lineHeight: 0.95, letterSpacing: -5 }}>thank you<Img src={staticFile("emoji/heart-160.png")} style={{ width: 100, height: 100, verticalAlign: "-0.08em", marginLeft: 14 }} /><br /><span style={{ whiteSpace: "nowrap" }}>paisa plot family</span></div>
+      <div style={{ fontWeight: 700, fontSize: 46, lineHeight: 1.2 }}>2027 mein paise ki aur seedhi baatein. saath bane rehna.</div>
+      <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>paisa plot<Dot size={20} ml={4} /></div>
+    </div>
+  </Page>
+);
