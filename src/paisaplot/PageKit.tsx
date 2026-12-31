@@ -368,8 +368,8 @@ export const StoryTelegramFollow: React.FC = () => (
       </div>
       <div>
         <div style={{ fontWeight: 800, fontSize: 64, marginBottom: 22 }}>👇 yahan tap karo</div>
-        <div style={{ border: `8px dashed ${INK}`, borderRadius: 36, height: 190, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 70, letterSpacing: -2 }}>
-          t.me/thepaisaplot
+        <div style={{ border: `8px dashed ${INK}`, borderRadius: 36, height: 190, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 60, letterSpacing: -1 }}>
+          t.me/+TSdzrvDew5o1M2I1
         </div>
       </div>
       <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>

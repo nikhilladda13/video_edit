@@ -28,7 +28,7 @@ ameer log ki aadatein, money habits hindi, PMSBY, PM Suraksha Bima Yojana, emerg
 ## DM reply (for LIST)
 Ye rahi poori list 🙌
 1 Health insurance · 2 PM Suraksha Bima (₹20/saal, ₹2 lakh accident cover, bank se activate) · 3 Emergency fund (6 mahine ka kharcha) · 4 SIP (₹1,000 se shuru) · 5 Sehat · 6 Quality wali roz ki cheezein · 7 Time bachao · 8 Paise ki samajh · 9 Achhe log · 10 Khud pe, nayi skill
-Aur PDF/charts: https://t.me/thepaisaplot
+Aur PDF/charts: https://t.me/+TSdzrvDew5o1M2I1
 
 ## Alt text
 Ten things the rich spend on: health insurance, PM Suraksha Bima (₹20 a year for ₹2 lakh accident cover), emergency fund, SIP, health, quality daily items, time, money knowledge, good people, and new skills.
