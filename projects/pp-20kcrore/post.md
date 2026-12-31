@@ -27,3 +27,15 @@ Tumhari SIP har saal badhti hai? HAAN ya NAHI likho 👇
 
 ## DM text (for CHART)
 Ye raha tumhara step-up SIP chart 📊 (PDF bana ke bhejna hai)
+
+## Telegram message (with the PDF)
+📊 Step-up SIP chart, jo reel mein promise kiya tha!
+
+₹3,000 se shuru, har saal 15% badhao, 40 saal ka poora hisaab saal-dar-saal:
+✅ Har saal ki monthly SIP
+✅ Kitna lagaya, kitna bana
+✅ Aaj ki keemat mein kitna (6% mehngai ke baad)
+
+Chart save kar lo aur salary badhte hi SIP badhana mat bhoolna 💪
+
+(12% saal ka return maan ke. Return guarantee nahi. Information only, not financial advice.)
