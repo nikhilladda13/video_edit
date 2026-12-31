@@ -1,0 +1,14 @@
+# Paisa Plot: ₹20,000 salary se ₹25 crore (v2 approved 31 Dec 2026, reference DhRr1EvBR5h). Voice FZkK3TvQ0pjyDmT8fzIW, eleven_v3.
+# Math (own calc): 3,000/mo, 12%/yr (1%/mo), +15% SIP every year: 10y 12.4L, 20y 90.8L, 30y 5.02Cr, 40y 24.7Cr; flat 3.56Cr; yr-40 SIP 6.99L/mo; 24.7Cr / 1.06^40 = 2.41Cr.
+hook after=0.05    | [excited] अगर तुम्हारी सैलरी बीस हज़ार है... [confident] तो तुम इसे लगभग पच्चीस करोड़ बना सकते हो! [curious] कैसे? पूरा प्रोसेस समझाता हूँ। || Agar tumhari salary ₹20,000 hai, toh tum ise lagbhag ₹25 crore bana sakte ho. Kaise? Poora process samjhata hoon.
+cliff after=0.10   | [whispers] और एंड में एक सच... जो कोई नहीं बताता। || Aur end mein ek sach, jo koi nahi batata.
+hook after=0.05    | [calm] मान लो खर्चे के बाद बचते हैं... सिर्फ़ तीन हज़ार। || Maan lo kharche ke baad bachte hain sirf ₹3,000.
+punch after=0.05   | [confident] ये तीन हज़ार हर महीने एस आई पी में। बारह परसेंट रिटर्न मान के। || Ye ₹3,000 har mahine SIP mein. 12% return maan ke.
+punch after=0.05   | [excited] और हर साल एस आई पी पंद्रह परसेंट बढ़ाओ... जैसे सैलरी बढ़ती है। || Aur har saal SIP 15% badhao, jaise salary badhti hai.
+hook after=0.05    | [excited] दस साल: बारह लाख। [amazed] बीस साल: इक्यानवे लाख। [excited] तीस साल: पाँच करोड़! || 10 saal: ₹12 lakh. 20 saal: ₹91 lakh. 30 saal: ₹5 crore.
+punch after=0.10   | [suspenseful] और चालीस साल में... [shocked] लगभग पच्चीस करोड़! || Aur 40 saal mein... lagbhag ₹25 crore!
+hook after=0.05    | [confident] असली हीरो स्टेप-अप है। [serious] बिना बढ़ाए वही तीन हज़ार, चालीस साल: सिर्फ़ साढ़े तीन करोड़। || Asli hero step-up hai. Bina badhaye wahi ₹3,000, 40 saal: sirf ₹3.6 crore.
+cliff after=0.10   | [whispers] अब वो सच। [serious] छह परसेंट महंगाई मान के... चालीस साल बाद के पच्चीस करोड़... [sad] आज के सिर्फ़ दो पॉइंट चार करोड़। || Ab wo sach: 6% mehngai maan ke, 40 saal baad ke ₹25 crore, aaj ke sirf ₹2.4 crore.
+hook after=0.05    | [serious] और चालीसवें साल तुम्हारी एस आई पी सात लाख महीना होगी। [knowing] मतलब सैलरी भी बढ़ानी पड़ेगी। || Aur 40ve saal tumhari SIP ₹7 lakh mahina hogi. Matlab salary bhi badhani padegi.
+punch after=0.10   | [warm] [confident] फिर भी... तीन हज़ार से आज के दो पॉइंट चार करोड़। [excited] यही है कंपाउंडिंग! || Phir bhi, ₹3,000 se aaj ke ₹2.4 crore. Yahi hai compounding.
+punch after=0.00   | [excited] हर साल की एस आई पी का चार्ट चाहिए? कमेंट करो... चार्ट! डी एम में भेज देंगे। || Har saal ki SIP ka chart chahiye? Comment karo CHART, DM mein bhej denge.
