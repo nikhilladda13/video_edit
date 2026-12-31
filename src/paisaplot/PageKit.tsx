@@ -443,6 +443,36 @@ export const StoryTgYtFollow: React.FC = () => (
   </Page>
 );
 
+// IG story: YouTube only (pair of StoryTelegramFollow)
+export const StoryYoutubeFollow: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "260px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
+      <div style={{ fontWeight: 700, fontSize: 46, letterSpacing: 2 }}>the paisa plot<Dot size={14} ml={4} /> ab youtube pe</div>
+      <div style={{ background: INK, color: LIME, borderRadius: 40, padding: "40px 44px 46px", display: "flex", alignItems: "center", gap: 36 }}>
+        {YT_ICON(190)}
+        <div>
+          <div style={{ fontWeight: 600, fontSize: 64 }}>subscribe karo</div>
+          <div style={{ fontWeight: 800, fontSize: 132, lineHeight: 0.95, letterSpacing: -6 }}>YouTube</div>
+        </div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 70, lineHeight: 1.12, letterSpacing: -2 }}>
+        <div>✓ saari reels ek jagah</div>
+        <div>✓ purani reel bhi milegi</div>
+        <div>✓ free, bas subscribe</div>
+      </div>
+      <div>
+        <div style={{ fontWeight: 800, fontSize: 64, marginBottom: 22 }}>👇 yahan tap karo</div>
+        <div style={{ border: `8px dashed ${INK}`, borderRadius: 36, height: 190, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 60, letterSpacing: -1 }}>
+          youtube.com/@the.paisaplot
+        </div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>
+        subscribe karo<Dot size={20} ml={4} />
+      </div>
+    </div>
+  </Page>
+);
+
 export const CoverAmeer10: React.FC = () => (
   <Page w={1080} h={1920}>
     <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "300px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
