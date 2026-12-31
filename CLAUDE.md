@@ -71,6 +71,7 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 - **Guide PDFs in English (user, 25 Dec 2026).** Every lead-magnet / DM guide PDF is written in plain English, never Hinglish. Reels and captions stay Hinglish.
 - **No "roz shaam 7 baje" / "daily at 7 PM" (user, 24 Dec 2026)** in reel scripts, captions, covers or guides. Exception (user, 29 Dec 2026): the shared Paisa Plot end graphic `src/paisaplot/EndGraphic.tsx` shows "every day, 7 PM" under the logo.
 - **Paisa Plot end graphic on every reel (user, 29 Dec 2026):** end each Paisa Plot reel with `<PPEndGraphic />` from `src/paisaplot/EndGraphic.tsx` (lime cover colour, animated "the paisa plot." logo, tagline pill, "every day, 7 PM"; ~80 frames).
+- **Finance ideas backlog (user, 31 Dec 2026):** `docs/finance-ideas-backlog.md` (page is finance, not saving challenges; 5 saved ideas).
 - **Content formats (user, 24 Dec 2026):** `docs/content-formats.md` (39 formats, fit table per page). Name the format with every reel idea.
 - **Animation styles to try (user, 24 Dec 2026):** `docs/animation-styles.md` (17 looks, with fit per page and a try order). The user wants to keep trying them in reels.
 - **Verify before saying (user, 24 Dec 2026).** Never state a fixture, date, score, squad or any fact from memory, not even in chat. Search or open a source first, and name it. If it cannot be checked, say "not checked". A wrong "5th T20I" (it was a 3-match series) and a wrong "account restricted" guess cost the user trust.
