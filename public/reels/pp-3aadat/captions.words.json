@@ -1,0 +1,447 @@
+[
+  {
+    "word": "Bachpan",
+    "start": 0.289,
+    "end": 0.47
+  },
+  {
+    "word": "se",
+    "start": 0.51,
+    "end": 0.59
+  },
+  {
+    "word": "hi",
+    "start": 0.61,
+    "end": 0.71
+  },
+  {
+    "word": "paise",
+    "start": 0.79,
+    "end": 1.03
+  },
+  {
+    "word": "kamaane",
+    "start": 1.083,
+    "end": 1.43
+  },
+  {
+    "word": "ka",
+    "start": 1.47,
+    "end": 1.59
+  },
+  {
+    "word": "jisko",
+    "start": 1.63,
+    "end": 1.99
+  },
+  {
+    "word": "nasha",
+    "start": 2.07,
+    "end": 2.31
+  },
+  {
+    "word": "ho",
+    "start": 2.39,
+    "end": 2.51
+  },
+  {
+    "word": "jaata",
+    "start": 2.53,
+    "end": 2.79
+  },
+  {
+    "word": "hai,",
+    "start": 2.83,
+    "end": 3.19
+  },
+  {
+    "word": "usme",
+    "start": 3.329,
+    "end": 3.43
+  },
+  {
+    "word": "ye",
+    "start": 3.47,
+    "end": 3.59
+  },
+  {
+    "word": "3",
+    "start": 3.59,
+    "end": 4.07
+  },
+  {
+    "word": "aadatein",
+    "start": 4.07,
+    "end": 4.39
+  },
+  {
+    "word": "aa",
+    "start": 4.43,
+    "end": 4.51
+  },
+  {
+    "word": "jaati",
+    "start": 4.51,
+    "end": 4.71
+  },
+  {
+    "word": "hain.",
+    "start": 4.75,
+    "end": 4.87
+  },
+  {
+    "word": "Aur",
+    "start": 5.053,
+    "end": 5.133
+  },
+  {
+    "word": "teesri",
+    "start": 5.2,
+    "end": 6.17
+  },
+  {
+    "word": "sabse",
+    "start": 6.27,
+    "end": 6.61
+  },
+  {
+    "word": "zaroori",
+    "start": 6.63,
+    "end": 6.97
+  },
+  {
+    "word": "hai.",
+    "start": 7.01,
+    "end": 7.13
+  },
+  {
+    "word": "Pehla:",
+    "start": 7.39,
+    "end": 7.836
+  },
+  {
+    "word": "woh",
+    "start": 7.876,
+    "end": 7.996
+  },
+  {
+    "word": "apna",
+    "start": 8.076,
+    "end": 8.396
+  },
+  {
+    "word": "waqt",
+    "start": 8.423,
+    "end": 8.636
+  },
+  {
+    "word": "faltu",
+    "start": 8.676,
+    "end": 8.956
+  },
+  {
+    "word": "cheezon",
+    "start": 8.996,
+    "end": 9.276
+  },
+  {
+    "word": "mein",
+    "start": 9.316,
+    "end": 9.436
+  },
+  {
+    "word": "barbaad",
+    "start": 9.463,
+    "end": 9.756
+  },
+  {
+    "word": "nahi",
+    "start": 9.783,
+    "end": 9.916
+  },
+  {
+    "word": "karta.",
+    "start": 10.016,
+    "end": 10.396
+  },
+  {
+    "word": "Jab",
+    "start": 10.576,
+    "end": 10.683
+  },
+  {
+    "word": "log",
+    "start": 10.723,
+    "end": 10.923
+  },
+  {
+    "word": "gossip",
+    "start": 10.963,
+    "end": 11.243
+  },
+  {
+    "word": "karte",
+    "start": 11.323,
+    "end": 11.603
+  },
+  {
+    "word": "hain,",
+    "start": 11.623,
+    "end": 12.113
+  },
+  {
+    "word": "woh",
+    "start": 12.185,
+    "end": 12.273
+  },
+  {
+    "word": "nayi",
+    "start": 12.273,
+    "end": 12.541
+  },
+  {
+    "word": "opportunities",
+    "start": 12.541,
+    "end": 13.293
+  },
+  {
+    "word": "dhoondhta",
+    "start": 13.293,
+    "end": 13.593
+  },
+  {
+    "word": "hai.",
+    "start": 13.613,
+    "end": 13.793
+  },
+  {
+    "word": "Doosra:",
+    "start": 13.965,
+    "end": 14.643
+  },
+  {
+    "word": "koi",
+    "start": 14.683,
+    "end": 14.883
+  },
+  {
+    "word": "bhi",
+    "start": 14.923,
+    "end": 15.043
+  },
+  {
+    "word": "kaam",
+    "start": 15.083,
+    "end": 15.283
+  },
+  {
+    "word": "karne",
+    "start": 15.343,
+    "end": 15.603
+  },
+  {
+    "word": "mein",
+    "start": 15.643,
+    "end": 15.763
+  },
+  {
+    "word": "sharam",
+    "start": 15.843,
+    "end": 16.083
+  },
+  {
+    "word": "nahi",
+    "start": 16.136,
+    "end": 16.403
+  },
+  {
+    "word": "karta.",
+    "start": 16.443,
+    "end": 16.723
+  },
+  {
+    "word": "Kaam",
+    "start": 16.86,
+    "end": 17.033
+  },
+  {
+    "word": "chhota",
+    "start": 17.153,
+    "end": 17.513
+  },
+  {
+    "word": "ho",
+    "start": 17.553,
+    "end": 17.633
+  },
+  {
+    "word": "ya",
+    "start": 17.653,
+    "end": 17.753
+  },
+  {
+    "word": "bada,",
+    "start": 17.753,
+    "end": 18.513
+  },
+  {
+    "word": "woh",
+    "start": 18.513,
+    "end": 18.633
+  },
+  {
+    "word": "dekhta",
+    "start": 18.673,
+    "end": 19.033
+  },
+  {
+    "word": "hai:",
+    "start": 19.073,
+    "end": 19.193
+  },
+  {
+    "word": "kitna",
+    "start": 19.393,
+    "end": 19.813
+  },
+  {
+    "word": "seekhega,",
+    "start": 19.853,
+    "end": 20.633
+  },
+  {
+    "word": "kitna",
+    "start": 20.673,
+    "end": 20.953
+  },
+  {
+    "word": "kamaayega.",
+    "start": 21.06,
+    "end": 21.673
+  },
+  {
+    "word": "Aur",
+    "start": 21.906,
+    "end": 21.973
+  },
+  {
+    "word": "teesra,",
+    "start": 21.973,
+    "end": 22.733
+  },
+  {
+    "word": "sabse",
+    "start": 22.813,
+    "end": 23.093
+  },
+  {
+    "word": "zaroori:",
+    "start": 23.113,
+    "end": 23.728
+  },
+  {
+    "word": "woh",
+    "start": 23.841,
+    "end": 23.961
+  },
+  {
+    "word": "doosron",
+    "start": 24.041,
+    "end": 24.441
+  },
+  {
+    "word": "pe",
+    "start": 24.481,
+    "end": 24.601
+  },
+  {
+    "word": "depend",
+    "start": 24.641,
+    "end": 25.001
+  },
+  {
+    "word": "nahi",
+    "start": 25.028,
+    "end": 25.161
+  },
+  {
+    "word": "rehta.",
+    "start": 25.221,
+    "end": 25.641
+  },
+  {
+    "word": "Kyunki",
+    "start": 25.755,
+    "end": 26.003
+  },
+  {
+    "word": "usse",
+    "start": 26.056,
+    "end": 26.243
+  },
+  {
+    "word": "sirf",
+    "start": 26.283,
+    "end": 26.603
+  },
+  {
+    "word": "paise",
+    "start": 26.663,
+    "end": 26.963
+  },
+  {
+    "word": "kamaane",
+    "start": 27.016,
+    "end": 27.283
+  },
+  {
+    "word": "ka",
+    "start": 27.323,
+    "end": 27.443
+  },
+  {
+    "word": "nahi...",
+    "start": 27.47,
+    "end": 28.123
+  },
+  {
+    "word": "apne",
+    "start": 28.327,
+    "end": 28.483
+  },
+  {
+    "word": "dum",
+    "start": 28.543,
+    "end": 28.683
+  },
+  {
+    "word": "pe",
+    "start": 28.723,
+    "end": 28.843
+  },
+  {
+    "word": "jeene",
+    "start": 28.883,
+    "end": 29.163
+  },
+  {
+    "word": "ka",
+    "start": 29.203,
+    "end": 29.283
+  },
+  {
+    "word": "nasha",
+    "start": 29.303,
+    "end": 29.483
+  },
+  {
+    "word": "hota",
+    "start": 29.523,
+    "end": 29.803
+  },
+  {
+    "word": "hai.",
+    "start": 29.843,
+    "end": 30.043
+  }
+]

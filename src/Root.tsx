@@ -48,7 +48,7 @@ import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
 import { StoryNews1, StoryNews2, StoryNews3, StoryNews4, StoryNews5, StoryNews6 } from "./paisaplot/StoriesNews";
 import { CarouselJan1, CAR_SLIDES } from "./paisaplot/CarouselJan1";
-import { CoverCopperLime, CoverNetworkLime, CoverPhone15kLime, CoverJan1RulesLime, CoverSalaryDayLime, CoverPomisLime, CoverIpoTrapLime, CoverIpoTrapV3, CoverAmeer10, StoryTelegramFollow, YtPostTelegram, StoryTgYtFollow, StoryYoutubeFollow, CoverHafte52Rahul, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, Cover12MahineLime, CoverTareekhLime, CoverPmegpLime, CoverHustleLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime, CoverSmartLime, CoverBankLime } from "./paisaplot/PageKit";
+import { CoverCopperLime, CoverNetworkLime, CoverPhone15kLime, CoverJan1RulesLime, CoverSalaryDayLime, CoverPomisLime, CoverIpoTrapLime, CoverIpoTrapV3, CoverAmeer10, StoryTelegramFollow, YtPostTelegram, StoryTgYtFollow, StoryYoutubeFollow, Cover3Aadat, CoverHafte52Rahul, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, Cover12MahineLime, CoverTareekhLime, CoverPmegpLime, CoverHustleLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime, CoverSmartLime, CoverBankLime } from "./paisaplot/PageKit";
 import { StoryDay26Big, StoryDay26Trend, StoryDay26Headlines } from "./paisaplot/StoriesMC26";
 import React from "react";
 import { Composition, Folder } from "remotion";
@@ -228,6 +228,7 @@ export const Root: React.FC = () => (
       <Composition id="sf-deco" component={FrameDeco} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="sf-keynote" component={FrameKeynote} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="sf-ref" component={FrameRef} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="cover-pp-3aadat" component={Cover3Aadat} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-pp-youtube" component={StoryYoutubeFollow} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-pp-tg-yt" component={StoryTgYtFollow} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="yt-pp-telegram" component={YtPostTelegram} width={1080} height={1080} fps={1} durationInFrames={1} defaultProps={{}} />
