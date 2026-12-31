@@ -1,4 +1,4 @@
-# pp-3aadat: post kit (31 Dec 2026, 33.3 s, Noir film template, voice "Sanju")
+# pp-3aadat: post kit (31 Dec 2026, 35.6 s, Noir film template, voice "Sanju" (intense take))
 
 ## Caption
 Bachpan se paise kamaane ka nasha ho, toh ye 3 aadatein apne aap aa jaati hain. #3 sabse zaroori hai 👇 Tum mein kitni hain? Comment mein 1, 2 ya 3 likho.

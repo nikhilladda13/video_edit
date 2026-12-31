@@ -17,7 +17,7 @@ export const AUDIO = "reels/pp-3aadat/vo.wav";
 const IN = FONTS.Inter;
 const W = (i: number) => words[i].start;
 const F = (s: number) => Math.round(s * 30);
-const VO_END = 30.64;
+const VO_END = 32.93;
 const END_AT = VO_END + 0.15;
 export const durationInFrames = F(END_AT) + 75;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -54,6 +54,13 @@ const Clip: React.FC<{ s: Shot; idx: number }> = ({ s, idx }) => {
         style={{ width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) contrast(1.35) brightness(0.72)" }} />
     </AbsoluteFill>
   );
+};
+const HITS = () => [0, W(11), W(13), W(18), W(23), W(38), W(40), W(43), W(52), W(55), W(60), W(62), W(64), W(74), W(81), W(84)];
+const Shake: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const f = useCurrentFrame();
+  const h = HITS().map(F).filter((c) => f >= c && f < c + 8).pop();
+  const a = h !== undefined ? interpolate(f - h, [0, 8], [18, 0], clamp) : 0;
+  return <AbsoluteFill style={{ transform: `translate(${Math.sin(f * 2.1) * a}px, ${Math.cos(f * 1.7) * a}px)` }}>{children}</AbsoluteFill>;
 };
 const Footage: React.FC = () => (
   <>
@@ -210,13 +217,13 @@ const Captions: React.FC = () => {
 };
 
 const SFX: [number, string, number][] = [
-  [0, "whoosh_deep", 0.12], [W(11), "slam", 0.14], [W(18), "rise", 0.1], [W(23), "slam", 0.13], [W(33), "whoosh_fast", 0.09], [W(38), "whoosh_soft", 0.09],
-  [W(43), "slam", 0.13], [W(52), "whoosh_fast", 0.09], [W(60), "pop", 0.09], [W(62), "pop", 0.09], [W(64), "slam", 0.14], [W(74), "whoosh_deep", 0.11], [W(81), "rise", 0.1],
+  [0, "slam", 0.18], [W(7), "whoosh_fast", 0.1], [W(11), "slam", 0.2], [W(18), "rise", 0.14], [W(20), "slam", 0.16], [W(23), "slam", 0.2], [W(33), "whoosh_fast", 0.12], [W(38), "slam", 0.14],
+  [W(43), "slam", 0.2], [W(52), "whoosh_fast", 0.12], [W(55), "slam", 0.14], [W(60), "slam", 0.14], [W(62), "slam", 0.16], [W(64), "slam", 0.2], [W(74), "rise", 0.14], [W(81), "slam", 0.2], [W(84), "slam", 0.16],
   [END_AT, "whoosh_deep", 0.1],
 ];
 const Sounds: React.FC = () => (
   <>
-    <MusicBed src="music/anthem-polly.wav" volume={0.12} total={durationInFrames} />
+    <MusicBed src="music/anthem-polly.wav" volume={0.19} total={durationInFrames} />
     {SFX.map(([t, n, v], i) => (
       <Sequence key={i} from={Math.max(0, F(t))} layout="none"><Audio src={staticFile(`sfx/sq/${n}.wav`)} volume={v} /></Sequence>
     ))}
@@ -226,9 +233,9 @@ const Sounds: React.FC = () => (
 export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
     <AbsoluteFill style={{ background: "#000" }} />
-    <Footage />
+    <Shake><Footage /></Shake>
     <FilmLook />
-    <Story />
+    <Shake><Story /></Shake>
     <Ticks />
     <Captions />
     <Sequence from={F(END_AT)} layout="none"><AbsoluteFill><PPEndGraphic /></AbsoluteFill></Sequence>

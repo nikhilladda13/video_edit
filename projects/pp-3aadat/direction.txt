@@ -1,9 +1,9 @@
-# Paisa Plot: 3 aadatein (reference reel Dhk1O6lKYos remake, approved 31 Dec). Voice Sanju o0kuOa7rSjdarn7nIRbL, eleven_v3. Bold, positive, motivational.
-hook after=0.05    | [confident] बचपन से ही पैसे कमाने का जिसको नशा हो जाता है... [excited] उसमें ये तीन आदतें आ जाती हैं! || Bachpan se hi paise kamaane ka jisko nasha ho jaata hai, usme ye 3 aadatein aa jaati hain.
-punch after=0.10   | [serious] और तीसरी... सबसे ज़रूरी है। || Aur teesri sabse zaroori hai.
-punch after=0.05   | [confident] पहला: वो अपना वक़्त फ़ालतू चीज़ों में बर्बाद नहीं करता। || Pehla: woh apna waqt faltu cheezon mein barbaad nahi karta.
-normal after=0.10  | [determined] जब लोग गॉसिप करते हैं... [excited] वो नई ऑपर्च्युनिटीज़ ढूँढता है! || Jab log gossip karte hain, woh nayi opportunities dhoondhta hai.
-punch after=0.05   | [confident] दूसरा: कोई भी काम करने में शर्म नहीं करता। || Doosra: koi bhi kaam karne mein sharam nahi karta.
-normal after=0.10  | [determined] काम छोटा हो या बड़ा... वो देखता है: कितना सीखेगा, कितना कमाएगा! || Kaam chhota ho ya bada, woh dekhta hai: kitna seekhega, kitna kamaayega.
-punch after=0.05   | [serious] और तीसरा, सबसे ज़रूरी: [confident] वो दूसरों पे डिपेंड नहीं रहता। || Aur teesra, sabse zaroori: woh doosron pe depend nahi rehta.
-punch after=0.10   | [confident] क्योंकि उसे सिर्फ़ पैसे कमाने का नहीं... [powerful] अपने दम पे जीने का नशा होता है! || Kyunki usse sirf paise kamaane ka nahi... apne dum pe jeene ka nasha hota hai.
+# Paisa Plot: 3 aadatein v2 take (31 Dec): user wants MOTIVATION, not narration. Voice Sanju o0kuOa7rSjdarn7nIRbL, eleven_v3, all lines stability 0 (hook/punch), intense tags.
+hook after=0.05    | [intense] बचपन से ही... पैसे कमाने का जिसको नशा हो जाता है... [passionate] उसमें ये तीन आदतें आ ही जाती हैं! || Bachpan se hi paise kamaane ka jisko nasha ho jaata hai, usme ye 3 aadatein aa jaati hain.
+punch after=0.10   | [intense] और तीसरी... सबसे ज़रूरी है! || Aur teesri sabse zaroori hai.
+hook after=0.05    | [energetic] पहला! वो अपना वक़्त फ़ालतू चीज़ों में बर्बाद नहीं करता! || Pehla: woh apna waqt faltu cheezon mein barbaad nahi karta.
+hook after=0.10    | [intense] जब लोग गॉसिप करते हैं... [passionate] वो नई ऑपर्च्युनिटीज़ ढूँढता है! || Jab log gossip karte hain, woh nayi opportunities dhoondhta hai.
+hook after=0.05    | [energetic] दूसरा! कोई भी काम करने में शर्म नहीं करता! || Doosra: koi bhi kaam karne mein sharam nahi karta.
+hook after=0.10    | [passionate] काम छोटा हो या बड़ा... वो बस देखता है: कितना सीखेगा! कितना कमाएगा! || Kaam chhota ho ya bada, woh dekhta hai: kitna seekhega, kitna kamaayega.
+punch after=0.05   | [intense] और तीसरा... सबसे ज़रूरी! [energetic] वो दूसरों पे डिपेंड नहीं रहता! || Aur teesra, sabse zaroori: woh doosron pe depend nahi rehta.
+punch after=0.10   | [passionate] क्योंकि उसे सिर्फ़ पैसे कमाने का नहीं... [intense] अपने दम पे जीने का नशा होता है! || Kyunki usse sirf paise kamaane ka nahi... apne dum pe jeene ka nasha hota hai.
