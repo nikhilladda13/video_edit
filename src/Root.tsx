@@ -58,6 +58,7 @@ import { StylePreview, STYLE_PREVIEW_FRAMES } from "./dev/StylePreview";
 import { REELS } from "./reels/registry";
 import { LOGO_CONCEPTS } from "./paisaplot/Logos";
 import { LOGO_PRO } from "./paisaplot/LogoPro";
+import { FrameDeco, FrameKeynote, FrameRef } from "./reels/pp-ameer10/StyleFrames";
 import { LOGO_TYPE } from "./paisaplot/LogoType";
 import { HIGHLIGHT_KINDS, Highlight, IntroPost, Logo, LogoBadge, LogoDark, LogoMark } from "./paisaplot/PageKit";
 
@@ -224,6 +225,9 @@ export const Root: React.FC = () => (
       <Composition id="car-jan1" component={CarouselJan1} width={1080} height={1350} fps={1} durationInFrames={CAR_SLIDES} defaultProps={{}} />
       <Composition id="cover-pp-52hafte-v2" component={CoverHafte52Rahul} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-fin-ipo-v2" component={CoverIpoTrapLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="sf-deco" component={FrameDeco} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="sf-keynote" component={FrameKeynote} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="sf-ref" component={FrameRef} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-fin-ipo-v3" component={CoverIpoTrapV3} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-pomis" component={CoverPomisLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-salaryday" component={CoverSalaryDayLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />

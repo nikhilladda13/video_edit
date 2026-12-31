@@ -1,0 +1,677 @@
+[
+ {
+  "word": "₹20",
+  "start": 0.12,
+  "end": 0.843
+ },
+ {
+  "word": "saal",
+  "start": 0.843,
+  "end": 1.102
+ },
+ {
+  "word": "ka,",
+  "start": 1.176,
+  "end": 1.713
+ },
+ {
+  "word": "₹2",
+  "start": 1.97,
+  "end": 2.23
+ },
+ {
+  "word": "lakh",
+  "start": 2.23,
+  "end": 2.454
+ },
+ {
+  "word": "ka",
+  "start": 2.491,
+  "end": 2.639
+ },
+ {
+  "word": "cover",
+  "start": 2.694,
+  "end": 2.898
+ },
+ {
+  "word": "milega.",
+  "start": 2.935,
+  "end": 3.759
+ },
+ {
+  "word": "2027",
+  "start": 3.759,
+  "end": 4.463
+ },
+ {
+  "word": "mein",
+  "start": 4.463,
+  "end": 4.574
+ },
+ {
+  "word": "ameer",
+  "start": 4.648,
+  "end": 5.019
+ },
+ {
+  "word": "log",
+  "start": 5.093,
+  "end": 5.389
+ },
+ {
+  "word": "in",
+  "start": 5.438,
+  "end": 5.537
+ },
+ {
+  "word": "10",
+  "start": 5.537,
+  "end": 5.87
+ },
+ {
+  "word": "cheezon",
+  "start": 5.87,
+  "end": 6.056
+ },
+ {
+  "word": "pe",
+  "start": 6.13,
+  "end": 6.574
+ },
+ {
+  "word": "kanjoosi",
+  "start": 6.611,
+  "end": 6.944
+ },
+ {
+  "word": "nahi",
+  "start": 6.994,
+  "end": 7.167
+ },
+ {
+  "word": "karenge.",
+  "start": 7.192,
+  "end": 7.537
+ },
+ {
+  "word": "Tum",
+  "start": 7.806,
+  "end": 7.889
+ },
+ {
+  "word": "kitni",
+  "start": 7.926,
+  "end": 8.222
+ },
+ {
+  "word": "karte",
+  "start": 8.25,
+  "end": 8.37
+ },
+ {
+  "word": "ho?",
+  "start": 8.389,
+  "end": 8.565
+ },
+ {
+  "word": "Woh",
+  "start": 8.833,
+  "end": 8.917
+ },
+ {
+  "word": "₹20",
+  "start": 8.917,
+  "end": 9.491
+ },
+ {
+  "word": "wali",
+  "start": 9.491,
+  "end": 9.731
+ },
+ {
+  "word": "cheez?",
+  "start": 9.769,
+  "end": 10.356
+ },
+ {
+  "word": "Number",
+  "start": 10.546,
+  "end": 10.787
+ },
+ {
+  "word": "2",
+  "start": 10.787,
+  "end": 11.046
+ },
+ {
+  "word": "pe.",
+  "start": 11.046,
+  "end": 11.231
+ },
+ {
+  "word": "Ek:",
+  "start": 11.5,
+  "end": 11.614
+ },
+ {
+  "word": "health",
+  "start": 11.836,
+  "end": 12.206
+ },
+ {
+  "word": "insurance.",
+  "start": 12.206,
+  "end": 13.23
+ },
+ {
+  "word": "Hospital",
+  "start": 13.512,
+  "end": 13.892
+ },
+ {
+  "word": "ka",
+  "start": 13.929,
+  "end": 14.04
+ },
+ {
+  "word": "ek",
+  "start": 14.139,
+  "end": 14.336
+ },
+ {
+  "word": "bill...",
+  "start": 14.373,
+  "end": 15.077
+ },
+ {
+  "word": "saalon",
+  "start": 15.114,
+  "end": 15.373
+ },
+ {
+  "word": "ki",
+  "start": 15.41,
+  "end": 15.558
+ },
+ {
+  "word": "bachat",
+  "start": 15.595,
+  "end": 15.744
+ },
+ {
+  "word": "kha",
+  "start": 15.781,
+  "end": 15.892
+ },
+ {
+  "word": "jaata",
+  "start": 15.929,
+  "end": 16.151
+ },
+ {
+  "word": "hai.",
+  "start": 16.169,
+  "end": 16.336
+ },
+ {
+  "word": "Do:",
+  "start": 16.605,
+  "end": 16.768
+ },
+ {
+  "word": "PM",
+  "start": 16.953,
+  "end": 17.36
+ },
+ {
+  "word": "Suraksha",
+  "start": 17.397,
+  "end": 17.731
+ },
+ {
+  "word": "Bima.",
+  "start": 17.768,
+  "end": 18.212
+ },
+ {
+  "word": "Saal",
+  "start": 18.212,
+  "end": 18.786
+ },
+ {
+  "word": "ka",
+  "start": 18.786,
+  "end": 18.934
+ },
+ {
+  "word": "₹20...",
+  "start": 18.934,
+  "end": 20.261
+ },
+ {
+  "word": "accident",
+  "start": 20.261,
+  "end": 20.582
+ },
+ {
+  "word": "pe",
+  "start": 20.619,
+  "end": 20.731
+ },
+ {
+  "word": "₹2",
+  "start": 20.8,
+  "end": 20.99
+ },
+ {
+  "word": "lakh",
+  "start": 20.99,
+  "end": 21.107
+ },
+ {
+  "word": "ka",
+  "start": 21.138,
+  "end": 21.249
+ },
+ {
+  "word": "cover.",
+  "start": 21.323,
+  "end": 21.545
+ },
+ {
+  "word": "Teen:",
+  "start": 21.814,
+  "end": 22.229
+ },
+ {
+  "word": "emergency",
+  "start": 22.39,
+  "end": 22.895
+ },
+ {
+  "word": "fund.",
+  "start": 22.895,
+  "end": 23.229
+ },
+ {
+  "word": "6",
+  "start": 23.53,
+  "end": 24.001
+ },
+ {
+  "word": "mahine",
+  "start": 24.001,
+  "end": 24.192
+ },
+ {
+  "word": "ka",
+  "start": 24.229,
+  "end": 24.34
+ },
+ {
+  "word": "kharcha",
+  "start": 24.389,
+  "end": 24.636
+ },
+ {
+  "word": "alag.",
+  "start": 24.71,
+  "end": 25.006
+ },
+ {
+  "word": "Chaar:",
+  "start": 25.275,
+  "end": 25.516
+ },
+ {
+  "word": "SIP.",
+  "start": 25.92,
+  "end": 26.617
+ },
+ {
+  "word": "₹1,000",
+  "start": 27.17,
+  "end": 28.059
+ },
+ {
+  "word": "mahina,",
+  "start": 28.059,
+  "end": 28.701
+ },
+ {
+  "word": "10",
+  "start": 28.77,
+  "end": 28.997
+ },
+ {
+  "word": "saal...",
+  "start": 28.997,
+  "end": 29.756
+ },
+ {
+  "word": "lagbhag",
+  "start": 30.173,
+  "end": 30.39
+ },
+ {
+  "word": "₹2.3",
+  "start": 30.39,
+  "end": 31.42
+ },
+ {
+  "word": "lakh.",
+  "start": 31.42,
+  "end": 32.015
+ },
+ {
+  "word": "Ab",
+  "start": 32.283,
+  "end": 32.357
+ },
+ {
+  "word": "tak",
+  "start": 32.357,
+  "end": 32.456
+ },
+ {
+  "word": "kitni",
+  "start": 32.494,
+  "end": 32.79
+ },
+ {
+  "word": "karte",
+  "start": 32.818,
+  "end": 32.975
+ },
+ {
+  "word": "ho?",
+  "start": 33.012,
+  "end": 33.369
+ },
+ {
+  "word": "Ruko...",
+  "start": 33.605,
+  "end": 33.987
+ },
+ {
+  "word": "number",
+  "start": 34.146,
+  "end": 34.543
+ },
+ {
+  "word": "10",
+  "start": 34.543,
+  "end": 34.93
+ },
+ {
+  "word": "sabse",
+  "start": 35.024,
+  "end": 35.654
+ },
+ {
+  "word": "sasti",
+  "start": 35.728,
+  "end": 36.024
+ },
+ {
+  "word": "hai.",
+  "start": 36.061,
+  "end": 36.172
+ },
+ {
+  "word": "Paanch:",
+  "start": 36.441,
+  "end": 36.752
+ },
+ {
+  "word": "sehat.",
+  "start": 37.025,
+  "end": 37.923
+ },
+ {
+  "word": "Chhe:",
+  "start": 38.192,
+  "end": 38.352
+ },
+ {
+  "word": "roz",
+  "start": 38.574,
+  "end": 38.981
+ },
+ {
+  "word": "ki",
+  "start": 39.0,
+  "end": 39.093
+ },
+ {
+  "word": "cheezein,",
+  "start": 39.13,
+  "end": 39.389
+ },
+ {
+  "word": "jaise",
+  "start": 39.463,
+  "end": 39.685
+ },
+ {
+  "word": "joote",
+  "start": 39.759,
+  "end": 40.056
+ },
+ {
+  "word": "aur",
+  "start": 40.081,
+  "end": 40.161
+ },
+ {
+  "word": "bistar.",
+  "start": 40.167,
+  "end": 40.92
+ },
+ {
+  "word": "Saat:",
+  "start": 40.92,
+  "end": 41.34
+ },
+ {
+  "word": "ghanton",
+  "start": 41.34,
+  "end": 41.713
+ },
+ {
+  "word": "wala",
+  "start": 41.731,
+  "end": 41.898
+ },
+ {
+  "word": "kaam",
+  "start": 41.935,
+  "end": 42.194
+ },
+ {
+  "word": "kisi",
+  "start": 42.231,
+  "end": 42.417
+ },
+ {
+  "word": "aur",
+  "start": 42.466,
+  "end": 42.565
+ },
+ {
+  "word": "se",
+  "start": 42.602,
+  "end": 42.713
+ },
+ {
+  "word": "karwao.",
+  "start": 42.75,
+  "end": 43.083
+ },
+ {
+  "word": "Aath:",
+  "start": 43.352,
+  "end": 43.829
+ },
+ {
+  "word": "paise",
+  "start": 43.886,
+  "end": 44.312
+ },
+ {
+  "word": "ki",
+  "start": 44.386,
+  "end": 44.534
+ },
+ {
+  "word": "samajh.",
+  "start": 44.645,
+  "end": 45.292
+ },
+ {
+  "word": "Nau:",
+  "start": 45.516,
+  "end": 45.794
+ },
+ {
+  "word": "achhe",
+  "start": 45.977,
+  "end": 46.378
+ },
+ {
+  "word": "log.",
+  "start": 46.451,
+  "end": 46.692
+ },
+ {
+  "word": "Aur",
+  "start": 46.96,
+  "end": 47.04
+ },
+ {
+  "word": "das...",
+  "start": 47.207,
+  "end": 48.217
+ },
+ {
+  "word": "sabse",
+  "start": 48.457,
+  "end": 48.587
+ },
+ {
+  "word": "sasti,",
+  "start": 48.624,
+  "end": 49.43
+ },
+ {
+  "word": "sabse",
+  "start": 49.522,
+  "end": 49.874
+ },
+ {
+  "word": "kamaau:",
+  "start": 49.923,
+  "end": 50.837
+ },
+ {
+  "word": "khud",
+  "start": 50.948,
+  "end": 51.028
+ },
+ {
+  "word": "pe.",
+  "start": 51.096,
+  "end": 51.717
+ },
+ {
+  "word": "Nayi",
+  "start": 51.74,
+  "end": 51.791
+ },
+ {
+  "word": "skill.",
+  "start": 51.791,
+  "end": 52.457
+ },
+ {
+  "word": "Poori",
+  "start": 52.726,
+  "end": 52.844
+ },
+ {
+  "word": "list",
+  "start": 52.881,
+  "end": 53.067
+ },
+ {
+  "word": "chahiye?",
+  "start": 53.104,
+  "end": 53.738
+ },
+ {
+  "word": "Comment",
+  "start": 53.792,
+  "end": 54.187
+ },
+ {
+  "word": "karo",
+  "start": 54.212,
+  "end": 54.335
+ },
+ {
+  "word": "LIST,",
+  "start": 54.372,
+  "end": 54.854
+ },
+ {
+  "word": "DM",
+  "start": 54.891,
+  "end": 55.15
+ },
+ {
+  "word": "mein",
+  "start": 55.187,
+  "end": 55.669
+ },
+ {
+  "word": "aayegi.",
+  "start": 55.669,
+  "end": 55.937
+ },
+ {
+  "word": "Woh",
+  "start": 55.937,
+  "end": 56.017
+ },
+ {
+  "word": "₹20",
+  "start": 56.017,
+  "end": 56.557
+ },
+ {
+  "word": "wala",
+  "start": 56.557,
+  "end": 56.817
+ },
+ {
+  "word": "kaam",
+  "start": 56.872,
+  "end": 57.002
+ },
+ {
+  "word": "aaj",
+  "start": 57.15,
+  "end": 57.446
+ },
+ {
+  "word": "hi",
+  "start": 57.465,
+  "end": 57.545
+ },
+ {
+  "word": "karo.",
+  "start": 57.569,
+  "end": 57.817
+ }
+]
