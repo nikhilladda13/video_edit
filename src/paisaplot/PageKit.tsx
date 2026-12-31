@@ -490,6 +490,24 @@ export const Cover3Aadat: React.FC = () => (
   </Page>
 );
 
+// cover for the silent cut (reference audio never says "#3 sabse zaroori", so the cover doesn't either)
+export const Cover3AadatRef: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "300px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
+      <div style={{ fontWeight: 700, fontSize: 46, letterSpacing: 2 }}>bachpan se paise kamaane walon ki<Dot size={14} ml={4} /></div>
+      <div style={{ background: INK, color: LIME, borderRadius: 40, padding: "30px 44px 40px", display: "flex", alignItems: "center", gap: 30 }}>
+        <div style={{ fontWeight: 800, fontSize: 340, lineHeight: 0.9, letterSpacing: -14 }}>3</div>
+        <div style={{ fontWeight: 800, fontSize: 150, lineHeight: 0.9, letterSpacing: -6 }}>aadatein</div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 132, lineHeight: 0.92, letterSpacing: -6 }}>apne dum<br />pe jeena.</div>
+      <div style={{ border: `8px solid ${INK}`, borderRadius: 36, padding: "22px 40px", fontWeight: 800, fontSize: 88, lineHeight: 0.98, letterSpacing: -4 }}>tum mein kitni hain?</div>
+      <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>
+        paisa plot<Dot size={20} ml={4} />
+      </div>
+    </div>
+  </Page>
+);
+
 export const CoverAmeer10: React.FC = () => (
   <Page w={1080} h={1920}>
     <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "300px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
