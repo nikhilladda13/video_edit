@@ -570,3 +570,27 @@ export const CoverHafte52Rahul: React.FC = () => (
     </div>
   </Page>
 );
+
+// Thank-you story, 31 Dec 2026: Facebook creator dashboard, last 30 days (1M views, 3,642 follows, 24,974 engagement).
+export const StoryThanks1M: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 920, height: 1920, padding: "290px 0 300px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+      <div style={{ fontWeight: 700, fontSize: 44, letterSpacing: 1 }}>facebook pe, sirf 30 din mein<Dot size={14} ml={4} /></div>
+      <div style={{ background: INK, color: LIME, borderRadius: 44, padding: "34px 44px 30px" }}>
+        <div style={{ fontWeight: 800, fontSize: 250, lineHeight: 0.9, letterSpacing: -12, whiteSpace: "nowrap" }}>10 lakh</div>
+        <div style={{ fontWeight: 800, fontSize: 96, lineHeight: 1, letterSpacing: -3, marginTop: 10 }}>views 🙏</div>
+      </div>
+      <div style={{ display: "flex", gap: 24 }}>
+        {[["3,642", "naye log jude"], ["24,974", "likes, comments, shares"]].map(([n, l]) => (
+          <div key={n} style={{ flex: 1, border: `8px solid ${INK}`, borderRadius: 36, padding: "22px 26px" }}>
+            <div style={{ fontWeight: 800, fontSize: 104, lineHeight: 0.95, letterSpacing: -5 }}>{n}</div>
+            <div style={{ fontWeight: 700, fontSize: 36, lineHeight: 1.1, marginTop: 8 }}>{l}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 112, lineHeight: 0.95, letterSpacing: -5 }}>thank you ❤️<br /><span style={{ whiteSpace: "nowrap" }}>paisa plot family</span></div>
+      <div style={{ fontWeight: 700, fontSize: 46, lineHeight: 1.2 }}>2027 mein paise ki aur seedhi baatein. saath bane rehna.</div>
+      <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>paisa plot<Dot size={20} ml={4} /></div>
+    </div>
+  </Page>
+);
