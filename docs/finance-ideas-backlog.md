@@ -13,3 +13,8 @@ Hook: viewer's rupee first, 30-40 s, end with an action (comment / save).
 5. Inflation ne salary kitni kaati: real value of a 2020 ₹30,000 salary today (MOSPI CPI), do FD/savings beat inflation, where to park.
 
 Before scripting any: check what creators in the niche already made (ig-viral), so "unique" is checked, not assumed.
+
+## Parked scripts (ready, not recorded)
+- pp-10kplan v2 (31 Dec 2026): ₹10,000 salary plan, ek-ek rupaye ka (reference DgwuvZ6xIOn), script in projects/pp-10kplan/s.txt.
+  Parked by the user ("pahele vali save karke rakhna") because pp-salaryday posted 29 Dec and PMSBY ₹20 was in ameer10 on 31 Dec.
+  Before using it: swap the ₹20 PMSBY open loop for something not used on the page yet.
