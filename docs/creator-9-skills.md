@@ -60,3 +60,26 @@ and when the post kit is written (8, 9). Show the result to the user with the sc
 - [ ] Check competitors (Windsor instagram_public) for what is working now; take the idea, not the words.
 - [ ] Each reel tests one thing on purpose (a hook type, a format, a topic); note it in post.md.
 - [ ] 24 h after posting: pull the numbers, write what worked and what to change into docs.
+
+## Additions from the user's second guide (31 Dec 2026)
+
+Source: the user's Google Doc "9 Things Every Content Creator Should Study"
+(https://docs.google.com/document/d/188ui_d-HY9T3nWSPwsIzEqB8VYHtV_TYoH_Nhwqh8I0). Same gate, these checks added:
+
+- **Consumer psychology:** before the script, write what this audience struggles with, wants and asks
+  (problems, desires, questions). The reel answers one real problem or desire, not just a topic.
+- **Hook styles to try (write 5 per topic, pick the one with the strongest reason to keep watching):**
+  problem ("Struggling to...?"), curiosity ("Ek cheez jo zyaadatar log miss karte hain"),
+  contrarian ("Roz post karna hi jawab nahi"), relatable ("Kabhi aisa hua ki...?"), and "you're missing X" reframes.
+- **Honest curiosity:** every open loop gets paid off in the same reel. No misleading clickbait.
+- **Visual communication:** one clear visual hierarchy per scene (one big thing), readable type, enough
+  spacing, one brand look; B-roll/pictures must support the spoken line, never random clips.
+- **Retention:** no intro; every section adds something new (cut any line that repeats a point);
+  after posting, find the drop-off second in insights and fix that part in the next reel.
+- **Editing:** subtitles highlight the key phrase; no excess transitions or effects; editing supports the message.
+- **Emotional/brand:** rotate three kinds of post for the same page: educational, relatable, trust-building
+  (e.g. a thank-you / milestone story). Make the viewer feel understood.
+- **Analytics after posting, not just views:** did they watch (avg watch time), share, save, comment,
+  visit the profile, and was it the right audience? Every 10 posts: list the top 3 topics and the
+  common pattern in their hooks, formats and subjects.
+- **Weekly learning loop:** study one skill, look at 3-5 examples, name what works, use it in a reel, review results.
