@@ -58,6 +58,7 @@ import * as r_pp_fin_ipo_v2 from "./pp-fin-ipo-v2/Reel";
 import * as r_pp_fin_ipo_v3 from "./pp-fin-ipo-v3/Reel";
 import * as r_pp_ameer10 from "./pp-ameer10/Reel";
 import * as r_pp_3aadat from "./pp-3aadat/Reel";
+import * as r_pp_3aadat_ref from "./pp-3aadat-ref/Reel";
 import * as r_pp_12mahine from "./pp-12mahine/Reel";
 import * as r_pp_pmegp from "./pp-pmegp/Reel";
 import * as r_pp_smartfacts from "./pp-smartfacts/Reel";
@@ -152,6 +153,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-fin-ipo-v3", Component: r_pp_fin_ipo_v3.Reel, durationInFrames: r_pp_fin_ipo_v3.durationInFrames },
   { id: "pp-ameer10", Component: r_pp_ameer10.Reel, durationInFrames: r_pp_ameer10.durationInFrames },
   { id: "pp-3aadat", Component: r_pp_3aadat.Reel, durationInFrames: r_pp_3aadat.durationInFrames },
+  { id: "pp-3aadat-ref", Component: r_pp_3aadat_ref.Reel, durationInFrames: r_pp_3aadat_ref.durationInFrames },
   { id: "pp-12mahine-v2", Component: r_pp_12mahine_v2.Reel, durationInFrames: r_pp_12mahine_v2.durationInFrames },
   { id: "pp-tareekh", Component: r_pp_tareekh.Reel, durationInFrames: r_pp_tareekh.durationInFrames },
   { id: "pp-1000hustle", Component: r_pp_1000hustle.Reel, durationInFrames: r_pp_1000hustle.durationInFrames },
