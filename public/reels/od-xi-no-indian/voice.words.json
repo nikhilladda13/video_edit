@@ -1,0 +1,692 @@
+[
+  {
+    "word": "India",
+    "start": 0.31,
+    "end": 0.363
+  },
+  {
+    "word": "didn't",
+    "start": 0.411,
+    "end": 0.683
+  },
+  {
+    "word": "lose",
+    "start": 0.731,
+    "end": 0.923
+  },
+  {
+    "word": "a",
+    "start": 0.963,
+    "end": 1.003
+  },
+  {
+    "word": "single",
+    "start": 1.072,
+    "end": 1.483
+  },
+  {
+    "word": "Test",
+    "start": 1.563,
+    "end": 1.883
+  },
+  {
+    "word": "in",
+    "start": 1.936,
+    "end": 2.043
+  },
+  {
+    "word": "twenty",
+    "start": 2.077,
+    "end": 2.283
+  },
+  {
+    "word": "twenty-six.",
+    "start": 2.329,
+    "end": 3.213
+  },
+  {
+    "word": "But",
+    "start": 3.403,
+    "end": 3.423
+  },
+  {
+    "word": "the",
+    "start": 3.463,
+    "end": 3.583
+  },
+  {
+    "word": "World",
+    "start": 3.636,
+    "end": 3.903
+  },
+  {
+    "word": "Test",
+    "start": 3.967,
+    "end": 4.223
+  },
+  {
+    "word": "Eleven",
+    "start": 4.28,
+    "end": 4.623
+  },
+  {
+    "word": "of",
+    "start": 4.676,
+    "end": 4.783
+  },
+  {
+    "word": "the",
+    "start": 4.803,
+    "end": 4.863
+  },
+  {
+    "word": "year",
+    "start": 4.927,
+    "end": 5.183
+  },
+  {
+    "word": "has...",
+    "start": 5.323,
+    "end": 5.823
+  },
+  {
+    "word": "not",
+    "start": 6.173,
+    "end": 6.218
+  },
+  {
+    "word": "one",
+    "start": 6.318,
+    "end": 6.618
+  },
+  {
+    "word": "Indian",
+    "start": 6.698,
+    "end": 7.178
+  },
+  {
+    "word": "in",
+    "start": 7.231,
+    "end": 7.338
+  },
+  {
+    "word": "it.",
+    "start": 7.391,
+    "end": 7.578
+  },
+  {
+    "word": "Michael",
+    "start": 7.838,
+    "end": 7.926
+  },
+  {
+    "word": "Vaughan",
+    "start": 7.966,
+    "end": 8.246
+  },
+  {
+    "word": "and",
+    "start": 8.286,
+    "end": 8.406
+  },
+  {
+    "word": "Mark",
+    "start": 8.486,
+    "end": 8.806
+  },
+  {
+    "word": "Waugh",
+    "start": 8.859,
+    "end": 9.046
+  },
+  {
+    "word": "picked",
+    "start": 9.092,
+    "end": 9.366
+  },
+  {
+    "word": "this",
+    "start": 9.398,
+    "end": 9.526
+  },
+  {
+    "word": "team.",
+    "start": 9.606,
+    "end": 9.926
+  },
+  {
+    "word": "Head,",
+    "start": 10.136,
+    "end": 10.264
+  },
+  {
+    "word": "Ackerman,",
+    "start": 10.324,
+    "end": 10.864
+  },
+  {
+    "word": "Nicholls,",
+    "start": 10.888,
+    "end": 11.264
+  },
+  {
+    "word": "Root,",
+    "start": 11.288,
+    "end": 11.464
+  },
+  {
+    "word": "Dinoosha,",
+    "start": 11.504,
+    "end": 11.944
+  },
+  {
+    "word": "Phillips,",
+    "start": 11.988,
+    "end": 12.424
+  },
+  {
+    "word": "Blundell,",
+    "start": 12.451,
+    "end": 12.904
+  },
+  {
+    "word": "Yansen,",
+    "start": 12.944,
+    "end": 13.464
+  },
+  {
+    "word": "Robinson,",
+    "start": 13.526,
+    "end": 14.104
+  },
+  {
+    "word": "Starc,",
+    "start": 14.168,
+    "end": 14.584
+  },
+  {
+    "word": "and",
+    "start": 14.604,
+    "end": 14.664
+  },
+  {
+    "word": "Abbas.",
+    "start": 14.731,
+    "end": 15.224
+  },
+  {
+    "word": "It",
+    "start": 15.343,
+    "end": 15.354
+  },
+  {
+    "word": "almost",
+    "start": 15.423,
+    "end": 15.834
+  },
+  {
+    "word": "had",
+    "start": 15.894,
+    "end": 16.074
+  },
+  {
+    "word": "one.",
+    "start": 16.134,
+    "end": 16.494
+  },
+  {
+    "word": "Vaughan",
+    "start": 16.754,
+    "end": 16.842
+  },
+  {
+    "word": "wanted",
+    "start": 16.899,
+    "end": 17.242
+  },
+  {
+    "word": "K",
+    "start": 17.362,
+    "end": 17.482
+  },
+  {
+    "word": "L",
+    "start": 17.522,
+    "end": 17.562
+  },
+  {
+    "word": "Rahul",
+    "start": 17.615,
+    "end": 17.882
+  },
+  {
+    "word": "to",
+    "start": 17.935,
+    "end": 18.042
+  },
+  {
+    "word": "open...",
+    "start": 18.122,
+    "end": 18.862
+  },
+  {
+    "word": "but",
+    "start": 18.992,
+    "end": 19.022
+  },
+  {
+    "word": "the",
+    "start": 19.062,
+    "end": 19.182
+  },
+  {
+    "word": "spot",
+    "start": 19.262,
+    "end": 19.582
+  },
+  {
+    "word": "went",
+    "start": 19.63,
+    "end": 19.822
+  },
+  {
+    "word": "to",
+    "start": 19.849,
+    "end": 19.902
+  },
+  {
+    "word": "Travis",
+    "start": 19.982,
+    "end": 20.462
+  },
+  {
+    "word": "Head.",
+    "start": 20.51,
+    "end": 20.862
+  },
+  {
+    "word": "And",
+    "start": 21.052,
+    "end": 21.072
+  },
+  {
+    "word": "two",
+    "start": 21.152,
+    "end": 21.392
+  },
+  {
+    "word": "Indians",
+    "start": 21.442,
+    "end": 21.792
+  },
+  {
+    "word": "didn't",
+    "start": 21.84,
+    "end": 22.112
+  },
+  {
+    "word": "even",
+    "start": 22.16,
+    "end": 22.352
+  },
+  {
+    "word": "come",
+    "start": 22.4,
+    "end": 22.592
+  },
+  {
+    "word": "up.",
+    "start": 22.672,
+    "end": 22.862
+  },
+  {
+    "word": "Devdutt",
+    "start": 23.072,
+    "end": 23.28
+  },
+  {
+    "word": "Paddickal",
+    "start": 23.36,
+    "end": 23.84
+  },
+  {
+    "word": "averaged",
+    "start": 23.893,
+    "end": 24.32
+  },
+  {
+    "word": "ninety-seven",
+    "start": 24.4,
+    "end": 25.2
+  },
+  {
+    "word": "point",
+    "start": 25.293,
+    "end": 25.76
+  },
+  {
+    "word": "six!",
+    "start": 25.84,
+    "end": 26.16
+  },
+  {
+    "word": "More",
+    "start": 26.51,
+    "end": 26.542
+  },
+  {
+    "word": "than",
+    "start": 26.59,
+    "end": 26.782
+  },
+  {
+    "word": "any",
+    "start": 26.882,
+    "end": 27.182
+  },
+  {
+    "word": "batter",
+    "start": 27.239,
+    "end": 27.582
+  },
+  {
+    "word": "in",
+    "start": 27.609,
+    "end": 27.662
+  },
+  {
+    "word": "that",
+    "start": 27.694,
+    "end": 27.822
+  },
+  {
+    "word": "eleven.",
+    "start": 27.879,
+    "end": 28.482
+  },
+  {
+    "word": "Manav",
+    "start": 28.692,
+    "end": 28.862
+  },
+  {
+    "word": "Sutaar",
+    "start": 28.902,
+    "end": 29.342
+  },
+  {
+    "word": "only",
+    "start": 29.422,
+    "end": 29.742
+  },
+  {
+    "word": "made",
+    "start": 29.79,
+    "end": 29.982
+  },
+  {
+    "word": "his",
+    "start": 30.022,
+    "end": 30.142
+  },
+  {
+    "word": "debut",
+    "start": 30.195,
+    "end": 30.462
+  },
+  {
+    "word": "in",
+    "start": 30.515,
+    "end": 30.622
+  },
+  {
+    "word": "June.",
+    "start": 30.718,
+    "end": 31.182
+  },
+  {
+    "word": "Twenty-three",
+    "start": 31.532,
+    "end": 31.858
+  },
+  {
+    "word": "wickets",
+    "start": 31.938,
+    "end": 32.338
+  },
+  {
+    "word": "in",
+    "start": 32.365,
+    "end": 32.418
+  },
+  {
+    "word": "just",
+    "start": 32.498,
+    "end": 32.818
+  },
+  {
+    "word": "three",
+    "start": 32.871,
+    "end": 33.138
+  },
+  {
+    "word": "Tests!",
+    "start": 33.245,
+    "end": 33.998
+  },
+  {
+    "word": "Marco",
+    "start": 34.208,
+    "end": 34.275
+  },
+  {
+    "word": "Yansen",
+    "start": 34.315,
+    "end": 34.755
+  },
+  {
+    "word": "got",
+    "start": 34.835,
+    "end": 35.075
+  },
+  {
+    "word": "in",
+    "start": 35.155,
+    "end": 35.315
+  },
+  {
+    "word": "with",
+    "start": 35.363,
+    "end": 35.555
+  },
+  {
+    "word": "twenty-four...",
+    "start": 35.601,
+    "end": 36.645
+  },
+  {
+    "word": "in",
+    "start": 36.725,
+    "end": 36.885
+  },
+  {
+    "word": "seven.",
+    "start": 36.952,
+    "end": 37.365
+  },
+  {
+    "word": "To",
+    "start": 37.534,
+    "end": 37.545
+  },
+  {
+    "word": "be",
+    "start": 37.598,
+    "end": 37.705
+  },
+  {
+    "word": "fair...",
+    "start": 37.785,
+    "end": 38.425
+  },
+  {
+    "word": "India",
+    "start": 38.465,
+    "end": 38.665
+  },
+  {
+    "word": "played",
+    "start": 38.722,
+    "end": 39.065
+  },
+  {
+    "word": "just",
+    "start": 39.097,
+    "end": 39.225
+  },
+  {
+    "word": "five",
+    "start": 39.305,
+    "end": 39.625
+  },
+  {
+    "word": "Tests",
+    "start": 39.678,
+    "end": 39.945
+  },
+  {
+    "word": "all",
+    "start": 40.005,
+    "end": 40.185
+  },
+  {
+    "word": "year.",
+    "start": 40.217,
+    "end": 40.525
+  },
+  {
+    "word": "But",
+    "start": 40.705,
+    "end": 40.735
+  },
+  {
+    "word": "if",
+    "start": 40.788,
+    "end": 40.895
+  },
+  {
+    "word": "one",
+    "start": 40.975,
+    "end": 41.215
+  },
+  {
+    "word": "Indian",
+    "start": 41.272,
+    "end": 41.615
+  },
+  {
+    "word": "had",
+    "start": 41.675,
+    "end": 41.855
+  },
+  {
+    "word": "to",
+    "start": 41.882,
+    "end": 41.935
+  },
+  {
+    "word": "be",
+    "start": 41.988,
+    "end": 42.095
+  },
+  {
+    "word": "in",
+    "start": 42.148,
+    "end": 42.255
+  },
+  {
+    "word": "this",
+    "start": 42.287,
+    "end": 42.415
+  },
+  {
+    "word": "team...",
+    "start": 42.495,
+    "end": 43.235
+  },
+  {
+    "word": "who",
+    "start": 43.38,
+    "end": 43.395
+  },
+  {
+    "word": "is",
+    "start": 43.448,
+    "end": 43.555
+  },
+  {
+    "word": "it?",
+    "start": 43.608,
+    "end": 44.115
+  },
+  {
+    "word": "Rahul,",
+    "start": 44.182,
+    "end": 44.595
+  },
+  {
+    "word": "Paddickal,",
+    "start": 44.715,
+    "end": 45.395
+  },
+  {
+    "word": "or",
+    "start": 45.422,
+    "end": 45.475
+  },
+  {
+    "word": "Sutaar?",
+    "start": 45.515,
+    "end": 46.035
+  },
+  {
+    "word": "And",
+    "start": 46.153,
+    "end": 46.165
+  },
+  {
+    "word": "who",
+    "start": 46.205,
+    "end": 46.325
+  },
+  {
+    "word": "are",
+    "start": 46.365,
+    "end": 46.485
+  },
+  {
+    "word": "you",
+    "start": 46.525,
+    "end": 46.645
+  },
+  {
+    "word": "leaving",
+    "start": 46.695,
+    "end": 47.045
+  },
+  {
+    "word": "out?",
+    "start": 47.125,
+    "end": 47.365
+  },
+  {
+    "word": "Comment",
+    "start": 47.435,
+    "end": 47.925
+  },
+  {
+    "word": "below!",
+    "start": 47.992,
+    "end": 48.485
+  }
+]
