@@ -17,7 +17,7 @@ export const AUDIO = "reels/pp-20kcrore/vo.wav";
 const BR = FONTS.Bricolage;
 const WW = words as { word: string; start: number; end: number }[];
 const F = (s: number) => Math.round(s * 30);
-const END_AT = 56.5;
+const END_AT = 55.7;
 export const durationInFrames = F(END_AT) + 70;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const io = (f: number, a: number, d = 8) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -26,12 +26,12 @@ const GREY = "#8A8F98", RED = "#FF5A5A", WHITE = "#FFFFFF";
 
 // Spoken moments (s, after the 1.10 tempo), from voice.words.json.
 const T = {
-  s20k: 1.0, cr25: 3.0, kaise: 4.9, sach: 7.0, r3k: 11.7, sip: 13.8, ret: 14.7, step: 17.3,
-  y10: 20.4, y20: 22.5, y30: 24.8, y40: 28.0, hero: 29.7, flat: 30.7, flatv: 34.1,
-  sach2: 35.5, infl: 36.2, real: 41.0, sip7: 44.2, salary: 46.1, from3k: 48.2, real2: 49.5, comp: 51.4,
-  chart: 53.2, comment: 53.9, kw: 54.7, dm: 55.5,
-};
-const SC = [0, 6.3, 8.6, 19.3, 35.0, 42.05, 47.0, 51.9, END_AT];
+  cr25: 0.28, s20k: 1.61, kaise: 3.47, sach: 6.17, r3k: 10.83, sip: 13.0, ret: 13.92, step: 16.48,
+  y10: 19.57, y20: 21.66, y30: 23.93, y40: 27.16, hero: 28.88, flat: 29.88, flatv: 33.3,
+  sach2: 34.72, infl: 35.41, real: 40.16, sip7: 43.41, salary: 45.3, from3k: 47.41, real2: 48.68, comp: 50.59,
+  chart: 52.37, comment: 53.13, kw: 53.91, dm: 54.64,
+}; // hook v2 timings (voice.words.json / 1.10)
+const SC = [0, 5.5, 7.8, 18.5, 34.2, 41.2, 46.2, 51.1, END_AT];
 
 // ---------- the math, month by month ----------
 const series = (step: number) => {
@@ -76,15 +76,15 @@ const Emoji: React.FC<{ name: string; size: number; style?: React.CSSProperties 
   <Img src={staticFile(`emoji/${name}`)} style={{ width: size, height: size, ...style }} />
 );
 // Full lime slam screen (the reference's green screen, in our lime).
-const Slam: React.FC<{ top: string; big: string; small: string; at: number; foot?: string }> = ({ top, big, small, at, foot }) => {
+const Slam: React.FC<{ top: string; big: string; small: string; at: number; foot?: string; footAt?: number }> = ({ top, big, small, at, foot, footAt }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: LIME }}>
       {top && <div style={{ position: "absolute", left: 110, top: 470, fontFamily: MS, fontWeight: 800, fontSize: 60, color: INK }}>{top}</div>}
       <div style={{ position: "absolute", left: 100, top: 550, fontFamily: MS, fontWeight: 900, fontSize: 330, lineHeight: 1, color: INK, letterSpacing: -10 }}><Roll text={big} at={F(at)} dur={16} /></div>
-      <div style={{ position: "absolute", left: 110, top: 880, fontFamily: MS, fontWeight: 900, fontSize: 180, lineHeight: 1, color: "rgba(17,17,17,0.55)", opacity: io(f, F(at) + 4, 6) }}>{small}</div>
+      <div style={{ position: "absolute", left: 110, top: 880, fontFamily: MS, fontWeight: 900, fontSize: 180, lineHeight: 1, color: "rgba(17,17,17,0.55)", opacity: at === 0 ? 1 : io(f, F(at) + 4, 6) }}>{small}</div>
       {foot && <><div style={{ position: "absolute", left: 110, top: 1110, width: 860, height: 3, background: "rgba(17,17,17,0.25)" }} />
-      <div style={{ position: "absolute", left: 110, top: 1140, fontFamily: MS, fontWeight: 700, fontSize: 52, color: INK, opacity: io(f, F(at) + 8, 6) }}>{foot}</div></>}
+      <div style={{ position: "absolute", left: 110, top: 1140, fontFamily: MS, fontWeight: 700, fontSize: 52, color: INK, opacity: io(f, footAt !== undefined ? F(footAt) - 2 : F(at) + 8, 6) }}>{foot}</div></>}
     </AbsoluteFill>
   );
 };
@@ -92,30 +92,11 @@ const Slam: React.FC<{ top: string; big: string; small: string; at: number; foot
 // ---------- scenes ----------
 const S0: React.FC = () => {
   const f = useCurrentFrame();
-  const t = f / 30;
-  const g = interpolate(t, [0, 2.9], [0.02, 0.55], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const cx = (u: number) => 110 + u * 860, cy = (u: number) => 1150 - Math.pow(u, 3.2) * 520;
-  const pts = (u1: number) => { const p: string[] = []; for (let u = 0; u <= u1 + 1e-6; u += 0.01) p.push(`${cx(u).toFixed(1)},${cy(u).toFixed(1)}`); return "M" + p.join(" L"); };
   return (
-    <>
-      <Scene i={0} b={T.cr25}>
-        <Lbl text="Monthly salary" top={300} />
-        <Num text="₹20,000" at={0} top={360} />
-        <div style={{ position: "absolute", right: 110, top: 570, fontFamily: MS, fontWeight: 900, fontSize: 80, color: INK, background: LIME, padding: "0 16px", borderRadius: 12, opacity: io(f, F(1.6), 6) }}>₹25 Crore?</div>
-        {[0, 1, 2, 3, 4].map((k) => <div key={k} style={{ position: "absolute", left: 110, top: 720 + k * 108, width: 860, height: 2, background: LINE }} />)}
-        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-          <path d={pts(1)} fill="none" stroke={MUTE} strokeWidth={5} strokeDasharray="3 14" strokeLinecap="round" />
-          <path d={pts(g)} fill="none" stroke={INK} strokeWidth={10} strokeLinecap="round" />
-          <circle cx={cx(g)} cy={cy(g)} r={18} fill={LIME} stroke={INK} strokeWidth={6} />
-        </svg>
-        <div style={{ position: "absolute", left: cx(g) - 60, top: cy(g) - 90, fontFamily: MS, fontWeight: 900, fontSize: 48, color: INK }}>{2026 + Math.round(g * 40)}</div>
-        <Lbl text="2026" top={1180} size={36} /><Lbl text="2066" top={1180} left={870} size={36} />
-      </Scene>
-      <Scene i={0} a={T.cr25} b={SC[1]}>
-        <Slam top="" big="₹25" small="Crore" at={T.cr25} foot="from ₹20,000 salary" />
-        <div style={{ position: "absolute", left: 110, top: 1240, opacity: pop(f, F(T.kaise), 10), fontFamily: MS, fontWeight: 900, fontSize: 70, color: INK, background: CREAM, borderRadius: 20, padding: "6px 26px" }}>kaise?</div>
-      </Scene>
-    </>
+    <Scene i={0}>
+      <Slam top="" big="₹25" small="Crore" at={0} foot="sirf ₹20,000 salary se" footAt={T.s20k} />
+      <div style={{ position: "absolute", left: 110, top: 1240, opacity: pop(f, F(T.kaise), 10), fontFamily: MS, fontWeight: 900, fontSize: 70, color: INK, background: CREAM, borderRadius: 20, padding: "6px 26px" }}>kaise?</div>
+    </Scene>
   );
 };
 const S1: React.FC = () => {
@@ -131,7 +112,7 @@ const S1: React.FC = () => {
 const S2: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / 30;
-  const left = interpolate(t, [9.3, T.r3k], [20000, 3000], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const left = interpolate(t, [8.5, T.r3k], [20000, 3000], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const exp = 1 - left / 20000;
   const phase = t < T.sip - 0.2 ? 0 : t < T.step - 0.2 ? 1 : 2;
   const stairs = io(f, F(T.step), 20);
@@ -157,7 +138,7 @@ const S2: React.FC = () => {
       {phase === 2 && <>
         <Lbl text="Har saal SIP badhao" top={300} />
         <Num text="+15%" at={T.step} top={360} size={210} />
-        <Lbl text="jaise salary badhti hai" top={590} size={46} color={INK} at={18.4} />
+        <Lbl text="jaise salary badhti hai" top={590} size={46} color={INK} at={17.6} />
         {Array.from({ length: 8 }, (_, k) => {
           const h = (90 + 70 * Math.pow(1.32, k) * 1.2) * stairs;
           return <div key={k} style={{ position: "absolute", left: 110 + k * 110, top: 1250 - Math.min(560, h), width: 92, height: Math.min(560, h), borderRadius: 16, background: k === 7 ? INK : k > 3 ? "#9CA63A" : LIME }} />;
@@ -169,7 +150,7 @@ const S2: React.FC = () => {
 
 // growth chart, rescaling y-axis
 const CH = { x: 110, y: 620, w: 860, h: 600 };
-const yrAt = (t: number) => interpolate(t, [19.3, T.y10, T.y20, T.y30, T.y40], [0, 10, 20, 30, 40], clamp);
+const yrAt = (t: number) => interpolate(t, [18.5, T.y10, T.y20, T.y30, T.y40], [0, 10, 20, 30, 40], clamp);
 const S3: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / 30;
@@ -219,7 +200,7 @@ const S3: React.FC = () => {
 };
 const S4: React.FC = () => {
   const f = useCurrentFrame();
-  const shrink = interpolate(f, [F(39.2), F(T.real) + 6], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const shrink = interpolate(f, [F(38.4), F(T.real) + 6], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   return (
     <Scene i={4}>
       <div style={{ position: "absolute", left: 110, top: 300, display: "flex", alignItems: "center", gap: 18 }}>
@@ -248,7 +229,7 @@ const S5: React.FC = () => {
       <Lbl text="saal 1: ₹3,000" top={1262} left={150} size={40} color={INK} />
       <div style={{ position: "absolute", left: 600, top: 1238 - 560 * g, width: 330, height: 560 * g, background: INK, borderRadius: 24 }} />
       <Lbl text="saal 40: ₹7 lakh" top={1262} left={600} size={40} color={INK} />
-      <div style={{ position: "absolute", left: 110, top: 660, fontFamily: MS, fontWeight: 900, fontSize: 64, color: INK, background: LIME, borderRadius: 16, padding: "6px 22px", opacity: pop(f, F(T.salary), 10) }}>salary bhi badhani padegi</div>
+      <div style={{ position: "absolute", left: 110, top: 660, fontFamily: MS, fontWeight: 900, fontSize: 50, color: INK, background: LIME, borderRadius: 16, padding: "6px 22px", opacity: pop(f, F(T.salary), 10) }}>salary bhi badhani padegi</div>
     </Scene>
   );
 };

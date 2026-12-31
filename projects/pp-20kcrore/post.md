@@ -1,7 +1,7 @@
 # pp-20kcrore post kit (31 Dec 2026)
 
 ## Caption
-₹20,000 salary se ₹25 crore? 😳 Shuruaat sirf ₹3,000 SIP se. Par end mein ek sach hai jo koi nahi batata 👇
+₹25 crore! 😳 Sirf ₹20,000 salary se, shuruaat ₹3,000 SIP se. Par end mein ek sach hai jo koi nahi batata 👇
 
 Hisaab (12% saal ka return maan ke, har saal SIP 15% badhao):
 ✅ 10 saal: ₹12 lakh

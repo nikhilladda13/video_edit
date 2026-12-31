@@ -1,732 +1,692 @@
 [
   {
-    "word": "Agar",
-    "start": 0.0,
-    "end": 0.38
-  },
-  {
-    "word": "tumhari",
-    "start": 0.38,
-    "end": 0.72
-  },
-  {
-    "word": "salary",
-    "start": 0.72,
-    "end": 1.04
-  },
-  {
-    "word": "₹20,000",
-    "start": 1.04,
-    "end": 1.62
-  },
-  {
-    "word": "hai,",
-    "start": 1.62,
-    "end": 1.7
-  },
-  {
-    "word": "toh",
-    "start": 1.7,
-    "end": 2.26
-  },
-  {
-    "word": "tum",
-    "start": 2.26,
-    "end": 2.48
-  },
-  {
-    "word": "ise",
-    "start": 2.48,
-    "end": 2.68
-  },
-  {
-    "word": "lagbhag",
-    "start": 2.68,
-    "end": 2.98
-  },
-  {
     "word": "₹25",
-    "start": 2.98,
-    "end": 3.44
-  },
-  {
-    "word": "crore",
-    "start": 3.44,
-    "end": 3.76
-  },
-  {
-    "word": "bana",
-    "start": 3.76,
-    "end": 3.96
-  },
-  {
-    "word": "sakte",
-    "start": 3.96,
-    "end": 4.28
-  },
-  {
-    "word": "ho.",
-    "start": 4.28,
-    "end": 4.4
-  },
-  {
-    "word": "Kaise?",
-    "start": 4.4,
-    "end": 5.08
-  },
-  {
-    "word": "Poora",
-    "start": 5.38,
-    "end": 5.56
-  },
-  {
-    "word": "process",
-    "start": 5.56,
-    "end": 5.8
-  },
-  {
-    "word": "samjhata",
-    "start": 5.8,
-    "end": 6.12
-  },
-  {
-    "word": "hoon.",
-    "start": 6.12,
-    "end": 6.32
-  },
-  {
-    "word": "Aur",
-    "start": 6.32,
-    "end": 6.56
-  },
-  {
-    "word": "end",
-    "start": 6.56,
-    "end": 6.76
-  },
-  {
-    "word": "mein",
-    "start": 6.76,
-    "end": 6.84
-  },
-  {
-    "word": "ek",
-    "start": 6.84,
-    "end": 6.96
-  },
-  {
-    "word": "sach,",
-    "start": 6.96,
-    "end": 7.8
-  },
-  {
-    "word": "jo",
-    "start": 7.8,
-    "end": 7.9
-  },
-  {
-    "word": "koi",
-    "start": 7.9,
-    "end": 8.18
-  },
-  {
-    "word": "nahi",
-    "start": 8.18,
-    "end": 8.3
-  },
-  {
-    "word": "batata.",
-    "start": 8.3,
-    "end": 8.66
-  },
-  {
-    "word": "Maan",
-    "start": 8.66,
-    "end": 9.14
-  },
-  {
-    "word": "lo",
-    "start": 9.14,
-    "end": 9.42
-  },
-  {
-    "word": "kharche",
-    "start": 9.42,
-    "end": 9.72
-  },
-  {
-    "word": "ke",
-    "start": 9.72,
-    "end": 9.84
-  },
-  {
-    "word": "baad",
-    "start": 9.84,
-    "end": 10.04
-  },
-  {
-    "word": "bachte",
-    "start": 10.04,
-    "end": 10.4
-  },
-  {
-    "word": "hain",
-    "start": 10.4,
-    "end": 10.86
-  },
-  {
-    "word": "sirf",
-    "start": 10.86,
-    "end": 11.48
-  },
-  {
-    "word": "₹3,000.",
-    "start": 11.8,
-    "end": 12.48
-  },
-  {
-    "word": "Ye",
-    "start": 12.48,
-    "end": 12.7
-  },
-  {
-    "word": "₹3,000",
-    "start": 12.7,
-    "end": 13.28
-  },
-  {
-    "word": "har",
-    "start": 13.28,
-    "end": 13.52
-  },
-  {
-    "word": "mahine",
-    "start": 13.52,
-    "end": 13.88
-  },
-  {
-    "word": "SIP",
-    "start": 13.88,
-    "end": 14.26
-  },
-  {
-    "word": "mein.",
-    "start": 14.26,
-    "end": 14.56
-  },
-  {
-    "word": "12%",
-    "start": 14.56,
-    "end": 14.96
-  },
-  {
-    "word": "return",
-    "start": 14.96,
-    "end": 15.58
-  },
-  {
-    "word": "maan",
-    "start": 15.58,
-    "end": 15.82
-  },
-  {
-    "word": "ke.",
-    "start": 15.82,
-    "end": 16.0
-  },
-  {
-    "word": "Aur",
-    "start": 16.0,
-    "end": 16.26
-  },
-  {
-    "word": "har",
-    "start": 16.26,
-    "end": 16.52
-  },
-  {
-    "word": "saal",
-    "start": 16.52,
-    "end": 16.76
-  },
-  {
-    "word": "SIP",
-    "start": 16.76,
-    "end": 17.22
-  },
-  {
-    "word": "15%",
-    "start": 17.22,
-    "end": 17.5
-  },
-  {
-    "word": "badhao,",
-    "start": 17.5,
-    "end": 18.16
-  },
-  {
-    "word": "jaise",
-    "start": 18.16,
-    "end": 18.8
-  },
-  {
-    "word": "salary",
-    "start": 18.8,
-    "end": 19.14
-  },
-  {
-    "word": "badhti",
-    "start": 19.14,
-    "end": 19.44
-  },
-  {
-    "word": "hai.",
-    "start": 19.44,
-    "end": 19.5
-  },
-  {
-    "word": "10",
-    "start": 19.5,
-    "end": 19.8
-  },
-  {
-    "word": "saal:",
-    "start": 19.8,
-    "end": 20.12
-  },
-  {
-    "word": "₹12",
-    "start": 20.12,
-    "end": 20.82
-  },
-  {
-    "word": "lakh.",
-    "start": 20.82,
-    "end": 20.84
-  },
-  {
-    "word": "20",
-    "start": 20.84,
-    "end": 21.68
-  },
-  {
-    "word": "saal:",
-    "start": 21.68,
-    "end": 22.18
-  },
-  {
-    "word": "₹91",
-    "start": 22.45,
-    "end": 22.795
-  },
-  {
-    "word": "lakh.",
-    "start": 22.795,
-    "end": 23.12
-  },
-  {
-    "word": "30",
-    "start": 23.12,
-    "end": 23.96
-  },
-  {
-    "word": "saal:",
-    "start": 23.96,
-    "end": 24.44
-  },
-  {
-    "word": "₹5",
-    "start": 24.44,
-    "end": 24.94
-  },
-  {
-    "word": "crore.",
-    "start": 24.94,
-    "end": 25.68
-  },
-  {
-    "word": "Aur",
-    "start": 25.68,
-    "end": 25.9
-  },
-  {
-    "word": "40",
-    "start": 25.9,
-    "end": 26.26
-  },
-  {
-    "word": "saal",
-    "start": 26.26,
-    "end": 26.78
-  },
-  {
-    "word": "mein...",
-    "start": 26.78,
-    "end": 27.52
-  },
-  {
-    "word": "lagbhag",
-    "start": 27.52,
-    "end": 27.96
-  },
-  {
-    "word": "₹25",
-    "start": 27.96,
-    "end": 28.84
+    "start": 0.12,
+    "end": 0.447
   },
   {
     "word": "crore!",
-    "start": 28.84,
-    "end": 28.86
+    "start": 0.447,
+    "end": 1.1
   },
   {
-    "word": "Asli",
-    "start": 28.86,
-    "end": 29.48
+    "word": "Sirf",
+    "start": 1.26,
+    "end": 1.62
   },
   {
-    "word": "hero",
-    "start": 29.48,
-    "end": 29.76
-  },
-  {
-    "word": "step-up",
-    "start": 29.76,
-    "end": 30.16
-  },
-  {
-    "word": "hai.",
-    "start": 30.16,
-    "end": 30.3
-  },
-  {
-    "word": "Bina",
-    "start": 30.3,
-    "end": 30.98
-  },
-  {
-    "word": "badhaye",
-    "start": 30.98,
-    "end": 31.28
-  },
-  {
-    "word": "wahi",
-    "start": 31.28,
-    "end": 31.78
-  },
-  {
-    "word": "₹3,000,",
-    "start": 31.78,
-    "end": 32.558
-  },
-  {
-    "word": "40",
-    "start": 32.558,
-    "end": 32.78
-  },
-  {
-    "word": "saal:",
-    "start": 32.78,
-    "end": 33.26
-  },
-  {
-    "word": "sirf",
-    "start": 33.26,
-    "end": 34.28
-  },
-  {
-    "word": "₹3.6",
-    "start": 34.28,
-    "end": 34.545
-  },
-  {
-    "word": "crore.",
-    "start": 34.545,
-    "end": 35.075
-  },
-  {
-    "word": "Ab",
-    "start": 35.075,
-    "end": 35.34
-  },
-  {
-    "word": "wo",
-    "start": 35.34,
-    "end": 35.5
-  },
-  {
-    "word": "sach:",
-    "start": 35.5,
-    "end": 35.78
-  },
-  {
-    "word": "6%",
-    "start": 35.78,
-    "end": 36.32
-  },
-  {
-    "word": "mehngai",
-    "start": 36.32,
-    "end": 36.98
-  },
-  {
-    "word": "maan",
-    "start": 36.98,
-    "end": 37.26
-  },
-  {
-    "word": "ke,",
-    "start": 37.26,
-    "end": 37.94
-  },
-  {
-    "word": "40",
-    "start": 37.94,
-    "end": 38.28
-  },
-  {
-    "word": "saal",
-    "start": 38.28,
-    "end": 38.68
-  },
-  {
-    "word": "baad",
-    "start": 38.68,
-    "end": 38.92
-  },
-  {
-    "word": "ke",
-    "start": 38.92,
-    "end": 39.06
-  },
-  {
-    "word": "₹25",
-    "start": 39.06,
-    "end": 39.36
-  },
-  {
-    "word": "crore,",
-    "start": 39.36,
-    "end": 39.84
-  },
-  {
-    "word": "aaj",
-    "start": 39.84,
-    "end": 40.2
-  },
-  {
-    "word": "ke",
-    "start": 40.2,
-    "end": 40.44
-  },
-  {
-    "word": "sirf",
-    "start": 40.44,
-    "end": 40.92
-  },
-  {
-    "word": "₹2.4",
-    "start": 40.92,
-    "end": 41.86
-  },
-  {
-    "word": "crore.",
-    "start": 41.86,
-    "end": 42.16
-  },
-  {
-    "word": "Aur",
-    "start": 42.16,
-    "end": 42.38
-  },
-  {
-    "word": "40ve",
-    "start": 42.38,
-    "end": 42.68
-  },
-  {
-    "word": "saal",
-    "start": 43.0,
-    "end": 43.3
-  },
-  {
-    "word": "tumhari",
-    "start": 43.3,
-    "end": 43.64
-  },
-  {
-    "word": "SIP",
-    "start": 43.64,
-    "end": 44.56
-  },
-  {
-    "word": "₹7",
-    "start": 44.56,
-    "end": 44.7
-  },
-  {
-    "word": "lakh",
-    "start": 44.7,
-    "end": 44.98
-  },
-  {
-    "word": "mahina",
-    "start": 44.98,
-    "end": 45.34
-  },
-  {
-    "word": "hogi.",
-    "start": 45.34,
-    "end": 45.58
-  },
-  {
-    "word": "Matlab",
-    "start": 45.58,
-    "end": 46.18
+    "word": "₹20,000",
+    "start": 1.62,
+    "end": 2.26
   },
   {
     "word": "salary",
-    "start": 46.18,
-    "end": 46.48
+    "start": 2.26,
+    "end": 2.78
   },
   {
-    "word": "bhi",
-    "start": 46.48,
-    "end": 46.58
+    "word": "se.",
+    "start": 2.78,
+    "end": 3.02
   },
   {
-    "word": "badhani",
-    "start": 46.58,
-    "end": 46.86
+    "word": "Kaise?",
+    "start": 3.02,
+    "end": 3.7
   },
   {
-    "word": "padegi.",
-    "start": 46.86,
-    "end": 47.16
+    "word": "Poora",
+    "start": 3.98,
+    "end": 4.26
   },
   {
-    "word": "Phir",
-    "start": 47.16,
-    "end": 47.44
+    "word": "process",
+    "start": 4.26,
+    "end": 4.52
   },
   {
-    "word": "bhi,",
-    "start": 47.44,
-    "end": 47.78
+    "word": "samjhata",
+    "start": 4.52,
+    "end": 4.94
   },
   {
-    "word": "₹3,000",
-    "start": 47.78,
-    "end": 48.82
+    "word": "hoon.",
+    "start": 4.94,
+    "end": 5.02
   },
   {
-    "word": "se",
-    "start": 48.82,
-    "end": 49.0
+    "word": "Aur",
+    "start": 5.02,
+    "end": 5.74
   },
   {
-    "word": "aaj",
-    "start": 49.0,
-    "end": 49.312
+    "word": "end",
+    "start": 5.74,
+    "end": 5.94
+  },
+  {
+    "word": "mein",
+    "start": 5.94,
+    "end": 6.02
+  },
+  {
+    "word": "ek",
+    "start": 6.02,
+    "end": 6.12
+  },
+  {
+    "word": "sach,",
+    "start": 6.12,
+    "end": 6.98
+  },
+  {
+    "word": "jo",
+    "start": 6.98,
+    "end": 7.08
+  },
+  {
+    "word": "koi",
+    "start": 7.08,
+    "end": 7.36
+  },
+  {
+    "word": "nahi",
+    "start": 7.36,
+    "end": 7.48
+  },
+  {
+    "word": "batata.",
+    "start": 7.48,
+    "end": 7.96
+  },
+  {
+    "word": "Maan",
+    "start": 7.96,
+    "end": 8.2
+  },
+  {
+    "word": "lo",
+    "start": 8.2,
+    "end": 8.32
+  },
+  {
+    "word": "kharche",
+    "start": 8.6,
+    "end": 8.9
   },
   {
     "word": "ke",
-    "start": 49.312,
-    "end": 49.52
+    "start": 8.9,
+    "end": 9.04
   },
   {
-    "word": "₹2.4",
-    "start": 49.52,
-    "end": 50.32
+    "word": "baad",
+    "start": 9.04,
+    "end": 9.22
   },
   {
-    "word": "crore.",
-    "start": 50.32,
-    "end": 50.72
+    "word": "bachte",
+    "start": 9.22,
+    "end": 9.58
   },
   {
-    "word": "Yahi",
-    "start": 50.72,
-    "end": 51.3
+    "word": "hain",
+    "start": 9.58,
+    "end": 10.2
   },
   {
-    "word": "hai",
-    "start": 51.3,
-    "end": 51.42
+    "word": "sirf",
+    "start": 10.2,
+    "end": 10.68
   },
   {
-    "word": "compounding.",
-    "start": 51.42,
-    "end": 52.04
+    "word": "₹3,000.",
+    "start": 10.98,
+    "end": 11.62
   },
   {
-    "word": "Har",
-    "start": 52.04,
-    "end": 52.28
+    "word": "Ye",
+    "start": 11.62,
+    "end": 11.84
   },
   {
-    "word": "saal",
-    "start": 52.28,
-    "end": 52.54
+    "word": "₹3,000",
+    "start": 11.84,
+    "end": 12.56
   },
   {
-    "word": "ki",
-    "start": 52.54,
-    "end": 52.7
+    "word": "har",
+    "start": 12.56,
+    "end": 12.72
+  },
+  {
+    "word": "mahine",
+    "start": 12.72,
+    "end": 13.04
   },
   {
     "word": "SIP",
-    "start": 52.7,
-    "end": 53.1
+    "start": 13.04,
+    "end": 13.52
+  },
+  {
+    "word": "mein.",
+    "start": 13.52,
+    "end": 13.84
+  },
+  {
+    "word": "12%",
+    "start": 13.92,
+    "end": 14.172
+  },
+  {
+    "word": "return",
+    "start": 14.172,
+    "end": 14.76
+  },
+  {
+    "word": "maan",
+    "start": 14.76,
+    "end": 15.011
+  },
+  {
+    "word": "ke.",
+    "start": 15.011,
+    "end": 15.2
+  },
+  {
+    "word": "Aur",
+    "start": 15.2,
+    "end": 15.44
+  },
+  {
+    "word": "har",
+    "start": 15.44,
+    "end": 15.7
+  },
+  {
+    "word": "saal",
+    "start": 15.7,
+    "end": 15.96
+  },
+  {
+    "word": "SIP",
+    "start": 15.96,
+    "end": 16.577
+  },
+  {
+    "word": "15%",
+    "start": 16.577,
+    "end": 17.04
+  },
+  {
+    "word": "badhao,",
+    "start": 17.04,
+    "end": 17.36
+  },
+  {
+    "word": "jaise",
+    "start": 17.36,
+    "end": 17.98
+  },
+  {
+    "word": "salary",
+    "start": 17.98,
+    "end": 18.32
+  },
+  {
+    "word": "badhti",
+    "start": 18.32,
+    "end": 18.6
+  },
+  {
+    "word": "hai.",
+    "start": 18.6,
+    "end": 18.68
+  },
+  {
+    "word": "10",
+    "start": 18.68,
+    "end": 18.98
+  },
+  {
+    "word": "saal:",
+    "start": 18.98,
+    "end": 19.3
+  },
+  {
+    "word": "₹12",
+    "start": 19.5,
+    "end": 19.86
+  },
+  {
+    "word": "lakh.",
+    "start": 19.86,
+    "end": 20.22
+  },
+  {
+    "word": "20",
+    "start": 20.22,
+    "end": 21.02
+  },
+  {
+    "word": "saal:",
+    "start": 21.02,
+    "end": 21.36
+  },
+  {
+    "word": "₹91",
+    "start": 21.63,
+    "end": 22.16
+  },
+  {
+    "word": "lakh.",
+    "start": 22.16,
+    "end": 22.64
+  },
+  {
+    "word": "30",
+    "start": 22.64,
+    "end": 23.26
+  },
+  {
+    "word": "saal:",
+    "start": 23.26,
+    "end": 23.531
+  },
+  {
+    "word": "₹5",
+    "start": 23.531,
+    "end": 23.64
+  },
+  {
+    "word": "crore.",
+    "start": 24.26,
+    "end": 24.76
+  },
+  {
+    "word": "Aur",
+    "start": 24.76,
+    "end": 25.08
+  },
+  {
+    "word": "40",
+    "start": 25.08,
+    "end": 25.52
+  },
+  {
+    "word": "saal",
+    "start": 25.52,
+    "end": 25.96
+  },
+  {
+    "word": "mein...",
+    "start": 25.96,
+    "end": 26.76
+  },
+  {
+    "word": "lagbhag",
+    "start": 26.76,
+    "end": 27.08
+  },
+  {
+    "word": "₹25",
+    "start": 27.08,
+    "end": 27.66
+  },
+  {
+    "word": "crore!",
+    "start": 27.66,
+    "end": 28.22
+  },
+  {
+    "word": "Asli",
+    "start": 28.22,
+    "end": 28.66
+  },
+  {
+    "word": "hero",
+    "start": 28.66,
+    "end": 28.94
+  },
+  {
+    "word": "step-up",
+    "start": 28.94,
+    "end": 29.3
+  },
+  {
+    "word": "hai.",
+    "start": 29.3,
+    "end": 29.5
+  },
+  {
+    "word": "Bina",
+    "start": 29.5,
+    "end": 30.16
+  },
+  {
+    "word": "badhaye",
+    "start": 30.16,
+    "end": 30.48
+  },
+  {
+    "word": "wahi",
+    "start": 30.48,
+    "end": 30.96
+  },
+  {
+    "word": "₹3,000,",
+    "start": 30.96,
+    "end": 31.738
+  },
+  {
+    "word": "40",
+    "start": 31.738,
+    "end": 31.96
+  },
+  {
+    "word": "saal:",
+    "start": 31.96,
+    "end": 32.4
+  },
+  {
+    "word": "sirf",
+    "start": 32.4,
+    "end": 33.04
+  },
+  {
+    "word": "₹3.6",
+    "start": 33.32,
+    "end": 33.86
+  },
+  {
+    "word": "crore.",
+    "start": 33.86,
+    "end": 34.2
+  },
+  {
+    "word": "Ab",
+    "start": 34.2,
+    "end": 34.54
+  },
+  {
+    "word": "wo",
+    "start": 34.54,
+    "end": 34.68
+  },
+  {
+    "word": "sach:",
+    "start": 34.68,
+    "end": 35.54
+  },
+  {
+    "word": "6%",
+    "start": 35.54,
+    "end": 35.82
+  },
+  {
+    "word": "mehngai",
+    "start": 35.82,
+    "end": 36.16
+  },
+  {
+    "word": "maan",
+    "start": 36.16,
+    "end": 36.42
+  },
+  {
+    "word": "ke,",
+    "start": 36.42,
+    "end": 36.88
+  },
+  {
+    "word": "40",
+    "start": 36.88,
+    "end": 37.48
+  },
+  {
+    "word": "saal",
+    "start": 37.48,
+    "end": 37.86
+  },
+  {
+    "word": "baad",
+    "start": 37.86,
+    "end": 38.1
+  },
+  {
+    "word": "ke",
+    "start": 38.1,
+    "end": 38.22
+  },
+  {
+    "word": "₹25",
+    "start": 38.22,
+    "end": 38.54
+  },
+  {
+    "word": "crore,",
+    "start": 38.54,
+    "end": 39.06
+  },
+  {
+    "word": "aaj",
+    "start": 39.06,
+    "end": 39.396
+  },
+  {
+    "word": "ke",
+    "start": 39.396,
+    "end": 39.62
+  },
+  {
+    "word": "sirf",
+    "start": 39.62,
+    "end": 40.1
+  },
+  {
+    "word": "₹2.4",
+    "start": 40.1,
+    "end": 41.02
+  },
+  {
+    "word": "crore.",
+    "start": 41.02,
+    "end": 41.32
+  },
+  {
+    "word": "Aur",
+    "start": 41.32,
+    "end": 41.56
+  },
+  {
+    "word": "40ve",
+    "start": 41.56,
+    "end": 41.88
+  },
+  {
+    "word": "saal",
+    "start": 42.18,
+    "end": 42.48
+  },
+  {
+    "word": "tumhari",
+    "start": 42.48,
+    "end": 42.82
+  },
+  {
+    "word": "SIP",
+    "start": 42.82,
+    "end": 43.26
+  },
+  {
+    "word": "₹7",
+    "start": 43.74,
+    "end": 43.88
+  },
+  {
+    "word": "lakh",
+    "start": 43.88,
+    "end": 44.16
+  },
+  {
+    "word": "mahina",
+    "start": 44.16,
+    "end": 44.5
+  },
+  {
+    "word": "hogi.",
+    "start": 44.5,
+    "end": 44.76
+  },
+  {
+    "word": "Matlab",
+    "start": 44.76,
+    "end": 45.34
+  },
+  {
+    "word": "salary",
+    "start": 45.34,
+    "end": 45.64
+  },
+  {
+    "word": "bhi",
+    "start": 45.64,
+    "end": 45.76
+  },
+  {
+    "word": "badhani",
+    "start": 45.76,
+    "end": 46.02
+  },
+  {
+    "word": "padegi.",
+    "start": 46.02,
+    "end": 46.34
+  },
+  {
+    "word": "Phir",
+    "start": 46.34,
+    "end": 46.62
+  },
+  {
+    "word": "bhi,",
+    "start": 46.62,
+    "end": 46.96
+  },
+  {
+    "word": "₹3,000",
+    "start": 47.2,
+    "end": 47.92
+  },
+  {
+    "word": "se",
+    "start": 47.92,
+    "end": 48.18
+  },
+  {
+    "word": "aaj",
+    "start": 48.18,
+    "end": 48.48
+  },
+  {
+    "word": "ke",
+    "start": 48.48,
+    "end": 48.68
+  },
+  {
+    "word": "₹2.4",
+    "start": 48.68,
+    "end": 49.52
+  },
+  {
+    "word": "crore.",
+    "start": 49.52,
+    "end": 49.92
+  },
+  {
+    "word": "Yahi",
+    "start": 49.92,
+    "end": 50.46
+  },
+  {
+    "word": "hai",
+    "start": 50.46,
+    "end": 50.62
+  },
+  {
+    "word": "compounding.",
+    "start": 50.62,
+    "end": 51.12
+  },
+  {
+    "word": "Har",
+    "start": 51.12,
+    "end": 51.46
+  },
+  {
+    "word": "saal",
+    "start": 51.46,
+    "end": 51.7
+  },
+  {
+    "word": "ki",
+    "start": 51.7,
+    "end": 51.9
+  },
+  {
+    "word": "SIP",
+    "start": 51.9,
+    "end": 52.3
   },
   {
     "word": "ka",
-    "start": 53.1,
-    "end": 53.22
+    "start": 52.3,
+    "end": 52.42
   },
   {
     "word": "chart",
+    "start": 52.42,
+    "end": 52.64
+  },
+  {
+    "word": "chahiye?",
+    "start": 52.64,
+    "end": 52.94
+  },
+  {
+    "word": "Comment",
     "start": 53.22,
     "end": 53.42
   },
   {
-    "word": "chahiye?",
-    "start": 53.42,
-    "end": 53.69
-  },
-  {
-    "word": "Comment",
-    "start": 53.69,
-    "end": 54.26
-  },
-  {
     "word": "karo",
-    "start": 54.26,
-    "end": 54.54
+    "start": 53.42,
+    "end": 53.72
   },
   {
     "word": "CHART,",
-    "start": 54.54,
-    "end": 55.12
+    "start": 53.72,
+    "end": 54.36
   },
   {
     "word": "DM",
-    "start": 55.12,
-    "end": 55.8
+    "start": 54.36,
+    "end": 54.98
   },
   {
     "word": "mein",
-    "start": 55.8,
-    "end": 55.9
+    "start": 54.98,
+    "end": 55.08
   },
   {
     "word": "bhej",
-    "start": 55.9,
-    "end": 56.12
+    "start": 55.08,
+    "end": 55.28
   },
   {
     "word": "denge.",
-    "start": 56.12,
-    "end": 56.4
+    "start": 55.28,
+    "end": 55.58
   }
 ]

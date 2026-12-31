@@ -1,6 +1,6 @@
 # Paisa Plot: ₹20,000 salary se ₹25 crore (v2 approved 31 Dec 2026, reference DhRr1EvBR5h). Voice FZkK3TvQ0pjyDmT8fzIW, eleven_v3.
-# Math (own calc): 3,000/mo, 12%/yr (1%/mo), +15% SIP every year: 10y 12.4L, 20y 90.8L, 30y 5.02Cr, 40y 24.7Cr; flat 3.56Cr; yr-40 SIP 6.99L/mo; 24.7Cr / 1.06^40 = 2.41Cr.
-hook after=0.05    | [excited] अगर तुम्हारी सैलरी बीस हज़ार है... [confident] तो तुम इसे लगभग पच्चीस करोड़ बना सकते हो! [curious] कैसे? पूरा प्रोसेस समझाता हूँ। || Agar tumhari salary ₹20,000 hai, toh tum ise lagbhag ₹25 crore bana sakte ho. Kaise? Poora process samjhata hoon.
+# Math (own calc, monthly 1%, SIP +15% each year): 12.4L / 90.8L / 5.02Cr / 24.7Cr; flat 3.56Cr; yr-40 SIP 6.99L; real 2.41Cr. Hook v2 (31 Dec, user: big number first).
+hook after=0.05    | [excited] पच्चीस करोड़! [confident] सिर्फ़ बीस हज़ार की सैलरी से... [curious] कैसे? पूरा प्रोसेस समझाता हूँ। || ₹25 crore! Sirf ₹20,000 salary se. Kaise? Poora process samjhata hoon.
 cliff after=0.10   | [whispers] और एंड में एक सच... जो कोई नहीं बताता। || Aur end mein ek sach, jo koi nahi batata.
 hook after=0.05    | [calm] मान लो खर्चे के बाद बचते हैं... सिर्फ़ तीन हज़ार। || Maan lo kharche ke baad bachte hain sirf ₹3,000.
 punch after=0.05   | [confident] ये तीन हज़ार हर महीने एस आई पी में। बारह परसेंट रिटर्न मान के। || Ye ₹3,000 har mahine SIP mein. 12% return maan ke.
