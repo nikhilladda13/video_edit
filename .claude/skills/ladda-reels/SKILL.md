@@ -64,3 +64,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Owner's current logo for posts: references/owner-logo.jpg (round, red Ladda's). Use it when a logo is wanted, not the crowned one.
 - New Year 2027: owner went with the cream-to-yellow background with maroon text (current greeting-animation.js).
 - Festival reel (Sankranti/Pongal 2027): references/festival-reel.js and festival-music.py. 23s, animated scenes in cream style, owner's logo at the end.
+- Festival reels: owner wanted better than flat vector drawings. Use real festival photos (CC BY, credit in caption) plus the owner's own mango video; no 'Season February se' line on festival end cards. Template: references/festival-reel-photo.js.
