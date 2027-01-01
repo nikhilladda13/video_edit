@@ -62,3 +62,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Festival greeting animation (first made 1 Jan 2027): references/greeting-animation.js (1080x1350, 7s, mango swapped into the greeting, brand in text, sparkles).
 - Owner rejected a green background for greetings: use mango yellow-orange with maroon and red text.
 - Owner's current logo for posts: references/owner-logo.jpg (round, red Ladda's). Use it when a logo is wanted, not the crowned one.
+- New Year 2027: owner went with the cream-to-yellow background with maroon text (current greeting-animation.js).
