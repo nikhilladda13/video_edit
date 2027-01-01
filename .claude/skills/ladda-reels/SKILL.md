@@ -60,3 +60,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Owner's reference reel style (MangoPoint): ~16s, music only, no voice; bold white captions in four beats (FROM THE FARM, TO YOUR DOOR, NO SHORTCUTS NO COMPROMISES, JUST THE FINEST MANGOES), then a plain brand end card. Templates: references/reel-captions-template.js, reel-overlay.sh, reel-music.py.
 - Owner prefers video clips; exception: the "From the farm" opening uses tree stills with a slow zoom. End card sits over moving footage.
 - Festival greeting animation (first made 1 Jan 2027): references/greeting-animation.js (1080x1350, 7s, mango swapped into the greeting, brand in text, sparkles).
+- Owner rejected a green background for greetings: use mango yellow-orange with maroon and red text.
