@@ -18,3 +18,8 @@ Before scripting any: check what creators in the niche already made (ig-viral), 
 - pp-10kplan v2 (31 Dec 2026): ₹10,000 salary plan, ek-ek rupaye ka (reference DgwuvZ6xIOn), script in projects/pp-10kplan/s.txt.
   Parked by the user ("pahele vali save karke rakhna") because pp-salaryday posted 29 Dec and PMSBY ₹20 was in ameer10 on 31 Dec.
   Before using it: swap the ₹20 PMSBY open loop for something not used on the page yet.
+
+## Odds Decoded: parked idea (saved 1 Jan 2027, user: "save karke rakho")
+- **IPL 2027 bowling attack ranking, 2 parts** (Part 1 rank 10-6, Part 2 rank 5-1). References: references/od-bowling-ranking/ (Crick Chats, Dhk0pbERux2 + DhpOyXMRuPt; Part 2 says Part 1 got ~2 lakh views; both ~1:43).
+  Format: hook = question + promise ("sabse khatarnak bowling kis team ki? jawab hairaan kar dega"); empty ranked list with "? ? ?" (number 1 held to the end = loop); per team a dark card in team colour "PROBABLE 11 KE BOWLERS", each name's row lights up yellow with photo when spoken; green strength pill + red weakness pill + yellow punch tag + "isliye rank X"; end "tumhari ranking kya hoti? comment" + send to friend + follow.
+  Our version: own ranking from projects/ipl27-xi-* squads (sources), 45-55 s per part, OD voice + logo, loop map + gate before voice.
