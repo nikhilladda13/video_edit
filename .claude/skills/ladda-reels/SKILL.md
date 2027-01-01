@@ -65,3 +65,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - New Year 2027: owner went with the cream-to-yellow background with maroon text (current greeting-animation.js).
 - Festival reel (Sankranti/Pongal 2027): references/festival-reel.js and festival-music.py. 23s, animated scenes in cream style, owner's logo at the end.
 - Festival reels: owner wanted better than flat vector drawings. Use real festival photos (CC BY, credit in caption) plus the owner's own mango video; no 'Season February se' line on festival end cards. Template: references/festival-reel-photo.js.
+- Owner's key rule for festival content: the mango must be PART of the festival, not a separate slide. Used: mango rising as the Sankranti sun, mango as the kite, Pongal pot overflowing with mangoes, mango toran. Template: references/festival-reel-mango.js.
