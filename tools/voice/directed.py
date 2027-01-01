@@ -174,6 +174,13 @@ def main():
             print("  new:", t[:70])
         if a.dry_run:
             return
+        # Credit lock (user, 1 Jan 2027: credits wasted on reels that flopped). Any paid line needs the
+        # user's explicit OK, written as projects/<id>/voice-approved.txt AFTER the last change to the script.
+        ok = Path(a.project_dir) / "voice-approved.txt"
+        if new and (not ok.exists() or ok.stat().st_mtime < Path(a.script).stat().st_mtime):
+            raise SystemExit(f"BLOCKED: {len(new)} new ElevenLabs lines (~{sum(len(t) for t in new)} credits) but no user approval. "
+                             f"Show the user the silent cut + credit cost, and only after they say yes write {ok} "
+                             "(quote their words and the date in it). It must be newer than the direction script.")
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     pcm = bytearray(int(0.15 * SR) * 2)  # small lead-in
     words, texts, caps = [], [], []
