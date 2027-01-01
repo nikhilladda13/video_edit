@@ -314,6 +314,7 @@ const SceneEnd: React.FC = () => {
   const hop = f >= F(T.leaving) ? [2, 7, 5, 9, 0][Math.floor((f - F(T.leaving)) / 9) % 5] : undefined;
   return (
     <Stage win={G.end}>
+      <div style={{ position: "absolute", top: 110, left: 0, right: 0, display: "flex", justifyContent: "center" }}><Img src={staticFile("brand/od-round.png")} style={{ width: 170, height: 170 }} /></div>
       <div style={{ position: "absolute", top: 300, left: 110 }}><XICard at={G.end[0] - 0.3} hiIdx={hop} /></div>
       <div style={{ position: "absolute", top: 1290, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 88, lineHeight: 1.02, letterSpacing: -2, opacity: lo, transform: `scale(${0.6 + 0.4 * lo})` }}>
         <div style={{ color: NAVY }}>WHO ARE YOU</div><div style={{ color: RED }}>LEAVING OUT?</div>
@@ -344,6 +345,11 @@ const Sounds: React.FC = () => {
   );
 };
 
+const Corner: React.FC = () => {
+  const f = useCurrentFrame();
+  if (f >= F(G.end[0])) return null;
+  return <Img src={staticFile("brand/od-round.png")} style={{ position: "absolute", top: 240, left: 60, width: 110, height: 110, borderRadius: 55, border: "4px solid #fff", filter: "drop-shadow(0 4px 10px rgba(0,0,0,.35))" }} />;
+};
 export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
     <AbsoluteFill style={{ background: "#000" }} />
@@ -356,5 +362,6 @@ export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZo
     <SceneEnd />
     <Captions />
     <Sounds />
+    <Corner />
   </ReelFrame>
 );

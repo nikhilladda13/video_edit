@@ -25,6 +25,7 @@ export const CoverOdXiNoIndian: React.FC = () => (
   <AbsoluteFill style={{ background: "#F4F4F2", fontFamily: FONT }}>
     <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(0,0,0,.055) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.055) 2px,transparent 2px)", backgroundSize: "54px 54px" }} />
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0) 45%, rgba(0,0,0,.2) 100%)" }} />
+    <Img src={staticFile("brand/od-round.png")} style={{ position: "absolute", top: 110, left: 470, width: 140, height: 140 }} />
     <div style={{ position: "absolute", top: 290, bottom: 290, left: 60, right: 60, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-between" }}>
       <div style={{ textAlign: "center", lineHeight: 0.95, letterSpacing: -3 }}>
         <div style={{ fontWeight: 900, fontSize: 150, color: NAVY }}>NOT ONE</div>
