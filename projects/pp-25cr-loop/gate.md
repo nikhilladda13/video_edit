@@ -5,7 +5,7 @@
 - A+Q|Hai. Par ek shart pe... jo 90% log tod dete hain.
 - Q|₹3,000 ki SIP, 40 saal. Kitna banega?
 - A+Q|₹25 crore? Nahi... sirf ₹3.6 crore.
-- Q|Toh baaki ₹21 crore kahan se? Wahi shart.
+- Q|Toh baaki ke ₹21 crore, kahan se aaye? Wahi shart.
 - A|Har saal SIP 15% badhao. Bas. ₹3.6 crore ban jaata hai ₹25 crore.
 - Q|Par kya ye asli ₹25 crore hai? Nahi.
 - A|Mehngai ke baad, aaj ke sirf ₹2.4 crore.
@@ -36,15 +36,15 @@
 
 ## ig-reel beats
 ```
-  0:14.9   5.1s          Har saal SIP 15% badhao. Bas. ₹3.6 crore ban jaata hai ₹25 crore.
+  0:15.6   5.1s          Har saal SIP 15% badhao. Bas. ₹3.6 crore ban jaata hai ₹25 crore.
                          ^ 5.1s on one beat
-  0:20.0   2.9s          Par kya ye asli ₹25 crore hai? Nahi.
-  0:22.9   3.3s          Mehngai ke baad, aaj ke sirf ₹2.4 crore.
-  0:26.2   3.3s  CTA     ₹25 crore wala poora chart chahiye? Comment karo CHART.
+  0:20.7   2.9s          Par kya ye asli ₹25 crore hai? Nahi.
+  0:23.6   3.3s          Mehngai ke baad, aaj ke sirf ₹2.4 crore.
+  0:26.9   3.3s  CTA     ₹25 crore wala poora chart chahiye? Comment karo CHART.
 ------------------------------------------------------------------------
   - Beat(s) 6 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.
   - Loops: the last beat repeats "25, crore" from the hook. Second watches are free reach.
-  - Length is on target (29.5s against 32.0s).
+  - Length is on target (30.2s against 32.0s).
 
 ```
 
@@ -54,11 +54,11 @@
   VOICE         #######.................  30.0
                 0.0 contractions, 0.0 personal pronouns per 100 words, 0 structural tell(s)
 --------------------------------------------------------------
-  HUMAN SCORE   ##########..............  41.7   FLAGGED
+  HUMAN SCORE   ###########.............  44.5   FLAGGED
 
   Weakest signal: BURSTINESS. Fix that first.
 
 ```
 
 ## Length
-~28.4s at 165 wpm
+~29.1s at 165 wpm

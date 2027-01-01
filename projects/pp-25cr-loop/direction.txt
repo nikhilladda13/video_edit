@@ -1,0 +1,10 @@
+# Paisa Plot: ₹25 crore LOOP version (approved 1 Jan 2027). Voice FZkK3TvQ0pjyDmT8fzIW, eleven_v3. Math same as pp-20kcrore: 24.7Cr step-up, flat 3.56Cr, real 2.41Cr.
+hook after=0.05    | [excited] पच्चीस करोड़... [curious] तुम्हारी बीस हज़ार की सैलरी से? पॉसिबल है? || ₹25 crore... tumhari ₹20,000 salary se? Possible hai?
+cliff after=0.10   | [confident] है। [whispers] पर एक शर्त पे... जो नब्बे परसेंट लोग तोड़ देते हैं। || Hai. Par ek shart pe... jo 90% log tod dete hain.
+punch after=0.05   | [curious] तीन हज़ार की एस आई पी, चालीस साल। कितना बनेगा? || ₹3,000 ki SIP, 40 saal. Kitna banega?
+punch after=0.10   | [excited] पच्चीस करोड़? [sighs] नहीं... [serious] सिर्फ़ तीन पॉइंट छह करोड़। || ₹25 crore? Nahi... sirf ₹3.6 crore.
+cliff after=0.10   | [curious] तो बाक़ी के... इक्कीस करोड़, कहाँ से आए? [whispers] वही शर्त। || Toh baaki ke ₹21 crore, kahan se aaye? Wahi shart.
+hook after=0.05    | [confident] हर साल एस आई पी पंद्रह परसेंट बढ़ाओ। बस। [excited] तीन पॉइंट छह करोड़ बन जाता है... पच्चीस करोड़! || Har saal SIP 15% badhao. Bas. ₹3.6 crore ban jaata hai ₹25 crore.
+cliff after=0.10   | [whispers] पर क्या ये असली पच्चीस करोड़ है? ...नहीं। || Par kya ye asli ₹25 crore hai? Nahi.
+punch after=0.10   | [serious] महंगाई के बाद... आज के सिर्फ़ दो पॉइंट चार करोड़। || Mehngai ke baad, aaj ke sirf ₹2.4 crore.
+hook after=0.00    | [excited] पच्चीस करोड़ वाला पूरा चार्ट चाहिए? कमेंट करो चार्ट! || ₹25 crore wala poora chart chahiye? Comment karo CHART.
