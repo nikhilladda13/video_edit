@@ -17,3 +17,18 @@ step up sip, sip calculator hindi, 20000 salary investment, 25 crore sip, compou
 
 ## Cover
 deliver/01jan/pp-25cr-loop-cover.jpg (same lime cover as pp-20kcrore)
+
+## YouTube Shorts
+Title: ₹20,000 Salary Se ₹25 Crore? 😳 Step Up SIP Ka Sach #Shorts
+Description:
+₹20,000 salary se ₹25 crore possible hai? Haan, par ek shart pe.
+
+₹3,000 ki SIP, 40 saal = sirf ₹3.6 crore.
+Har saal SIP 15% badhao = ₹24.7 crore (~₹25 crore).
+Par mehngai ke baad aaj ki value? Sirf ₹2.4 crore.
+
+Poora year-by-year chart (free PDF) Telegram pe: https://t.me/+TSdzrvDew5o1M2I1
+
+Maan ke chala: 12% saal ka return, 6% mehngai. Return guarantee nahi. Information only, not financial advice.
+
+#stepupsip #sip #mutualfunds #personalfinance #shorts
