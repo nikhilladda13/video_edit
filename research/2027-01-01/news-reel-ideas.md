@@ -30,3 +30,9 @@ Dropped: restaurant service charge (hookgate 60; also widely covered).
    Sources: Rajya Sabha reply 11 Aug 2026 via Outlook Money: ₹86,917.08 cr in DEA Fund as on 30 Jun 2026; UDGAM covers 30 banks (~90% by value), search only, claim at bank (Business Standard / govt).
    Takeaway: search family names on UDGAM. Competitors: genzfinancer mentioned UDGAM as 1 line of a 10-point list only.
 3. PPF before the 5th: hookgate 70 (weak), 15-yr gap ~₹22,475 on ₹1.5L/yr at 7.1% (my calc). Dropped: rule is widely written about.
+
+## Saturation check (tools/novelty/saturation.py, YouTube top 30, 1 Jan 2027)
+- UDGAM / unclaimed deposits: 0 videos with 1L+ views, best 59K  -> least made
+- Nominee vs legal heir: 3 with 1L+ (best 2.76 lakh, Bengali, SC judgment) -> partly made
+- Zomato vs restaurant price: 1 with 1L+ (4 lakh)
+- Calibration: our hit "52 week saving challenge" shows 3 with 1L+ today (6.5 lakh best), so the count is rough; Instagram itself can't be searched.
