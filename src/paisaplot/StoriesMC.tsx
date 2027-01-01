@@ -17,6 +17,9 @@ import { DISPLAY, FONTS, MONO } from "../fonts";
 
 const LIME = "#D8FF3E", INK = "#111111", PAPER = "#F2EEE4", MUTED = "#8C877C";
 const UI = FONTS.Inter;
+export const PPLogo: React.FC<{ top?: number }> = ({ top = 236 }) => (
+  <Img src={staticFile("brand/pp/profile.png")} style={{ position: "absolute", right: 70, top, width: 124, height: 124, borderRadius: 124, border: "4px solid #F4EFE6", zIndex: 5 }} />
+);
 export const b = (s: string) => <b style={{ color: LIME, fontWeight: 900 }}>{s}</b>;
 
 export type S = { field: string; img: string; pos?: string; tag: string; h1: string; h2: string; pts: React.ReactNode[]; by: string; by2: string; src: string };
@@ -97,6 +100,7 @@ const DATA: S[] = [
 
 export const Story: React.FC<{ s: S; n?: number }> = ({ s, n }) => (
   <AbsoluteFill style={{ background: INK, color: PAPER, fontFamily: UI }}>
+    <PPLogo />
     <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 700, overflow: "hidden" }}>
       <Img src={staticFile(s.img)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: s.pos ?? "50% 50%" }} />
       <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(17,17,17,0.8) 0%, rgba(17,17,17,0.55) 22%, rgba(17,17,17,0) 50%, ${INK} 100%)` }} />
@@ -194,6 +198,7 @@ const HEAD: [string, React.ReactNode][] = [
 export const StoryDayHeadlines: React.FC = () => <Headlines date="25 DEC 2026" items={HEAD} src="source: Moneycontrol, 23–25 Dec 2026" />;
 export const Headlines: React.FC<{ date: string; items: [string, React.ReactNode][]; src: string }> = ({ date, items, src }) => (
   <AbsoluteFill style={{ background: `radial-gradient(ellipse 800px 900px at 50% 30%, #262626, ${INK} 70%)`, color: PAPER, fontFamily: UI }}>
+    <PPLogo top={250} />
     <div style={{ position: "absolute", left: 70, right: 70, top: 270 }}>
       <div style={{ display: "inline-block", background: LIME, color: INK, fontFamily: MONO, fontWeight: 800, fontSize: 28, padding: "6px 16px", borderRadius: 8, letterSpacing: 2 }}>{date}</div>
       <div style={{ fontFamily: DISPLAY, fontSize: 104, lineHeight: 1.0, marginTop: 16, textTransform: "uppercase" }}>Aaj ki baaki<br /><span style={{ color: LIME }}>khabrein</span></div>
@@ -209,3 +214,28 @@ export const Headlines: React.FC<{ date: string; items: [string, React.ReactNode
     </div>
   </AbsoluteFill>
 );
+
+// ---- Daily set 1 Jan 2027 (Moneycontrol, 31 Dec–1 Jan). Market story = StoryMarketWrap with MARKET_01JAN.
+const BIG_0101: S = { field: "BIG DECISION", img: "news/mc0101/traffic.jpg", tag: "MOTOR INSURANCE · 1 JAN 2027", h1: "Traffic challans", h2: "can raise your premium",
+  pts: [<>Draft rules link your {b("traffic violations")} to your motor insurance premium.</>,
+    <>No violation for a year: {b("1% discount")}. Two clean years: {b("2% off")}.</>,
+    <>1 to 5 violations in a year: {b("1% extra")}. More than 5: {b("2% extra")}.</>,
+    <>It is a {b("proposal")} for now, not final.</>],
+  by: "Ministry of Road Transport & Highways", by2: "Draft rules", src: "source: Moneycontrol, 1 Jan 2027" };
+const TREND_0101: S = { field: "TRENDING", img: "news/mc0101/zomato.jpg", tag: "NEW YEAR'S EVE · 1 JAN 2027", h1: "₹635 crore", h2: "in one night",
+  pts: [<>Zomato + Blinkit handled {b("11 million+ orders")} on 31 Dec.</>,
+    <>Order value: {b("₹635 crore+")}. Their biggest day ever by orders.</>,
+    <>Average delivery: {b("11 min")} on Blinkit, {b("30 min")} on Zomato.</>,
+    <>{b("6 lakh+")} delivery partners worked that night.</>],
+  by: "Akshant Goyal, CFO, Eternal", by2: "In a post on X", src: "source: Moneycontrol, 1 Jan 2027" };
+export const StoryBig0101: React.FC = () => <Story s={BIG_0101} />;
+export const StoryTrend0101: React.FC = () => <Story s={TREND_0101} />;
+const HEAD_0101: [string, React.ReactNode][] = [
+  ["SAVINGS", <>PPF stays {b("7.1%")}, SCSS and Sukanya {b("8.2%")} for Jan–Mar</>],
+  ["GST", <>December GST collection up {b("24%")} to {b("₹2.16 lakh crore")}</>],
+  ["LAW", <>GST officers {b("lose arrest powers")}: President signs the law</>],
+  ["FOOD", <>{b("Dunkin' shuts all stores")} in India after 15 years</>],
+  ["CARS", <>Maruti: {b("2 lakh+")} bookings pending after a supplier fire</>],
+  ["IPO", <>Zepto raises {b("₹444 crore")} before its IPO</>],
+];
+export const StoryHeadlines0101: React.FC = () => <Headlines date="1 JAN 2027" items={HEAD_0101} src="source: Moneycontrol, 31 Dec 2026 – 1 Jan 2027" />;

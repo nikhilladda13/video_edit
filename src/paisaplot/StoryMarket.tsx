@@ -4,6 +4,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { DISPLAY, FONTS, MONO } from "../fonts";
+import { PPLogo } from "./StoriesMC";
 
 const LIME = "#D8FF3E", INK = "#111111", PAPER = "#F2EEE4", RED = "#FF4D4D", GREEN = "#3DDC84", MUTED = "#8C877C";
 const UI = FONTS.Inter;
@@ -13,7 +14,7 @@ export type MarketData = {
   intraday: number[]; prevClose: number; sectors: [string, number][];
   idx: { name: string; close: string; chg: string; pct: string }[];
   gainers: string[]; losers: string[]; points: React.ReactNode[];
-  saidBy: { name: string; role: string; quote: string };
+  saidBy: { name: string; role: string; quote?: string };
 };
 
 export const MARKET_24DEC: MarketData = {
@@ -35,6 +36,27 @@ export const MARKET_24DEC: MarketData = {
     <>Markets are <b style={{ color: LIME }}>closed tomorrow</b> (25 Dec) for Christmas.</>,
   ],
   saidBy: { name: "Vinod Nair", role: "Head of Research, Geojit Investments", quote: "The weakness appears driven more by external pressures than domestic fundamentals." },
+};
+
+export const MARKET_01JAN: MarketData = {
+  date: "1 JAN 2027",
+  // Nifty 5-min closes 1 Jan (Yahoo ^NSEI); prev close 25,309.9 (Moneycontrol: close 25,275.50, -34.40). Sector % = 1 Jan vs 31 Dec daily close (Yahoo); midcap from Moneycontrol.
+  intraday: [25197.6, 25195.8, 25204.4, 25190.1, 25199.3, 25183.8, 25224.6, 25247.6, 25242.2, 25240.1, 25275.3, 25240.3, 25250.2, 25252.0, 25275.4, 25284.7, 25278.7, 25282.2, 25285.7, 25260.6, 25287.8, 25278.4, 25285.6, 25293.3, 25297.2, 25297.9, 25283.8, 25282.9, 25283.7, 25275.8, 25287.5, 25288.2, 25284.1, 25282.3, 25299.9, 25301.6, 25312.9, 25312.7, 25307.2, 25312.1, 25310.9, 25318.2, 25323.0, 25332.8, 25305.4, 25303.8, 25310.5, 25313.9, 25329.9, 25325.2, 25330.2, 25285.5, 25279.8, 25270.0, 25233.1, 25231.7, 25255.8, 25258.6, 25261.6, 25264.1, 25266.4, 25266.4, 25272.4, 25279.6, 25265.9, 25285.9, 25285.2, 25297.4, 25305.3, 25298.7, 25292.8, 25301.9, 25310.1, 25297.5, 25293.2, 25275.5],
+  prevClose: 25309.9,
+  sectors: [["Auto", 0.51], ["FMCG", 0.4], ["Midcap", -0.12], ["Bank", -0.19], ["Pharma", -0.25], ["Energy", -0.51], ["IT", -0.65], ["Metal", -0.8], ["PSU Bank", -0.96]],
+  headline: ["Flat start", "to 2027"], down: true,
+  idx: [
+    { name: "SENSEX", close: "82,155", chg: "-95", pct: "-0.12%" },
+    { name: "NIFTY 50", close: "25,276", chg: "-34", pct: "-0.14%" },
+  ],
+  gainers: ["Axis Bank", "Shriram Finance", "Titan", "ITC"],
+  losers: ["Adani Ports", "IndiGo", "HCLTech", "Infosys"],
+  points: [
+    <>Oil: Brent jumped nearly <b style={{ color: LIME }}>7% to over $90</b> on reports of new US strikes on Iran.</>,
+    <>Still, <b style={{ color: LIME }}>2 of every 3 stocks</b> rose: 2,785 up, 1,387 down.</>,
+    <>Rupee closed weaker at <b style={{ color: LIME }}>93.56</b> per dollar.</>,
+  ],
+  saidBy: { name: "Moneycontrol market close report", role: "1 Jan 2027" },
 };
 
 const Intraday: React.FC<{ d: MarketData; col: string }> = ({ d, col }) => {
@@ -88,6 +110,7 @@ export const StoryMarketWrap: React.FC<{ d?: MarketData }> = ({ d = MARKET_24DEC
   const col = d.down ? RED : GREEN;
   return (
     <AbsoluteFill style={{ background: INK, color: PAPER, fontFamily: UI }}>
+      <PPLogo top={200} />
       <div style={{ position: "absolute", left: 70, right: 70, top: 225 }}>
         <div style={{ display: "inline-block", background: LIME, color: INK, fontFamily: MONO, fontWeight: 800, fontSize: 26, padding: "6px 16px", borderRadius: 8, letterSpacing: 2 }}>MARKET CLOSE · {d.date}</div>
         <div style={{ fontFamily: DISPLAY, fontSize: 80, lineHeight: 1.02, marginTop: 12, textTransform: "uppercase" }}>{d.headline[0]} <span style={{ color: col }}>{d.headline[1]} {d.down ? "▼" : "▲"}</span></div>
@@ -112,7 +135,7 @@ export const StoryMarketWrap: React.FC<{ d?: MarketData }> = ({ d = MARKET_24DEC
       </div>
       <div style={{ position: "absolute", left: 70, right: 70, bottom: 120, borderTop: "2px solid #333", paddingTop: 14 }}>
         <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 20, color: MUTED, letterSpacing: 2 }}>SAID BY</div>
-        <div style={{ fontStyle: "italic", fontWeight: 600, fontSize: 26, lineHeight: 1.3, marginTop: 4 }}>"{d.saidBy.quote}"</div>
+        {d.saidBy.quote && <div style={{ fontStyle: "italic", fontWeight: 600, fontSize: 26, lineHeight: 1.3, marginTop: 4 }}>"{d.saidBy.quote}"</div>}
         <div style={{ fontWeight: 800, fontSize: 26, marginTop: 6 }}>{d.saidBy.name} <span style={{ fontWeight: 600, color: "#CFCAC0" }}>· {d.saidBy.role}</span></div>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 10, fontFamily: MONO, fontWeight: 700, fontSize: 20, color: MUTED }}>
           <span>source: Moneycontrol, NSE data</span><span style={{ color: PAPER, fontWeight: 800, fontSize: 24 }}>@the.paisa.plot</span>
@@ -121,3 +144,5 @@ export const StoryMarketWrap: React.FC<{ d?: MarketData }> = ({ d = MARKET_24DEC
     </AbsoluteFill>
   );
 };
+
+export const StoryMarket0101: React.FC = () => <StoryMarketWrap d={MARKET_01JAN} />;
