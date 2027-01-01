@@ -675,3 +675,33 @@ export const StoryFacebookFollow: React.FC = () => (
     </div>
   </Page>
 );
+
+// ---- Links highlight: what you get on Telegram (free PDFs), with room for the link sticker.
+const PDFS = ["52-week-savings-chart-2027", "paisa-plot-step-up-sip-chart", "paisa-plot-15k-side-hustle-guide", "paisa-plot-rich-list-10", "paisa-plot-pmegp-guide", "paisa-plot-network-guide"];
+export const StoryTelegramPdfs: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "240px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
+      <div style={{ fontWeight: 800, fontSize: 100, lineHeight: 0.92, letterSpacing: -5 }}>9+ free PDF<br />Telegram pe<Dot size={22} ml={4} /></div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 22 }}>
+        {PDFS.map((f, i) => (
+          <div key={f} style={{ height: 285, borderRadius: 18, overflow: "hidden", border: `5px solid ${INK}`, background: "#fff", transform: `rotate(${[-2, 1.5, -1, 1, -1.5, 2][i]}deg)` }}>
+            <Img src={staticFile(`stories/pdfs/${f}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 0%" }} />
+          </div>
+        ))}
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 54, lineHeight: 1.15, letterSpacing: -1 }}>
+        <div>✓ saving charts 2027</div>
+        <div>✓ SIP chart, side hustle guide</div>
+        <div>✓ har reel ki PDF, free</div>
+      </div>
+      <div>
+        <div style={{ fontWeight: 800, fontSize: 60, marginBottom: 20, display: "flex", alignItems: "center", gap: 16 }}>
+          <Img src={staticFile("emoji/point-down.png")} style={{ width: 68, height: 68 }} />tap karke join karo
+        </div>
+        <div style={{ border: `8px dashed ${INK}`, borderRadius: 36, height: 180, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 60, letterSpacing: -1 }}>
+          Join Telegram
+        </div>
+      </div>
+    </div>
+  </Page>
+);
