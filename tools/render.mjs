@@ -7,10 +7,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { browserFlag, fallbackBrowser } from "./browser.mjs";
+import { gateError } from "./gate/needgate.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [id, outArg] = process.argv.slice(2);
 if (!id) { console.error("Usage: npm run render -- <CompositionId> [out.mp4]"); process.exit(1); }
+{ const e = gateError(root, id); if (e) { console.error("BLOCKED: " + e); process.exit(1); } }
 const out = outArg || `out/${id}.mp4`;
 fs.mkdirSync(path.dirname(path.join(root, out)), { recursive: true });
 
