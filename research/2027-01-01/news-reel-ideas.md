@@ -20,3 +20,13 @@ B. Cinema popcorn + free water. Hook "₹134 ka popcorn, ₹259 ka ticket. Aur p
    Sources: PVR INOX FY25, ATP ₹259, F&B spend per head ₹134 (Bollywood Hungama on company numbers); Supreme Court 3 Jan 2023 (J&K HC appeal): owners may ban outside food, but free hygienic drinking water, reasonable infant food allowed (LiveLaw, Deccan Herald; infant food = owners' stated practice the Court recorded).
    Takeaway: ask for free water, carry baby food. Margin on popcorn NOT found: do not claim.
 Dropped: restaurant service charge (hookgate 60; also widely covered).
+
+## Round 3: personal finance only (niche rule), "I didn't know this" facts
+1. Nominee is not the owner. Hook "₹10 lakh ki FD, nominee tum ho. Par paisa tumhara nahi? Supreme Court ka 2023 ka faisla." hookgate 90 PASS.
+   Sources: SC Shakti Yezdani v Jayanand Salgaonkar, 14 Dec 2023 (2023 INSC 1076): nomination is not a way of inheritance, nominee holds for legal heirs (shares/MF); bank deposits: nominee receives as trustee of legal heirs (RBI position, Sengupta ruling).
+   CAUTION: life insurance is different (Sec 39 Insurance Act 2015: spouse/parent/child nominee = beneficial nominee). Never use insurance as the example.
+   Takeaway: make a will / write the nominee AND the will the same. Competitors: not covered in 30 days.
+2. Unclaimed money. Hook "₹86,917 crore, kisi ka nahi! Bank mein pada hai. Tumhare ghar ka paisa bhi ho sakta hai, 2 minute mein check karo?" hookgate 90 PASS.
+   Sources: Rajya Sabha reply 11 Aug 2026 via Outlook Money: ₹86,917.08 cr in DEA Fund as on 30 Jun 2026; UDGAM covers 30 banks (~90% by value), search only, claim at bank (Business Standard / govt).
+   Takeaway: search family names on UDGAM. Competitors: genzfinancer mentioned UDGAM as 1 line of a 10-point list only.
+3. PPF before the 5th: hookgate 70 (weak), 15-yr gap ~₹22,475 on ₹1.5L/yr at 7.1% (my calc). Dropped: rule is widely written about.
