@@ -55,3 +55,10 @@ Locker rejected by user. Pattern: my ideas were fear/loss; our hits were gain ch
 - IPL 2027 start date NOT checked yet; verify before script.
 
 IPL six challenge REJECTED (user: "Illogical"): saving tied to random sixes has no money logic, only ~2 months, amount not in the viewer's control. A challenge must have a real reason to save.
+
+## Round 6: "Khud pe GST" saving challenge
+Why hits worked: one clear rule, whole year, amount in the viewer's control, big year-end number. This keeps all four and adds a logic: the rule taxes wasteful spending more.
+- Rule: every spend, pay yourself "GST" into savings, using the real GST 2.0 slabs (from 22 Sep 2025: 5% merit, 18% standard, 40% sin/luxury; Business Standard, Tally, indbiz.gov.in): zaroori 5%, normal 18%, shauk/faltu 40%.
+- Example month (illustrative, not data): ₹10,000 zaroori -> ₹500, ₹6,000 normal -> ₹1,080, ₹4,000 shauk -> ₹1,600 = ₹3,180/month = ₹38,160/year. Side effect: 40% on faltu makes you spend less there.
+- Saturation: YouTube "apne kharche pe GST lagao saving challenge" and "khud pe tax lagao paise bachao": no video on the idea in top 30 (all unrelated). Competitors: none. No government/bank campaign (it is our own rule). UPI round-up dropped (Jar app ads); age-rupee challenge weaker logic.
+- Hook "₹38,160 bachenge saal mein! Bas apne har kharche pe GST lagao… par paisa sarkar ko nahi, khud ko." hookgate 80 PASS, hookscore 41.2 (rough on Hinglish).
