@@ -1,15 +1,15 @@
-# Odds Decoded: World Test XI 2026 (Vaughan & Waugh), not one Indian. Script = user's reel-v2 script, as is (31 Dec 2026). Reference reel DhmoOA2uPIz. Voice sn7mAnvZeuPFc6BMDLeX, eleven_v3.
-# Source: technosports.co.in/world-test-xi-2026 (Vaughan & Waugh XI, no Indian, Head + Ackerman openers, India 5 Tests). Other numbers from the user's script.
-hook after=0.05    | [shocked] India didn't lose a single Test in twenty twenty-six. || India didn't lose a single Test in 2026.
-cliff after=0.10   | [suspenseful] But the World Test Eleven of the year has... [whispers] not one Indian in it. || But the World Test XI of the year has NOT ONE Indian in it.
-punch after=0.05   | [serious] Michael Vaughan and Mark Waugh picked this team. || Michael Vaughan and Mark Waugh picked this team.
-punch after=0.05   | [fast] Head, Ackerman, Nicholls, Root, Dinoosha, Phillips, Blundell, Yansen, Robinson, Starc, and Abbas. || Head, Ackerman, Nicholls, Root, Dinusha, Phillips, Blundell, Jansen, Robinson, Starc and Abbas.
-cliff after=0.10   | [whispers] It almost had one. || It almost had one.
-punch after=0.05   | [curious] Vaughan wanted K L Rahul to open... [sad] but the spot went to Travis Head. || Vaughan wanted KL Rahul to open... but the spot went to Travis Head.
-cliff after=0.05   | [suspenseful] And two Indians didn't even come up. || And two Indians didn't even come up.
-hook after=0.05    | [excited] Devdutt Paddickal averaged ninety-seven point six! [amazed] More than any batter in that eleven. || Devdutt Padikkal averaged 97.60. More than any batter in that XI.
-punch after=0.05   | [curious] Manav Sutaar only made his debut in June. [excited] Twenty-three wickets in just three Tests! || Manav Suthar only made his debut in June. 23 wickets in just 3 Tests.
-punch after=0.10   | [serious] Marco Yansen got in with twenty-four... in seven. || Marco Jansen got in with 24 in 7.
-cliff after=0.05   | [calm] To be fair... India played just five Tests all year. || To be fair, India played just FIVE Tests all year.
-hook after=0.05    | [curious] But if one Indian had to be in this team... [excited] who is it? Rahul, Paddickal, or Sutaar? || But if one Indian had to be in this team, who is it? Rahul, Padikkal or Suthar?
-punch after=0.00   | [excited] And who are you leaving out? Comment below! || And who are you leaving out? Comment below.
+# Odds Decoded: World Test XI 2026 (Vaughan & Waugh), not one Indian. Script = user's reel-v2 script, as is. Voice sn7mAnvZeuPFc6BMDLeX, eleven_v3.
+# v2 voice (1 Jan 2027, user: "no sense in voice"): plain English spelling of names, few tags, steady confident sports-explainer read like reference DhmoOA2uPIz.
+hook after=0.05    | [confident] India didn't lose a single Test in 2026. || India didn't lose a single Test in 2026.
+punch after=0.05   | [serious] But the World Test XI of the year has... not one Indian in it. || But the World Test XI of the year has NOT ONE Indian in it.
+punch after=0.05   | Michael Vaughan and Mark Waugh picked this team. || Michael Vaughan and Mark Waugh picked this team.
+punch after=0.05   | Head, Ackerman, Nicholls, Root, Dinusha, Phillips, Blundell, Jansen, Robinson, Starc and Abbas. || Head, Ackerman, Nicholls, Root, Dinusha, Phillips, Blundell, Jansen, Robinson, Starc and Abbas.
+punch after=0.05   | It almost had one. || It almost had one.
+punch after=0.05   | Vaughan wanted KL Rahul to open... but the spot went to Travis Head. || Vaughan wanted KL Rahul to open... but the spot went to Travis Head.
+punch after=0.05   | And two Indians didn't even come up. || And two Indians didn't even come up.
+hook after=0.05    | [impressed] Devdutt Padikkal averaged 97.60. More than any batter in that XI. || Devdutt Padikkal averaged 97.60. More than any batter in that XI.
+punch after=0.05   | Manav Suthar only made his debut in June. 23 wickets in just 3 Tests. || Manav Suthar only made his debut in June. 23 wickets in just 3 Tests.
+punch after=0.05   | Marco Jansen got in with 24... in 7. || Marco Jansen got in with 24 in 7.
+punch after=0.05   | To be fair, India played just five Tests all year. || To be fair, India played just FIVE Tests all year.
+hook after=0.05    | But if one Indian had to be in this team, who is it? Rahul, Padikkal or Suthar? || But if one Indian had to be in this team, who is it? Rahul, Padikkal or Suthar?
+punch after=0.00   | And who are you leaving out? Comment below. || And who are you leaving out? Comment below.

@@ -37,23 +37,25 @@ const T = {
 type Clip = { a: number; b: number; src: string; rate?: number };
 const N = T.names;
 const CLIPS: Clip[] = [
-  { a: 0, b: 1.95, src: "celeb", rate: 0.42 },
-  { a: 1.95, b: 3.05, src: "fans", rate: 0.72 },
-  { a: 7.3, b: 9.5, src: "vaughan", rate: 0.68 },
-  { a: 9.5, b: N[1], src: "head", rate: 0.6 },
+  { a: 0, b: w(7) - 0.07, src: "celeb", rate: 0.42 },
+  { a: w(7) - 0.07, b: w(8) - 0.03, src: "fans", rate: 0.72 },
+  { a: w(22) - 0.08, b: w(30) - 0.12, src: "vaughan", rate: 0.68 },
+  { a: w(30) - 0.12, b: N[1], src: "head", rate: 0.6 },
   { a: N[1], b: N[2], src: "ackerman" }, { a: N[2], b: N[3], src: "nicholls" }, { a: N[3], b: N[4], src: "root" },
   { a: N[4], b: N[5], src: "dinusha" }, { a: N[5], b: N[6], src: "phillips", rate: 0.6 }, { a: N[6], b: N[7], src: "blundell" },
   { a: N[7], b: N[8], src: "jansen" }, { a: N[8], b: N[9], src: "robinson" }, { a: N[9], b: N[10], src: "starc" },
-  { a: N[10], b: 14.72, src: "abbas" },
-  { a: 14.72, b: 15.85, src: "rahul", rate: 0.52 },
-  { a: 20.1, b: 21.9, src: "padikkal", rate: 0.44 },
-  { a: 27.0, b: 30.0, src: "suthar", rate: 0.55 },
-  { a: 39.05, b: 40.35, src: "fans2", rate: 0.6 },
-  { a: 40.35, b: 42.4, src: "arms", rate: 0.4 },
-  { a: 42.4, b: 43.1, src: "rahul2", rate: 0.7 }, { a: 43.1, b: 43.75, src: "padikkal2", rate: 0.77 }, { a: 43.75, b: 44.3, src: "suthar2", rate: 0.9 },
+  { a: N[10], b: w(42) - 0.06, src: "abbas" },
+  { a: w(42) - 0.06, b: w(46) - 0.07, src: "rahul", rate: 0.52 },
+  { a: w(59) - 0.06, b: w(66) - 0.04, src: "padikkal", rate: 0.44 },
+  { a: w(77) - 0.1, b: w(85) - 0.1, src: "suthar", rate: 0.55 },
+  { a: w(109) - 0.05, b: w(115) - 0.03, src: "fans2", rate: 0.6 },
+  { a: w(115) - 0.03, b: w(122) - 0.1, src: "arms", rate: 0.4 },
+  { a: w(122) - 0.1, b: w(123) - 0.06, src: "rahul2", rate: 0.7 }, { a: w(123) - 0.06, b: w(125) - 0.07, src: "padikkal2", rate: 0.77 }, { a: w(125) - 0.07, b: w(126) - 0.06, src: "suthar2", rate: 0.9 },
 ];
-const G = { xi: [3.05, 7.3], park: [15.85, 20.1], balloon: [21.9, 27.0], lanes: [30.0, 36.0], match: [36.0, 39.05], end: [44.3, END / 30] };
+const G = { xi: [w(8) - 0.03, w(22) - 0.08], park: [w(46) - 0.07, w(59) - 0.06], balloon: [w(66) - 0.04, w(77) - 0.1], lanes: [w(85) - 0.1, w(99) - 0.08], match: [w(99) - 0.08, w(109) - 0.05], end: [w(126) - 0.06, END / 30] };
 
+const DUR: Record<string, number> = { celeb: 0.83, fans: 0.8, vaughan: 1.5, head: 0.55, ackerman: 0.5, nicholls: 0.5, root: 0.5, dinusha: 0.5, phillips: 0.22, blundell: 0.5, jansen: 0.75, robinson: 0.75, starc: 0.5, abbas: 0.5, rahul: 0.6, padikkal: 0.8, suthar: 1.65, fans2: 0.8, arms: 0.83, rahul2: 0.5, padikkal2: 0.5, suthar2: 0.5 };
+const rateOf = (c: Clip) => Math.min(1, (DUR[c.src] - 0.04) / (c.b - c.a + 0.05));
 const Footage: React.FC = () => {
   const f = useCurrentFrame();
   return (
@@ -65,7 +67,7 @@ const Footage: React.FC = () => {
         return (
           <Sequence key={i} from={a} durationInFrames={b - a} layout="none">
             <AbsoluteFill style={{ background: "#000" }}>
-              <OffthreadVideo src={staticFile(`reels/od-xi-no-indian/clips/${c.src}.mp4`)} playbackRate={c.rate ?? 1} muted
+              <OffthreadVideo src={staticFile(`reels/od-xi-no-indian/clips/${c.src}.mp4`)} playbackRate={rateOf(c)} muted
                 style={{ width: 1080, height: 1920, objectFit: "cover", transform: `scale(${z})` }} />
               <AbsoluteFill style={{ background: "linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45) 75%,rgba(0,0,0,.2))" }} />
             </AbsoluteFill>
@@ -327,12 +329,12 @@ const SceneEnd: React.FC = () => {
 
 const Sounds: React.FC = () => {
   const cues: [number, SfxName, number?][] = [
-    [0.05, "impact", 0.35], [1.95, "whoosh"], [G.xi[0], "whoosh"], [T.xi + 1.2, "whoosh"], [T.notone - 0.15, "rewind", 0.3], [T.notone, "boom", 0.45],
-    [7.3, "whoosh"], ...N.map((t) => [t, "click", 0.28] as [number, SfxName, number]),
-    [14.72, "whoosh"], [G.park[0], "whoosh"], [T.but, "rewind", 0.3], [T.but + 0.7, "whoosh"], [20.1, "whoosh"],
-    [G.balloon[0], "whoosh"], [T.padikkal, "riser", 0.3], [T.avg, "ding", 0.4], [T.more, "impact", 0.35], [27.0, "whoosh"],
+    [0.05, "impact", 0.35], [w(7) - 0.07, "whoosh"], [G.xi[0], "whoosh"], [T.xi + 1.2, "whoosh"], [T.notone - 0.15, "rewind", 0.3], [T.notone, "boom", 0.45],
+    [w(22) - 0.08, "whoosh"], ...N.map((t) => [t, "click", 0.28] as [number, SfxName, number]),
+    [w(42) - 0.06, "whoosh"], [G.park[0], "whoosh"], [T.but, "rewind", 0.3], [T.but + 0.7, "whoosh"], [w(59) - 0.06, "whoosh"],
+    [G.balloon[0], "whoosh"], [T.padikkal, "riser", 0.3], [T.avg, "ding", 0.4], [T.more, "impact", 0.35], [w(77) - 0.1, "whoosh"],
     [G.lanes[0], "whoosh"], [T.w23 + 0.9, "impact", 0.3], [T.w24, "impact", 0.3], [G.match[0], "whoosh"], [T.five, "boom", 0.4],
-    [39.05, "whoosh"], [42.4, "whoosh"], [43.1, "whoosh"], [43.75, "whoosh"], [G.end[0], "whoosh"], [T.leaving, "impact", 0.35], [T.comment, "ding", 0.35],
+    [w(109) - 0.05, "whoosh"], [w(122) - 0.1, "whoosh"], [w(123) - 0.06, "whoosh"], [w(125) - 0.07, "whoosh"], [G.end[0], "whoosh"], [T.leaving, "impact", 0.35], [T.comment, "ding", 0.35],
   ];
   return (
     <>
