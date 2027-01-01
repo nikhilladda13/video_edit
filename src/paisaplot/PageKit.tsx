@@ -637,13 +637,14 @@ export const StoryThanksShot: React.FC = () => (
 const FB_ICON = (sz: number) => (
   <div style={{ width: sz, height: sz, borderRadius: sz * 0.22, background: LIME, color: INK, display: "flex", alignItems: "flex-end", justifyContent: "center", fontWeight: 800, fontSize: sz * 0.95, lineHeight: 0.8, overflow: "hidden", flexShrink: 0 }}>f</div>
 );
-export const HighlightLinksCover: React.FC = () => (
+export const HighlightCover: React.FC<{ emoji: string }> = ({ emoji }) => (
   <AbsoluteFill style={{ background: INK, alignItems: "center", justifyContent: "center" }}>
     <div style={{ width: 620, height: 620, borderRadius: 620, background: LIME, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <Img src={staticFile("emoji/link.png")} style={{ width: 340, height: 340 }} />
+      <Img src={staticFile(`emoji/${emoji}.png`)} style={{ width: 340, height: 340 }} />
     </div>
   </AbsoluteFill>
 );
+export const HighlightLinksCover: React.FC = () => <HighlightCover emoji="link" />;
 export const StoryFacebookFollow: React.FC = () => (
   <Page w={1080} h={1920}>
     <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "260px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>

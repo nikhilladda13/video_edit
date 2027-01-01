@@ -50,7 +50,7 @@ import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
 import { StoryNews1, StoryNews2, StoryNews3, StoryNews4, StoryNews5, StoryNews6 } from "./paisaplot/StoriesNews";
 import { CarouselJan1, CAR_SLIDES } from "./paisaplot/CarouselJan1";
-import { CoverCopperLime, CoverNetworkLime, CoverPhone15kLime, CoverJan1RulesLime, CoverSalaryDayLime, CoverPomisLime, CoverIpoTrapLime, CoverIpoTrapV3, CoverAmeer10, Cover20kCrore, StoryTelegramFollow, StoryThanks1M, StoryThanksShot, YtPostTelegram, StoryTgYtFollow, StoryYoutubeFollow, HighlightLinksCover, StoryFacebookFollow, Cover3Aadat, Cover3AadatRef, CoverHafte52Rahul, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, Cover12MahineLime, CoverTareekhLime, CoverPmegpLime, CoverHustleLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime, CoverSmartLime, CoverBankLime } from "./paisaplot/PageKit";
+import { CoverCopperLime, CoverNetworkLime, CoverPhone15kLime, CoverJan1RulesLime, CoverSalaryDayLime, CoverPomisLime, CoverIpoTrapLime, CoverIpoTrapV3, CoverAmeer10, Cover20kCrore, StoryTelegramFollow, StoryThanks1M, StoryThanksShot, YtPostTelegram, StoryTgYtFollow, StoryYoutubeFollow, HighlightLinksCover, HighlightCover, StoryFacebookFollow, Cover3Aadat, Cover3AadatRef, CoverHafte52Rahul, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, Cover12MahineLime, CoverTareekhLime, CoverPmegpLime, CoverHustleLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime, CoverSmartLime, CoverBankLime } from "./paisaplot/PageKit";
 import { StoryDay26Big, StoryDay26Trend, StoryDay26Headlines } from "./paisaplot/StoriesMC26";
 import React from "react";
 import { Composition, Folder } from "remotion";
@@ -238,6 +238,12 @@ export const Root: React.FC = () => (
       <Composition id="sf-ref" component={FrameRef} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-3aadat-ref" component={Cover3AadatRef} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-3aadat" component={Cover3Aadat} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="hl-pp-start" component={HighlightCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{ emoji: "waving-hand" }} />
+      <Composition id="hl-pp-news" component={HighlightCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{ emoji: "newspaper" }} />
+      <Composition id="hl-pp-market" component={HighlightCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{ emoji: "chart-increasing" }} />
+      <Composition id="hl-pp-pdf" component={HighlightCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{ emoji: "page-facing-up" }} />
+      <Composition id="hl-pp-savings" component={HighlightCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{ emoji: "money-bag" }} />
+      <Composition id="hl-pp-milestones" component={HighlightCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{ emoji: "trophy" }} />
       <Composition id="hl-pp-links" component={HighlightLinksCover} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-pp-facebook" component={StoryFacebookFollow} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-pp-youtube" component={StoryYoutubeFollow} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
