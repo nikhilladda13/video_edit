@@ -8,3 +8,15 @@ Lane proof (ig-viral): business stories are the biggest outliers (business_unbox
    Hook: "₹635 crore, sirf 31 December ki raat. Isme tumhara kitna tha?"  hookgate 100 PASS, hookscore 49.2
    Needs one more opened source for "Zomato keeps X per order" (commission) before a script.
 Dropped: Dunkin' exit (hookgate 70), fake wedding relatives (45; ₹3,500-4,500, via New Indian Express).
+
+## Round 2: ideas that pass the 3 tests (daily thing + hidden math + viewer takeaway)
+Vilvah and Zomato NYE dropped (user: nothing new, no reason to watch).
+Competitor check (9 pages, 30 days): no post on app-vs-menu price, popcorn/cinema water, or service charge. None in our own past reels.
+
+A. Zomato app price vs restaurant menu. Hook "₹335 ki biryani… restaurant mein ₹280. Roz Zomato pe extra de rahe ho?" hookgate 90 PASS, hookscore 47.8.
+   Sources: The Quint (biryani ₹335 Swiggy vs ₹280 menu); Inc42 (80% restaurants price higher on apps, median 10-11%); LocalCircles Jan 2026 (55% of 79,000+ say app prices higher); India TV (pizza ~18% more).
+   Takeaway: compare with the restaurant's own menu / order takeaway or direct. Yearly saving = estimate only, label it.
+B. Cinema popcorn + free water. Hook "₹134 ka popcorn, ₹259 ka ticket. Aur paani free hai, tumhe pata hai?" hookgate 90 PASS, hookscore 59.8.
+   Sources: PVR INOX FY25, ATP ₹259, F&B spend per head ₹134 (Bollywood Hungama on company numbers); Supreme Court 3 Jan 2023 (J&K HC appeal): owners may ban outside food, but free hygienic drinking water, reasonable infant food allowed (LiveLaw, Deccan Herald; infant food = owners' stated practice the Court recorded).
+   Takeaway: ask for free water, carry baby food. Margin on popcorn NOT found: do not claim.
+Dropped: restaurant service charge (hookgate 60; also widely covered).
