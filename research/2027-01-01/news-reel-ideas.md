@@ -53,3 +53,5 @@ Locker rejected by user. Pattern: my ideas were fear/loss; our hits were gain ch
 - Saturation: 3 YouTube searches, top 30 each: no video on this idea at all (results were unrelated cricket/kids videos). Competitors: none.
 - Hook "₹14,260 bachenge, sirf IPL dekh ke! Har six pe ₹10. 2027 ka IPL challenge?" hookgate 100 PASS.
 - IPL 2027 start date NOT checked yet; verify before script.
+
+IPL six challenge REJECTED (user: "Illogical"): saving tied to random sixes has no money logic, only ~2 months, amount not in the viewer's control. A challenge must have a real reason to save.
