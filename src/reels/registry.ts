@@ -58,6 +58,7 @@ import * as r_pp_fin_ipo_v2 from "./pp-fin-ipo-v2/Reel";
 import * as r_pp_fin_ipo_v3 from "./pp-fin-ipo-v3/Reel";
 import * as r_pp_ameer10 from "./pp-ameer10/Reel";
 import * as r_pp_20kcrore from "./pp-20kcrore/Reel";
+import * as r_pp_25cr_loop from "./pp-25cr-loop/Reel";
 import * as r_pp_3aadat from "./pp-3aadat/Reel";
 import * as r_pp_3aadat_ref from "./pp-3aadat-ref/Reel";
 import * as r_pp_12mahine from "./pp-12mahine/Reel";
@@ -155,6 +156,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-fin-ipo-v2", Component: r_pp_fin_ipo_v2.Reel, durationInFrames: r_pp_fin_ipo_v2.durationInFrames },
   { id: "pp-fin-ipo-v3", Component: r_pp_fin_ipo_v3.Reel, durationInFrames: r_pp_fin_ipo_v3.durationInFrames },
   { id: "pp-ameer10", Component: r_pp_ameer10.Reel, durationInFrames: r_pp_ameer10.durationInFrames },
+  { id: "pp-25cr-loop", Component: r_pp_25cr_loop.Reel, durationInFrames: r_pp_25cr_loop.durationInFrames },
   { id: "pp-20kcrore", Component: r_pp_20kcrore.Reel, durationInFrames: r_pp_20kcrore.durationInFrames },
   { id: "pp-3aadat", Component: r_pp_3aadat.Reel, durationInFrames: r_pp_3aadat.durationInFrames },
   { id: "pp-3aadat-ref", Component: r_pp_3aadat_ref.Reel, durationInFrames: r_pp_3aadat_ref.durationInFrames },
