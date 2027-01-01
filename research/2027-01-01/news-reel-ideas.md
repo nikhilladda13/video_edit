@@ -45,3 +45,11 @@ Dropped: restaurant service charge (hookgate 60; also widely covered).
 - Saturation: YouTube "100 times rent" angle best 3,128 views; generic "locker new rules" 1.37 lakh (one video), 43K. Competitors: only 1 line ("locker ka tension") in a gold post.
 - Campaign check: rule was news in 2021-23 and holders signed new agreements, but the cap itself is not campaigned.
 - Loans after death: DROPPED, saturated (6.6 lakh, 2.2 lakh, 1.8 lakh videos).
+
+## Round 5: IPL six saving challenge (gain format, like our hits)
+Locker rejected by user. Pattern: my ideas were fear/loss; our hits were gain challenges.
+- Data (Cricsheet ball-by-ball, counted here): IPL sixes 2023 1,124 · 2024 1,260 · 2025 1,301 · 2026 1,426 (74 matches).
+- Challenge: har six pe ₹10 -> IPL 2026 jitne six = ₹14,260.
+- Saturation: 3 YouTube searches, top 30 each: no video on this idea at all (results were unrelated cricket/kids videos). Competitors: none.
+- Hook "₹14,260 bachenge, sirf IPL dekh ke! Har six pe ₹10. 2027 ka IPL challenge?" hookgate 100 PASS.
+- IPL 2027 start date NOT checked yet; verify before script.
