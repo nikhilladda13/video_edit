@@ -1,7 +1,7 @@
 # Script gate: pp-lawaris (2027-01-01)
 
 ## Loop map
-- Q|₹86,917 crore bank mein pade hain. Malik kaun? Shayad tum.
+- Q|₹86,917 crore bank mein pade hain. Tumhara bhi ho sakta hai, 2 minute mein check karo?
 - A+Q|10 saal kisi ne chhua nahi, toh bank ne RBI ko de diya. Wapas milega?
 - A+Q|Haan, byaaj ke saath. Par tumhara hai, pata kaise chale?
 - A+Q|RBI ki UDGAM website pe naam aur bank daalo. Match mila? Phir?
@@ -12,7 +12,7 @@
 
 ## ig-reel hookscore (line 1)
 ```
-                3 concrete marker(s): 86,917, Malik, Shayad
+                3 concrete marker(s): 86,917, 2 minute, Tumhara
   STAKES        #####...................  20.0
                 0 tension marker(s) - nothing is at stake in this line
   FRONTLOAD     ######################## 100.0
@@ -20,7 +20,7 @@
   ADDRESS       ########................  35.0
                 third person, nobody in the room
 --------------------------------------------------------------
-  HOOK SCORE    ############............  50.6   OK
+  HOOK SCORE    ###########.............  43.9   WEAK
 
   Weakest property: STAKES. Fix that one and re-run.
 
@@ -35,15 +35,15 @@
 
 ## ig-reel beats
 ```
-  0:17.1   2.2s          Bank jao, KYC do, paisa wapas.
-  0:19.3   2.9s          Par sirf apna naam daala? Galti kar di.
-  0:22.2   2.2s          Maa-baap, dada-dadi ka naam bhi daalo.
-  0:24.4   4.0s  CTA     Ghar walon ko bhejo. Shayad ₹86,917 crore mein tumhara bhi hai.
+  0:19.3   2.2s          Bank jao, KYC do, paisa wapas.
+  0:21.4   2.9s          Par sirf apna naam daala? Galti kar di.
+  0:24.4   2.2s          Maa-baap, dada-dadi ka naam bhi daalo.
+  0:26.6   4.0s  CTA     Ghar walon ko bhejo. Shayad ₹86,917 crore mein tumhara bhi hai.
 ------------------------------------------------------------------------
-  - Beat 1 takes 3.6s to say. Cut it to 8 words or fewer, or the hook lands after the decision has been made.
-  - Beat(s) 2, 4 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.
-  - Loops: the last beat repeats "86,917, crore, mein" from the hook. Second watches are free reach.
-  - 3.6s under target. Either add 9 words or shoot it short. Short is usually right.
+  - Beat 1 takes 5.8s to say. Cut it to 8 words or fewer, or the hook lands after the decision has been made.
+  - Beat(s) 1, 2, 4 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.
+  - Loops: the last beat repeats "86,917, bhi, crore" from the hook. Second watches are free reach.
+  - Length is on target (30.5s against 32.0s).
 
 ```
 
@@ -53,11 +53,11 @@
   VOICE         #######.................  30.0
                 0.0 contractions, 0.0 personal pronouns per 100 words, 0 structural tell(s)
 --------------------------------------------------------------
-  HUMAN SCORE   ############............  52.0   REVIEW
+  HUMAN SCORE   #############...........  54.0   REVIEW
 
   Weakest signal: VOICE. Fix that first.
 
 ```
 
 ## Length
-~28.4s at 165 wpm
+~30.5s at 165 wpm
