@@ -39,3 +39,9 @@ Dropped: restaurant service charge (hookgate 60; also widely covered).
 
 ## pp-lawaris DROPPED (user, 1 Jan 2027)
 18.86 lakh UDGAM users + ₹760 cr/month payouts after RBI's mass campaigns = people already know it. Few YouTube videos does not mean unknown: awareness also comes from RBI/bank campaigns, news and SMS. Novelty check must also ask "has the government/banks/news already told everyone?"
+
+## Round 4: Bank locker 100x rent cap (candidate)
+- Fact: RBI locker directions 18 Aug 2021 (effective 1 Jan 2022): bank liability = 100 x annual rent for fire/theft/burglary/building collapse/employee fraud; none for natural calamities; bank need not insure contents (RBI notification 12146; Business Standard; Moneylife "Bank locker shocker"). Rent ₹700 to ₹32,000 a year (Business Standard 2023).
+- Saturation: YouTube "100 times rent" angle best 3,128 views; generic "locker new rules" 1.37 lakh (one video), 43K. Competitors: only 1 line ("locker ka tension") in a gold post.
+- Campaign check: rule was news in 2021-23 and holders signed new agreements, but the cap itself is not campaigned.
+- Loans after death: DROPPED, saturated (6.6 lakh, 2.2 lakh, 1.8 lakh videos).
