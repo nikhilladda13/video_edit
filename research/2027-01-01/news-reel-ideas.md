@@ -36,3 +36,6 @@ Dropped: restaurant service charge (hookgate 60; also widely covered).
 - Nominee vs legal heir: 3 with 1L+ (best 2.76 lakh, Bengali, SC judgment) -> partly made
 - Zomato vs restaurant price: 1 with 1L+ (4 lakh)
 - Calibration: our hit "52 week saving challenge" shows 3 with 1L+ today (6.5 lakh best), so the count is rough; Instagram itself can't be searched.
+
+## pp-lawaris DROPPED (user, 1 Jan 2027)
+18.86 lakh UDGAM users + ₹760 cr/month payouts after RBI's mass campaigns = people already know it. Few YouTube videos does not mean unknown: awareness also comes from RBI/bank campaigns, news and SMS. Novelty check must also ask "has the government/banks/news already told everyone?"

@@ -1,3 +1,4 @@
+# DROPPED 1 Jan 2027: topic already widely known (RBI campaigns). Do not build.
 # pp-lawaris: ₹86,917 crore unclaimed bank money (draft, 1 Jan 2027, not approved)
 Format: #26 Cheat Sheet / #23 Step-by-Step with open loops. Saturation: YouTube top 30 = 0 videos with 1L+ views (best 59K).
 ## Facts and sources
