@@ -632,3 +632,45 @@ export const StoryThanksShot: React.FC = () => (
     </div>
   </Page>
 );
+
+// ---- Links highlight (1 Jan 2027): cover + Facebook follow story. Apple emoji as images only.
+const FB_ICON = (sz: number) => (
+  <div style={{ width: sz, height: sz, borderRadius: sz * 0.22, background: LIME, color: INK, display: "flex", alignItems: "flex-end", justifyContent: "center", fontWeight: 800, fontSize: sz * 0.95, lineHeight: 0.8, overflow: "hidden", flexShrink: 0 }}>f</div>
+);
+export const HighlightLinksCover: React.FC = () => (
+  <AbsoluteFill style={{ background: INK, alignItems: "center", justifyContent: "center" }}>
+    <div style={{ width: 620, height: 620, borderRadius: 620, background: LIME, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <Img src={staticFile("emoji/link.png")} style={{ width: 340, height: 340 }} />
+    </div>
+  </AbsoluteFill>
+);
+export const StoryFacebookFollow: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "260px 0 300px", boxSizing: "border-box", justifyContent: "space-between" }}>
+      <div style={{ fontWeight: 700, fontSize: 46, letterSpacing: 2 }}>the paisa plot<Dot size={14} ml={4} /> ab facebook pe</div>
+      <div style={{ background: INK, color: LIME, borderRadius: 40, padding: "40px 44px 46px", display: "flex", alignItems: "center", gap: 36 }}>
+        {FB_ICON(190)}
+        <div>
+          <div style={{ fontWeight: 600, fontSize: 64 }}>follow karo</div>
+          <div style={{ fontWeight: 800, fontSize: 122, lineHeight: 0.95, letterSpacing: -6 }}>Facebook</div>
+        </div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 70, lineHeight: 1.12, letterSpacing: -2 }}>
+        <div>✓ roz nayi reels</div>
+        <div>✓ paison ki kaam ki baatein</div>
+        <div>✓ free, bas follow</div>
+      </div>
+      <div>
+        <div style={{ fontWeight: 800, fontSize: 64, marginBottom: 22, display: "flex", alignItems: "center", gap: 16 }}>
+          <Img src={staticFile("emoji/point-down.png")} style={{ width: 72, height: 72 }} />yahan tap karo
+        </div>
+        <div style={{ border: `8px dashed ${INK}`, borderRadius: 36, height: 190, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 60, letterSpacing: -1 }}>
+          Paisa Plot on Facebook
+        </div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>
+        follow karo<Dot size={20} ml={4} />
+      </div>
+    </div>
+  </Page>
+);
