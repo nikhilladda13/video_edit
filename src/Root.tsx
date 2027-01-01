@@ -15,6 +15,7 @@ import { CharShowcase, CHAR_FRAMES } from "./templates/char/Presenter";
 import { sampleProps, sampleOddsProps, SAMPLE_FRAMES } from "./templates/depth/sample";
 import { PackCover, PackDaily, PackWeekly, PackMonthly, PackDate, PackHustle } from "./paisaplot/SavingsPack";
 import { CoverOdWobble } from "./reels/od-wobble-seam/Cover";
+import { CoverOdXiNoIndian } from "./reels/od-xi-no-indian/Cover";
 import { SFForest, SFMidnight, SFPaper } from "./paisaplot/StyleFrames";
 import { CoverS1P1 } from "./paisaplot/Cover";
 import { NandiMood, NandiNet, NandiWhy, NANDI_MOOD_FRAMES, NANDI_NET_FRAMES, NANDI_WHY_FRAMES } from "./nandi/Nandi";
@@ -135,6 +136,7 @@ export const Root: React.FC = () => (
     <Folder name="OD-Covers">
       <Composition id="odc-ipl27-pathirana" component={CoverIpl27Pathirana} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-rcb" component={CoverIpl27XiRcb} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-od-xi-no-indian" component={CoverOdXiNoIndian} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-no1-tie" component={CoverOdNo1Tie} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-mi" component={CoverIpl27XiMi} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-csk" component={CoverIpl27XiCsk} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
