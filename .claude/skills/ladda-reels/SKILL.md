@@ -63,3 +63,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Owner rejected a green background for greetings: use mango yellow-orange with maroon and red text.
 - Owner's current logo for posts: references/owner-logo.jpg (round, red Ladda's). Use it when a logo is wanted, not the crowned one.
 - New Year 2027: owner went with the cream-to-yellow background with maroon text (current greeting-animation.js).
+- Festival reel (Sankranti/Pongal 2027): references/festival-reel.js and festival-music.py. 23s, animated scenes in cream style, owner's logo at the end.
