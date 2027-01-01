@@ -8,7 +8,7 @@ const html=`<style>${font('E',C+'elsie-swash-caps.woff2')}${font('J',C+'jost.wof
 body{margin:0;width:1080px;height:1350px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 50%,#FFF3B0 0,#FFD23F 32%,#FFAE12 68%,#F58A07);color:#6E0F12}
 div,svg,img{position:absolute}.c{left:0;width:1080px;text-align:center;white-space:nowrap}</style>
 <svg id="bg" width="1080" height="1350"></svg>
-<div class="c" id="logo" style="top:60px"><div class="c" style="font:78px/1 E">Ladda’s</div><div class="c" style="top:90px;font:600 20px J;letter-spacing:9px;text-indent:9px;color:#B5121B">ALPHONSO MANGOES</div></div>
+<div id="logo" style="left:421px;top:22px;width:238px;height:238px;border-radius:50%;overflow:hidden;box-shadow:0 10px 26px #8a450055;background:#fff"><img src="${b(__dirname+'/owner-logo.jpg','image/jpeg')}" style="width:248.4px;left:-5px;top:-11px"></div>
 <div class="c" id="tag" style="top:268px;font:italic 38px J">A new year. A new season. The same sweetness.</div>
 <div id="hello" style="left:150px;top:350px;font:170px/1 G;color:#B5121B">Hello!</div>
 <div id="d1" style="left:132px;top:515px;width:230px;text-align:center;font:330px/1 H">2</div>
