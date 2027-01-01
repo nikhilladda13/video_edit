@@ -1,329 +1,338 @@
 // Reel "od-xi-no-indian" (@odds._.decoded): World Test XI 2026 by Vaughan & Waugh, not one Indian.
-// Remake of reference DhmoOA2uPIz with the user's own script (reel-v2). Footage = the user's reel-v2 clips
-// (their burned text is covered by our header, name band and caption bar). Photos: frames in Test whites
-// (footage), Dinusha from srilankacricket.lk. Fact source: technosports.co.in/world-test-xi-2026.
+// v2 (1 Jan 2027): 1:1 with reference DhmoOA2uPIz: full-screen clean footage, big mid-screen captions (keyword
+// yellow), one clip per named player, and the reference graphics (XI card, parking swap, balloons, bowling
+// lanes, matchbox). Clips: user's reel-v2 (+3 from the reference) with burned text removed (clips/*.mp4).
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { loadFont } from "@remotion/google-fonts/Inter";
-import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
+import { AbsoluteFill, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, Img } from "remotion";
+import { loadFont } from "@remotion/google-fonts/Montserrat";
 import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, type ReelProps } from "../../components";
 import { MusicBed, Roll, Sfx, type SfxName } from "../../motion";
 import words from "../../../public/reels/od-xi-no-indian/captions.words.json";
 
-const FONT = loadFont("normal", { weights: ["600", "800", "900"] }).fontFamily;
-const DISP = loadAnton().fontFamily;
+const FONT = loadFont("normal", { weights: ["700", "800", "900"] }).fontFamily;
 export const AUDIO = "reels/od-xi-no-indian/vo.wav";
 const W = words as { word: string; start: number; end: number }[];
-const VO_END = 46.4;
-export const durationInFrames = Math.round((VO_END + 1.4) * 30);
+const VO_END = W[W.length - 1].end;
+export const durationInFrames = Math.round((VO_END + 1.2) * 30);
 const END = durationInFrames;
 const F = (s: number) => Math.round(s * 30);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = (f: number, a: number, d = 8) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-const pop = (f: number, a: number, d = 9) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.8)) });
-
-const CREAM = "#F3EFE6", NAVY = "#14244C", RED = "#D7263D", GOLD = "#F2B705", BLUE = "#1F6FE0", GREY = "#9AA1AE";
-const ph = (n: string) => staticFile(`reels/od-xi-no-indian/ph/${n}.jpg`);
+const pop = (f: number, a: number, d = 9) => interpolate(f, [a, a + d], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.7)) });
 const w = (i: number) => W[i].start;
 
-// Spoken moments (s) from captions.words.json (after atempo 1.04).
+const NAVY = "#1B2340", RED = "#E03A3E", YEL = "#FFD23F", INK = "#1E2433";
+const SHADOW = "0 6px 0 rgba(0,0,0,.35), 0 0 30px rgba(0,0,0,.55)";
+
 const T = {
-  lost: w(2), y26: w(7), xi: w(10), notone: w(17), indian: w(19), vaughan: w(22), waugh: w(26),
+  xi: w(8), notone: w(17), indian: w(19), vaughan: w(22), waugh: w(25),
   names: [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41].map(w), almost: w(42), wanted: w(46), rahul: w(49),
-  but: w(52), head: w(57), two: w(59), padikkal: w(67), avg: w(69), more: w(70), suthar: w(77), june: w(84),
+  but: w(52), head: w(57), two: w(59), padikkal: w(66), avg: w(69), more: w(70), suthar: w(77), debut: w(82),
   w23: w(85), t3: w(89), jansen: w(91), w24: w(96), in7: w(97), fair: w(99), five: w(105), butif: w(109),
   who: w(119), cR: w(122), cP: w(123), cS: w(125), leaving: w(126), comment: w(132),
 };
-// Scene starts (s). Footage scenes use the reel-v2 clip times in `src`.
-const SC = [0, 1.95, 3.05, 7.3, 9.5, 14.7, 15.85, 19.45, 20.1, 21.9, 27.0, 30.0, 32.65, 33.45, 36.0, 39.05, 42.4, 43.1, 43.75, 44.3, END / 30];
 
-const Grid: React.FC = () => (
-  <AbsoluteFill style={{ background: CREAM, backgroundImage: "linear-gradient(rgba(20,36,76,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(20,36,76,.06) 2px,transparent 2px)", backgroundSize: "60px 60px" }} />
-);
+// ---------- timeline: footage clips and graphic scenes ----------
+type Clip = { a: number; b: number; src: string; rate?: number };
+const N = T.names;
+const CLIPS: Clip[] = [
+  { a: 0, b: 1.95, src: "celeb", rate: 0.42 },
+  { a: 1.95, b: 3.05, src: "fans", rate: 0.72 },
+  { a: 7.3, b: 9.5, src: "vaughan", rate: 0.68 },
+  { a: 9.5, b: N[1], src: "head", rate: 0.6 },
+  { a: N[1], b: N[2], src: "ackerman" }, { a: N[2], b: N[3], src: "nicholls" }, { a: N[3], b: N[4], src: "root" },
+  { a: N[4], b: N[5], src: "dinusha" }, { a: N[5], b: N[6], src: "phillips", rate: 0.6 }, { a: N[6], b: N[7], src: "blundell" },
+  { a: N[7], b: N[8], src: "jansen" }, { a: N[8], b: N[9], src: "robinson" }, { a: N[9], b: N[10], src: "starc" },
+  { a: N[10], b: 14.72, src: "abbas" },
+  { a: 14.72, b: 15.85, src: "rahul", rate: 0.52 },
+  { a: 20.1, b: 21.9, src: "padikkal", rate: 0.44 },
+  { a: 27.0, b: 30.0, src: "suthar", rate: 0.55 },
+  { a: 39.05, b: 40.35, src: "fans2", rate: 0.6 },
+  { a: 40.35, b: 42.4, src: "arms", rate: 0.4 },
+  { a: 42.4, b: 43.1, src: "rahul2", rate: 0.7 }, { a: 43.1, b: 43.75, src: "padikkal2", rate: 0.77 }, { a: 43.75, b: 44.3, src: "suthar2", rate: 0.9 },
+];
+const G = { xi: [3.05, 7.3], park: [15.85, 20.1], balloon: [21.9, 27.0], lanes: [30.0, 36.0], match: [36.0, 39.05], end: [44.3, END / 30] };
 
-// One scene window; fades in over a few frames (content already there, no empty frame).
-const Scene: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => {
+const Footage: React.FC = () => {
   const f = useCurrentFrame();
-  const a = F(SC[i]), b = F(SC[i + 1]);
-  if (f < a || f >= b) return null;
-  const s = interpolate(f, [a, a + 6], [1.04, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  return <AbsoluteFill style={{ transform: `scale(${s})` }}>{children}</AbsoluteFill>;
-};
-
-const Foot: React.FC<{ i: number; src: number; rate?: number; tag: string; sub?: string; zoom?: number }> = ({ i, src, rate = 1, tag, sub, zoom = 1.0 }) => {
-  const f = useCurrentFrame();
-  const a = F(SC[i]);
-  const p = pop(f, a + 2, 10);
   return (
-    <Scene i={i}>
-      <AbsoluteFill style={{ background: "#000" }}>
-        <Sequence from={a} layout="none">
-          <OffthreadVideo src={staticFile("reels/od-xi-no-indian/foot.mp4")} startFrom={F(src)} playbackRate={rate} muted
-            style={{ width: 1080, height: 1920, objectFit: "cover", transform: `scale(${zoom + (f - a) * 0.0015})` }} />
-        </Sequence>
-      </AbsoluteFill>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1225, height: 210, display: "flex", alignItems: "center", justifyContent: "center", background: NAVY, borderTop: `6px solid ${GOLD}` }}>
-        <div style={{ transform: `scale(${0.6 + 0.4 * p})`, opacity: p, textAlign: "center" }}>
-          <div style={{ fontFamily: DISP, fontSize: 78, color: GOLD, letterSpacing: 2, lineHeight: 1 }}>{tag}</div>
-          {sub ? <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30, color: "#fff", marginTop: 6 }}>{sub}</div> : null}
-        </div>
-      </div>
-    </Scene>
-  );
-};
-
-const Header: React.FC = () => {
-  const f = useCurrentFrame();
-  const t = f / 30;
-  const title = t < SC[3] ? "INDIA · TEST CRICKET 2026" : t < SC[9] ? "WORLD TEST XI 2026" : t < SC[14] ? "DIDN'T EVEN COME UP" : t < SC[15] ? "TO BE FAIR..." : "ONE INDIAN IN. WHO?";
-  return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 290, background: NAVY, display: "flex", alignItems: "flex-end", padding: "0 60px 26px", justifyContent: "space-between", boxShadow: "0 8px 30px rgba(0,0,0,.25)" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-        <Img src={staticFile("brand/od-mark.png")} style={{ width: 70, height: 70, borderRadius: 35 }} />
-        <div style={{ fontFamily: DISP, fontSize: 56, color: "#fff", letterSpacing: 1 }}>{title}</div>
-      </div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 26, color: "#fff", background: RED, padding: "8px 16px", borderRadius: 10, marginRight: 150 }}>TEST XI</div>
-    </div>
-  );
-};
-
-const Caption: React.FC = () => {
-  const f = useCurrentFrame();
-  const t = f / 30;
-  const i = W.findIndex((x) => x.start <= t && t < x.end + 0.25);
-  let k = i;
-  if (k < 0) { for (let j = W.length - 1; j >= 0; j--) if (W[j].start <= t) { k = j; break; } }
-  if (k < 0 || t > VO_END + 0.3) return <div style={{ position: "absolute", left: 0, right: 0, top: 1660, height: 260, background: NAVY }} />;
-  const s = Math.floor(k / 4) * 4;
-  const grp = W.slice(s, s + 4);
-  return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1660, height: 260, background: NAVY, borderTop: `8px solid ${GOLD}`, display: "flex", justifyContent: "center", paddingTop: 34 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 18px", maxWidth: 820, fontFamily: FONT, fontWeight: 900, fontSize: 60, lineHeight: 1.15 }}>
-        {grp.map((x, j) => <span key={j} style={{ color: s + j === k ? GOLD : "#fff", opacity: x.start <= t ? 1 : 0.35 }}>{x.word}</span>)}
-      </div>
-    </div>
-  );
-};
-
-const Stat: React.FC<{ n: string; l: string; at: number; red?: boolean }> = ({ n, l, at, red }) => {
-  const f = useCurrentFrame();
-  const p = pop(f, F(at));
-  return (
-    <div style={{ width: 330, height: 330, background: "#fff", borderRadius: 28, boxShadow: "0 14px 40px rgba(20,36,76,.15)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: `scale(${0.5 + 0.5 * p})`, opacity: p }}>
-      <div style={{ fontFamily: DISP, fontSize: 190, color: red ? RED : NAVY, lineHeight: 1 }}><Roll text={n} at={F(at)} /></div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 36, color: GREY, letterSpacing: 3 }}>{l}</div>
-    </div>
-  );
-};
-
-const S1b: React.FC = () => (
-  <Scene i={1}><Grid />
-    <div style={{ position: "absolute", top: 400, left: 0, right: 0, textAlign: "center", fontFamily: DISP, fontSize: 130, color: NAVY }}>INDIA</div>
-    <div style={{ position: "absolute", top: 560, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 48, color: RED, letterSpacing: 4 }}>UNBEATEN IN 2026</div>
-    <div style={{ position: "absolute", top: 720, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 60 }}>
-      <Stat n="5" l="TESTS" at={SC[1]} /><Stat n="0" l="LOST" at={SC[1] + 0.3} red />
-    </div>
-  </Scene>
-);
-
-// XI data in batting order of the script.
-const XI = [
-  ["head", "HEAD", "AUS", "#F2B705"], ["ackerman", "ACKERMAN", "SA", "#1B8A4B"], ["nicholls", "NICHOLLS", "NZ", "#111"], ["root", "ROOT", "ENG", "#C8102E"],
-  ["dinusha", "DINUSHA", "SL", "#1F4FA8"], ["phillips", "PHILLIPS", "NZ", "#111"], ["blundell", "BLUNDELL", "NZ", "#111"], ["jansen", "JANSEN", "SA", "#1B8A4B"],
-  ["robinson", "ROBINSON", "ENG", "#C8102E"], ["starc", "STARC", "AUS", "#F2B705"], ["abbas", "ABBAS", "PAK", "#0B6E3A"],
-] as const;
-
-const Card: React.FC<{ k: string; name: string; c: string; at: number; size?: number; hi?: boolean; dim?: boolean }> = ({ k, name, c, at, size = 210, hi, dim }) => {
-  const f = useCurrentFrame();
-  const p = pop(f, F(at));
-  return (
-    <div style={{ width: size, background: "#fff", borderRadius: 22, overflow: "hidden", boxShadow: hi ? `0 0 0 8px ${GOLD}, 0 18px 40px rgba(20,36,76,.3)` : "0 10px 26px rgba(20,36,76,.15)", transform: `scale(${(0.4 + 0.6 * p) * (hi ? 1.08 : 1)})`, opacity: p * (dim ? 0.45 : 1) }}>
-      <div style={{ height: 12, background: c }} />
-      <Img src={ph(k)} style={{ width: size, height: size, objectFit: "cover", display: "block" }} />
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: size * 0.13, color: NAVY, textAlign: "center", padding: "10px 0 12px" }}>{name}</div>
-    </div>
-  );
-};
-
-const S2: React.FC = () => {
-  const f = useCurrentFrame();
-  const st = pop(f, F(T.notone), 10);
-  return (
-    <Scene i={2}><Grid />
-      <div style={{ position: "absolute", top: 330, left: 0, right: 0, textAlign: "center", fontFamily: DISP, fontSize: 110, color: NAVY }}>WORLD TEST XI</div>
-      <div style={{ position: "absolute", top: 455, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 40, color: RED, letterSpacing: 3 }}>OF THE YEAR · 2026</div>
-      <div style={{ position: "absolute", top: 580, left: 90, right: 90, display: "flex", flexWrap: "wrap", gap: 26, justifyContent: "center" }}>
-        {Array.from({ length: 11 }).map((_, i) => {
-          const p = pop(f, F(SC[2] + 0.06 * i));
-          return <div key={i} style={{ width: 150, height: 180, borderRadius: 18, background: "#fff", border: `4px dashed ${GREY}`, opacity: p, transform: `scale(${p})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISP, fontSize: 80, color: "#D8DCE3" }}>?</div>;
-        })}
-      </div>
-      <div style={{ position: "absolute", top: 1180, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: st, transform: `rotate(-6deg) scale(${2 - st})` }}>
-        <div style={{ border: `10px solid ${RED}`, borderRadius: 20, padding: "14px 40px", fontFamily: DISP, fontSize: 104, color: RED, background: "rgba(255,255,255,.92)", lineHeight: 1.05, textAlign: "center" }}>NOT ONE<br />INDIAN</div>
-      </div>
-    </Scene>
-  );
-};
-
-const S4: React.FC = () => {
-  const f = useCurrentFrame();
-  const t = f / 30;
-  const cur = T.names.reduce((acc, x, i) => (x <= t ? i : acc), -1);
-  return (
-    <Scene i={4}><Grid />
-      <div style={{ position: "absolute", top: 315, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 40, color: RED, letterSpacing: 3 }}>PICKED BY VAUGHAN &amp; WAUGH</div>
-      <div style={{ position: "absolute", top: 385, left: 40, right: 40, display: "flex", flexWrap: "wrap", gap: "22px 22px", justifyContent: "center" }}>
-        {XI.map(([k, n, , c], i) => <Card key={k} k={k} name={n} c={c} at={T.names[i]} size={220} hi={i === cur} />)}
-      </div>
-    </Scene>
-  );
-};
-
-const S6: React.FC = () => {
-  const f = useCurrentFrame();
-  const sw = ease(f, F(T.but), 12);
-  return (
-    <Scene i={6}><Grid />
-      <div style={{ position: "absolute", top: 330, left: 0, right: 0, textAlign: "center", fontFamily: DISP, fontSize: 112, color: NAVY }}>THE OPENER SPOT</div>
-      <div style={{ position: "absolute", top: 460, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 40, color: GREY, letterSpacing: 3 }}>ONE SPOT. TWO NAMES.</div>
-      <div style={{ position: "absolute", top: 560, left: 290, width: 500, height: 960, borderRadius: 40, background: NAVY, padding: 26 }}>
-        <div style={{ fontFamily: DISP, fontSize: 60, color: GOLD, textAlign: "center" }}>OPENER</div>
-        <div style={{ position: "absolute", left: 60, top: 160, transform: `translateX(${-640 * sw}px) rotate(${-12 * sw}deg)`, opacity: 1 - sw * 0.7 }}>
-          <Card k="rahul" name="KL RAHUL" c={BLUE} at={SC[6] + 0.1} size={380} hi={f >= F(T.rahul) && sw === 0} />
-        </div>
-        <div style={{ position: "absolute", left: 60, top: 160, transform: `translateX(${640 * (1 - sw)}px)` }}>
-          {sw > 0 ? <Card k="head" name="TRAVIS HEAD" c={GOLD} at={T.but} size={380} hi /> : null}
-        </div>
-      </div>
-    </Scene>
-  );
-};
-
-const S9: React.FC = () => {
-  const f = useCurrentFrame();
-  const rise = ease(f, F(T.padikkal), 40);
-  const others = ["head", "ackerman", "nicholls", "root", "dinusha", "phillips", "blundell"];
-  const more = pop(f, F(T.more));
-  return (
-    <Scene i={9}><Grid />
-      <div style={{ position: "absolute", top: 760, left: 60, right: 60, borderTop: `5px dashed ${RED}` }} />
-      <div style={{ position: "absolute", top: 715, left: 70, fontFamily: FONT, fontWeight: 900, fontSize: 28, color: RED, letterSpacing: 2 }}>XI BATTERS</div>
-      {others.map((k, i) => {
-        const x = 70 + i * 132, y = 830 + (i % 2) * 90;
-        const bob = Math.sin((f + i * 9) / 14) * 8;
+    <>
+      {CLIPS.map((c, i) => {
+        const a = F(c.a), b = F(c.b);
+        if (f < a - 1 || f >= b) return null;
+        const z = 1 + (f - a) * 0.0012;
         return (
-          <div key={k} style={{ position: "absolute", left: x, top: y + bob, width: 118, display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <Img src={ph(k)} style={{ width: 118, height: 118, borderRadius: 59, objectFit: "cover", border: `6px solid ${GREY}`, filter: "grayscale(.8)" }} />
-            <div style={{ width: 3, height: 90, background: GREY }} />
-          </div>
+          <Sequence key={i} from={a} durationInFrames={b - a} layout="none">
+            <AbsoluteFill style={{ background: "#000" }}>
+              <OffthreadVideo src={staticFile(`reels/od-xi-no-indian/clips/${c.src}.mp4`)} playbackRate={c.rate ?? 1} muted
+                style={{ width: 1080, height: 1920, objectFit: "cover", transform: `scale(${z})` }} />
+              <AbsoluteFill style={{ background: "linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45) 75%,rgba(0,0,0,.2))" }} />
+            </AbsoluteFill>
+          </Sequence>
         );
       })}
-      <div style={{ position: "absolute", left: 300, top: 1080 - 640 * rise, width: 480, display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <div style={{ width: 400, height: 400, borderRadius: 200, overflow: "hidden", border: `14px solid ${BLUE}`, boxShadow: "0 20px 50px rgba(31,111,224,.45)", position: "relative" }}>
-          <Img src={ph("padikkal")} style={{ width: 400, height: 400, objectFit: "cover" }} />
-        </div>
-        <div style={{ marginTop: -60, background: BLUE, color: "#fff", borderRadius: 24, padding: "6px 30px", fontFamily: DISP, fontSize: 110, lineHeight: 1.05, opacity: f >= F(T.avg) ? 1 : 0 }}><Roll text="97.60" at={F(T.avg)} /></div>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 34, color: NAVY, marginTop: 6 }}>PADIKKAL · AVERAGE</div>
-      </div>
-      <div style={{ position: "absolute", top: 1470, left: 0, right: 0, textAlign: "center", fontFamily: DISP, fontSize: 92, color: NAVY, opacity: more, transform: `scale(${0.6 + 0.4 * more})` }}>ABOVE THEM ALL</div>
-    </Scene>
+    </>
   );
 };
 
-const Bar: React.FC<{ k: string; name: string; n: string; tests: string; at: number; h: number; c: string }> = ({ k, name, n, tests, at, h, c }) => {
+// Light grid stage with vignette, like the reference.
+const Stage: React.FC<{ children: React.ReactNode; win: number[] }> = ({ children, win }) => {
   const f = useCurrentFrame();
-  const g = ease(f, F(at), 18);
+  if (f < F(win[0]) || f >= F(win[1])) return null;
   return (
-    <div style={{ width: 300, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", height: 1150 }}>
-      <div style={{ fontFamily: DISP, fontSize: 130, color: c, lineHeight: 1, opacity: g > 0 ? 1 : 0 }}><Roll text={n} at={F(at)} /></div>
-      <div style={{ width: 220, height: h * g, background: c, borderRadius: "18px 18px 0 0", marginTop: 10 }} />
-      <Img src={ph(k)} style={{ width: 170, height: 170, borderRadius: 85, objectFit: "cover", border: `8px solid ${c}`, marginTop: -60, background: "#fff" }} />
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: NAVY, marginTop: 8 }}>{name}</div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 30, color: "#fff", background: c, borderRadius: 10, padding: "4px 14px", opacity: g }}>{tests}</div>
+    <AbsoluteFill style={{ background: "#F4F4F2" }}>
+      <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(0,0,0,.055) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.055) 2px,transparent 2px)", backgroundSize: "54px 54px" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0) 45%, rgba(0,0,0,.22) 100%)" }} />
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+// ---------- captions (reference style: 1-3 big words, keyword yellow) ----------
+const KEY = /^(2026|NOT|ONE|Indian|Vaughan|Waugh|almost|KL|Rahul|Travis|Head|two|Indians|Padikkal|97\.60|XI|Suthar|June|23|3|Tests|Jansen|24|7|FIVE|who|leaving|Comment|Test|single)/i;
+const NAMEIDX = new Set([30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41]);
+const chunks: number[][] = (() => {
+  const out: number[][] = []; let cur: number[] = [];
+  W.forEach((x, i) => {
+    cur.push(i);
+    const endP = /[.,?!…]$/.test(x.word) || NAMEIDX.has(i) || cur.length >= 3;
+    if (endP) { out.push(cur); cur = []; }
+  });
+  if (cur.length) out.push(cur);
+  return out;
+})();
+const inGraphic = (t: number) => Object.values(G).some(([a, b]) => t >= a && t < b);
+const Captions: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = f / 30;
+  if (inGraphic(t)) return null;
+  const ci = chunks.findIndex((c) => W[c[0]].start <= t && (chunks[chunks.indexOf(c) + 1] ? t < W[chunks[chunks.indexOf(c) + 1][0]].start : t < VO_END + 0.5));
+  if (ci < 0) return null;
+  const c = chunks[ci];
+  const p = pop(f, F(W[c[0]].start), 6);
+  const isName = c.length === 1 && NAMEIDX.has(c[0]);
+  return (
+    <div style={{ position: "absolute", left: 60, right: 60, top: 1180, height: 340, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: isName ? 120 : 96, lineHeight: 1.02, letterSpacing: -2, textShadow: SHADOW, transform: `scale(${0.75 + 0.25 * p})`, textTransform: isName ? "none" : "uppercase" }}>
+        {c.map((i) => {
+          const wd = W[i].word.replace(/[,]$/, "");
+          const on = W[i].start <= t + 0.02;
+          const key = isName || KEY.test(wd.replace(/[^A-Za-z0-9.]/g, ""));
+          return <span key={i} style={{ color: key ? YEL : "#fff", opacity: on ? 1 : 0, marginRight: 22, display: "inline-block" }}>{wd}</span>;
+        })}
+      </div>
     </div>
   );
 };
 
-const Bars: React.FC<{ i: number; showJ: boolean }> = ({ i, showJ }) => {
+// ---------- XI card ----------
+const TEAM = [
+  ["HEAD", "#F5B800"], ["ACKERMAN", "#1E9E55"], ["NICHOLLS", "#151515"], ["ROOT", "#D7263D"],
+  ["DINUSHA", "#6C3FB5"], ["PHILLIPS", "#151515"], ["BLUNDELL", "#151515"], ["JANSEN", "#1E9E55"],
+  ["ROBINSON", "#D7263D"], ["STARC", "#F5B800"], ["ABBAS", "#138A4A"],
+] as const;
+const Person: React.FC<{ c: string; size: number }> = ({ c, size }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100">
+    <rect x="0" y="0" width="100" height="100" rx="14" fill={c} />
+    <circle cx="50" cy="38" r="17" fill="#fff" />
+    <path d="M18 92 C20 66 36 58 50 58 C64 58 80 66 82 92 Z" fill="#fff" />
+  </svg>
+);
+const XICard: React.FC<{ at: number; hiIdx?: number }> = ({ at, hiIdx }) => {
   const f = useCurrentFrame();
-  const per = pop(f, F(T.in7 + 0.3));
+  const p = pop(f, F(at), 12);
   return (
-    <Scene i={i}><Grid />
-      <div style={{ position: "absolute", top: 320, left: 0, right: 0, textAlign: "center", fontFamily: DISP, fontSize: 100, color: NAVY }}>SUTHAR vs JANSEN</div>
-      <div style={{ position: "absolute", top: 435, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 38, color: RED, letterSpacing: 3 }}>TEST WICKETS IN 2026</div>
-      <div style={{ position: "absolute", top: 330, left: 140, right: 140, display: "flex", justifyContent: "space-between" }}>
-        <Bar k="suthar" name="SUTHAR" n="23" tests="3 TESTS" at={T.w23} h={600} c={RED} />
-        {showJ ? <Bar k="jansen" name="JANSEN" n="24" tests="7 TESTS" at={T.w24} h={626} c={NAVY} /> : <div style={{ width: 300 }} />}
-      </div>
-      {showJ ? <div style={{ position: "absolute", top: 1530, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: per }}>
-        <div style={{ border: `5px solid ${RED}`, borderRadius: 16, padding: "8px 26px", fontFamily: FONT, fontWeight: 900, fontSize: 40, color: RED, background: "#fff" }}>7.7 WICKETS PER TEST vs 3.4</div>
-      </div> : null}
-    </Scene>
-  );
-};
-
-const S14: React.FC = () => {
-  const f = useCurrentFrame();
-  const jf = pop(f, F(T.five));
-  return (
-    <Scene i={14}><Grid />
-      <div style={{ position: "absolute", top: 420, left: 240, width: 600, height: 700, borderRadius: 30, background: "#C9A26B", boxShadow: "inset 0 0 0 14px #A87F45, 0 20px 50px rgba(0,0,0,.2)", display: "flex", justifyContent: "center", gap: 46, paddingTop: 70 }}>
-        {Array.from({ length: 5 }).map((_, i) => {
-          const p = pop(f, F(T.fair + 0.25 * i));
+    <div style={{ width: 860, background: "#fff", borderRadius: 34, boxShadow: "0 30px 70px rgba(0,0,0,.22)", padding: "0 0 34px", transform: `translateY(${(1 - p) * 300}px) scale(${0.85 + 0.15 * p})`, opacity: p, overflow: "hidden" }}>
+      <div style={{ background: NAVY, color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 46, textAlign: "center", padding: "20px 0" }}>WORLD TEST XI 2026</div>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "26px 30px", padding: "34px 40px 0" }}>
+        {TEAM.map(([n, c], i) => {
+          const q = pop(f, F(at + 0.25 + i * 0.07), 8);
+          const hi = hiIdx === i;
           return (
-            <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: `translateY(${(1 - p) * -300}px)`, opacity: p }}>
-              <div style={{ width: 44, height: 44, borderRadius: 22, background: RED }} />
-              <div style={{ width: 22, height: 360, background: "#F4E2C0", borderRadius: 8 }} />
+            <div key={n} style={{ width: 160, display: "flex", flexDirection: "column", alignItems: "center", transform: `scale(${q})`, opacity: q }}>
+              <div style={{ borderRadius: 18, boxShadow: hi ? `0 0 0 8px ${RED}` : "none" }}><Person c={c} size={132} /></div>
+              <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 24, color: INK, marginTop: 8 }}>{n}</div>
             </div>
           );
         })}
-        <div style={{ position: "absolute", bottom: 50, left: 60, right: 60, background: NAVY, borderRadius: 18, padding: "18px 0", textAlign: "center" }}>
-          <div style={{ fontFamily: DISP, fontSize: 80, color: "#fff", lineHeight: 1 }}>INDIA</div>
-          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 30, color: GOLD }}>TEST MATCHES 2026</div>
+      </div>
+    </div>
+  );
+};
+const SceneXI: React.FC = () => {
+  const f = useCurrentFrame();
+  const inA = F(T.xi + 1.2), rej = F(T.notone - 0.15);
+  const fly = ease(f, inA, 14), out = ease(f, rej, 12);
+  const st = pop(f, F(T.notone), 10), st2 = pop(f, F(T.indian), 10);
+  return (
+    <Stage win={G.xi}>
+      <div style={{ position: "absolute", top: 400, left: 110 }}><XICard at={G.xi[0]} /></div>
+      <div style={{ position: "absolute", left: 470, top: 770, transform: `translate(${(1 - fly) * 700 + out * 760}px, ${out * -120}px) rotate(${out * 30}deg)`, opacity: fly * (1 - out * 0.3) }}>
+        <div style={{ width: 150, padding: 10, background: "#fff", borderRadius: 18, boxShadow: "0 20px 40px rgba(0,0,0,.3)", display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <Person c="#1F6FE0" size={128} /><div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 24, color: INK }}>INDIA</div>
         </div>
       </div>
-      <div style={{ position: "absolute", top: 1230, left: 0, right: 0, textAlign: "center", fontFamily: DISP, fontSize: 170, color: RED, opacity: jf, transform: `scale(${0.5 + 0.5 * jf})` }}>JUST FIVE.</div>
-    </Scene>
+      <div style={{ position: "absolute", top: 1330, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 110, lineHeight: 1, letterSpacing: -2 }}>
+        <div style={{ color: NAVY, opacity: st, transform: `scale(${0.6 + 0.4 * st})` }}>NOT ONE</div>
+        <div style={{ color: RED, opacity: st2, transform: `scale(${0.6 + 0.4 * st2})` }}>INDIAN</div>
+      </div>
+    </Stage>
   );
 };
 
-const S19: React.FC = () => {
+// ---------- opener parking ----------
+const Car: React.FC<{ c: string; label: string }> = ({ c, label }) => (
+  <svg width="230" height="400" viewBox="0 0 230 400">
+    <rect x="15" y="10" width="200" height="380" rx="70" fill={c} />
+    <rect x="40" y="70" width="150" height="80" rx="24" fill="#CFE6FF" opacity=".9" />
+    <rect x="40" y="270" width="150" height="60" rx="22" fill="#CFE6FF" opacity=".75" />
+    <rect x="50" y="165" width="130" height="95" rx="16" fill="rgba(255,255,255,.18)" />
+    <rect x="0" y="95" width="20" height="60" rx="8" fill="#222" /><rect x="210" y="95" width="20" height="60" rx="8" fill="#222" />
+    <rect x="0" y="260" width="20" height="60" rx="8" fill="#222" /><rect x="210" y="260" width="20" height="60" rx="8" fill="#222" />
+    <text x="115" y="226" textAnchor="middle" fontFamily="Montserrat" fontWeight="900" fontSize="38" fill="#fff">{label}</text>
+  </svg>
+);
+const ScenePark: React.FC = () => {
   const f = useCurrentFrame();
-  const lo = pop(f, F(T.leaving));
-  const cm = pop(f, F(T.comment));
+  const inR = ease(f, F(G.park[0]), 22);
+  const outR = interpolate(f, [F(T.but - 0.2), F(T.but + 0.6)], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const inH = ease(f, F(T.but + 0.7), 20);
   return (
-    <Scene i={19}><Grid />
-      <div style={{ position: "absolute", top: 320, left: 0, right: 0, textAlign: "center", fontFamily: DISP, fontSize: 104, color: NAVY }}>ONE INDIAN IN.</div>
-      <div style={{ position: "absolute", top: 435, left: 0, right: 0, textAlign: "center", fontFamily: DISP, fontSize: 84, color: RED }}>WHO IS IT?</div>
-      <div style={{ position: "absolute", top: 560, left: 60, right: 60, display: "flex", justifyContent: "center", gap: 30 }}>
-        <Card k="rahul" name="RAHUL" c={BLUE} at={SC[19]} size={290} />
-        <Card k="padikkal" name="PADIKKAL" c={BLUE} at={SC[19] + 0.1} size={290} />
-        <Card k="suthar" name="SUTHAR" c={RED} at={SC[19] + 0.2} size={290} />
+    <Stage win={G.park}>
+      <div style={{ position: "absolute", left: 190, top: 420, width: 700, height: 1000, background: "#3A3F55", borderRadius: 40, boxShadow: "0 30px 60px rgba(0,0,0,.3)", overflow: "hidden" }}>
+        <div style={{ position: "absolute", top: 40, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 70, color: YEL }}>OPENER</div>
+        <div style={{ position: "absolute", left: 180, top: 160, width: 340, height: 540, borderLeft: "12px solid #fff", borderRight: "12px solid #fff", borderTop: "12px solid #fff" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 830, borderTop: "10px solid #fff" }} />
+        <div style={{ position: "absolute", left: 235, top: 230, transform: `translateY(${(1 - inR) * 900 + outR * 900}px)` }}><Car c="#2F6FE4" label="RAHUL" /></div>
+        <div style={{ position: "absolute", left: 235, top: 230, transform: `translateY(${(1 - inH) * 900}px)` }}><Car c="#1E9E55" label="HEAD" /></div>
       </div>
-      <div style={{ position: "absolute", top: 1045, left: 60, right: 60, display: "flex", justifyContent: "center", gap: 30, fontFamily: FONT, fontWeight: 900, fontSize: 30, color: NAVY }}>
-        <div style={{ width: 290, textAlign: "center" }}>AVG 76.33</div><div style={{ width: 290, textAlign: "center" }}>AVG 97.60</div><div style={{ width: 290, textAlign: "center" }}>23 WKTS · 3 TESTS</div>
-      </div>
-      <div style={{ position: "absolute", top: 1170, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: lo, transform: `scale(${0.6 + 0.4 * lo})` }}>
-        <div style={{ background: RED, color: "#fff", borderRadius: 20, padding: "14px 36px", fontFamily: DISP, fontSize: 76 }}>WHO ARE YOU LEAVING OUT?</div>
-      </div>
-      <div style={{ position: "absolute", top: 1330, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: cm, transform: `scale(${0.6 + 0.4 * cm})` }}>
-        <div style={{ background: "#fff", color: NAVY, borderRadius: 50, padding: "14px 40px", fontFamily: FONT, fontWeight: 900, fontSize: 52, display: "flex", alignItems: "center", gap: 16, boxShadow: "0 10px 30px rgba(20,36,76,.2)" }}>
-          <Img src={staticFile("emoji/speech-balloon.png")} style={{ width: 60, height: 60 }} />COMMENT BELOW
+    </Stage>
+  );
+};
+
+// ---------- balloons ----------
+const Balloon: React.FC<{ c: string; size: number; label?: string; big?: string }> = ({ c, size, label, big }) => (
+  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: size * 1.6 }}>
+    <div style={{ width: size, height: size * 1.12, borderRadius: "50% 50% 46% 46%", background: `radial-gradient(circle at 35% 30%, #fff8 0, ${c} 40%, ${c} 100%)`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: size * 0.45, color: "#fff", boxShadow: "inset -10px -14px 0 rgba(0,0,0,.12)" }}>{big}</div>
+    <div style={{ width: 3, height: size * 0.35, background: "#8A8F99" }} />
+    <div style={{ width: size * 0.22, height: size * 0.16, background: "#8B5A2B", borderRadius: 4 }} />
+    {label ? <div style={{ marginTop: 6, fontFamily: FONT, fontWeight: 800, fontSize: Math.max(20, size * 0.2), color: INK }}>{label}</div> : null}
+  </div>
+);
+const SceneBalloons: React.FC = () => {
+  const f = useCurrentFrame();
+  const others: [string, string, number, number][] = [["HEAD", "#F5B800", 110, 1000], ["ACKERMAN", "#1E9E55", 250, 880], ["NICHOLLS", "#6E7480", 380, 960], ["ROOT", "#D7263D", 520, 900], ["DINUSHA", "#6C3FB5", 700, 800], ["PHILLIPS", "#6E7480", 790, 960], ["BLUNDELL", "#6E7480", 880, 1080]];
+  const rise = interpolate(f, [F(T.padikkal), F(T.avg + 0.3)], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const ab = pop(f, F(T.more), 10);
+  return (
+    <Stage win={G.balloon}>
+      {others.map(([n, c, x, y], i) => {
+        const q = pop(f, F(G.balloon[0] + i * 0.08), 10);
+        const bob = Math.sin((f + i * 11) / 16) * 10;
+        return <div key={n} style={{ position: "absolute", left: x - 60, top: y + bob, transform: `scale(${q})`, opacity: q }}><Balloon c={c} size={80} label={n} /></div>;
+      })}
+      <div style={{ position: "absolute", left: 330, top: 1180 - 820 * rise }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <Balloon c="#2F80ED" size={250} big={f >= F(T.avg) ? undefined : ""} />
+          <div style={{ position: "absolute", top: 70, fontFamily: FONT, fontWeight: 900, fontSize: 110, color: "#fff", opacity: f >= F(T.avg) ? 1 : 0 }}><Roll text="97" at={F(T.avg)} /></div>
+          <div style={{ marginTop: -60, background: RED, color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 44, padding: "6px 22px", borderRadius: 10 }}>PADIKKAL</div>
         </div>
       </div>
-    </Scene>
+      <div style={{ position: "absolute", top: 1400, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 92, color: NAVY, opacity: ab, transform: `scale(${0.6 + 0.4 * ab})`, letterSpacing: -2 }}>ABOVE THEM ALL</div>
+    </Stage>
+  );
+};
+
+// ---------- bowling lanes (wickets) ----------
+const Lane: React.FC<{ name: string; n: number; a: number; b: number; tests: string; tAt: number; c: string }> = ({ name, n, a, b, tests, tAt, c }) => {
+  const f = useCurrentFrame();
+  const k = Math.floor(interpolate(f, [F(a), F(b)], [0, n], clamp));
+  const started = f >= F(a);
+  const hitPhase = ((f - F(a)) % 8) / 8;
+  const ballY = started && k < n ? 860 - hitPhase * 760 : 900;
+  const tg = pop(f, F(tAt), 8);
+  return (
+    <div style={{ position: "relative", width: 330, display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 52, color: started ? INK : "#A0A4AC", marginBottom: 14 }}>{name}</div>
+      <div style={{ position: "relative", width: 300, height: 900, background: "linear-gradient(90deg,#E8C48E,#F3D6A6 50%,#E8C48E)", borderRadius: 18, boxShadow: "0 20px 40px rgba(0,0,0,.18)", overflow: "hidden", opacity: started ? 1 : 0.5 }}>
+        {Array.from({ length: 24 }).map((_, i) => {
+          const gone = i < k;
+          return <div key={i} style={{ position: "absolute", left: 24 + (i % 6) * 44, top: 30 + Math.floor(i / 6) * 60, width: 30, height: 46, borderRadius: "40% 40% 30% 30%", background: "#fff", border: "3px solid #D9D2C4", opacity: gone ? 0 : 1, transform: gone ? "translateY(-30px)" : "none" }} />;
+        })}
+        {started && k < n ? <div style={{ position: "absolute", left: 125, top: ballY, width: 50, height: 50, borderRadius: 25, background: RED, boxShadow: "inset -6px -6px 0 rgba(0,0,0,.2)" }} /> : null}
+      </div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 120, color: c, lineHeight: 1.1, opacity: started ? 1 : 0 }}>{k}</div>
+      <div style={{ background: c, color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 34, padding: "4px 16px", borderRadius: 10, opacity: tg, transform: `scale(${tg})` }}>{tests}</div>
+    </div>
+  );
+};
+const SceneLanes: React.FC = () => (
+  <Stage win={G.lanes}>
+    <div style={{ position: "absolute", top: 260, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 90 }}>
+      <Lane name="SUTHAR" n={23} a={G.lanes[0] + 0.05} b={T.w23 + 0.9} tests="3 TESTS" tAt={T.t3} c={RED} />
+      <Lane name="JANSEN" n={24} a={T.jansen} b={T.w24} tests="7 TESTS" tAt={T.in7} c={NAVY} />
+    </div>
+  </Stage>
+);
+
+// ---------- matchbox ----------
+const SceneMatch: React.FC = () => {
+  const f = useCurrentFrame();
+  const jf = pop(f, F(T.five), 10);
+  return (
+    <Stage win={G.match}>
+      <div style={{ position: "absolute", left: 250, top: 380, width: 580, height: 820 }}>
+        <div style={{ position: "absolute", left: 40, right: 40, top: 0, height: 560, background: "#C79A5C", borderRadius: 20, boxShadow: "inset 0 0 0 12px #A97B3F" }} />
+        {Array.from({ length: 5 }).map((_, i) => {
+          const p = pop(f, F(G.match[0] + 0.15 + i * 0.28), 10);
+          return (
+            <div key={i} style={{ position: "absolute", left: 110 + i * 82, top: 40 + (1 - p) * -220, opacity: p, display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <div style={{ width: 40, height: 52, borderRadius: "50% 50% 45% 45%", background: RED }} />
+              <div style={{ width: 20, height: 420, background: "#F1DDB5", borderRadius: 6 }} />
+            </div>
+          );
+        })}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 380, height: 440, background: NAVY, borderRadius: 30, border: `10px solid ${YEL}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", boxShadow: "0 30px 60px rgba(0,0,0,.35)" }}>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 120, color: "#fff", lineHeight: 1 }}>INDIA</div>
+          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 44, color: YEL }}>TEST MATCHES</div>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 110, color: "#fff", lineHeight: 1 }}>2026</div>
+        </div>
+      </div>
+      <div style={{ position: "absolute", top: 1290, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 150, color: RED, opacity: jf, transform: `scale(${0.5 + 0.5 * jf})`, letterSpacing: -3 }}>JUST FIVE</div>
+    </Stage>
+  );
+};
+
+// ---------- end: XI card + who are you leaving out ----------
+const SceneEnd: React.FC = () => {
+  const f = useCurrentFrame();
+  const lo = pop(f, F(T.leaving), 10);
+  const cm = pop(f, F(T.comment), 10);
+  const hop = f >= F(T.leaving) ? [2, 7, 5, 9, 0][Math.floor((f - F(T.leaving)) / 9) % 5] : undefined;
+  return (
+    <Stage win={G.end}>
+      <div style={{ position: "absolute", top: 300, left: 110 }}><XICard at={G.end[0] - 0.3} hiIdx={hop} /></div>
+      <div style={{ position: "absolute", top: 1290, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 88, lineHeight: 1.02, letterSpacing: -2, opacity: lo, transform: `scale(${0.6 + 0.4 * lo})` }}>
+        <div style={{ color: NAVY }}>WHO ARE YOU</div><div style={{ color: RED }}>LEAVING OUT?</div>
+      </div>
+      <div style={{ position: "absolute", top: 1530, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: cm, transform: `scale(${0.6 + 0.4 * cm})` }}>
+        <div style={{ background: NAVY, color: "#fff", borderRadius: 50, padding: "12px 34px", fontFamily: FONT, fontWeight: 900, fontSize: 44, display: "flex", alignItems: "center", gap: 14 }}>
+          <Img src={staticFile("emoji/speech-balloon.png")} style={{ width: 52, height: 52 }} />COMMENT BELOW
+        </div>
+      </div>
+    </Stage>
   );
 };
 
 const Sounds: React.FC = () => {
   const cues: [number, SfxName, number?][] = [
-    [0.05, "impact", 0.35], [SC[1], "whoosh"], [SC[1] + 0.05, "pop"], [SC[1] + 0.35, "pop"], [SC[2], "whoosh"], [T.notone, "boom", 0.45],
-    [SC[3], "whoosh"], [SC[4], "whoosh"], ...T.names.map((t) => [t, "click", 0.3] as [number, SfxName, number]),
-    [SC[5], "whoosh"], [SC[6], "whoosh"], [T.rahul, "pop"], [T.but, "rewind", 0.3], [SC[7], "impact", 0.35], [SC[8], "whoosh"],
-    [SC[9], "whoosh"], [T.padikkal, "riser", 0.3], [T.avg, "ding", 0.4], [T.more, "impact", 0.35], [SC[10], "whoosh"], [SC[11], "whoosh"], [T.w23, "pop"],
-    [SC[12], "whoosh"], [SC[13], "whoosh"], [T.w24, "pop"], [T.in7, "impact", 0.35], [SC[14], "whoosh"], [T.five, "boom", 0.4],
-    [SC[15], "whoosh"], [SC[16], "whoosh"], [SC[17], "whoosh"], [SC[18], "whoosh"], [SC[19], "whoosh"], [T.leaving, "impact", 0.35], [T.comment, "ding", 0.35],
+    [0.05, "impact", 0.35], [1.95, "whoosh"], [G.xi[0], "whoosh"], [T.xi + 1.2, "whoosh"], [T.notone - 0.15, "rewind", 0.3], [T.notone, "boom", 0.45],
+    [7.3, "whoosh"], ...N.map((t) => [t, "click", 0.28] as [number, SfxName, number]),
+    [14.72, "whoosh"], [G.park[0], "whoosh"], [T.but, "rewind", 0.3], [T.but + 0.7, "whoosh"], [20.1, "whoosh"],
+    [G.balloon[0], "whoosh"], [T.padikkal, "riser", 0.3], [T.avg, "ding", 0.4], [T.more, "impact", 0.35], [27.0, "whoosh"],
+    [G.lanes[0], "whoosh"], [T.w23 + 0.9, "impact", 0.3], [T.w24, "impact", 0.3], [G.match[0], "whoosh"], [T.five, "boom", 0.4],
+    [39.05, "whoosh"], [42.4, "whoosh"], [43.1, "whoosh"], [43.75, "whoosh"], [G.end[0], "whoosh"], [T.leaving, "impact", 0.35], [T.comment, "ding", 0.35],
   ];
   return (
     <>
@@ -335,29 +344,15 @@ const Sounds: React.FC = () => {
 
 export const Reel: React.FC<ReelProps> = ({ brand = oddsDecodedBlue, debugSafeZones, probe }) => (
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
-    <AbsoluteFill style={{ background: CREAM }} />
-    <Foot i={0} src={0.0} rate={1} tag="INDIA · 2026" sub="NOT ONE TEST LOST" />
-    <S1b />
-    <S2 />
-    <Foot i={3} src={6.5} rate={0.68} tag="VAUGHAN & WAUGH" sub="PICKED THE TEAM OF THE YEAR" />
-    <S4 />
-    <Foot i={5} src={15.05} rate={0.8} tag="KL RAHUL" sub="IT ALMOST HAD ONE" />
-    <S6 />
-    <Foot i={7} src={18.98} rate={0.4} tag="TRAVIS HEAD" sub="GOT THE SPOT" />
-    <Foot i={8} src={20.3} rate={0.42} tag="DEVDUTT PADIKKAL" sub="DIDN'T EVEN COME UP" />
-    <S9 />
-    <Foot i={10} src={27.65} rate={0.55} tag="MANAV SUTHAR" sub="DEBUT: JUNE 2026" />
-    <Bars i={11} showJ={false} />
-    <Foot i={12} src={32.65} rate={0.9} tag="MARCO JANSEN" sub="SOUTH AFRICA" />
-    <Bars i={13} showJ />
-    <S14 />
-    <Foot i={15} src={39.2} rate={0.4} tag="ONE INDIAN IN" sub="WHO IS IT?" />
-    <Foot i={16} src={42.0} rate={1} tag="KL RAHUL" />
-    <Foot i={17} src={42.5} rate={1} tag="DEVDUTT PADIKKAL" />
-    <Foot i={18} src={43.0} rate={1} tag="MANAV SUTHAR" />
-    <S19 />
-    <Header />
-    <Caption />
+    <AbsoluteFill style={{ background: "#000" }} />
+    <Footage />
+    <SceneXI />
+    <ScenePark />
+    <SceneBalloons />
+    <SceneLanes />
+    <SceneMatch />
+    <SceneEnd />
+    <Captions />
     <Sounds />
   </ReelFrame>
 );
