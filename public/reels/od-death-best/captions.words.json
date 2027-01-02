@@ -1,0 +1,472 @@
+[
+  {
+    "word": "It's",
+    "start": 0.15,
+    "end": 0.363
+  },
+  {
+    "word": "not",
+    "start": 0.403,
+    "end": 0.523
+  },
+  {
+    "word": "Bumrah.",
+    "start": 0.563,
+    "end": 1.123
+  },
+  {
+    "word": "It's",
+    "start": 1.552,
+    "end": 1.653
+  },
+  {
+    "word": "not",
+    "start": 1.693,
+    "end": 1.813
+  },
+  {
+    "word": "Malinga.",
+    "start": 1.853,
+    "end": 2.483
+  },
+  {
+    "word": "Overs",
+    "start": 3.043,
+    "end": 3.243
+  },
+  {
+    "word": "16",
+    "start": 3.243,
+    "end": 3.696
+  },
+  {
+    "word": "to",
+    "start": 3.696,
+    "end": 3.803
+  },
+  {
+    "word": "20.",
+    "start": 3.803,
+    "end": 4.731
+  },
+  {
+    "word": "The",
+    "start": 4.731,
+    "end": 4.81
+  },
+  {
+    "word": "death.",
+    "start": 4.81,
+    "end": 5.323
+  },
+  {
+    "word": "Where",
+    "start": 5.783,
+    "end": 5.863
+  },
+  {
+    "word": "bowlers",
+    "start": 5.876,
+    "end": 6.296
+  },
+  {
+    "word": "go",
+    "start": 6.349,
+    "end": 6.456
+  },
+  {
+    "word": "to",
+    "start": 6.509,
+    "end": 6.616
+  },
+  {
+    "word": "get",
+    "start": 6.676,
+    "end": 6.856
+  },
+  {
+    "word": "hit.",
+    "start": 6.936,
+    "end": 7.336
+  },
+  {
+    "word": "So",
+    "start": 7.828,
+    "end": 7.886
+  },
+  {
+    "word": "who's",
+    "start": 7.886,
+    "end": 8.086
+  },
+  {
+    "word": "the",
+    "start": 8.106,
+    "end": 8.186
+  },
+  {
+    "word": "best",
+    "start": 8.23,
+    "end": 8.486
+  },
+  {
+    "word": "at",
+    "start": 8.539,
+    "end": 8.646
+  },
+  {
+    "word": "it",
+    "start": 8.699,
+    "end": 8.806
+  },
+  {
+    "word": "in",
+    "start": 8.859,
+    "end": 8.966
+  },
+  {
+    "word": "IPL",
+    "start": 9.046,
+    "end": 9.286
+  },
+  {
+    "word": "history?",
+    "start": 9.336,
+    "end": 9.806
+  },
+  {
+    "word": "Minimum",
+    "start": 10.266,
+    "end": 10.354
+  },
+  {
+    "word": "300",
+    "start": 10.354,
+    "end": 11.087
+  },
+  {
+    "word": "balls.",
+    "start": 11.087,
+    "end": 11.714
+  },
+  {
+    "word": "In",
+    "start": 12.133,
+    "end": 12.213
+  },
+  {
+    "word": "third,",
+    "start": 12.221,
+    "end": 12.864
+  },
+  {
+    "word": "Jasprit",
+    "start": 12.944,
+    "end": 13.424
+  },
+  {
+    "word": "Bumrah.",
+    "start": 13.464,
+    "end": 13.824
+  },
+  {
+    "word": "8.19",
+    "start": 14.16,
+    "end": 14.858
+  },
+  {
+    "word": "an",
+    "start": 14.858,
+    "end": 15.114
+  },
+  {
+    "word": "over.",
+    "start": 15.221,
+    "end": 15.834
+  },
+  {
+    "word": "Second,",
+    "start": 16.294,
+    "end": 16.724
+  },
+  {
+    "word": "Lasith",
+    "start": 16.724,
+    "end": 17.241
+  },
+  {
+    "word": "Malinga.",
+    "start": 17.281,
+    "end": 17.801
+  },
+  {
+    "word": "7.86.",
+    "start": 18.05,
+    "end": 19.791
+  },
+  {
+    "word": "And",
+    "start": 19.791,
+    "end": 19.871
+  },
+  {
+    "word": "first,",
+    "start": 19.96,
+    "end": 20.707
+  },
+  {
+    "word": "not",
+    "start": 20.867,
+    "end": 21.427
+  },
+  {
+    "word": "a",
+    "start": 21.491,
+    "end": 21.542
+  },
+  {
+    "word": "fast",
+    "start": 21.542,
+    "end": 21.747
+  },
+  {
+    "word": "bowler",
+    "start": 21.787,
+    "end": 22.067
+  },
+  {
+    "word": "at",
+    "start": 22.147,
+    "end": 22.307
+  },
+  {
+    "word": "all.",
+    "start": 22.367,
+    "end": 22.627
+  },
+  {
+    "word": "Sunil",
+    "start": 22.987,
+    "end": 23.195
+  },
+  {
+    "word": "Narine.",
+    "start": 23.275,
+    "end": 24.275
+  },
+  {
+    "word": "A",
+    "start": 24.365,
+    "end": 24.458
+  },
+  {
+    "word": "spinner.",
+    "start": 24.458,
+    "end": 25.205
+  },
+  {
+    "word": "7.25",
+    "start": 25.4,
+    "end": 26.432
+  },
+  {
+    "word": "an",
+    "start": 26.432,
+    "end": 26.592
+  },
+  {
+    "word": "over,",
+    "start": 26.656,
+    "end": 27.232
+  },
+  {
+    "word": "across",
+    "start": 27.289,
+    "end": 27.632
+  },
+  {
+    "word": "1,100",
+    "start": 27.632,
+    "end": 28.432
+  },
+  {
+    "word": "balls",
+    "start": 28.432,
+    "end": 28.832
+  },
+  {
+    "word": "at",
+    "start": 28.912,
+    "end": 29.072
+  },
+  {
+    "word": "the",
+    "start": 29.112,
+    "end": 29.232
+  },
+  {
+    "word": "death.",
+    "start": 29.285,
+    "end": 29.632
+  },
+  {
+    "word": "84",
+    "start": 30.392,
+    "end": 30.514
+  },
+  {
+    "word": "wickets.",
+    "start": 30.514,
+    "end": 31.002
+  },
+  {
+    "word": "And",
+    "start": 31.412,
+    "end": 31.492
+  },
+  {
+    "word": "fourth",
+    "start": 31.498,
+    "end": 31.772
+  },
+  {
+    "word": "on",
+    "start": 31.799,
+    "end": 31.872
+  },
+  {
+    "word": "the",
+    "start": 31.872,
+    "end": 31.952
+  },
+  {
+    "word": "list?",
+    "start": 31.996,
+    "end": 32.432
+  },
+  {
+    "word": "Another",
+    "start": 32.792,
+    "end": 32.872
+  },
+  {
+    "word": "spinner.",
+    "start": 32.932,
+    "end": 33.582
+  },
+  {
+    "word": "Ravichandran",
+    "start": 33.782,
+    "end": 34.422
+  },
+  {
+    "word": "Ashwin.",
+    "start": 34.462,
+    "end": 34.982
+  },
+  {
+    "word": "Spin",
+    "start": 35.492,
+    "end": 35.57
+  },
+  {
+    "word": "at",
+    "start": 35.57,
+    "end": 35.643
+  },
+  {
+    "word": "the",
+    "start": 35.643,
+    "end": 35.723
+  },
+  {
+    "word": "death",
+    "start": 35.756,
+    "end": 36.023
+  },
+  {
+    "word": "isn't",
+    "start": 36.083,
+    "end": 36.423
+  },
+  {
+    "word": "a",
+    "start": 36.492,
+    "end": 36.568
+  },
+  {
+    "word": "gamble.",
+    "start": 36.568,
+    "end": 37.103
+  },
+  {
+    "word": "It",
+    "start": 37.442,
+    "end": 37.503
+  },
+  {
+    "word": "might",
+    "start": 37.503,
+    "end": 37.703
+  },
+  {
+    "word": "be",
+    "start": 37.756,
+    "end": 37.863
+  },
+  {
+    "word": "the",
+    "start": 37.903,
+    "end": 38.023
+  },
+  {
+    "word": "smartest",
+    "start": 38.09,
+    "end": 38.503
+  },
+  {
+    "word": "move",
+    "start": 38.567,
+    "end": 38.823
+  },
+  {
+    "word": "in",
+    "start": 38.85,
+    "end": 38.93
+  },
+  {
+    "word": "T20.",
+    "start": 39.023,
+    "end": 39.623
+  },
+  {
+    "word": "Agree?",
+    "start": 40.133,
+    "end": 40.35
+  },
+  {
+    "word": "Fight",
+    "start": 40.71,
+    "end": 40.79
+  },
+  {
+    "word": "us",
+    "start": 40.83,
+    "end": 40.937
+  },
+  {
+    "word": "in",
+    "start": 40.964,
+    "end": 41.044
+  },
+  {
+    "word": "the",
+    "start": 41.057,
+    "end": 41.177
+  },
+  {
+    "word": "comments.",
+    "start": 41.257,
+    "end": 42.027
+  }
+]

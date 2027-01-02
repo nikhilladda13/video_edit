@@ -9,14 +9,17 @@ import { oddsDecodedBlue } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
 import { MusicBed, Roll, Sfx } from "../../motion";
 import { MONO } from "../../fonts";
+import words from "../../../public/reels/od-death-best/captions.words.json";
 
-// Beat times in seconds. Silent cut: the reference's own timings. After the voice: set from captions.words.json.
+// Beat times in seconds, from the recorded voice (captions.words.json word starts).
+const W = (n: number) => (words as { start: number }[])[n].start;
+const END = (words as { end: number }[])[words.length - 1].end;
 export const T = {
-  notB: 0.0, notM: 1.2, grid: 2.6, death: 4.6, chart: 5.7, who: 7.7, min: 10.5,
-  r3: 12.5, r3v: 14.7, r2: 16.6, r2v: 18.5, first: 20.2, r1: 22.8, spin: 24.0, r1v: 25.0, balls: 26.5, wk: 29.4,
-  fourth: 30.9, another: 32.2, r4: 33.3, end: 34.8, endSub: 36.9, agree: 39.5, fight: 40.3, logo: 41.6, total: 45.0,
+  notB: 0.0, notM: W(3), grid: W(6), death: W(10), chart: W(12), who: W(18), min: W(27),
+  r3: W(32), r3v: W(34), r2: W(38), r2v: W(40), first: W(41), r1: W(49), spin: W(51), r1v: W(53), balls: W(57), wk: W(62),
+  fourth: W(64), another: W(69), r4: W(71), end: W(73), endSub: W(80), agree: W(88), fight: W(89), logo: END + 0.4, total: END + 3.2,
 };
-export const AUDIO: string | undefined = undefined;
+export const AUDIO: string | undefined = "reels/od-death-best/vo.wav";
 export const durationInFrames = Math.round(T.total * 30);
 const s = (x: number) => Math.round(x * 30);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
