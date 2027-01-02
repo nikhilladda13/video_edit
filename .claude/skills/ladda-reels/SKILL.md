@@ -79,3 +79,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Every festival reel needs its own look: new fonts, new layout, new music and a mango photo not used before.
 - Correction (owner): Basavanna must be the familiar golden-crown portrait with vibhuti; the side-profile London bust was rejected. Mangoes must be bright and premium; brown, spotty or straw shots read as "rotten".
 - Before any reel: also apply the remotion-motion-graphics and reels-editor skills. Instagram safe area (no text above y=150 or below y=1500), a hook visible in the first 15 frames, slow zoom on every photo, vignette and light grain, sound effects on transitions.
+- For festival posters and covers, apply the canvas-design skill. Show a still preview and get a yes before rendering any reel.
