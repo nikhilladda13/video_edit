@@ -80,6 +80,7 @@ import * as r_od_jaiswal_case from "./od-jaiswal-case/Reel";
 import * as r_od_no1_tie from "./od-no1-tie/Reel";
 import * as r_od_rcb_spin from "./od-rcb-spin/Reel";
 import * as r_od_abhishek32 from "./od-abhishek32/Reel";
+import * as r_pp_bd01_parleg from "./pp-bd01-parleg/Reel";
 import * as r_od_xi_no_indian from "./od-xi-no-indian/Reel";
 // <new-reel-imports>
 
@@ -180,6 +181,7 @@ export const REELS: ReelEntry[] = [
   { id: "od-no1-tie", Component: r_od_no1_tie.Reel, durationInFrames: r_od_no1_tie.durationInFrames },
   { id: "od-rcb-spin", Component: r_od_rcb_spin.Reel, durationInFrames: r_od_rcb_spin.durationInFrames },
   { id: "od-abhishek32", Component: r_od_abhishek32.Reel, durationInFrames: r_od_abhishek32.durationInFrames },
+  { id: "pp-bd01-parleg", Component: r_pp_bd01_parleg.Reel, durationInFrames: r_pp_bd01_parleg.durationInFrames },
   // <new-reel-entries>
 ];
 
