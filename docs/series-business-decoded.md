@@ -1,6 +1,10 @@
 # Series: "Business Decoded" — 30 days (Paisa Plot, draft 2 Jan 2027)
 User: "Decoding business types ki series 30 days".
 
+
+## CORRECTION (user, 2 Jan 2027: "professional aur slum ka farak nahi samjha")
+Street/small businesses (chai tapri, pani puri, tent house, dhobi...) are OUT. The series is PROFESSIONAL business decoding: listed companies and big brands, how they really make money (like the user's reference @abhinavsayshi, not yet viewable). The 30-street-business ranking below is kept only as a record; do not pitch from it.
+
 ## Why this shape (data, not guess)
 - Works: zorvainx petrol pump "₹3-4/litre phir bhi itna kaise" 2.83 lakh likes (2.2x followers); business_unboxed ghee story 47x its median.
 - Flops: plain explainers of a business (Zudio, Pulse, cloud kitchen ₹40 of ₹400): ~100 likes (docs/paisa-plot-playbook.md).
