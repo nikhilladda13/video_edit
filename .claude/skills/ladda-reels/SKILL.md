@@ -75,3 +75,5 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Mango cut-outs must read clearly as mango: use a real basket of mangoes with stems (e.g. Ramnath Bhat, CC BY, on black, easy to cut out), not two plain ovals. When the owner likes a card design, also put it into the reel as a slide.
 - Republic Day / Independence Day (references/national-day-reel.js): 10s animated reel with children saluting, India Gate for 26 Jan, flag on top of the Red Fort for 15 Aug (never on a ground pole there). No mango basket in national day designs (the logo is enough). Owner wants plenty of motion graphics.
 - Do NOT add Kannada (or any regional language line) unless the owner asks for it.
+- Basava Jayanti + Akshaya Tritiya: one merged reel (Kannada part, then Hindi part). references/basava-akshaya-reel.js. Basavanna shown with a real photo of his bust (Mark Wordy, CC BY), never a drawing; Akshaya Tritiya: velvet jewel box of Alphonsos ("asli sona"), mango photo Ramnath Bhat "Still Life-2" CC BY.
+- Every festival reel needs its own look: new fonts, new layout, new music and a mango photo not used before.
