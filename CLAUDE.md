@@ -49,6 +49,7 @@ One-time: `npm run setup` (Python 3.11-3.13 and ffmpeg needed). Creates `tools/.
 ## Ground rules
 
 - **Never delete anything without asking (user, 2 Jan 2027: "bina pooche kaise delete kar sakta hai").** Not files, folders, scratch data, downloads or temp render bundles, even when the disk is full. First tell the user exactly what would go and how big it is, and wait for a yes.
+  Low on disk? Do not delete: tell the user and offer options first (copy finished videos to their Google Drive via the connector, with their OK; everything committed is already safe on GitHub; a new session gets a fresh disk). `npm run check` now reuses one bundle folder (`work/bundle`, gitignored) instead of leaving a ~930 MB copy in /tmp per run, which is what filled the disk.
 - Voice: the user chose ElevenLabs (paid Starter plan) for Paisa Plot reel voiceovers:
   `tools/.venv/bin/python tools/voice/directed.py --provider elevenlabs --voice <voice id> --script projects/<id>/direction.txt --out-dir public/reels/<id> --project-dir projects/<id>`.
   The key comes from ELEVENLABS_API_KEY (environment secret or `.env`); never print, commit or hard-code it.

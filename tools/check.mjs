@@ -43,7 +43,8 @@ try { browser = await open(); } catch (e) {
 }
 
 console.log("Bundling...");
-const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts"), publicDir: path.join(root, "public") });
+// One fixed bundle folder, reused by every check (user, 2 Jan 2027): a new /tmp bundle per run (~930 MB each) filled the disk.
+const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts"), publicDir: path.join(root, "public"), outDir: path.join(root, "work", "bundle") });
 
 const logs = [];
 const onBrowserLog = (l) => { if (l.text.startsWith("REEL_PROBE ")) logs.push(JSON.parse(l.text.slice(11))); };
