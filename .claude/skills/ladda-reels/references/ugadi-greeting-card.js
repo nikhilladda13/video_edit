@@ -38,9 +38,9 @@ const page=(H)=>{seed=7;const y=H-520;const defs=grad('lf',['#6fae2c','#2f7a1f',
  rad('glow',[[0,'#ffd24a',.85],[1,'#ffd24a',0]],'cx=".5" cy=".5" r=".5"')+grad('flame',['#ff3d00','#ff9100','#ffd000'])+rad('bg',[[0,'#fffdf2'],[.6,'#ffecb3'],[1,'#f7bd3a']],'cx=".5" cy=".42" r=".72"')+
  '<filter id="soft"><feGaussianBlur stdDeviation="6"/></filter><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#5a2a00" flood-opacity=".38"/></filter>';
  let petals='';for(let i=0;i<70;i++){const x=R()*1080,py=H-70+R()*70;petals+=`<ellipse cx="${x}" cy="${py}" rx="13" ry="7" fill="${['#ff9d0a','#ffc21a','#e96a00','#c8141c'][i%4]}" transform="rotate(${R()*180} ${x} ${py})"/>`}
- const art=g(banana(),540,y+352,0,1.04)+g(kalash(),540,y+180,0,.74)+g(lamp(),118,y+118,0,1.12)+g(lamp(),962,y+118,0,1.12)+
-  g(leaf(150),268,y+300,-62)+g(leaf(150),812,y+300,62)+g(photo('l3.png',290),300,y+250,-14)+g(photo('r3.png',296),778,y+246,14)+
-  g(bowl(),540,y+326,0,1.08)+g(marigold(40),150,y+340)+g(marigold(30,'#ffc21a','#f09a00'),215,y+384)+g(marigold(40),930,y+340)+g(marigold(30,'#ffc21a','#f09a00'),865,y+386)+g(marigold(30),420,y+392)+g(marigold(30),662,y+392);
+ const art=g(banana(),540,y+352,0,1.04)+g(kalash(),312,y+205,0,.66)+g(lamp(),134,y+118,0,1.08)+g(lamp(),946,y+118,0,1.08)+
+  g(leaf(190),520,y+300,-78)+g(leaf(170),800,y+310,68)+g(photo('b9.png',500),662,y+128)+
+  g(bowl(),318,y+332,0,.98)+g(marigold(40),140,y+342)+g(marigold(30,'#ffc21a','#f09a00'),200,y+388)+g(marigold(42),940,y+346)+g(marigold(32,'#ffc21a','#f09a00'),872,y+390)+g(marigold(30),450,y+394)+g(marigold(28),548,y+398);
  const t=(top,st,x)=>`<div style="position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;line-height:1.1;top:${top}px;${st}">${x}</div>`;
  const o=H>1500?240:0;
  return `<style>${css}body{margin:0;width:1080px;height:${H}px;overflow:hidden}</style><svg width="1080" height="${H}" style="position:absolute;left:0;top:0"><defs>${defs}</defs><rect width="1080" height="${H}" fill="url(#bg)"/>${g(mandala(380,.38),0,H*.42)+g(mandala(380,.38),1080,H*.42)+g(mandala(330,.5),540,y+40)}${petals}<g filter="url(#sh)" transform="${H>1500?'translate(-75.6 -290) scale(1.14)':''}">${art}</g><g filter="url(#sh)">${toran()}</g></svg>`+
