@@ -1,3 +1,4 @@
+import { BD01TestFx, FX_FRAMES } from "./reels/pp-bd01-parleg/TestFx";
 import { BD01Hook, BD01Number, BD01End } from "./reels/pp-bd01-parleg/Frames";
 import { Chart2027DM } from "./paisaplot/Chart2027";
 import { OptQuiz, OptFile, OptFlash, OPT_FRAMES } from "./reels/pp-smartfacts/Options";
@@ -140,6 +141,7 @@ export const Root: React.FC = () => (
       <Composition id="odc-od-xi-no-indian" component={CoverOdXiNoIndian} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-no1-tie" component={CoverOdNo1Tie} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-mi" component={CoverIpl27XiMi} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="bd01-fx" component={BD01TestFx} width={1080} height={1920} fps={30} durationInFrames={FX_FRAMES} defaultProps={{}} />
       <Composition id="bd01-f1" component={BD01Hook} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="bd01-f2" component={BD01Number} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="bd01-f3" component={BD01End} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
