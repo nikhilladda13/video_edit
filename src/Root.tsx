@@ -34,6 +34,7 @@ import { CoverIpl27XiRr } from "./reels/ipl27-xi-rr/Reel";
 import { CoverIpl27XiSrh } from "./reels/ipl27-xi-srh/Reel";
 import { CoverIpl27XiPbks } from "./reels/ipl27-xi-pbks/Reel";
 import { CoverOdBumrahVsBhuvi } from "./reels/od-bumrah-vs-bhuvi/Cover";
+import { CoverOdDeathBest } from "./reels/od-death-best/Cover";
 import { CoverOdAbhishek32 } from "./reels/od-abhishek32/Cover";
 import { CoverVaibhav15 } from "./reels/od-vaibhav15/Cover";
 import { CoverIndSlOdi3 } from "./reels/ind-sl-odi3/Cover";
@@ -156,6 +157,7 @@ export const Root: React.FC = () => (
       <Composition id="odc-ipl27-xi-pbks" component={CoverIpl27XiPbks} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-abhishek32" component={CoverOdAbhishek32} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-bumrah-vs-bhuvi" component={CoverOdBumrahVsBhuvi} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="odc-od-death-best" component={CoverOdDeathBest} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-mi-polly-world" component={CoverMiPollyWorld} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-mi-polly" component={CoverMiPolly} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ind-sl-odi3" component={CoverIndSlOdi3} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
