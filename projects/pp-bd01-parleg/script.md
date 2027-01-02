@@ -14,3 +14,7 @@ Spine: Ambani's 3-step formula (copy, sasta, dukaan); step 1 done, step 2 imposs
 - RCPL: 30 lakh+ retail outlets, 5,000+ distributors (BestMediaInfo); higher incentives to distributors and retailers (Business Standard, Jul 2025)
 - Parle-G ₹5 pack (common retail price; reference shows "Rs 5" pack)
 - Britannia ~32%, Parle ~29% biscuit share (BusinessToday/Upstox coverage) - not used in script
+## Series tag (user, 2 Jan 2027: where to say "episode 1")
+- On screen from frame 1 to the end: badge "BUSINESS DECODED · EP 1" at the top (like abhinavsayshi's "DAY 136 HIDDEN CRORES" card and harsh.solankii's "EP N" in caption), so the hook voice stays clean.
+- Spoken at the end (line 10): "Business Decoded ka Episode 1 tha. Episode 2 ke liye follow karo Paisa Plot." (share ask moved to caption to keep under 54 s)
+- Caption first line: "EP 1: Ambani vs Parle-G | Business Decoded"
