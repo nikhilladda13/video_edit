@@ -60,7 +60,7 @@ const BEATS: Beat[] = [
   { w: 103, a: "Ab game hai", b: "distribution.", hl: "distribution.", v: { k: "photo", src: "ind-shelf.jpg", chip: "Reliance Consumer" } },
   { w: 113, a: "Reliance ke products", b: "30 lakh stores.", hl: "30", v: { k: "map" } },
   { w: 125, a: "Zyada margin se", b: "market capture.", v: { k: "photo", src: "campa-shelf.jpg", pos: "40% 60%", chip: "dukaandaar ka margin ↑" } },
-  { w: 141, a: "Lekin ek cheez", b: "inko hara sakti hai.", v: { k: "cut", src: "cut-ambani-red.png", q: true, fit: [700, -80, 120] } },
+  { w: 141, a: "Lekin ek cheez", b: "inko hara sakti hai.", v: { k: "cut", src: "cut-ambani-red.png", q: true, fit: [800, -50, 70] } },
   { w: 152, a: "Aur wo hai", b: "logon ki aadat.", hl: "aadat.", v: { k: "circle", src: "chai-rusk.jpg", pos: "50% 50%", chip: "roz ki chai" } },
   { w: 159, a: "Aaj bhi sabse zyada", b: "Parle-G.", hl: "Parle-G.", v: { k: "no1" } },
   { w: 168, a: "Shelf pe jagah", b: "khareed sakte hain,", v: { k: "photo", src: "ind-products.jpg", chip: "shelf = paisa" } },
