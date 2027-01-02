@@ -1,737 +1,737 @@
 [
-{
-"word": "Bhai,",
-"start": 0.1,
-"end": 0.46
-},
-{
-"word": "Mukesh",
-"start": 0.46,
-"end": 0.9
-},
-{
-"word": "bhai",
-"start": 0.9,
-"end": 1.19
-},
-{
-"word": "Ambani",
-"start": 1.19,
-"end": 1.63
-},
-{
-"word": "ab",
-"start": 1.63,
-"end": 1.85
-},
-{
-"word": "Parle-G",
-"start": 1.85,
-"end": 2.35
-},
-{
-"word": "ko",
-"start": 2.35,
-"end": 2.57
-},
-{
-"word": "bhi",
-"start": 2.57,
-"end": 2.79
-},
-{
-"word": "nahi",
-"start": 2.79,
-"end": 3.08
-},
-{
-"word": "chhod",
-"start": 3.08,
-"end": 3.45
-},
-{
-"word": "rahe.",
-"start": 3.45,
-"end": 3.81
-},
-{
-"word": "Par",
-"start": 3.96,
-"end": 4.18
-},
-{
-"word": "is",
-"start": 4.18,
-"end": 4.4
-},
-{
-"word": "baar",
-"start": 4.4,
-"end": 4.69
-},
-{
-"word": "unka",
-"start": 4.69,
-"end": 4.98
-},
-{
-"word": "purana",
-"start": 4.98,
-"end": 5.41
-},
-{
-"word": "formula",
-"start": 5.41,
-"end": 5.92
-},
-{
-"word": "nahi",
-"start": 5.92,
-"end": 6.21
-},
-{
-"word": "chalega.",
-"start": 6.21,
-"end": 6.76
-},
-{
-"word": "Samjhata",
-"start": 6.91,
-"end": 7.45
-},
-{
-"word": "hoon",
-"start": 7.45,
-"end": 7.75
-},
-{
-"word": "kyun.",
-"start": 7.75,
-"end": 8.11
-},
-{
-"word": "Inhone",
-"start": 8.34,
-"end": 8.78
-},
-{
-"word": "pehle",
-"start": 8.78,
-"end": 9.14
-},
-{
-"word": "dekha",
-"start": 9.14,
-"end": 9.5
-},
-{
-"word": "kaunse",
-"start": 9.5,
-"end": 9.94
-},
-{
-"word": "biscuit",
-"start": 9.94,
-"end": 10.45
-},
-{
-"word": "sabse",
-"start": 10.45,
-"end": 10.81
-},
-{
-"word": "zyada",
-"start": 10.81,
-"end": 11.18
-},
-{
-"word": "bikte",
-"start": 11.18,
-"end": 11.54
-},
-{
-"word": "hain.",
-"start": 11.54,
-"end": 11.9
-},
-{
-"word": "Aur",
-"start": 12.13,
-"end": 12.35
-},
-{
-"word": "unke",
-"start": 12.35,
-"end": 12.64
-},
-{
-"word": "ekdum",
-"start": 12.64,
-"end": 13.01
-},
-{
-"word": "milte-julte",
-"start": 13.01,
-"end": 13.55
-},
-{
-"word": "copy",
-"start": 13.55,
-"end": 13.84
-},
-{
-"word": "utaar",
-"start": 13.84,
-"end": 14.21
-},
-{
-"word": "diye.",
-"start": 14.21,
-"end": 14.57
-},
-{
-"word": "Kitne",
-"start": 14.72,
-"end": 15.08
-},
-{
-"word": "close",
-"start": 15.08,
-"end": 15.45
-},
-{
-"word": "hain,",
-"start": 15.45,
-"end": 15.81
-},
-{
-"word": "khud",
-"start": 15.81,
-"end": 16.1
-},
-{
-"word": "dekh",
-"start": 16.1,
-"end": 16.39
-},
-{
-"word": "lo.",
-"start": 16.39,
-"end": 16.61
-},
-{
-"word": "Cold",
-"start": 16.84,
-"end": 17.13
-},
-{
-"word": "drink",
-"start": 17.13,
-"end": 17.49
-},
-{
-"word": "aadhe",
-"start": 17.49,
-"end": 17.86
-},
-{
-"word": "daam",
-"start": 17.86,
-"end": 18.15
-},
-{
-"word": "mein",
-"start": 18.15,
-"end": 18.44
-},
-{
-"word": "bech",
-"start": 18.44,
-"end": 18.73
-},
-{
-"word": "ke",
-"start": 18.73,
-"end": 18.95
-},
-{
-"word": "market",
-"start": 18.95,
-"end": 19.39
-},
-{
-"word": "hila",
-"start": 19.39,
-"end": 19.68
-},
-{
-"word": "sakte",
-"start": 19.68,
-"end": 20.04
-},
-{
-"word": "ho.",
-"start": 20.04,
-"end": 20.26
-},
-{
-"word": "Par",
-"start": 20.41,
-"end": 20.63
-},
-{
-"word": "biscuit?",
-"start": 20.63,
-"end": 21.17
-},
-{
-"word": "₹5",
-"start": 21.4,
-"end": 21.62
-},
-{
-"word": "ke",
-"start": 21.62,
-"end": 21.84
-},
-{
-"word": "biscuit",
-"start": 21.84,
-"end": 22.35
-},
-{
-"word": "ko",
-"start": 22.35,
-"end": 22.57
-},
-{
-"word": "aur",
-"start": 22.57,
-"end": 22.78
-},
-{
-"word": "kitna",
-"start": 22.78,
-"end": 23.15
-},
-{
-"word": "sasta",
-"start": 23.15,
-"end": 23.51
-},
-{
-"word": "karoge?",
-"start": 23.51,
-"end": 24.02
-},
-{
-"word": "Yahan",
-"start": 24.17,
-"end": 24.53
-},
-{
-"word": "purana",
-"start": 24.53,
-"end": 24.97
-},
-{
-"word": "formula",
-"start": 24.97,
-"end": 25.48
-},
-{
-"word": "fail.",
-"start": 25.48,
-"end": 25.84
-},
-{
-"word": "Haan,",
-"start": 26.07,
-"end": 26.44
-},
-{
-"word": "inka",
-"start": 26.44,
-"end": 26.73
-},
-{
-"word": "maal",
-"start": 26.73,
-"end": 27.02
-},
-{
-"word": "30",
-"start": 27.02,
-"end": 27.24
-},
-{
-"word": "lakh",
-"start": 27.24,
-"end": 27.53
-},
-{
-"word": "dukaanon",
-"start": 27.53,
-"end": 28.07
-},
-{
-"word": "tak",
-"start": 28.07,
-"end": 28.29
-},
-{
-"word": "jaata",
-"start": 28.29,
-"end": 28.65
-},
-{
-"word": "hai,",
-"start": 28.65,
-"end": 28.95
-},
-{
-"word": "zyada",
-"start": 28.95,
-"end": 29.31
-},
-{
-"word": "margin",
-"start": 29.31,
-"end": 29.75
-},
-{
-"word": "se",
-"start": 29.75,
-"end": 29.96
-},
-{
-"word": "ye",
-"start": 29.96,
-"end": 30.18
-},
-{
-"word": "shelf",
-"start": 30.18,
-"end": 30.55
-},
-{
-"word": "pakad",
-"start": 30.55,
-"end": 30.91
-},
-{
-"word": "lenge.",
-"start": 30.91,
-"end": 31.35
-},
-{
-"word": "Lekin",
-"start": 31.58,
-"end": 31.94
-},
-{
-"word": "ek",
-"start": 31.94,
-"end": 32.16
-},
-{
-"word": "cheez",
-"start": 32.16,
-"end": 32.52
-},
-{
-"word": "hai",
-"start": 32.52,
-"end": 32.74
-},
-{
-"word": "jo",
-"start": 32.74,
-"end": 32.96
-},
-{
-"word": "inhe",
-"start": 32.96,
-"end": 33.25
-},
-{
-"word": "hara",
-"start": 33.25,
-"end": 33.54
-},
-{
-"word": "sakti",
-"start": 33.54,
-"end": 33.9
-},
-{
-"word": "hai.",
-"start": 33.9,
-"end": 34.19
-},
-{
-"word": "Logon",
-"start": 34.34,
-"end": 34.71
-},
-{
-"word": "ki",
-"start": 34.71,
-"end": 34.93
-},
-{
-"word": "aadat.",
-"start": 34.93,
-"end": 35.36
-},
-{
-"word": "Glucose",
-"start": 35.59,
-"end": 36.1
-},
-{
-"word": "biscuit",
-"start": 36.1,
-"end": 36.61
-},
-{
-"word": "bahut",
-"start": 36.61,
-"end": 36.97
-},
-{
-"word": "hain,",
-"start": 36.97,
-"end": 37.34
-},
-{
-"word": "par",
-"start": 37.34,
-"end": 37.56
-},
-{
-"word": "Parle",
-"start": 37.56,
-"end": 37.92
-},
-{
-"word": "14",
-"start": 37.92,
-"end": 38.14
-},
-{
-"word": "saal",
-"start": 38.14,
-"end": 38.43
-},
-{
-"word": "se",
-"start": 38.43,
-"end": 38.65
-},
-{
-"word": "India",
-"start": 38.65,
-"end": 39.01
-},
-{
-"word": "ka",
-"start": 39.01,
-"end": 39.23
-},
-{
-"word": "sabse",
-"start": 39.23,
-"end": 39.59
-},
-{
-"word": "zyada",
-"start": 39.59,
-"end": 39.96
-},
-{
-"word": "khareeda",
-"start": 39.96,
-"end": 40.5
-},
-{
-"word": "jaane",
-"start": 40.5,
-"end": 40.86
-},
-{
-"word": "wala",
-"start": 40.86,
-"end": 41.16
-},
-{
-"word": "brand",
-"start": 41.16,
-"end": 41.52
-},
-{
-"word": "hai.",
-"start": 41.52,
-"end": 41.81
-},
-{
-"word": "Toh",
-"start": 42.04,
-"end": 42.26
-},
-{
-"word": "Mukesh",
-"start": 42.26,
-"end": 42.69
-},
-{
-"word": "bhai",
-"start": 42.69,
-"end": 42.99
-},
-{
-"word": "shelf",
-"start": 42.99,
-"end": 43.35
-},
-{
-"word": "pe",
-"start": 43.35,
-"end": 43.57
-},
-{
-"word": "jagah",
-"start": 43.57,
-"end": 43.93
-},
-{
-"word": "khareed",
-"start": 43.93,
-"end": 44.44
-},
-{
-"word": "sakte",
-"start": 44.44,
-"end": 44.8
-},
-{
-"word": "hain…",
-"start": 44.8,
-"end": 45.17
-},
-{
-"word": "par",
-"start": 45.32,
-"end": 45.54
-},
-{
-"word": "chai",
-"start": 45.54,
-"end": 45.83
-},
-{
-"word": "ke",
-"start": 45.83,
-"end": 46.04
-},
-{
-"word": "cup",
-"start": 46.04,
-"end": 46.26
-},
-{
-"word": "mein",
-"start": 46.26,
-"end": 46.55
-},
-{
-"word": "jagah",
-"start": 46.55,
-"end": 46.92
-},
-{
-"word": "khud",
-"start": 46.92,
-"end": 47.21
-},
-{
-"word": "banaani",
-"start": 47.21,
-"end": 47.72
-},
-{
-"word": "padegi.",
-"start": 47.72,
-"end": 48.23
-},
-{
-"word": "Business",
-"start": 48.46,
-"end": 49.0
-},
-{
-"word": "Decoded",
-"start": 49.0,
-"end": 49.51
-},
-{
-"word": "ka",
-"start": 49.51,
-"end": 49.73
-},
-{
-"word": "Episode",
-"start": 49.73,
-"end": 50.24
-},
-{
-"word": "1",
-"start": 50.24,
-"end": 50.46
-},
-{
-"word": "tha.",
-"start": 50.46,
-"end": 50.75
-},
-{
-"word": "Episode",
-"start": 50.9,
-"end": 51.41
-},
-{
-"word": "2",
-"start": 51.41,
-"end": 51.62
-},
-{
-"word": "ke",
-"start": 51.62,
-"end": 51.84
-},
-{
-"word": "liye",
-"start": 51.84,
-"end": 52.13
-},
-{
-"word": "follow",
-"start": 52.13,
-"end": 52.57
-},
-{
-"word": "karo",
-"start": 52.57,
-"end": 52.86
-},
-{
-"word": "Paisa",
-"start": 52.86,
-"end": 53.22
-},
-{
-"word": "Plot.",
-"start": 53.22,
-"end": 53.59
-}
+  {
+    "word": "Bhai,",
+    "start": 0.222,
+    "end": 0.63
+  },
+  {
+    "word": "Mukesh",
+    "start": 0.67,
+    "end": 1.11
+  },
+  {
+    "word": "bhai",
+    "start": 1.19,
+    "end": 1.35
+  },
+  {
+    "word": "Ambani",
+    "start": 1.39,
+    "end": 1.87
+  },
+  {
+    "word": "ab",
+    "start": 1.91,
+    "end": 1.99
+  },
+  {
+    "word": "Parle-G",
+    "start": 2.03,
+    "end": 2.63
+  },
+  {
+    "word": "ko",
+    "start": 2.67,
+    "end": 2.79
+  },
+  {
+    "word": "bhi",
+    "start": 2.81,
+    "end": 2.89
+  },
+  {
+    "word": "nahi",
+    "start": 2.897,
+    "end": 3.03
+  },
+  {
+    "word": "chhod",
+    "start": 3.03,
+    "end": 3.297
+  },
+  {
+    "word": "rahe.",
+    "start": 3.297,
+    "end": 3.57
+  },
+  {
+    "word": "Par",
+    "start": 3.767,
+    "end": 3.833
+  },
+  {
+    "word": "is",
+    "start": 3.833,
+    "end": 3.94
+  },
+  {
+    "word": "baar",
+    "start": 4.02,
+    "end": 4.515
+  },
+  {
+    "word": "unka",
+    "start": 4.58,
+    "end": 4.99
+  },
+  {
+    "word": "purana",
+    "start": 5.03,
+    "end": 5.31
+  },
+  {
+    "word": "formula",
+    "start": 5.35,
+    "end": 5.79
+  },
+  {
+    "word": "nahi",
+    "start": 5.87,
+    "end": 6.11
+  },
+  {
+    "word": "chalega.",
+    "start": 6.19,
+    "end": 6.59
+  },
+  {
+    "word": "Samjhata",
+    "start": 6.81,
+    "end": 7.046
+  },
+  {
+    "word": "hoon",
+    "start": 7.066,
+    "end": 7.166
+  },
+  {
+    "word": "kyun.",
+    "start": 7.206,
+    "end": 7.506
+  },
+  {
+    "word": "Inhone",
+    "start": 7.623,
+    "end": 7.996
+  },
+  {
+    "word": "pehle",
+    "start": 8.026,
+    "end": 8.196
+  },
+  {
+    "word": "dekha",
+    "start": 8.236,
+    "end": 8.956
+  },
+  {
+    "word": "kaunse",
+    "start": 9.036,
+    "end": 9.416
+  },
+  {
+    "word": "biscuit",
+    "start": 9.456,
+    "end": 9.736
+  },
+  {
+    "word": "sabse",
+    "start": 9.796,
+    "end": 10.056
+  },
+  {
+    "word": "zyada",
+    "start": 10.096,
+    "end": 10.296
+  },
+  {
+    "word": "bikte",
+    "start": 10.336,
+    "end": 10.616
+  },
+  {
+    "word": "hain.",
+    "start": 10.656,
+    "end": 10.776
+  },
+  {
+    "word": "Aur",
+    "start": 10.977,
+    "end": 11.057
+  },
+  {
+    "word": "unke",
+    "start": 11.066,
+    "end": 11.506
+  },
+  {
+    "word": "ekdum",
+    "start": 11.573,
+    "end": 11.866
+  },
+  {
+    "word": "milte-julte",
+    "start": 11.906,
+    "end": 12.546
+  },
+  {
+    "word": "copy",
+    "start": 12.566,
+    "end": 12.826
+  },
+  {
+    "word": "utaar",
+    "start": 12.879,
+    "end": 13.066
+  },
+  {
+    "word": "diye.",
+    "start": 13.066,
+    "end": 13.146
+  },
+  {
+    "word": "Kitne",
+    "start": 13.146,
+    "end": 13.866
+  },
+  {
+    "word": "close",
+    "start": 13.986,
+    "end": 14.586
+  },
+  {
+    "word": "hain,",
+    "start": 14.626,
+    "end": 15.256
+  },
+  {
+    "word": "khud",
+    "start": 15.296,
+    "end": 15.496
+  },
+  {
+    "word": "dekh",
+    "start": 15.536,
+    "end": 15.656
+  },
+  {
+    "word": "lo.",
+    "start": 15.696,
+    "end": 15.896
+  },
+  {
+    "word": "Cold",
+    "start": 16.028,
+    "end": 16.156
+  },
+  {
+    "word": "drink",
+    "start": 16.176,
+    "end": 16.356
+  },
+  {
+    "word": "aadhe",
+    "start": 16.436,
+    "end": 16.676
+  },
+  {
+    "word": "daam",
+    "start": 16.716,
+    "end": 16.836
+  },
+  {
+    "word": "mein",
+    "start": 16.876,
+    "end": 16.996
+  },
+  {
+    "word": "bech",
+    "start": 17.036,
+    "end": 17.236
+  },
+  {
+    "word": "ke",
+    "start": 17.276,
+    "end": 17.396
+  },
+  {
+    "word": "market",
+    "start": 17.476,
+    "end": 17.876
+  },
+  {
+    "word": "hila",
+    "start": 17.916,
+    "end": 18.036
+  },
+  {
+    "word": "sakte",
+    "start": 18.116,
+    "end": 18.396
+  },
+  {
+    "word": "ho.",
+    "start": 18.416,
+    "end": 18.596
+  },
+  {
+    "word": "Par",
+    "start": 18.788,
+    "end": 18.868
+  },
+  {
+    "word": "biscuit?",
+    "start": 19.006,
+    "end": 19.59
+  },
+  {
+    "word": "₹5",
+    "start": 19.59,
+    "end": 19.736
+  },
+  {
+    "word": "ke",
+    "start": 20.376,
+    "end": 20.476
+  },
+  {
+    "word": "biscuit",
+    "start": 20.516,
+    "end": 20.796
+  },
+  {
+    "word": "ko",
+    "start": 20.836,
+    "end": 20.996
+  },
+  {
+    "word": "aur",
+    "start": 21.036,
+    "end": 21.116
+  },
+  {
+    "word": "kitna",
+    "start": 21.156,
+    "end": 21.436
+  },
+  {
+    "word": "sasta",
+    "start": 21.476,
+    "end": 21.756
+  },
+  {
+    "word": "karoge?",
+    "start": 21.783,
+    "end": 22.156
+  },
+  {
+    "word": "Yahan",
+    "start": 22.366,
+    "end": 22.486
+  },
+  {
+    "word": "purana",
+    "start": 22.566,
+    "end": 22.966
+  },
+  {
+    "word": "formula",
+    "start": 23.006,
+    "end": 23.446
+  },
+  {
+    "word": "fail.",
+    "start": 23.526,
+    "end": 24.146
+  },
+  {
+    "word": "Haan,",
+    "start": 24.356,
+    "end": 24.926
+  },
+  {
+    "word": "inka",
+    "start": 25.006,
+    "end": 25.326
+  },
+  {
+    "word": "maal",
+    "start": 25.366,
+    "end": 25.566
+  },
+  {
+    "word": "30",
+    "start": 25.566,
+    "end": 26.046
+  },
+  {
+    "word": "lakh",
+    "start": 26.046,
+    "end": 26.286
+  },
+  {
+    "word": "dukaanon",
+    "start": 26.326,
+    "end": 26.608
+  },
+  {
+    "word": "tak",
+    "start": 26.687,
+    "end": 26.847
+  },
+  {
+    "word": "jaata",
+    "start": 26.887,
+    "end": 27.167
+  },
+  {
+    "word": "hai,",
+    "start": 27.187,
+    "end": 27.327
+  },
+  {
+    "word": "zyada",
+    "start": 27.448,
+    "end": 27.696
+  },
+  {
+    "word": "margin",
+    "start": 27.736,
+    "end": 28.016
+  },
+  {
+    "word": "se",
+    "start": 28.096,
+    "end": 28.216
+  },
+  {
+    "word": "ye",
+    "start": 28.236,
+    "end": 28.336
+  },
+  {
+    "word": "shelf",
+    "start": 28.416,
+    "end": 28.736
+  },
+  {
+    "word": "pakad",
+    "start": 28.789,
+    "end": 29.016
+  },
+  {
+    "word": "lenge.",
+    "start": 29.036,
+    "end": 29.376
+  },
+  {
+    "word": "Lekin",
+    "start": 29.498,
+    "end": 29.746
+  },
+  {
+    "word": "ek",
+    "start": 29.879,
+    "end": 30.146
+  },
+  {
+    "word": "cheez",
+    "start": 30.266,
+    "end": 30.586
+  },
+  {
+    "word": "hai",
+    "start": 30.606,
+    "end": 31.041
+  },
+  {
+    "word": "jo",
+    "start": 31.066,
+    "end": 31.386
+  },
+  {
+    "word": "inhe",
+    "start": 31.413,
+    "end": 31.546
+  },
+  {
+    "word": "hara",
+    "start": 31.626,
+    "end": 31.986
+  },
+  {
+    "word": "sakti",
+    "start": 32.036,
+    "end": 32.266
+  },
+  {
+    "word": "hai.",
+    "start": 32.306,
+    "end": 32.506
+  },
+  {
+    "word": "Logon",
+    "start": 32.736,
+    "end": 33.066
+  },
+  {
+    "word": "ki",
+    "start": 33.146,
+    "end": 33.386
+  },
+  {
+    "word": "aadat.",
+    "start": 33.519,
+    "end": 34.106
+  },
+  {
+    "word": "Glucose",
+    "start": 34.236,
+    "end": 34.606
+  },
+  {
+    "word": "biscuit",
+    "start": 34.626,
+    "end": 34.966
+  },
+  {
+    "word": "bahut",
+    "start": 35.019,
+    "end": 35.206
+  },
+  {
+    "word": "hain,",
+    "start": 35.246,
+    "end": 35.736
+  },
+  {
+    "word": "par",
+    "start": 35.816,
+    "end": 35.976
+  },
+  {
+    "word": "Parle",
+    "start": 36.016,
+    "end": 36.376
+  },
+  {
+    "word": "14",
+    "start": 36.376,
+    "end": 36.876
+  },
+  {
+    "word": "saal",
+    "start": 36.876,
+    "end": 37.096
+  },
+  {
+    "word": "se",
+    "start": 37.136,
+    "end": 37.256
+  },
+  {
+    "word": "India",
+    "start": 37.296,
+    "end": 37.576
+  },
+  {
+    "word": "ka",
+    "start": 37.616,
+    "end": 37.736
+  },
+  {
+    "word": "sabse",
+    "start": 37.796,
+    "end": 38.056
+  },
+  {
+    "word": "zyada",
+    "start": 38.096,
+    "end": 38.376
+  },
+  {
+    "word": "khareeda",
+    "start": 38.416,
+    "end": 38.776
+  },
+  {
+    "word": "jaane",
+    "start": 38.816,
+    "end": 39.016
+  },
+  {
+    "word": "wala",
+    "start": 39.056,
+    "end": 39.216
+  },
+  {
+    "word": "brand",
+    "start": 39.236,
+    "end": 39.496
+  },
+  {
+    "word": "hai.",
+    "start": 39.536,
+    "end": 40.176
+  },
+  {
+    "word": "Toh",
+    "start": 40.278,
+    "end": 40.346
+  },
+  {
+    "word": "Mukesh",
+    "start": 40.346,
+    "end": 40.686
+  },
+  {
+    "word": "bhai",
+    "start": 40.726,
+    "end": 41.086
+  },
+  {
+    "word": "shelf",
+    "start": 41.206,
+    "end": 41.526
+  },
+  {
+    "word": "pe",
+    "start": 41.546,
+    "end": 41.646
+  },
+  {
+    "word": "jagah",
+    "start": 41.706,
+    "end": 41.886
+  },
+  {
+    "word": "khareed",
+    "start": 41.926,
+    "end": 42.126
+  },
+  {
+    "word": "sakte",
+    "start": 42.186,
+    "end": 42.446
+  },
+  {
+    "word": "hain…",
+    "start": 42.466,
+    "end": 42.716
+  },
+  {
+    "word": "par",
+    "start": 42.835,
+    "end": 42.855
+  },
+  {
+    "word": "chai",
+    "start": 42.855,
+    "end": 42.935
+  },
+  {
+    "word": "ke",
+    "start": 43.366,
+    "end": 43.486
+  },
+  {
+    "word": "cup",
+    "start": 43.539,
+    "end": 43.646
+  },
+  {
+    "word": "mein",
+    "start": 43.686,
+    "end": 43.806
+  },
+  {
+    "word": "jagah",
+    "start": 43.906,
+    "end": 44.616
+  },
+  {
+    "word": "khud",
+    "start": 44.656,
+    "end": 44.776
+  },
+  {
+    "word": "banaani",
+    "start": 44.829,
+    "end": 45.176
+  },
+  {
+    "word": "padegi.",
+    "start": 45.203,
+    "end": 45.656
+  },
+  {
+    "word": "Business",
+    "start": 45.808,
+    "end": 46.056
+  },
+  {
+    "word": "Decoded",
+    "start": 46.136,
+    "end": 46.536
+  },
+  {
+    "word": "ka",
+    "start": 46.576,
+    "end": 46.696
+  },
+  {
+    "word": "Episode",
+    "start": 46.723,
+    "end": 46.979
+  },
+  {
+    "word": "1",
+    "start": 46.979,
+    "end": 47.059
+  },
+  {
+    "word": "tha.",
+    "start": 47.296,
+    "end": 47.846
+  },
+  {
+    "word": "Episode",
+    "start": 47.899,
+    "end": 48.406
+  },
+  {
+    "word": "2",
+    "start": 48.406,
+    "end": 48.446
+  },
+  {
+    "word": "ke",
+    "start": 48.446,
+    "end": 48.566
+  },
+  {
+    "word": "liye",
+    "start": 48.566,
+    "end": 48.926
+  },
+  {
+    "word": "follow",
+    "start": 48.926,
+    "end": 49.126
+  },
+  {
+    "word": "karo",
+    "start": 49.179,
+    "end": 49.446
+  },
+  {
+    "word": "Paisa",
+    "start": 49.526,
+    "end": 49.846
+  },
+  {
+    "word": "Plot.",
+    "start": 49.886,
+    "end": 50.196
+  }
 ]

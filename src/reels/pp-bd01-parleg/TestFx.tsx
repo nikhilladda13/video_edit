@@ -60,8 +60,8 @@ export const CopyScene: React.FC<{ dur?: number; cap?: boolean }> = ({ dur = CUT
   const scanY = eo(f, 40, 70, 560, 1060, Easing.inOut(Easing.cubic));
   const scanOn = f >= 40 && f <= 74;
   // whip out
-  const whip = eo(f, CUT - 12, CUT, 0, -1300, Easing.in(Easing.cubic));
-  const whipBlur = eo(f, CUT - 12, CUT, 0, 30, Easing.in(Easing.quad));
+  const whip = eo(f, CUT - 8, CUT, 0, -420, Easing.in(Easing.cubic));
+  const whipBlur = eo(f, CUT - 8, CUT, 0, 24, Easing.in(Easing.quad));
   const rows = [
     { t: "PEELA PACK", at: 78 },
     { t: "GLUCOSE BISCUIT", at: 92 },

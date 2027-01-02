@@ -179,7 +179,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, p
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
     <AbsoluteFill style={{ background: "#000" }} />
     {SHOTS.map((s, i) => {
-      const from = W(s.w);
+      const from = i === 0 ? 0 : W(s.w);
       const to = i + 1 < SHOTS.length ? W(SHOTS[i + 1].w) : W(133);
       return <SceneBlock key={i} name={`shot${i}`} from={from} to={to + 2}><ShotView s={s} from={from} to={to} /></SceneBlock>;
     })}
@@ -192,7 +192,8 @@ export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, p
     <Sfx at={W(49) + 16} name="glitch" /><Sfx at={W(49) + 24} name="pop" />
     {[20, 38, 52, 64, 74, 82, 88, 93, 97].map((t, i) => <Sfx key={"m" + i} at={W(69) + t} name="tick" />)}<Sfx at={W(69) + 100} name="boom" />
     <Grain />
-    <MusicBed src="music/tension.wav" volume={0.08} total={END_START} /><Sfx at={W(57) + 3} name="tick" /><Sfx at={W(102) + 3} name="tick" />
+    <MusicBed src="music/tension.wav" volume={0.08} total={END_START} />
+    <Sfx at={W(57) + 3} name="tick" /><Sfx at={W(102) + 3} name="tick" />
     <Sfx at={W(133)} name="impact" />
   </ReelFrame>
 );

@@ -1,0 +1,19 @@
+# Business Decoded EP 1: Ambani vs Parle-G (remake of harsh.solankii EP22). Voice FZkK3TvQ0pjyDmT8fzIW, eleven_v3. Pitch plan: HIGH hook/numbers/reveals, LOW whispers on loops, rising into CTA. Style ref: pp-2027 (₹1 roz).
+hook after=0.05  | [excited] भाई, मुकेश भाई अंबानी अब पारले-जी को भी नहीं छोड़ रहे! || Bhai, Mukesh bhai Ambani ab Parle-G ko bhi nahi chhod rahe.
+cliff after=0.06 | [whispers] पर इस बार... उनका पुराना फ़ॉर्मूला नहीं चलेगा। || Par is baar unka purana formula nahi chalega.
+punch after=0.05 | [confident] समझाता हूँ क्यों। || Samjhata hoon kyun.
+hook after=0.05  | [curious] इन्होंने पहले देखा... कौनसे बिस्किट सबसे ज़्यादा बिकते हैं। || Inhone pehle dekha kaunse biscuit sabse zyada bikte hain.
+punch after=0.05 | [mischievously] और उनके एकदम मिलते-जुलते कॉपी उतार दिए। || Aur unke ekdum milte-julte copy utaar diye.
+hook after=0.06  | [amazed] कितने क्लोज़ हैं... ख़ुद देख लो! || Kitne close hain, khud dekh lo.
+hook after=0.05  | [excited] कोल्ड ड्रिंक आधे दाम में बेच के मार्केट हिला सकते हो... || Cold drink aadhe daam mein bech ke market hila sakte ho.
+cliff after=0.06 | [suspenseful] पर बिस्किट? || Par biscuit?
+punch after=0.05 | [sarcastic] पाँच रुपये के बिस्किट को और कितना सस्ता करोगे? || ₹5 ke biscuit ko aur kitna sasta karoge?
+punch after=0.06 | [serious] यहाँ पुराना फ़ॉर्मूला फ़ेल। || Yahan purana formula fail.
+hook after=0.05  | [impressed] हाँ, इनका माल तीस लाख दुकानों तक जाता है... || Haan, inka maal 30 lakh dukaanon tak jaata hai,
+punch after=0.05 | [confident] ज़्यादा मार्जिन से ये शेल्फ़ पकड़ लेंगे। || zyada margin se ye shelf pakad lenge.
+cliff after=0.08 | [whispers] लेकिन एक चीज़ है... जो इन्हें हरा सकती है। || Lekin ek cheez hai jo inhe hara sakti hai.
+punch after=0.06 | [dramatic] लोगों की आदत। || Logon ki aadat.
+hook after=0.05  | [proud] ग्लूकोज़ बिस्किट बहुत हैं, पर पारले चौदह साल से इंडिया का सबसे ज़्यादा ख़रीदा जाने वाला ब्रांड है! || Glucose biscuit bahut hain, par Parle 14 saal se India ka sabse zyada khareeda jaane wala brand hai.
+punch after=0.05 | [thoughtful] तो मुकेश भाई शेल्फ़ पे जगह ख़रीद सकते हैं... || Toh Mukesh bhai shelf pe jagah khareed sakte hain…
+cliff after=0.08 | [softly] पर चाय के कप में जगह... ख़ुद बनानी पड़ेगी। || par chai ke cup mein jagah khud banaani padegi.
+hook after=0.05  | [excited] बिज़नेस डीकोडेड का एपिसोड वन था। एपिसोड टू के लिए फ़ॉलो करो पैसा प्लॉट! || Business Decoded ka Episode 1 tha. Episode 2 ke liye follow karo Paisa Plot.
