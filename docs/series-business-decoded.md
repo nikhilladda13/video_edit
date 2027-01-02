@@ -15,4 +15,13 @@ Length 30-35 s. Line-icon look (docs/line-icon-format.md), Paisa Plot logo + PPE
 
 ## Rules
 - Every number from a source opened (industry body, dealer association, news with data, annual report). No source = not in the series; estimates are labelled "andaaza".
-- Pick businesses by the saturation check (tools/novelty/saturation.py), least-covered first, but Day 1 = petrol pump (draft + sources ready, proven paradox).
+- Pick businesses by the saturation check (tools/novelty/saturation.py), least-covered first. Petrol pump is NOT Day 1: zorvainx already made it (2.83 lakh likes) and YouTube has 6 videos with 1L+.
+
+## Saturation of 30 businesses (YouTube top 30 for "<business> business kitna kamata hai", 2 Jan 2027; full output research/2027-01-01/series-saturation.txt)
+Videos with 1L+ views (best "economics" video):
+0 banquet hall (best 4.9K) · 1 coaching centre (best on-topic 67K) · 1 toll plaza (4.1 lakh, one video) · 1 white-label ATM (1.1 lakh, franchise how-to, not economics)
+2 CSC centre · 2 medical store (3.2 lakh economics video) · 2 tent house (start-up guides, not economics)
+4 pani jar plant · LPG gas agency · chai tapri · dhaba · gym · salon · xerox
+5 ganne ka juice · pani puri · parking · 6 PG · laundry · kirana · petrol pump · theka
+8 sabzi · 10 auto · cloud kitchen · single screen cinema · 11 mobile repair · 15 ration shop · tiffin · 16 doodh dairy
+Caveat: YouTube only; search relevance is rough (some hits are off-topic). Each episode needs its own sources before a script; a business with no sourceable numbers gets dropped.
