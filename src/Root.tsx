@@ -1,3 +1,4 @@
+import { BD01Hook, BD01Number, BD01End } from "./reels/pp-bd01-parleg/Frames";
 import { Chart2027DM } from "./paisaplot/Chart2027";
 import { OptQuiz, OptFile, OptFlash, OPT_FRAMES } from "./reels/pp-smartfacts/Options";
 import { OptGenZ, GENZ_FRAMES } from "./reels/pp-smartfacts/GenZ";
@@ -139,6 +140,9 @@ export const Root: React.FC = () => (
       <Composition id="odc-od-xi-no-indian" component={CoverOdXiNoIndian} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-no1-tie" component={CoverOdNo1Tie} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-mi" component={CoverIpl27XiMi} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="bd01-f1" component={BD01Hook} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="bd01-f2" component={BD01Number} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="bd01-f3" component={BD01End} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-csk" component={CoverIpl27XiCsk} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-od-vaibhav15" component={CoverVaibhav15} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="odc-ipl27-xi-gt" component={CoverIpl27XiGt} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
