@@ -27,29 +27,29 @@ const YEL = "#F7C325";
 type Shot = { w: number; src: string; pos?: string; zin?: boolean; big?: { text: string; sub?: string; roll?: boolean } };
 // one shot per beat; each runs until the next one starts
 const SHOTS: Shot[] = [
-  { w: 0, src: "ambani-wef.jpg", pos: "40% 30%" },
-  { w: 5, src: "parleg-pack.jpg", pos: "50% 50%", zin: true },
-  { w: 11, src: "reliance-sign.jpg", pos: "50% 50%" },
-  { w: 19, src: "ambani-red.jpg", pos: "35% 45%", zin: true },
-  { w: 22, src: "aisle.jpg", pos: "40% 50%" },
-  { w: 27, src: "kirana.jpg", pos: "45% 40%", zin: true },
-  { w: 31, src: "ind-range.jpg", pos: "50% 75%" },
-  { w: 38, src: "ind-shelf.jpg", pos: "40% 55%", zin: true, big: { text: "CLOSE?" } },
+  { w: 0, src: "ambani-wef.jpg", pos: "32% 50%" },
+  { w: 5, src: "PACK", zin: true },
+  { w: 11, src: "reliance-sign.jpg", pos: "27% 50%" },
+  { w: 19, src: "ambani-red.jpg", pos: "26% 50%", zin: true },
+  { w: 22, src: "aisle.jpg", pos: "50% 50%" },
+  { w: 27, src: "kirana.jpg", pos: "72% 50%", zin: true },
+  { w: 31, src: "ind-range.jpg", pos: "45% 80%" },
+  { w: 38, src: "ind-shelf.jpg", pos: "35% 55%", zin: true, big: { text: "CLOSE?" } },
   { w: 44, src: "campa-shelf.jpg", pos: "35% 60%" },
-  { w: 49, src: "campa-bottles-studio.jpg", pos: "60% 55%", zin: true },
-  { w: 55, src: "parleg-biscuits.jpg", pos: "40% 50%" },
-  { w: 57, src: "parleg-pack.jpg", pos: "50% 50%", zin: true, big: { text: "₹5", sub: "aur kitna sasta?", roll: true } },
-  { w: 65, src: "ambani-wef.jpg", pos: "30% 35%" },
-  { w: 69, src: "kirana.jpg", pos: "60% 50%", zin: true, big: { text: "30 LAKH", sub: "dukaanein", roll: true } },
-  { w: 78, src: "ind-products.jpg", pos: "45% 60%" },
-  { w: 82, src: "campa-shelf.jpg", pos: "70% 55%", zin: true },
-  { w: 85, src: "chai.jpg", pos: "35% 55%" },
-  { w: 94, src: "chai2.jpg", pos: "55% 50%", zin: true },
-  { w: 97, src: "parle-range.jpg", pos: "50% 60%" },
-  { w: 102, src: "factory.jpg", pos: "50% 50%", zin: true, big: { text: "14 SAAL", sub: "India ka no. 1 brand", roll: true } },
-  { w: 106, src: "parleg-biscuits.jpg", pos: "50% 50%" },
-  { w: 115, src: "ind-shelf.jpg", pos: "60% 50%", zin: true },
-  { w: 124, src: "chai.jpg", pos: "60% 50%" },
+  { w: 49, src: "campa-bottles-studio.jpg", pos: "63% 50%", zin: true },
+  { w: 55, src: "parleg-biscuits.jpg", pos: "26% 50%" },
+  { w: 57, src: "PACK", zin: true, big: { text: "₹5", sub: "aur kitna sasta?", roll: true } },
+  { w: 65, src: "ambani-wef.jpg", pos: "30% 40%", zin: true },
+  { w: 69, src: "kirana.jpg", pos: "35% 50%", big: { text: "30 LAKH", sub: "dukaanein", roll: true } },
+  { w: 78, src: "ind-products.jpg", pos: "48% 60%", zin: true },
+  { w: 82, src: "campa-shelf.jpg", pos: "70% 55%" },
+  { w: 85, src: "chai.jpg", pos: "32% 55%", zin: true },
+  { w: 94, src: "chai2.jpg", pos: "50% 50%" },
+  { w: 97, src: "parle-range.jpg", pos: "50% 60%", zin: true },
+  { w: 102, src: "factory.jpg", pos: "50% 50%", big: { text: "14 SAAL", sub: "India ka no. 1 brand", roll: true } },
+  { w: 106, src: "PACK", zin: true },
+  { w: 115, src: "ind-shelf.jpg", pos: "60% 50%" },
+  { w: 124, src: "chai.jpg", pos: "60% 50%", zin: true },
 ];
 
 /** Edge-to-edge photo with a quick punch-in on the cut, then a slow drift. */
@@ -61,10 +61,15 @@ const ShotView: React.FC<{ s: Shot; from: number; to: number }> = ({ s, from, to
   const fade = from === 0 ? 1 : interpolate(f, [from - 1, from + 3], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ opacity: fade, overflow: "hidden", background: "#000" }}>
-      <Img src={img(s.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: s.pos ?? "50% 50%", transform: `scale(${1.25 + 0.05 * p})`, filter: "blur(28px) brightness(0.45) saturate(1.2)" }} />
-      <div style={{ position: "absolute", left: 0, top: 480, width: 1080, height: 820, overflow: "hidden", boxShadow: "0 0 60px rgba(0,0,0,0.6)" }}>
-        <Img src={img(s.src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: s.pos ?? "50% 50%", transform: `scale(${z})`, filter: "saturate(1.08) contrast(1.04)" }} />
-      </div>
+      {s.src === "PACK" ? (
+        <>
+          <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, #FFD84D 0%, #E9A800 60%, #8A5A00 100%)" }} />
+          <Img src={img("parleg.png")} style={{ position: "absolute", left: 90, top: 640, width: 900, transform: `scale(${z}) rotate(${-4 + 5 * p}deg)`, filter: "drop-shadow(0 40px 50px rgba(0,0,0,0.45))" }} />
+        </>
+      ) : (
+        <Img src={img(s.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: s.pos ?? "50% 50%", transform: `scale(${z})`, filter: "saturate(1.08) contrast(1.04)" }} />
+      )}
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%)" }} />
       {s.big ? <Big b={s.big} at={from + 3} /> : null}
     </AbsoluteFill>
   );
@@ -73,8 +78,8 @@ const Big: React.FC<{ b: NonNullable<Shot["big"]>; at: number }> = ({ b, at }) =
   const f = useCurrentFrame();
   const k = interpolate(f, [at, at + 8], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.5)) });
   return (
-    <div data-el="number" data-kind="content" style={{ position: "absolute", top: 300, left: 60, width: 840, textAlign: "center", opacity: Math.min(1, k * 2), transform: `scale(${0.8 + 0.2 * k})` }}>
-      <div style={{ fontFamily: TIGHT, fontWeight: 900, fontSize: 150, lineHeight: 1, letterSpacing: -5, color: "#fff", textShadow: "0 6px 0 rgba(0,0,0,0.35), 0 10px 50px rgba(0,0,0,0.75)" }}>
+    <div data-el="number" data-kind="content" style={{ position: "absolute", top: 330, left: 60, width: 840, textAlign: "center", opacity: Math.min(1, k * 2), transform: `scale(${0.8 + 0.2 * k})` }}>
+      <div style={{ fontFamily: TIGHT, fontWeight: 900, fontSize: 170, lineHeight: 1.1, letterSpacing: -5, color: "#fff", textShadow: "0 6px 0 rgba(0,0,0,0.35), 0 10px 50px rgba(0,0,0,0.75)" }}>
         {b.roll ? <Roll text={b.text} at={at} dur={16} /> : b.text}
       </div>
       {b.sub ? <div style={{ marginTop: 10, fontFamily: TIGHT, fontWeight: 800, fontSize: 46, color: YEL, textShadow: "0 4px 20px rgba(0,0,0,0.9)" }}>{b.sub}</div> : null}
