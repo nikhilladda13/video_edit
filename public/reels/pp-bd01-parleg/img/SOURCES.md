@@ -11,3 +11,12 @@
 - kirana-net.jpg: og:image of Inc42 (ecommerce newsletter illustration)
 - chai.jpg, chai2.jpg: Wikimedia Commons "Masala_Chai.JPG", "Tea_and_biscuits.jpg"
 Press photos: used for news commentary; not cleared for commercial reuse.
+- ambani-wef.jpg: og:image of Outlook Business "Ambani to take on ITC, Patanjali, Tata, Adani with FMCG brand Independence"
+- reliance-sign.jpg: og:image of Deccan Herald "Reliance to take on ITC, Patanjali..." (2022)
+- aisle.jpg: og:image of Angel One "Reliance Targets 600 Million Mass Consumers"
+- parleg-biscuits.jpg: og:image of Homegrown "Mumbai's Iconic Parle G Factory Shuts Down After 87 Years"
+- factory.jpg: og:image of Open Magazine "Viral Biscuit"
+- parle-range.jpg: og:image of Entrepreneur India "Parle Retains Top Spot as India's Most Chosen FMCG Brand"
+- parleg-pack.jpg: og:image of Bakery and Snacks "India's biscuit giants" (2024)
+- campa-bottles-studio.jpg: og:image of Storyboard18 "RIL's Campa gains double-digit market share"
+- ind-products.jpg: og:image of BusinessToday "Mukesh Ambani launches his FMCG offensive" (2022)
