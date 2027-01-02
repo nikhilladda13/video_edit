@@ -40,6 +40,7 @@ type Vis =
   | { k: "copy" }
   | { k: "price" }
   | { k: "five" }
+  | { k: "twin" }
   | { k: "map" }
   | { k: "circle"; src: string; pos?: string; chip?: string }
   | { k: "no1" }
@@ -52,6 +53,7 @@ const BEATS: Beat[] = [
   { w: 21, a: "Samjhata hoon", b: "kyun.", v: { k: "cut", src: "cut-ambani-wef.png", ring: true } },
   { w: 24, a: "Pehle market mein", b: "research.", v: { k: "photo", src: "aisle.jpg", pos: "0% 100%", zoom: 1.14, chip: "sabse zyada kya bikta hai?" } },
   { w: 47, a: "Aur phir", b: "ekdum copy.", hl: "copy.", v: { k: "copy" } },
+  { w: 56, a: "Kitna close hai?", b: "khud dekh lo.", v: { k: "twin" } },
   { w: 69, a: "₹20 ki drink", b: "₹10 mein.", hl: "₹10", v: { k: "price" } },
   { w: 85, a: "Par ₹5 ke biscuit ko", b: "aur kitna sasta?", v: { k: "five" } },
   { w: 96, a: "Toh yahan strategy", b: "fail.", hl: "fail.", hlc: RED, v: { k: "cut", src: "cut-ambani-wef.png", stamp: "FAIL" } },
@@ -213,6 +215,19 @@ const Visual: React.FC<{ v: Vis; from: number; to: number }> = ({ v, from, to })
       </>
     );
   }
+  if (v.k === "twin") {
+    const l = interpolate(f, [from, from + 12], [-300, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+    const r = interpolate(f, [from, from + 12], [300, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+    return (
+      <>
+        <div style={{ position: "absolute", left: 190, top: 720, width: 700, height: 700, borderRadius: "50%", background: `radial-gradient(circle at 50% 45%, #FFE27A 0%, ${YEL} 75%)`, transform: `scale(${k})` }} />
+        <Img src={img("parleg.png")} style={{ position: "absolute", left: 90, top: 820, width: 520, transform: `translateX(${l}px) rotate(${-10 + 4 * p}deg) scale(${drift})`, filter: "drop-shadow(0 26px 34px rgba(0,0,0,0.3))" }} />
+        <Img src={img("ind-glucose.png")} style={{ position: "absolute", left: 470, top: 960, width: 520, borderRadius: 14, transform: `translateX(${r}px) rotate(${10 - 4 * p}deg) scale(${drift})`, filter: "drop-shadow(0 26px 34px rgba(0,0,0,0.3))" }} />
+        <Chip text="Parle-G" at={from + 10} x={110} y={1180} />
+        <Chip text="Independence" at={from + 14} x={600} y={1320} />
+      </>
+    );
+  }
   if (v.k === "five") {
     return (
       <>
@@ -309,7 +324,7 @@ export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, p
     <Tag />
     {BEATS.map((bt, i) => <Sfx key={i} at={Math.max(0, W(bt.w) - 2)} name={i === 0 ? "impact" : "whoosh"} />)}
     <Sfx at={12} name="impact" />
-    {[0, 1, 2].map((i) => <Sfx key={"c" + i} at={W(47) + 18 + i * 10} name="ding" />)}
+    {[0, 1, 2].map((i) => <Sfx key={"c" + i} at={W(47) + 18 + i * 10} name="ding" />)}<Sfx at={W(56) + 10} name="impact" />
     <Sfx at={W(69) + 16} name="glitch" /><Sfx at={W(69) + 24} name="pop" />
     <Sfx at={W(85) + 10} name="tick" />
     <Sfx at={W(96) + 14} name="impact" />
