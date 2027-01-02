@@ -71,6 +71,7 @@ import * as r_pp_1000hustle from "./pp-1000hustle/Reel";
 import * as r_pp_2026_report from "./pp-2026-report/Reel";
 import * as r_pp_fin_ipo from "./pp-fin-ipo/Reel";
 import * as r_od_bumrah_vs_bhuvi from "./od-bumrah-vs-bhuvi/Reel";
+import * as r_od_death_best from "./od-death-best/Reel";
 import * as r_od_virat_vs_rohit from "./od-virat-vs-rohit/Reel";
 import * as r_od_rcb_mi_alltime from "./od-rcb-mi-alltime/Reel";
 import * as r_od_one_per_team from "./od-one-per-team/Reel";
@@ -171,6 +172,7 @@ export const REELS: ReelEntry[] = [
   { id: "pp-2026-report", Component: r_pp_2026_report.Reel, durationInFrames: r_pp_2026_report.durationInFrames },
   { id: "pp-fin-ipo", Component: r_pp_fin_ipo.Reel, durationInFrames: r_pp_fin_ipo.durationInFrames },
   { id: "od-bumrah-vs-bhuvi", Component: r_od_bumrah_vs_bhuvi.Reel, durationInFrames: r_od_bumrah_vs_bhuvi.durationInFrames },
+  { id: "od-death-best", Component: r_od_death_best.Reel, durationInFrames: r_od_death_best.durationInFrames },
   { id: "od-virat-vs-rohit", Component: r_od_virat_vs_rohit.Reel, durationInFrames: r_od_virat_vs_rohit.durationInFrames },
   { id: "od-rcb-mi-alltime", Component: r_od_rcb_mi_alltime.Reel, durationInFrames: r_od_rcb_mi_alltime.durationInFrames },
   { id: "od-one-per-team", Component: r_od_one_per_team.Reel, durationInFrames: r_od_one_per_team.durationInFrames },

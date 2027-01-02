@@ -1,0 +1,25 @@
+# Odds Decoded: best IPL death bowler (remake of user's reference, 2 Jan 2027). Voice sn7mAnvZeuPFc6BMDLeX (eleven_v3). English, same words as the reference.
+# Numbers: Cricsheet IPL ball-by-ball 2008-2026, overs 16-20, min 300 legal balls (68 bowlers). Narine 7.25 (1,105 balls, 84 wkts), Malinga 7.86, Bumrah 8.19, Ashwin 8.24.
+hook after=0.3     | [confident] It's not Bumrah. || It's not Bumrah.
+hook after=0.4     | [confident] It's not Malinga. || It's not Malinga.
+punch after=0.3    | [serious] Overs sixteen to twenty. || Overs 16 to 20.
+punch after=0.3    | [dramatic] The death. || The death.
+punch after=0.35   | [matter-of-fact] Where bowlers go to get hit. || Where bowlers go to get hit.
+hook after=0.3     | [curious] So who's the best at it in IPL history? || So who's the best at it in IPL history?
+punch after=0.3    | [serious] Minimum three hundred balls. || Minimum 300 balls.
+punch after=0.25   | [building suspense] In third... Jasprit Bumrah. || In third, Jasprit Bumrah.
+punch after=0.3    | eight point one nine an over. || 8.19 an over.
+punch after=0.25   | [building suspense] Second... Lasith Malinga. || Second, Lasith Malinga.
+punch after=0.3    | seven point eight six. || 7.86.
+cliff after=0.2    | [whispers] And first... not a fast bowler at all. || And first, not a fast bowler at all.
+hook after=0.15    | [excited] Sunil Narine. || Sunil Narine.
+punch after=0.2    | [amazed] A spinner. || A spinner.
+punch after=0.25   | [impressed] Seven point two five an over, across eleven hundred balls at the death. || 7.25 an over, across 1,100 balls at the death.
+punch after=0.3    | Eighty-four wickets. || 84 wickets.
+cliff after=0.2    | [curious] And fourth on the list? || And fourth on the list?
+punch after=0.2    | [amused] Another spinner. || Another spinner.
+punch after=0.35   | Ravichandran Ashwin. || Ravichandran Ashwin.
+punch after=0.2    | [confident] Spin at the death isn't a gamble. || Spin at the death isn't a gamble.
+punch after=0.35   | [thoughtful] It might be the smartest move in T20. || It might be the smartest move in T20.
+hook after=0.2     | [playful] Agree? || Agree?
+hook after=0.0     | [challenging] Fight us in the comments. || Fight us in the comments.
