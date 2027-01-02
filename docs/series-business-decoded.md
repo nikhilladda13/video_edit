@@ -41,3 +41,8 @@ Pattern from both references: Namakkal egg capital 11x (harsh.solankii), bindi/M
 1: Bhiwandi (2 lakh) · Karur · Kolhapuri · Namakkal (already done by harsh.solankii) · Panipat (5.3 lakh Kissa) · Tiruppur (5.4 lakh)
 2+: Jalandhar · Kannauj · Firozabad (51 lakh Art Insider) · Sivakasi · Surat · Moradabad
 Brand-name search (Nilkamal, Luxor...) counted ADS, not stories: that list is not usable.
+
+## Round: premium "yeh kaise?" topics like the references' winners (2 Jan 2027, checker --match)
+0 videos with 1L+: airport lounge "free" access, who pays (best 78K, a how-to-get-in guide) · Tata chip plant why (3 on-topic, best 72K) · wedding-season ₹1 lakh/night hotel (no video, but NO source for ₹1 lakh: dropped)
+Saturated: credit card rewards (10), private jet (8), Rolex (10), data centres (5), Dubai property (4), Starbucks India (3).
+Top candidate: "Free lounge ka bill kaun bharta tha?" DreamFolks (listed): FY25 revenue ₹1,291.88 cr, >90% from domestic lounge; announced exit from domestic lounge services 16 Sep 2025; FY26 revenue ₹660.56 cr (-48.8%), PAT -82% to ₹11.6 cr (Whalesbook, Tradebrains on company results). Banks now tie free visits to spend (ICICI ₹35,000/quarter; SBI 8/yr). Bank pays the lounge via networks (DreamFolks, LoungeKey, Visa) (DBS T&C, ixigo). TO VERIFY before script: why DreamFolks exited; per-visit rate (not found).
