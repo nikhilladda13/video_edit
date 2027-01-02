@@ -77,3 +77,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Do NOT add Kannada (or any regional language line) unless the owner asks for it.
 - Basava Jayanti + Akshaya Tritiya: one merged reel (Kannada part, then Hindi part). references/basava-akshaya-reel.js. Basavanna shown with a real photo of his bust (Mark Wordy, CC BY), never a drawing; Akshaya Tritiya: velvet jewel box of Alphonsos ("asli sona"), mango photo Ramnath Bhat "Still Life-2" CC BY.
 - Every festival reel needs its own look: new fonts, new layout, new music and a mango photo not used before.
+- Correction (owner): Basavanna must be the familiar golden-crown portrait with vibhuti; the side-profile London bust was rejected. Mangoes must be bright and premium; brown, spotty or straw shots read as "rotten".

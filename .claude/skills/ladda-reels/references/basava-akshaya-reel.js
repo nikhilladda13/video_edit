@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('fs');
 const D=__dirname+'/',b=(p,t)=>`data:${t||'font/woff2'};base64,`+fs.readFileSync(p).toString('base64');
 const F=(p,s)=>b(D+`fonts/${p}/package/files/${p}-${s}-400-normal.woff2`);
 const css=[['KN','tiro-kannada','kannada'],['HD','rozha-one','devanagari'],['HT','tiro-devanagari-hindi','devanagari'],['HT','tiro-devanagari-hindi','latin'],['MR','marcellus','latin']].map(([n,p,s])=>`@font-face{font-family:${n};src:url(${F(p,s)});unicode-range:${s==='latin'?'U+0000-024F,U+2000-206F':s==='kannada'?'U+0C80-0CFF,U+200C-200D':'U+0900-097F,U+200C-200D,U+25CC'}}`).join('');
-const logo=b('/root/.claude/uploads/00f4818c-279a-5e81-bac7-b86cc8dd7a20/87d73521-image.jpg','image/jpeg'),bust=b(D+'bust_raw.png','image/png'),mg=b(D+'mg2.png','image/png');
+const logo=b('/root/.claude/uploads/00f4818c-279a-5e81-bac7-b86cc8dd7a20/87d73521-image.jpg','image/jpeg'),bust=b(D+'basava.png','image/png'),mg=b('/root/.claude/uploads/00f4818c-279a-5e81-bac7-b86cc8dd7a20/'+fs.readdirSync('/root/.claude/uploads/00f4818c-279a-5e81-bac7-b86cc8dd7a20').find(f=>f.startsWith('7173ac1c')),'image/jpeg');
 const cl=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=cl(v);return v*v*(3-2*v)},back=v=>{v=cl(v);const c=1.6;return 1+(c+1)*(v-1)**3+c*(v-1)**2},rnd=i=>{const v=Math.sin(i*127.1+5)*43758.5453;return v-Math.floor(v)};
 const txt=(y,size,font,fill,s,extra='',o=1,reveal=1)=>`<g opacity="${o}" ${reveal<1?`clip-path="url(#rv${Math.round(reveal*100)})"`:''}><text x="540" y="${y}" text-anchor="middle" font-family="${font}" font-size="${size}" fill="${fill}" ${extra}>${s}</text></g>`;
 const star=(x,y,r,o)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#fff3c0" opacity="${o}"/>`;
@@ -14,8 +14,8 @@ function halo(cx,cy,t){let o='';const line=(d,p,w=3)=>`<path d="${d}" pathLength
 function sceneA(t){let s=`<rect width="1080" height="1920" fill="url(#night)"/>`;
  for(let i=0;i<70;i++){const x=rnd(i)*1080,y=(rnd(i+90)*1920-t*(12+rnd(i+5)*30)+1920)%1920;s+=`<circle cx="${x}" cy="${y}" r="${1+rnd(i+33)*3}" fill="#ffd97a" opacity="${.2+.5*Math.abs(Math.sin(t*2+i))}"/>`}
  s+=`<circle cx="540" cy="1010" r="${330*ease(t/1.2)}" fill="url(#sun)"/>`+halo(540,1010,t);
- const k=ease((t-.5)/1.4),h=860,w=h*810/1410*1;
- s+=`<g opacity="${k}" transform="translate(0 ${(1-k)*90})"><image href="${bust}" x="${565-w/2}" y="640" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet" filter="url(#rim)"/></g>`;
+ const k=ease((t-.5)/1.4);
+ s+=`<clipPath id="med"><circle cx="540" cy="1010" r="322"/></clipPath><g opacity="${k}"><circle cx="540" cy="1010" r="322" fill="url(#maroon)"/><g clip-path="url(#med)"><image href="${bust}" x="255" y="${704+(1-k)*80}" width="570" height="640" preserveAspectRatio="xMidYMin meet"/></g><circle cx="540" cy="1010" r="322" fill="none" stroke="url(#gold)" stroke-width="12"/></g>`;
  s+=`<g transform="translate(0 ${(1-back((t-1.6)/1))*520})"><path d="M190 1470H890L935 1505H145Z" fill="url(#gold)"/><rect x="170" y="1505" width="740" height="215" rx="6" fill="#14123a" stroke="url(#gold)" stroke-width="5"/><path d="M130 1720H950L975 1760H105Z" fill="url(#gold)"/>`+
   txt(1605,76,'KN','url(#gold)','ಕಾಯಕವೇ ಕೈಲಾಸ','',ease((t-2.7)/.7))+txt(1682,40,'KN','#f3e3bd','— ಬಸವಣ್ಣ','',ease((t-3.2)/.7))+`</g>`;
  s+=txt(330+(1-back((t-.9)/.9))*-60,168,'KN','url(#gold)','ಬಸವ ಜಯಂತಿ','style="filter:drop-shadow(0 6px 14px #000a)"',ease((t-.9)/.6))+
@@ -38,7 +38,8 @@ function sceneB(t){let s=`<rect width="1080" height="1920" fill="url(#velvet)"/>
  s+=`<ellipse cx="540" cy="1672" rx="500" ry="44" fill="#000" opacity=".45"/>`;
  // inside of base
  s+=`<path d="M160 ${hy}H920L960 1400H120Z" fill="url(#satin)" stroke="url(#gold)" stroke-width="10" stroke-linejoin="round"/>`;
- if(inside){const r=ease((t-1.6)/1.3),w=700,h=w*298/473;s+=`<g transform="translate(0 ${(1-back(r))*110})" opacity="${ease((t-1.35)/.4)}"><image href="${mg}" x="${540-w/2}" y="${1452-h}" width="${w}" height="${h}" filter="url(#pop)"/></g>`}
+ if(inside){const r=ease((t-1.5)/1.3),w=740,h=493,x=170,y=905;
+  s+=`<g opacity="${ease((t-1.35)/.5)}" transform="translate(0 ${(1-back(r))*90})"><clipPath id="win"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26"/></clipPath><g clip-path="url(#win)"><image href="${mg}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" filter="url(#pop2)"/></g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="none" stroke="url(#gold)" stroke-width="12"/></g>`}
  // front face
  s+=`<path d="M120 1400H960L940 1640Q540 1668 140 1640Z" fill="url(#box)" stroke="url(#gold)" stroke-width="10" stroke-linejoin="round"/><path d="M160 1440H920L908 1606Q540 1628 172 1606Z" fill="none" stroke="url(#gold)" stroke-width="3"/><rect x="495" y="1390" width="90" height="52" rx="10" fill="url(#gold)"/><circle cx="540" cy="1418" r="9" fill="#5a3505"/>`+
   txt(1545,58,'HT','url(#gold)','असली सोना · हापुस आम','',1);
@@ -51,7 +52,7 @@ function sceneB(t){let s=`<rect width="1080" height="1920" fill="url(#velvet)"/>
   txt(1862,38,'HT','#ffd98a','गुलबर्गा में होम डिलीवरी · ऑर्डर के लिए DM करें','',ease((t-4.4)/.7));
  return s}
 const grad=(id,c,x='x2="0" y2="1"')=>`<linearGradient id="${id}" ${x}>${c.map((v,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${v}"/>`).join('')}</linearGradient>`;
-const defs=grad('gold',['#fff2b8','#f2c14e','#c98a1b','#ffe08a','#a86a0c'],'x1="0" y1="0" x2="1" y2="1"').replace('<linearGradient id="gold"','<linearGradient id="gold" gradientUnits="objectBoundingBox"')+
+const defsx=grad('maroon',['#7a1730','#2c0612']),defs=defsx+grad('gold',['#fff2b8','#f2c14e','#c98a1b','#ffe08a','#a86a0c'],'x1="0" y1="0" x2="1" y2="1"').replace('<linearGradient id="gold"','<linearGradient id="gold" gradientUnits="objectBoundingBox"')+
  grad('night',['#0c0b2b','#26215e','#0c0b2b'])+grad('box',['#8e1430','#5c0a1e','#3a0512'])+grad('satin',['#fff6df','#f0d9ac'])+
  `<radialGradient id="velvet" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#8a1430"/><stop offset="1" stop-color="#22020b"/></radialGradient><radialGradient id="sun"><stop offset="0" stop-color="#ffd56a" stop-opacity=".95"/><stop offset=".55" stop-color="#e9961f" stop-opacity=".45"/><stop offset="1" stop-color="#e9961f" stop-opacity="0"/></radialGradient>`+
  '<filter id="rim" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="-5" dy="-2" stdDeviation="4" flood-color="#ffcf5a" flood-opacity="1"/><feDropShadow dx="6" dy="0" stdDeviation="9" flood-color="#ffb12e" flood-opacity=".8"/></filter><filter id="pop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#3a1500" flood-opacity=".55"/></filter>';
@@ -62,5 +63,5 @@ function page(t){const T=5.8;let body;
  await p.setContent(`<style>${css}body{margin:0;overflow:hidden}</style><span style="font-family:KN">ಅ</span><span style="font-family:HD">अ</span><span style="font-family:HT">अ a</span><div></div>`);await p.evaluate(()=>document.fonts.ready);
  const shot=async(t,f)=>{await p.evaluate(h=>{document.body.innerHTML=h},page(t));await p.screenshot({path:f,type:'jpeg',quality:93})};
  const only=process.argv.slice(2);
- if(only.length){for(const t of only)await shot(+t,D+`t${t}.jpg`)}else{fs.mkdirSync(D+'f',{recursive:true});for(let i=170;i<390;i++)await shot(i/30,D+`f/${String(i).padStart(3,'0')}.jpg`)}
+ if(only.length){for(const t of only)await shot(+t,D+`t${t}.jpg`)}else{fs.mkdirSync(D+'f',{recursive:true});for(let i=0;i<390;i++)await shot(i/30,D+`f/${String(i).padStart(3,'0')}.jpg`)}
  await br.close()})();
