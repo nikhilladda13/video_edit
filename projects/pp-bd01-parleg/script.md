@@ -1,0 +1,9 @@
+# Business Decoded EP 1: Ambani vs Parle-G (remake of harsh.solankii EP22, draft 2 Jan 2027, NOT approved)
+Reference: https://www.instagram.com/reel/DhVQDfCyj2t/ (54 s, 1,365 likes). Same idea, flow and hook shape; our words, voice, visuals. Ours ~35 s.
+Reference flow: Ambani now after Parle-G -> old formula won't work, why -> copied best-sellers (Independence) -> Campa shook cola at low price -> but ₹5 biscuit can't go cheaper -> real weapon: distribution + retailer margin -> but habit can't be bought -> "shelf pe jagah khareed sakte ho, chai ke cup mein nahi" -> share.
+## Sources
+- Independence biscuits: 9 variants, 28 SKUs, Tamil Nadu, 2 Nov 2026, from ₹5 (ANI; Lapaas Voice; BusinessToday 10 Nov 2026)
+- Campa relaunched at ~half the price of rival colas (Business Standard / Outlook Business); Campa gross sales > ₹4,700 cr in FY26, 4th largest CSD brand (BusinessToday 25 Apr 2026)
+- RCPL: 30 lakh+ retail outlets, 5,000+ distributors (BestMediaInfo); higher incentives to distributors and retailers (Business Standard, Jul 2025)
+- Parle-G ₹5 pack (common retail price; reference shows "Rs 5" pack)
+- Britannia ~32%, Parle ~29% biscuit share (BusinessToday/Upstox coverage) - not used in script

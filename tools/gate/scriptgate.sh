@@ -23,7 +23,9 @@ fail=0
   echo; echo "## ig-reel hookscore (line 1)"; echo '```'; python3 "$root/.claude/skills/ig-reel/hookscore.py" --hook "$(head -1 "$S")" 2>&1 | tail -12; echo '```'
   echo; echo "## hookgate"; echo '```'; python3 "$root/tools/hook/hookgate.py" --file <(head -1 "$S") 2>&1 | tail -3; echo '```'
   hg=$(python3 "$root/tools/hook/hookgate.py" --hook "$(head -1 "$S")" 2>&1 | grep -oE '^ *[0-9]+ (PASS|WEAK|FAIL)' | head -1 | awk '{print $1}')
-  [ "${hg:-0}" -ge 80 ] || { echo "FAIL: hookgate ${hg:-?} < 80 (no voice for a hook under 80)"; fail=1; }
+  # Remakes keep the reference's hook (CLAUDE.md "Reference hook beats the hook gate"): projects/<id>/reference.txt names the reel.
+  if [ -f "$P/reference.txt" ]; then echo "hookgate ${hg:-?} (remake of $(head -1 "$P/reference.txt"): reference hook kept, not blocking)"
+  else [ "${hg:-0}" -ge 80 ] || { echo "FAIL: hookgate ${hg:-?} < 80 (no voice for a hook under 80)"; fail=1; }; fi
   echo; echo "## ig-reel beats"; echo '```'; python3 "$root/.claude/skills/ig-reel/beats.py" "$S" --target 32 2>&1 | tail -10; echo '```'
   echo; echo "## ig-human"; echo '```'; (cd "$root/.claude/skills/ig-human" && python3 -I detect.py "$S" 2>&1 | tail -8); echo '```'
 } > "$G.tmp"
