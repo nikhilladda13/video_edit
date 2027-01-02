@@ -29,3 +29,8 @@ Videos with 1L+ views (best "economics" video):
 5 ganne ka juice · pani puri · parking · 6 PG · laundry · kirana · petrol pump · theka
 8 sabzi · 10 auto · cloud kitchen · single screen cinema · 11 mobile repair · 15 ration shop · tiffin · 16 doodh dairy
 Caveat: YouTube only; search relevance is rough (some hits are off-topic). Each episode needs its own sources before a script; a business with no sourceable numbers gets dropped.
+
+## Saturation: 30 professional companies (YouTube top 30, "<company> business model hindi", 2 Jan 2027; research/2027-01-01/series-saturation-pro.txt)
+1L+ videos: 0 Info Edge/Naukri (best 68K) · 1 IEX · 1 Jubilant/Domino's · 1 Page/Jockey · 2 CAMS (best 1.04 lakh, a "what is CAMS" explainer) · 2 HUL sachet · 2 MCX · 3 Bisleri · 3 IRCTC
+4 Bajaj Finance · Havells · Taj · Paytm soundbox · Titan · 5 Marico · Nykaa · Pidilite (2 Fevicol founder videos ~9.7 lakh) · 7 Amul · Asian Paints · CDSL
+8+ Dream11 · DMart · MRF · Rapido · Haldiram · Lenskart · PhonePe · IndiGo · boAt · Zerodha (17)
