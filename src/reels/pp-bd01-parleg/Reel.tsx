@@ -172,10 +172,14 @@ const Visual: React.FC<{ v: Vis; from: number; to: number }> = ({ v, from, to })
     return (
       <>
         <Card k={k} />
-        <Img src={img("parleg.png")} style={{ position: "absolute", left: 120, top: 760, width: 410, transform: `translateX(${(1 - k) * -80}px) rotate(-4deg)`, filter: "drop-shadow(0 18px 22px rgba(0,0,0,0.25))" }} />
-        <Img src={img("ind-glucose.png")} style={{ position: "absolute", left: 555, top: 770, width: 410, transform: `translateX(${(1 - k) * 80}px) rotate(4deg)`, borderRadius: 12, filter: "drop-shadow(0 18px 22px rgba(0,0,0,0.25))" }} />
+        <Img src={img("parleg.png")} style={{ position: "absolute", left: 120, top: 760, width: 410, transform: `translateX(${(1 - k) * -80}px) translateY(${Math.sin(f / 9) * 8}px) rotate(${-4 + 3 * p}deg) scale(${drift})`, filter: "drop-shadow(0 18px 22px rgba(0,0,0,0.25))" }} />
+        <Img src={img("ind-glucose.png")} style={{ position: "absolute", left: 555, top: 770, width: 410, transform: `translateX(${(1 - k) * 80}px) translateY(${Math.sin(f / 9 + 1.5) * 8}px) rotate(${4 - 3 * p}deg) scale(${drift})`, borderRadius: 12, filter: "drop-shadow(0 18px 22px rgba(0,0,0,0.25))" }} />
         <div style={{ position: "absolute", left: 120, top: 1060, width: 410, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 30, color: "#666" }}>Parle-G</div>
         <div style={{ position: "absolute", left: 555, top: 1060, width: 410, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 30, color: "#666" }}>Independence (Reliance)</div>
+        {(() => {
+          const sc = ((f - from - 30) % 50) / 50;
+          return f > from + 30 ? <div style={{ position: "absolute", left: 110 + 860 * sc, top: 740, width: 8, height: 330, background: YEL, boxShadow: `0 0 30px 8px ${YEL}`, opacity: 0.8 * Math.sin(Math.PI * sc) }} /> : null;
+        })()}
         {rows.map((t, i) => {
           const r = pop(f, from + 18 + i * 10, 10);
           return (
