@@ -1,16 +1,18 @@
 # Script gate: pp-bd01-parleg (2027-01-02)
 
 ## Loop map
-- Q|Bhai, Mukesh bhai Ambani ab Parle-G ko bhi nahi chhod rahe. Par is baar unka purana formula nahi chalega. Samjhata hoon kyun.
-- SETUP|Inhone pehle dekha kaunse biscuit sabse zyada bikte hain.
-- A|Aur unke ekdum milte-julte copy utaar diye. Kitne close hain, khud dekh lo.
-- A+Q|Cold drink aadhe daam mein bech ke market hila sakte ho. Par biscuit?
-- A|₹5 ke biscuit ko aur kitna sasta karoge? Yahan purana formula fail.
-- A|Haan, inka maal 30 lakh dukaanon tak jaata hai, zyada margin se ye shelf pakad lenge.
-- Q|Lekin ek cheez hai jo inhe hara sakti hai. Logon ki aadat.
-- A|Glucose biscuit bahut hain, par Parle 14 saal se India ka sabse zyada khareeda jaane wala brand hai.
-- A|Toh Mukesh bhai shelf pe jagah khareed sakte hain… par chai ke cup mein jagah khud banaani padegi.
-- CTA|Business Decoded ka Episode 1 tha. Episode 2 ke liye follow karo Paisa Plot.
+- Q|Bhai hamare Mukesh bhai Ambani ab Parle-G tak ko nahi chhod rahe. Par is baar unka purana formula nahi chal paayega. Samjhata hoon kyun.
+- SETUP|Inhone pehle market mein research kiya, aur dekha ki kaun kaun se aise biscuit hain jo market mein bahut zyada bik rahe hain.
+- A+Q|Aur unke ekdum milte-julte copy market mein utaar diye. Aur inhe kitna close rakha gaya hai, wo aap khud hi dekh lo.
+- A+Q|Lekin bhai, ₹20 ki drink toh market mein ₹10 mein bech kar market hila sakte ho.
+- A|Matlab ₹5 ke biscuit ko aap aur kitna sasta bech loge? Toh yahan inki strategy fail ho gayi.
+- A+Q|Isliye ab Ambani ji khelne wale hain distribution ka game.
+- A|Dekho, aaj Reliance ke products kareeb 30 lakh stores tak pahunchte hain.
+- A|Toh ye bechne wale ka margin badha kar market ko aasani se capture kar sakte hain.
+- Q|Lekin bhai, yahan ek cheez hai jo inko hara sakti hai. Aur wo hai bhai... logon ki aadat.
+- A|Par log aaj bhi sabse zyada Parle-G khareedte hain.
+- A|Toh hamare Mukesh bhai shelf pe jagah toh khareed sakte hain, lekin logon ke chai ke cup mein jagah toh unhe khud banani padegi.
+- CTA|Aur Episode 2 ke liye follow karo Paisa Plot.
 
 ## ig-reel hookscore (line 1)
 ```
@@ -31,36 +33,37 @@
 ## hookgate
 ```
      ✓ QUESTION_OR_GAP 10/10 a question or a 'par...' twist that holds the answer back
-     ✗ SHORT            0/10 first sentence 11 words (spoken in under 3 s at <= 9)
+     ✗ SHORT            0/10 first sentence 12 words (spoken in under 3 s at <= 9)
      ✓ NO_INTRO         5/5  no intro or setup words in the first 4
 ```
-hookgate 15 (remake of https://www.instagram.com/reel/DhVQDfCyj2t/ (harsh.solankii EP22 Ambani vs Parle-G, 54 s): reference hook kept, not blocking)
+hookgate 15 (remake of Cap 60 s (user, 2 Jan 2027: "Mujhe 60 sec ke andar chahiye"). Reference: https://www.instagram.com/reel/DhVQDfCyj2t/ (harsh.solankii EP22 Ambani vs Parle-G, 54 sec).: reference hook kept, not blocking)
 
 ## ig-reel beats
 ```
-  0:41.8   6.5s          Toh Mukesh bhai shelf pe jagah khareed sakte hain… par chai ke cup mein jagah khud banaani padegi.
-                         ^ 6.5s on one beat
-  0:48.4   5.1s  CTA     Business Decoded ka Episode 1 tha. Episode 2 ke liye follow karo Paisa Plot.
-                         ^ 5.1s on one beat
+                         ^ 8.7s on one beat
+  1:09.8   3.3s  CTA     Aur Episode 2 ke liye follow karo Paisa Plot.
 ------------------------------------------------------------------------
-  - Beat 1 takes 4.0s to say. Cut it to 8 words or fewer, or the hook lands after the decision has been made.
-  - Beat(s) 4, 5, 6, 7, 8, 9, 10, 11 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.
+  - Beat 1 takes 4.4s to say. Cut it to 8 words or fewer, or the hook lands after the decision has been made.
+  - Beat(s) 1, 4, 6, 7, 11, 12, 16 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.
+  - Beats 2-4 have nothing concrete in them. Put a number, a name or a price in one of them.
+  - Beats 12-14 have nothing concrete in them. Put a number, a name or a price in one of them.
   - No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get.
-  - 21.5s over target. Cut about 59 words.
+  - 41.1s over target. Cut about 112 words.
 
 ```
 
 ## ig-human
 ```
-                0 invisible, 0 em dash, 0 curly quote, 1 ellipsis, 0 hard space
+                0 invisible, 0 em dash, 0 curly quote, 0 ellipsis, 0 hard space
   VOICE         #######.................  30.0
                 0.0 contractions, 0.0 personal pronouns per 100 words, 0 structural tell(s)
 --------------------------------------------------------------
-  HUMAN SCORE   ##############..........  57.6   REVIEW
+  HUMAN SCORE   ##############..........  58.8   REVIEW
 
   Weakest signal: VOICE. Fix that first.
 
 ```
+(length measured from vo.wav)
 
 ## Length
-~53.5s at 165 wpm (limit 54 s)
+~59.2s at 165 wpm (limit 60 s)

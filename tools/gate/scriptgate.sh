@@ -30,6 +30,11 @@ fail=0
   echo; echo "## ig-human"; echo '```'; (cd "$root/.claude/skills/ig-human" && python3 -I detect.py "$S" 2>&1 | tail -8); echo '```'
 } > "$G.tmp"
 words=$(wc -w < "$S"); secs=$(python3 -c "print(round($words/165*60,1))")
+# A recorded voice beats the 165 wpm estimate: if public/reels/<id>/vo.wav holds exactly the words of s.txt
+# (captions.words.json has the same word count), use its measured length.
+V="$root/public/reels/$1/vo.wav"; CW="$root/public/reels/$1/captions.words.json"
+if [ -f "$V" ] && [ -f "$CW" ] && [ "$(python3 -c "import json;print(len(json.load(open('$CW'))))")" = "$words" ]; then
+  secs=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V" | python3 -c "import sys;print(round(float(sys.stdin.read()),1))"); echo "(length measured from vo.wav)" >> "$G.tmp"; fi
 # Remake: cap = the reference's length ("NN s" in reference.txt), CLAUDE.md "keep remakes about as long as the reference or shorter"
 cap=38; [ -f "$P/reference.txt" ] && r=$(grep -oE '[0-9]+ s' "$P/reference.txt" | head -1 | grep -oE '[0-9]+') && [ -n "$r" ] && cap=$r
 python3 - "$secs" "$cap" >> "$G.tmp" <<'PY' || fail=1
