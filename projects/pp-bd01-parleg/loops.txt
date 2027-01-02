@@ -1,7 +1,8 @@
 Q
-A+Q
-A+Q
+SETUP
+A
 Q
+A+Q
 A
 A
 CTA
