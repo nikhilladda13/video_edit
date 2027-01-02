@@ -1,6 +1,7 @@
 # Business Decoded EP 1: Ambani vs Parle-G (remake of harsh.solankii EP22, draft 2 Jan 2027, NOT approved)
 Reference: https://www.instagram.com/reel/DhVQDfCyj2t/ (54 s, 1,365 likes). Same idea, flow and hook shape; our words, voice, visuals. Ours ~35 s.
 Reference flow: Ambani now after Parle-G -> old formula won't work, why -> copied best-sellers (Independence) -> Campa shook cola at low price -> but ₹5 biscuit can't go cheaper -> real weapon: distribution + retailer margin -> but habit can't be bought -> "shelf pe jagah khareed sakte ho, chai ke cup mein nahi" -> share.
+## v4 OWN ANGLE (2 Jan 2027, user: "same script copy karke... naya kuch nahi"): ₹5 war. Price cut impossible at ₹5 -> fight moves to grams -> Parle's own CMO says ₹5 quantity is hard, pack may shrink (Dynamite News 9 Dec 2026, Mayank Shah) -> Ambani's opening = more biscuit for ₹5 (OUR OPINION, said as "mauka") -> but Parle 75 lakh shops vs Reliance 30 lakh. Not a remake any more: reference.txt removed, hookgate 100. v3 in s.v3.txt.
 ## v3 (2 Jan 2027, user: "senseless, no connection"): follows the reference line by line as one story, each line joined (bhi yahi, par, isliye, nahi). v2 in s.v2.txt.
 ## v2 (2 Jan 2027, after user: "no logic, bits and pieces, test as viewer")
 Spine: Ambani's 3-step formula (copy, sasta, dukaan); step 1 done, step 2 impossible at ₹5, step 3 = Parle 75 lakh vs Reliance 30 lakh shops (2.5x). v1 kept as s.v1.txt.
