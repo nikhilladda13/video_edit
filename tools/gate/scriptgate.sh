@@ -30,9 +30,11 @@ fail=0
   echo; echo "## ig-human"; echo '```'; (cd "$root/.claude/skills/ig-human" && python3 -I detect.py "$S" 2>&1 | tail -8); echo '```'
 } > "$G.tmp"
 words=$(wc -w < "$S"); secs=$(python3 -c "print(round($words/165*60,1))")
-python3 - "$secs" >> "$G.tmp" <<'PY' || fail=1
-import sys; s=float(sys.argv[1]); print(f"\n## Length\n~{s}s at 165 wpm")
-if s>38: print("FAIL: over 38 s; cut lines"); sys.exit(1)
+# Remake: cap = the reference's length ("NN s" in reference.txt), CLAUDE.md "keep remakes about as long as the reference or shorter"
+cap=38; [ -f "$P/reference.txt" ] && r=$(grep -oE '[0-9]+ s' "$P/reference.txt" | head -1 | grep -oE '[0-9]+') && [ -n "$r" ] && cap=$r
+python3 - "$secs" "$cap" >> "$G.tmp" <<'PY' || fail=1
+import sys; s=float(sys.argv[1]); cap=float(sys.argv[2]); print(f"\n## Length\n~{s}s at 165 wpm (limit {cap:g} s)")
+if s>cap: print(f"FAIL: over {cap:g} s; cut lines"); sys.exit(1)
 PY
 cat "$G.tmp"
 if [ "$fail" = 0 ] && ! grep -q '^FAIL' "$G.tmp"; then mv "$G.tmp" "$G"; echo; echo "GATE PASS -> $G"; else rm -f "$G" "$G.tmp"; echo; echo "GATE FAIL (gate.md not written)"; exit 1; fi
