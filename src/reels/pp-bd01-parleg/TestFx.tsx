@@ -3,7 +3,7 @@
 // Scene B (5-10 s): whip transition, 3D-tilted India map draws itself, 1,500 shop dots spread out from the big cities,
 // a counter runs to 30,00,000. All motion in code; packs are real photos.
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, random, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { loadFont as loadTight } from "@remotion/google-fonts/InterTight";
 import { Sfx } from "../../motion";
 import { DOTS, INDIA_PATH, MAP_H, MAP_W } from "./indiaMap";
@@ -16,11 +16,10 @@ const img = (n: string) => staticFile(`reels/pp-bd01-parleg/img/${n}`);
 export const FX_FRAMES = 300;
 const CUT = 150;
 
-const Grain: React.FC = () => {
-  const f = useCurrentFrame();
+export const Grain: React.FC = () => {
   return (
-    <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, opacity: 0.08, mixBlendMode: "overlay", pointerEvents: "none" }}>
-      <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 12} /></filter>
+    <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, opacity: 0.05, mixBlendMode: "overlay", pointerEvents: "none" }}>
+      <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={3} /></filter>
       <rect width="100%" height="100%" filter="url(#g)" />
     </svg>
   );
@@ -45,8 +44,9 @@ const Stagger: React.FC<{ text: string; at: number; size: number; color?: string
 };
 
 /* ---------------- Scene A: the copy ---------------- */
-const CopyScene: React.FC = () => {
+export const CopyScene: React.FC<{ dur?: number; cap?: boolean }> = ({ dur = CUT, cap = true }) => {
   const f = useCurrentFrame();
+  const CUT = dur;
   const HIT = 22;
   const shake = f >= HIT && f < HIT + 10 ? (random(`s${f}`) - 0.5) * 34 * (1 - (f - HIT) / 10) : 0;
   const zoom = 1 + eo(f, HIT, CUT, 0, 0.08, Easing.inOut(Easing.quad));
@@ -103,7 +103,7 @@ const CopyScene: React.FC = () => {
         })}
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
-      <Cap text="EKDUM MILTE-JULTE COPY" />
+      {cap ? <Cap text="EKDUM MILTE-JULTE COPY" /> : null}
     </AbsoluteFill>
   );
 };
@@ -118,13 +118,13 @@ const inr = (n: number) => {
   if (rest) parts.unshift(rest);
   return parts.join(",") + "," + last;
 };
-const MapScene: React.FC = () => {
-  const f = useCurrentFrame() - CUT;
+export const MapScene: React.FC<{ cap?: boolean }> = ({ cap = true }) => {
+  const f = useCurrentFrame();
   const whipIn = eo(f, 0, 12, 1300, 0, Easing.out(Easing.cubic));
   const whipBlur = eo(f, 0, 12, 30, 0);
   const draw = eo(f, 4, 40, 1, 0, Easing.inOut(Easing.cubic));
-  const D0 = 24, D1 = 118;
-  const shown = Math.floor(eo(f, D0, D1, 0, DOTS.length, Easing.in(Easing.quad)));
+  const D0 = 20, D1 = 100;
+  const shown = Math.min(DOTS.length, Math.ceil(eo(f, D0, D1, 0, DOTS.length, Easing.in(Easing.quad))) + 1);
   const count = eo(f, D0, D1, 0, 3000000, Easing.in(Easing.quad));
   const done = f >= D1;
   const tilt = eo(f, 0, 150, 30, 18, Easing.inOut(Easing.quad));
@@ -139,7 +139,7 @@ const MapScene: React.FC = () => {
       </AbsoluteFill>
       {/* counter */}
       <div style={{ position: "absolute", top: 270, left: 60, width: 960, textAlign: "center", transform: `scale(${pulse})` }}>
-        <div style={{ fontFamily: TIGHT, fontWeight: 900, fontSize: 150, color: done ? YEL : "#fff", letterSpacing: -4, lineHeight: 1, fontVariantNumeric: "tabular-nums", textShadow: done ? "0 0 40px rgba(255,201,51,0.6)" : "0 8px 30px rgba(0,0,0,0.6)" }}>{inr(count)}</div>
+        <div style={{ fontFamily: TIGHT, fontWeight: 900, fontSize: 150, color: YEL, letterSpacing: -4, lineHeight: 1, fontVariantNumeric: "tabular-nums", textShadow: "0 0 30px rgba(255,201,51,0.35), 0 8px 30px rgba(0,0,0,0.6)" }}>{inr(count)}</div>
         <div style={{ fontFamily: TIGHT, fontWeight: 800, fontSize: 44, color: "rgba(255,255,255,0.85)", letterSpacing: 6, marginTop: 8 }}>DUKAANEIN</div>
       </div>
       {/* 3D map */}
@@ -152,8 +152,8 @@ const MapScene: React.FC = () => {
             <path d={INDIA_PATH} fill={`rgba(255,201,51,${0.06 + 0.08 * eo(f, 30, 60)})`} stroke={YEL} strokeWidth={4} pathLength={1} strokeDasharray={1} strokeDashoffset={draw} filter="url(#glow)" strokeLinejoin="round" />
             {DOTS.slice(0, shown).map(([x, y], i) => {
               const born = D0 + (D1 - D0) * Math.sqrt(i / DOTS.length);
-              const k = Math.min(1, Math.max(0, (f - born) / 6));
-              return <circle key={i} cx={x} cy={y - (1 - k) * 30} r={3.2 + (1 - k) * 5} fill={YEL} opacity={0.35 + 0.65 * k} />;
+              const k = Easing.out(Easing.cubic)(Math.min(1, Math.max(0, (f - born) / 10)));
+              return <circle key={i} cx={x} cy={y - (1 - k) * 24} r={3.4} fill={YEL} opacity={k} />;
             })}
             {/* pulse rings at the first dots (the big cities) */}
             {[0, 40, 90, 150, 220].map((i, j) => {
@@ -164,8 +164,7 @@ const MapScene: React.FC = () => {
           </svg>
         </div>
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: "#fff", opacity: done ? eo(f, D1, D1 + 6, 0.5, 0) : 0 }} />
-      <Cap text="30 LAKH DUKAANON TAK MAAL" />
+      {cap ? <Cap text="30 LAKH DUKAANON TAK MAAL" /> : null}
     </AbsoluteFill>
   );
 };
@@ -174,7 +173,7 @@ export const BD01TestFx: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      {f < CUT ? <CopyScene /> : <MapScene />}
+      {f < CUT ? <CopyScene /> : <Sequence from={CUT} layout="none"><MapScene /></Sequence>}
       <Grain />
       <div style={{ position: "absolute", top: 236, left: 60, fontFamily: TIGHT, fontWeight: 800, fontSize: 24, letterSpacing: 4, color: "#fff", background: "rgba(0,0,0,0.5)", padding: "7px 14px", borderRadius: 8, borderLeft: `5px solid ${YEL}` }}>BUSINESS DECODED · EP 1</div>
       <Sfx at={0} name="whoosh" /><Sfx at={6} name="whoosh" /><Sfx at={21} name="impact" /><Sfx at={26} name="pop" />

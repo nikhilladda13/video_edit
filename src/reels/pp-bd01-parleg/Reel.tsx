@@ -2,19 +2,20 @@
 // Reference edit (harsh.solankii EP22): a real photo every 2-3 s, edge to edge, slow push, one small caption line.
 // No headlines, pills or stamps (user: "usme aisa ek bhi cheez nahi hai"). Only 4 big words: CLOSE?, ₹5, 30 LAKH, 14 SAAL.
 // Real photos from news articles (img/SOURCES.md) + the user's Ambani and Parle-G photos.
-// SILENT CUT: word times are estimates until the real voice is synced; shots follow word indexes.
+// Voice recorded 2 Jan 2027 (eleven_v3), captions synced with Whisper; shots follow word indexes.
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { loadFont as loadTight } from "@remotion/google-fonts/InterTight";
 import { paisaPlot } from "../../presets";
 import { ReelFrame, SceneBlock, type ReelProps } from "../../components";
-import { Sfx } from "../../motion";
+import { MusicBed, Sfx } from "../../motion";
 import { Roll } from "../../motion/Roll";
 import { PPEndGraphic, END_GRAPHIC_FRAMES } from "../../paisaplot/EndGraphic";
+import { CopyScene, MapScene, Grain } from "./TestFx";
 import words from "../../../public/reels/pp-bd01-parleg/captions.words.json";
 
 const TIGHT = loadTight("normal", { weights: ["700", "800", "900"] }).fontFamily;
-export const AUDIO: string | undefined = undefined; // silent cut
+export const AUDIO = "reels/pp-bd01-parleg/vo.wav";
 const F = (s: number) => Math.round(s * 30);
 const W = (i: number) => F(words[i].start);
 const LAST = words[words.length - 1].end;
@@ -24,24 +25,22 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const img = (n: string) => staticFile(`reels/pp-bd01-parleg/img/${n}`);
 const YEL = "#F7C325";
 
-type Shot = { w: number; src: string; pos?: string; zin?: boolean; big?: { text: string; sub?: string; roll?: boolean } };
+type Shot = { w: number; src: string; pos?: string; zin?: boolean; big?: { text: string; sub?: string; roll?: boolean }; price?: boolean };
 // one shot per beat; each runs until the next one starts
 const SHOTS: Shot[] = [
   { w: 0, src: "ambani-wef.jpg", pos: "32% 50%" },
-  { w: 5, src: "PACK", zin: true },
+  { w: 5, src: "VS" },
   { w: 11, src: "reliance-sign.jpg", pos: "27% 50%" },
   { w: 19, src: "ambani-red.jpg", pos: "26% 50%", zin: true },
   { w: 22, src: "aisle.jpg", pos: "50% 50%" },
   { w: 27, src: "kirana.jpg", pos: "72% 50%", zin: true },
-  { w: 31, src: "ind-range.jpg", pos: "45% 80%" },
-  { w: 38, src: "ind-shelf.jpg", pos: "35% 55%", zin: true, big: { text: "CLOSE?" } },
+  { w: 31, src: "FX_COPY" },
   { w: 44, src: "campa-shelf.jpg", pos: "35% 60%" },
-  { w: 49, src: "campa-bottles-studio.jpg", pos: "63% 50%", zin: true },
+  { w: 49, src: "campa-bottles-studio.jpg", pos: "63% 50%", zin: true, price: true },
   { w: 55, src: "parleg-biscuits.jpg", pos: "26% 50%" },
   { w: 57, src: "PACK", zin: true, big: { text: "₹5", sub: "aur kitna sasta?", roll: true } },
   { w: 65, src: "ambani-wef.jpg", pos: "30% 40%", zin: true },
-  { w: 69, src: "kirana.jpg", pos: "35% 50%", big: { text: "30 LAKH", sub: "dukaanein", roll: true } },
-  { w: 78, src: "ind-products.jpg", pos: "48% 60%", zin: true },
+  { w: 69, src: "FX_MAP" },
   { w: 82, src: "campa-shelf.jpg", pos: "70% 55%" },
   { w: 85, src: "chai.jpg", pos: "32% 55%", zin: true },
   { w: 94, src: "chai2.jpg", pos: "50% 50%" },
@@ -59,6 +58,9 @@ const ShotView: React.FC<{ s: Shot; from: number; to: number }> = ({ s, from, to
   const punch = interpolate(f, [from, from + 7], [0.08, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
   const z = (s.zin ? 1.0 + 0.1 * p : 1.1 - 0.08 * p) + punch;
   const fade = from === 0 ? 1 : interpolate(f, [from - 1, from + 3], [0, 1], clamp);
+  if (s.src === "FX_COPY") return <Sequence from={from} layout="none"><CopyScene dur={to - from} cap={false} /></Sequence>;
+  if (s.src === "FX_MAP") return <Sequence from={from} layout="none"><MapScene cap={false} /></Sequence>;
+  if (s.src === "VS") return <VsSplit from={from} to={to} />;
   return (
     <AbsoluteFill style={{ opacity: fade, overflow: "hidden", background: "#000" }}>
       {s.src === "PACK" ? (
@@ -71,6 +73,7 @@ const ShotView: React.FC<{ s: Shot; from: number; to: number }> = ({ s, from, to
       )}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%)" }} />
       {s.big ? <Big b={s.big} at={from + 3} /> : null}
+      {s.price ? <Price at={from + 4} /> : null}
     </AbsoluteFill>
   );
 };
@@ -86,6 +89,47 @@ const Big: React.FC<{ b: NonNullable<Shot["big"]>; at: number }> = ({ b, at }) =
     </div>
   );
 };
+
+/** Hook split: real Ambani photo slams in from the left, Parle-G from the right, flash + shake, VS. */
+const VsSplit: React.FC<{ from: number; to: number }> = ({ from, to }) => {
+  const f = useCurrentFrame();
+  const l = interpolate(f, [from, from + 7], [-560, 0], { ...clamp, easing: Easing.in(Easing.quad) });
+  const r = interpolate(f, [from + 2, from + 9], [560, 0], { ...clamp, easing: Easing.in(Easing.quad) });
+  const hit = from + 9;
+  const shake = f >= hit && f < hit + 9 ? Math.sin(f * 7) * 22 * (1 - (f - hit) / 9) : 0;
+  const flash = f < hit ? 0 : interpolate(f, [hit, hit + 7], [0.85, 0], clamp);
+  const p = interpolate(f, [from, to], [0, 1], clamp);
+  const vs = interpolate(f, [hit, hit + 9], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) });
+  return (
+    <AbsoluteFill style={{ background: "#000", transform: `translate(${shake}px, ${shake * 0.5}px)` }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 560, height: 1920, overflow: "hidden", transform: `translateX(${l}px)`, clipPath: "polygon(0 0, 100% 0, 88% 100%, 0 100%)" }}>
+        <Img src={img("ambani-wef.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "30% 50%", transform: `scale(${1.05 + 0.08 * p})` }} />
+      </div>
+      <div style={{ position: "absolute", right: 0, top: 0, width: 580, height: 1920, overflow: "hidden", transform: `translateX(${r}px)`, clipPath: "polygon(12% 0, 100% 0, 100% 100%, 0 100%)", background: "radial-gradient(ellipse at 55% 50%, #FFD84D 0%, #E9A800 60%, #8A5A00 100%)" }}>
+        <Img src={img("parleg.png")} style={{ position: "absolute", left: 50, top: 760, width: 500, transform: `rotate(${6 - 4 * p}deg) scale(${1 + 0.06 * p})`, filter: "drop-shadow(0 30px 40px rgba(0,0,0,0.5))" }} />
+      </div>
+      <div style={{ position: "absolute", top: 820, left: 0, width: 1080, textAlign: "center", fontFamily: TIGHT, fontWeight: 900, fontSize: 190, color: "#fff", letterSpacing: -6, transform: `scale(${vs}) rotate(-6deg)`, textShadow: "0 0 40px rgba(247,195,37,0.9), 0 10px 0 #000" }}>VS</div>
+      <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
+    </AbsoluteFill>
+  );
+};
+/** Price tag: ₹20 gets slashed, ₹10 drops in. */
+const Price: React.FC<{ at: number }> = ({ at }) => {
+  const f = useCurrentFrame();
+  const a = interpolate(f, [at, at + 8], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+  const slash = interpolate(f, [at + 12, at + 20], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const b = interpolate(f, [at + 20, at + 28], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
+  return (
+    <div data-el="number" data-kind="content" style={{ position: "absolute", top: 330, left: 60, width: 840, display: "flex", justifyContent: "center", alignItems: "center", gap: 40 }}>
+      <div style={{ position: "relative", transform: `scale(${a})`, fontFamily: TIGHT, fontWeight: 900, fontSize: 130, color: "#fff", textShadow: "0 8px 30px rgba(0,0,0,0.7)" }}>
+        ₹20
+        <div style={{ position: "absolute", left: -10, right: -10, top: "52%", height: 14, background: "#E3262F", transformOrigin: "left", transform: `scaleX(${slash}) rotate(-8deg)`, borderRadius: 7 }} />
+      </div>
+      <div style={{ transform: `scale(${b}) rotate(-4deg)`, fontFamily: TIGHT, fontWeight: 900, fontSize: 170, color: "#000", background: YEL, padding: "0 28px", borderRadius: 20, boxShadow: "0 14px 0 rgba(0,0,0,0.4)" }}>₹10</div>
+    </div>
+  );
+};
+
 /** Reference caption: 2-3 words, white caps, black outline, lower middle. */
 const Cap: React.FC = () => {
   const f = useCurrentFrame();
@@ -144,7 +188,11 @@ export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, p
     <Tag />
     <Cap />
     {SHOTS.map((s, i) => <Sfx key={i} at={Math.max(0, W(s.w) - 2)} name={i === 0 ? "impact" : "whoosh"} />)}
-    <Sfx at={W(38) + 3} name="ding" /><Sfx at={W(57) + 3} name="tick" /><Sfx at={W(69) + 3} name="tick" /><Sfx at={W(102) + 3} name="tick" />
+    <Sfx at={W(5) + 9} name="impact" /><Sfx at={W(31) + 21} name="impact" /><Sfx at={W(31) + 40} name="glitch" /><Sfx at={W(31) + 78} name="ding" /><Sfx at={W(31) + 92} name="ding" /><Sfx at={W(31) + 106} name="ding" />
+    <Sfx at={W(49) + 16} name="glitch" /><Sfx at={W(49) + 24} name="pop" />
+    {[20, 38, 52, 64, 74, 82, 88, 93, 97].map((t, i) => <Sfx key={"m" + i} at={W(69) + t} name="tick" />)}<Sfx at={W(69) + 100} name="boom" />
+    <Grain />
+    <MusicBed src="music/tension.wav" volume={0.08} total={END_START} /><Sfx at={W(57) + 3} name="tick" /><Sfx at={W(102) + 3} name="tick" />
     <Sfx at={W(133)} name="impact" />
   </ReelFrame>
 );
