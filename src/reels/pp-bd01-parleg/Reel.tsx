@@ -22,7 +22,8 @@ export const AUDIO = "reels/pp-bd01-parleg/vo.wav";
 const F = (s: number) => Math.round(s * 30);
 const W = (i: number) => F(words[i].start);
 const LAST = words[words.length - 1].end;
-const END_START = F(LAST + 0.5);
+// Whole reel (end graphic included) stays under 60 s: the logo comes in while "follow karo Paisa Plot" is said.
+const END_START = Math.min(F(LAST + 0.5), F(60) - END_GRAPHIC_FRAMES - 2);
 export const durationInFrames = END_START + END_GRAPHIC_FRAMES;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const img = (n: string) => staticFile(`reels/pp-bd01-parleg/img/${n}`);
@@ -137,8 +138,14 @@ const Visual: React.FC<{ v: Vis; from: number; to: number }> = ({ v, from, to })
     const q = pop(f, from + 10, 14);
     return (
       <>
-        <div style={{ position: "absolute", left: 190, top: 760, width: 700, height: 700, borderRadius: "50%", background: v.ring ? "transparent" : "#DCDAD4", border: v.ring ? `44px solid ${YEL}` : undefined, boxSizing: "border-box", transform: `scale(${k}) rotate(${-40 + 40 * p}deg)`, clipPath: v.ring ? "polygon(50% 0, 100% 0, 100% 100%, 0 100%, 0 50%, 50% 50%)" : undefined }} />
-        <Img src={img(v.src)} style={{ position: "absolute", left: 90, top: 740, width: 900, height: 860, objectFit: "contain", objectPosition: "50% 100%", filter: v.color ? "drop-shadow(0 30px 40px rgba(0,0,0,0.25))" : "grayscale(1) contrast(1.12)", transform: `translateY(${(1 - k) * 60}px) scale(${drift})`, transformOrigin: "50% 100%", opacity: Math.min(1, k * 1.6) }} />
+        <div style={{ position: "absolute", left: 190, top: 760, width: 700, height: 700, borderRadius: "50%", background: v.ring || !v.color ? "transparent" : "#DCDAD4", border: v.ring ? `44px solid ${YEL}` : undefined, boxSizing: "border-box", transform: `scale(${k}) rotate(${-40 + 40 * p}deg)`, clipPath: v.ring ? "polygon(50% 0, 100% 0, 100% 100%, 0 100%, 0 50%, 50% 50%)" : undefined }} />
+        {v.color ? (
+          <Img src={img(v.src)} style={{ position: "absolute", left: 90, top: 740, width: 900, height: 860, objectFit: "contain", objectPosition: "50% 100%", filter: "drop-shadow(0 30px 40px rgba(0,0,0,0.25))", transform: `translateY(${(1 - k) * 60}px) scale(${drift})`, transformOrigin: "50% 100%", opacity: Math.min(1, k * 1.6) }} />
+        ) : (
+          <div style={{ position: "absolute", left: 250, top: 820, width: 580, height: 580, borderRadius: "50%", overflow: "hidden", background: "#DCDAD4", boxShadow: SHADOW, transform: `scale(${0.85 + 0.15 * k})`, opacity: Math.min(1, k * 1.6) }}>
+            <Img src={img(v.src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "42% 15%", filter: "grayscale(1) contrast(1.12)", transform: `scale(${1.05 * drift})` }} />
+          </div>
+        )}
         {v.q ? <div style={{ position: "absolute", left: 780, top: 690, fontFamily: SANS, fontWeight: 900, fontSize: 300, color: YEL, transform: `scale(${q}) rotate(${12 - 12 * q}deg)`, textShadow: "0 14px 30px rgba(0,0,0,0.18)" }}>?</div> : null}
         {v.stamp ? <div data-el="stamp" style={{ position: "absolute", left: 90, width: 810, top: 1000, textAlign: "center", transform: `scale(${2.2 - 1.2 * pop(f, from + 12, 10)}) rotate(-10deg)`, opacity: pop(f, from + 12, 10) }}><span style={{ fontFamily: SANS, fontWeight: 900, fontSize: 170, color: RED, border: `12px solid ${RED}`, borderRadius: 24, padding: "0 40px", background: "rgba(255,255,255,0.9)" }}>{v.stamp}</span></div> : null}
         {v.chip ? <Chip text={v.chip} at={from + 12} x={90} y={1420} /> : null}
@@ -290,9 +297,9 @@ export const Reel: React.FC<ReelProps> = ({ brand = paisaPlot, debugSafeZones, p
   <ReelFrame brand={brand} audio={AUDIO} debugSafeZones={debugSafeZones} probe={probe}>
     <AbsoluteFill style={{ background: PAPER }} />
     {BEATS.map((bt, i) => {
-      const from = i === 0 ? 0 : W(bt.w);
+      const from = i === 0 ? -14 : W(bt.w);
       const to = i + 1 < BEATS.length ? W(BEATS[i + 1].w) : END_START;
-      return <SceneBlock key={i} name={`beat${i}`} from={from} to={to + 7}><BeatView bt={bt} from={from} to={to} first={i === 0} /></SceneBlock>;
+      return <SceneBlock key={i} name={`beat${i}`} from={Math.max(0, from)} to={to + 7}><BeatView bt={bt} from={from} to={to} first={i === 0} /></SceneBlock>;
     })}
     <Sequence from={END_START}><PPEndGraphic /></Sequence>
     <Tag />
