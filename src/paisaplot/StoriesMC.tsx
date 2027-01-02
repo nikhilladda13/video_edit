@@ -239,3 +239,28 @@ const HEAD_0101: [string, React.ReactNode][] = [
   ["IPO", <>Zepto raises {b("₹444 crore")} before its IPO</>],
 ];
 export const StoryHeadlines0101: React.FC = () => <Headlines date="1 JAN 2027" items={HEAD_0101} src="source: Moneycontrol, 31 Dec 2026 – 1 Jan 2027" />;
+
+// ---- Daily set 2 Jan 2027 (Saturday: market closed, no market story). Moneycontrol, 1–2 Jan.
+const BIG_0201: S = { field: "BIG DECISION", img: "news/mc0201/ccs.jpg", tag: "IRAN WAR · 2 JAN 2027", h1: "War in West Asia:", h2: "PM moves on oil",
+  pts: [<>US-Israel strikes on Iran. PM Modi chaired a {b("CCS meeting")} on Saturday.</>,
+    <>Focus: {b("India's energy supply")}, sea routes and trade.</>,
+    <>India imports {b("88.2%")} of its crude oil (FY25).</>,
+    <>US crude jumped {b("nearly 8%")} in weekend trading.</>],
+  by: "PM Narendra Modi", by2: "Cabinet Committee on Security meeting", src: "source: Moneycontrol, 2 Jan 2027" };
+const TREND_0201: S = { field: "TRENDING", img: "news/mc0201/maldives.jpg", tag: "TRAVEL MONEY · 2 JAN 2027", h1: "4 nights Maldives:", h2: "₹4.81 lakh",
+  pts: [<>Flights for two: {b("₹74,000")}. Visa: {b("free")} for Indians.</>,
+    <>Resort, all-inclusive, 4 nights: {b("about ₹3.5 lakh")}.</>,
+    <>Scuba diving for two: {b("about ₹52,000")}.</>,
+    <>Tip: buy souvenirs at the {b("airport")}, not the resort.</>],
+  by: "Vaani, travel creator (@pestolicious)", by2: "In an Instagram video", src: "source: Moneycontrol, 2 Jan 2027" };
+export const StoryBig0201: React.FC = () => <Story s={BIG_0201} />;
+export const StoryTrend0201: React.FC = () => <Story s={TREND_0201} />;
+const HEAD_0201: [string, React.ReactNode][] = [
+  ["MARKETS", <>Closed today (Saturday). Monday: watch {b("oil prices")}</>],
+  ["AIRLINES", <>Air India {b("cancels 20+ flights")} to US, Europe over Iran war</>],
+  ["UPI", <>Record {b("25.9 billion")} transactions in December, worth {b("₹32.4 lakh crore")}</>],
+  ["IPO", <>Conceptia lists on {b("4 Jan")} after {b("1,037x")} subscription</>],
+  ["GOLD", <>Set for its {b("worst year since 2013")}</>],
+  ["STARTUP", <>Unacademy revenue {b("down 23%")}, loss {b("₹420 crore")} in FY26</>],
+];
+export const StoryHeadlines0201: React.FC = () => <Headlines date="2 JAN 2027" items={HEAD_0201} src="source: Moneycontrol, 31 Dec 2026 – 2 Jan 2027" />;

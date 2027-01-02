@@ -46,7 +46,7 @@ import { RefBranded } from "./reels/ipl27-squads/RefBranded";
 import { Samples52 } from "./reels/pp-52hafte/Samples";
 import { StoryEps1, StoryEps2, StoryEps3, StoryEps4, StoryEps5, StoryEpsOne, StoryEpsPlain, StoryEpsEn } from "./paisaplot/StoriesEPS";
 import { StoryUpiSms } from "./paisaplot/StorySms";
-import { StoryMC, StoryMCCover, StoryMCAsk, StoryDayMarkets, StoryDayBig, StoryDayTrend, StoryDayHeadlines, StoryBig0101, StoryTrend0101, StoryHeadlines0101 } from "./paisaplot/StoriesMC";
+import { StoryMC, StoryMCCover, StoryMCAsk, StoryDayMarkets, StoryDayBig, StoryDayTrend, StoryDayHeadlines, StoryBig0101, StoryTrend0101, StoryHeadlines0101, StoryBig0201, StoryTrend0201, StoryHeadlines0201 } from "./paisaplot/StoriesMC";
 import { StoryMarketWrap, StoryMarket0101 } from "./paisaplot/StoryMarket";
 import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
@@ -188,6 +188,9 @@ export const Root: React.FC = () => (
       <Composition id="story-0101-2" component={StoryBig0101} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-0101-3" component={StoryTrend0101} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-0101-4" component={StoryHeadlines0101} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-0201-1" component={StoryBig0201} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-0201-2" component={StoryTrend0201} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="story-0201-3" component={StoryHeadlines0201} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-market" component={StoryMarketWrap} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-breaking-fraud" component={StoryBreakingFraud} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="story-rules-1" component={StoryRules1} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
