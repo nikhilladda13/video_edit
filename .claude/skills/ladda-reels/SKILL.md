@@ -85,3 +85,4 @@ No music or footage without the right to use it. Read every caption for wrong wo
 - Before designing any festival piece, look up current references first, without waiting to be asked. Akshaya Tritiya: terracotta or silver aamras bowl with spoon and saffron, whole mangoes and leaves, parchment and gold.
 - To animate a reference image the owner shares: trace the object by hand (smooth the outline), put the moving part (spoon) on its own layer, fill behind it, then animate. references/trace-cutout-and-layer.py
 - Holi: family oriented (not only kids), real Indian families with gulal, children eating mango; Modak + Baloo 2 fonts; gulal burst transitions. Keep any photographer credit visible and credit them in the caption. references/holi-reel.js
+- Owner wants moving video, not only photos. Colour powder explosions: Mixkit vertical clips (51816, 51817, 51820, 51822), keyed off black and overlaid on scene changes. references/powder-overlay.py
