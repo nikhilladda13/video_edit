@@ -34,3 +34,10 @@ Caveat: YouTube only; search relevance is rough (some hits are off-topic). Each 
 1L+ videos: 0 Info Edge/Naukri (best 68K) · 1 IEX · 1 Jubilant/Domino's · 1 Page/Jockey · 2 CAMS (best 1.04 lakh, a "what is CAMS" explainer) · 2 HUL sachet · 2 MCX · 3 Bisleri · 3 IRCTC
 4 Bajaj Finance · Havells · Taj · Paytm soundbox · Titan · 5 Marico · Nykaa · Pidilite (2 Fevicol founder videos ~9.7 lakh) · 7 Amul · Asian Paints · CDSL
 8+ Dream11 · DMart · MRF · Rapido · Haldiram · Lenskart · PhonePe · IndiGo · boAt · Zerodha (17)
+
+## Saturation: 20 "hidden town behind a daily thing" topics (checker with --match title filter, 2 Jan 2027; research/2027-01-01/series-saturation-towns.txt)
+Pattern from both references: Namakkal egg capital 11x (harsh.solankii), bindi/Maharashtra 20-26x (abhinavsayshi).
+0 videos with 1L+: Morbi tiles/clocks (best 28K, Gujarati) · Unjha jeera (23K) · Erode turmeric · Lasalgaon onion (1 on-topic video) · Channapatna toys · Ludhiana hosiery · Meerut cricket bat · Salem sabudana
+1: Bhiwandi (2 lakh) · Karur · Kolhapuri · Namakkal (already done by harsh.solankii) · Panipat (5.3 lakh Kissa) · Tiruppur (5.4 lakh)
+2+: Jalandhar · Kannauj · Firozabad (51 lakh Art Insider) · Sivakasi · Surat · Moradabad
+Brand-name search (Nilkamal, Luxor...) counted ADS, not stories: that list is not usable.
