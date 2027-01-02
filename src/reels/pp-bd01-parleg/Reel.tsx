@@ -35,8 +35,8 @@ const SHADOW = "0 30px 60px rgba(0,0,0,0.16), 0 6px 16px rgba(0,0,0,0.08)";
 
 type Vis =
   | { k: "vs" }
-  | { k: "photo"; src: string; pos?: string; chip?: string; stamp?: string; zoom?: number }
-  | { k: "cut"; src: string; ring?: boolean; q?: boolean; color?: boolean; stamp?: string; chip?: string }
+  | { k: "photo"; src: string; pos?: string; chip?: string; stamp?: string; zoom?: number; color?: boolean; contain?: string }
+  | { k: "cut"; src: string; ring?: boolean; q?: boolean; color?: boolean; stamp?: string; chip?: string; fit?: [number, number, number] }
   | { k: "copy" }
   | { k: "price" }
   | { k: "five" }
@@ -49,22 +49,22 @@ type Vis =
 type Beat = { w: number; a: string; b: string; hl?: string; hlc?: string; v: Vis };
 const BEATS: Beat[] = [
   { w: 0, a: "Mukesh bhai Ambani vs", b: "Parle-G.", hl: "Parle-G.", v: { k: "vs" } },
-  { w: 12, a: "Par is baar", b: "purana formula?", v: { k: "photo", src: "reliance-sign.jpg", pos: "35% 50%", chip: "Reliance" } },
-  { w: 21, a: "Samjhata hoon", b: "kyun.", v: { k: "cut", src: "cut-ambani-wef.png", ring: true } },
+  { w: 12, a: "Par is baar", b: "purana formula?", v: { k: "photo", src: "reliance-logo-ril.jpg", color: true, contain: "#0B3C8C" } },
+  { w: 21, a: "Samjhata hoon", b: "kyun.", v: { k: "cut", src: "ambani-ril.png", ring: true, fit: [980, -200, 60] } },
   { w: 24, a: "Pehle market mein", b: "research.", v: { k: "photo", src: "aisle.jpg", pos: "0% 100%", zoom: 1.14, chip: "sabse zyada kya bikta hai?" } },
   { w: 47, a: "Aur phir", b: "ekdum copy.", hl: "copy.", v: { k: "copy" } },
   { w: 56, a: "Kitna close hai?", b: "khud dekh lo.", v: { k: "twin" } },
   { w: 69, a: "₹20 ki drink", b: "₹10 mein.", hl: "₹10", v: { k: "price" } },
   { w: 85, a: "Par ₹5 ke biscuit ko", b: "aur kitna sasta?", v: { k: "five" } },
-  { w: 96, a: "Toh yahan strategy", b: "fail.", hl: "fail.", hlc: RED, v: { k: "cut", src: "cut-ambani-wef.png", stamp: "FAIL" } },
+  { w: 96, a: "Toh yahan strategy", b: "fail.", hl: "fail.", hlc: RED, v: { k: "cut", src: "ambani-ril.png", stamp: "FAIL", fit: [680, -30, 110] } },
   { w: 103, a: "Ab game hai", b: "distribution.", hl: "distribution.", v: { k: "photo", src: "ind-shelf.jpg", chip: "Reliance Consumer" } },
   { w: 113, a: "Reliance ke products", b: "30 lakh stores.", hl: "30", v: { k: "map" } },
   { w: 125, a: "Zyada margin se", b: "market capture.", v: { k: "photo", src: "campa-shelf.jpg", pos: "40% 60%", chip: "dukaandaar ka margin ↑" } },
-  { w: 141, a: "Lekin ek cheez", b: "inko hara sakti hai.", v: { k: "cut", src: "cut-ambani-red.png", q: true } },
-  { w: 152, a: "Aur wo hai", b: "logon ki aadat.", hl: "aadat.", v: { k: "cut", src: "cut-chai.png", color: true, chip: "roz ki chai" } },
+  { w: 141, a: "Lekin ek cheez", b: "inko hara sakti hai.", v: { k: "cut", src: "cut-ambani-red.png", q: true, fit: [700, -80, 120] } },
+  { w: 152, a: "Aur wo hai", b: "logon ki aadat.", hl: "aadat.", v: { k: "circle", src: "chai-rusk.jpg", pos: "50% 50%", chip: "roz ki chai" } },
   { w: 159, a: "Aaj bhi sabse zyada", b: "Parle-G.", hl: "Parle-G.", v: { k: "no1" } },
   { w: 168, a: "Shelf pe jagah", b: "khareed sakte hain,", v: { k: "photo", src: "ind-products.jpg", chip: "shelf = paisa" } },
-  { w: 179, a: "par chai ke cup mein", b: "jagah?", hl: "jagah?", v: { k: "circle", src: "chai2.jpg", pos: "50% 50%", chip: "khud banani padegi" } },
+  { w: 179, a: "par chai ke cup mein", b: "jagah?", hl: "jagah?", v: { k: "photo", src: "chai-cups.jpg", pos: "50% 72%", color: true, chip: "khud banani padegi" } },
   { w: 192, a: "Episode 2 ke liye", b: "follow karo.", hl: "follow", v: { k: "follow" } },
 ];
 
@@ -104,6 +104,7 @@ const Card: React.FC<{ k: number; top?: number; h?: number; children?: React.Rea
 );
 
 /** The object in the middle of the card, between y 690 and 1520. */
+const VS_FIT = [700, -30, 40];
 const Visual: React.FC<{ v: Vis; from: number; to: number }> = ({ v, from, to }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [from, to], [0, 1], clamp);
@@ -114,7 +115,7 @@ const Visual: React.FC<{ v: Vis; from: number; to: number }> = ({ v, from, to })
     return (
       <>
         <Card k={k} top={700} h={700}>
-          <Img src={img(v.src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: v.pos ?? "50% 50%", transformOrigin: v.zoom ? "0% 100%" : undefined, transform: `scale(${drift * (v.zoom ?? 1)})`, filter: "grayscale(1) contrast(1.1)" }} />
+          <Img src={img(v.src)} style={{ width: "100%", height: "100%", objectFit: v.contain ? "contain" : "cover", background: v.contain, objectPosition: v.pos ?? "50% 50%", transformOrigin: v.zoom ? "0% 100%" : undefined, transform: `scale(${drift * (v.zoom ?? 1)})`, filter: v.color ? undefined : "grayscale(1) contrast(1.1)" }} />
         </Card>
         {v.chip ? <Chip text={v.chip} at={from + 12} x={70} y={1350} /> : null}
         {v.stamp ? (
@@ -145,11 +146,11 @@ const Visual: React.FC<{ v: Vis; from: number; to: number }> = ({ v, from, to })
           <Img src={img(v.src)} style={{ position: "absolute", left: 90, top: 740, width: 900, height: 860, objectFit: "contain", objectPosition: "50% 100%", filter: "drop-shadow(0 30px 40px rgba(0,0,0,0.25))", transform: `translateY(${(1 - k) * 60}px) scale(${drift})`, transformOrigin: "50% 100%", opacity: Math.min(1, k * 1.6) }} />
         ) : (
           <div style={{ position: "absolute", left: 250, top: 820, width: 580, height: 580, borderRadius: "50%", overflow: "hidden", background: "#DCDAD4", boxShadow: SHADOW, transform: `scale(${0.85 + 0.15 * k})`, opacity: Math.min(1, k * 1.6) }}>
-            <Img src={img(v.src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "42% 15%", filter: "grayscale(1) contrast(1.12)", transform: `scale(${1.05 * drift})` }} />
+            <Img src={img(v.src)} style={{ position: "absolute", width: (v.fit ?? [580, 0, 40])[0], left: (v.fit ?? [580, 0, 40])[1], top: (v.fit ?? [580, 0, 40])[2], filter: "grayscale(1) contrast(1.12)", transform: `scale(${drift})`, transformOrigin: "50% 30%" }} />
           </div>
         )}
         {v.q ? <div style={{ position: "absolute", left: 780, top: 690, fontFamily: SANS, fontWeight: 900, fontSize: 300, color: YEL, transform: `scale(${q}) rotate(${12 - 12 * q}deg)`, textShadow: "0 14px 30px rgba(0,0,0,0.18)" }}>?</div> : null}
-        {v.stamp ? <div data-el="stamp" style={{ position: "absolute", left: 90, width: 810, top: 1000, textAlign: "center", transform: `scale(${2.2 - 1.2 * pop(f, from + 12, 10)}) rotate(-10deg)`, opacity: pop(f, from + 12, 10) }}><span style={{ fontFamily: SANS, fontWeight: 900, fontSize: 170, color: RED, border: `12px solid ${RED}`, borderRadius: 24, padding: "0 40px", background: "rgba(255,255,255,0.9)" }}>{v.stamp}</span></div> : null}
+        {v.stamp ? <div data-el="stamp" style={{ position: "absolute", left: 90, width: 810, top: 1190, textAlign: "center", transform: `scale(${2.2 - 1.2 * pop(f, from + 12, 10)}) rotate(-10deg)`, opacity: pop(f, from + 12, 10) }}><span style={{ fontFamily: SANS, fontWeight: 900, fontSize: 170, color: RED, border: `12px solid ${RED}`, borderRadius: 24, padding: "0 40px", background: "rgba(255,255,255,0.9)" }}>{v.stamp}</span></div> : null}
         {v.chip ? <Chip text={v.chip} at={from + 12} x={90} y={1420} /> : null}
       </>
     );
@@ -161,7 +162,7 @@ const Visual: React.FC<{ v: Vis; from: number; to: number }> = ({ v, from, to })
     return (
       <>
         <div style={{ position: "absolute", left: 40, top: 720, width: 520, height: 520, borderRadius: "50%", background: "#DCDAD4", overflow: "hidden", transform: `translateX(${l}px) scale(${k})`, boxShadow: SHADOW }}>
-          <Img src={img("cut-ambani-wef.png")} style={{ position: "absolute", left: -84, top: 24, width: 820, transform: `scale(${drift})`, transformOrigin: "40% 30%", filter: "grayscale(1) contrast(1.12)" }} />
+          <Img src={img("ambani-ril.png")} style={{ position: "absolute", left: VS_FIT[1], top: VS_FIT[2], width: VS_FIT[0], transform: `scale(${drift})`, transformOrigin: "50% 20%", filter: "grayscale(1) contrast(1.12)" }} />
         </div>
         <div style={{ position: "absolute", left: 560, top: 720, width: 480, height: 480, borderRadius: "50%", background: `radial-gradient(circle at 50% 45%, #FFE27A 0%, ${YEL} 75%)`, transform: `scale(${k})` }} />
         <Img src={img("parleg.png")} style={{ position: "absolute", left: 590, top: 800, width: 430, transform: `translateX(${r}px) rotate(${8 - 4 * p}deg) scale(${drift})`, filter: "drop-shadow(0 24px 30px rgba(0,0,0,0.3))" }} />
@@ -176,8 +177,6 @@ const Visual: React.FC<{ v: Vis; from: number; to: number }> = ({ v, from, to })
         <Card k={k} />
         <Img src={img("parleg.png")} style={{ position: "absolute", left: 120, top: 760, width: 410, transform: `translateX(${(1 - k) * -80}px) translateY(${Math.sin(f / 9) * 8}px) rotate(${-4 + 3 * p}deg) scale(${drift})`, filter: "drop-shadow(0 18px 22px rgba(0,0,0,0.25))" }} />
         <Img src={img("ind-glucose.png")} style={{ position: "absolute", left: 555, top: 770, width: 410, transform: `translateX(${(1 - k) * 80}px) translateY(${Math.sin(f / 9 + 1.5) * 8}px) rotate(${4 - 3 * p}deg) scale(${drift})`, borderRadius: 12, filter: "drop-shadow(0 18px 22px rgba(0,0,0,0.25))" }} />
-        <div style={{ position: "absolute", left: 120, top: 1060, width: 410, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 30, color: "#666" }}>Parle-G</div>
-        <div style={{ position: "absolute", left: 555, top: 1060, width: 410, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 30, color: "#666" }}>Independence (Reliance)</div>
         {(() => {
           const sc = ((f - from - 30) % 50) / 50;
           return f > from + 30 ? <div style={{ position: "absolute", left: 110 + 860 * sc, top: 740, width: 8, height: 330, background: YEL, boxShadow: `0 0 30px 8px ${YEL}`, opacity: 0.8 * Math.sin(Math.PI * sc) }} /> : null;
@@ -223,8 +222,6 @@ const Visual: React.FC<{ v: Vis; from: number; to: number }> = ({ v, from, to })
         <div style={{ position: "absolute", left: 190, top: 720, width: 700, height: 700, borderRadius: "50%", background: `radial-gradient(circle at 50% 45%, #FFE27A 0%, ${YEL} 75%)`, transform: `scale(${k})` }} />
         <Img src={img("parleg.png")} style={{ position: "absolute", left: 90, top: 820, width: 520, transform: `translateX(${l}px) rotate(${-10 + 4 * p}deg) scale(${drift})`, filter: "drop-shadow(0 26px 34px rgba(0,0,0,0.3))" }} />
         <Img src={img("ind-glucose.png")} style={{ position: "absolute", left: 470, top: 960, width: 520, borderRadius: 14, transform: `translateX(${r}px) rotate(${10 - 4 * p}deg) scale(${drift})`, filter: "drop-shadow(0 26px 34px rgba(0,0,0,0.3))" }} />
-        <Chip text="Parle-G" at={from + 10} x={110} y={1180} />
-        <Chip text="Independence" at={from + 14} x={600} y={1320} />
       </>
     );
   }

@@ -20,3 +20,9 @@ Press photos: used for news commentary; not cleared for commercial reuse.
 - parleg-pack.jpg: og:image of Bakery and Snacks "India's biscuit giants" (2024)
 - campa-bottles-studio.jpg: og:image of Storyboard18 "RIL's Campa gains double-digit market share"
 - ind-products.jpg: og:image of BusinessToday "Mukesh Ambani launches his FMCG offensive" (2022)
+ambani-ril.png: official Reliance site, ril.com/about/chairman-managing-director (rilstaticasset.akamaized.net/.../2022-09/mukesh-ambani.png)
+reliance-logo-ril.jpg: ril.com og:image (ril-logo-social_media.jpg)
+chai-glass.jpg: Pexels 37186989 "Authentic Indian Masala Chai Glass Close-Up" (Pexels licence)
+chai-steam.jpg: Pexels 18030044 (steaming glass of chai, Pexels licence)
+chai-rusk.jpg: Pexels 2697931 (Shantanu Pal, spiced chai with biscuits, Pexels licence)
+chai-cups.jpg: Pexels 35675694 "Cozy Tea Setup with Biscuits" (Pexels licence)
