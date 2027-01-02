@@ -52,7 +52,7 @@ import { StoryBreakingFraud } from "./paisaplot/StoryBreaking";
 import { StoryRules1, StoryRules2, StoryRules3, StoryRules4, StoryRules5, StoryRules6, StoryRules7, StoryRules8 } from "./paisaplot/StoriesRules";
 import { StoryNews1, StoryNews2, StoryNews3, StoryNews4, StoryNews5, StoryNews6 } from "./paisaplot/StoriesNews";
 import { CarouselJan1, CAR_SLIDES } from "./paisaplot/CarouselJan1";
-import { CoverCopperLime, CoverNetworkLime, CoverPhone15kLime, CoverJan1RulesLime, CoverSalaryDayLime, CoverPomisLime, CoverIpoTrapLime, CoverIpoTrapV3, CoverAmeer10, Cover20kCrore, StoryTelegramFollow, StoryThanks1M, StoryThanksShot, YtPostTelegram, StoryTgYtFollow, StoryYoutubeFollow, HighlightLinksCover, HighlightCover, StoryFacebookFollow, StoryTelegramPdfs, Cover3Aadat, Cover3AadatRef, CoverHafte52Rahul, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, Cover12MahineLime, CoverTareekhLime, CoverPmegpLime, CoverHustleLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime, CoverSmartLime, CoverBankLime } from "./paisaplot/PageKit";
+import { CoverCopperLime, CoverBd01Lime, CoverNetworkLime, CoverPhone15kLime, CoverJan1RulesLime, CoverSalaryDayLime, CoverPomisLime, CoverIpoTrapLime, CoverIpoTrapV3, CoverAmeer10, Cover20kCrore, StoryTelegramFollow, StoryThanks1M, StoryThanksShot, YtPostTelegram, StoryTgYtFollow, StoryYoutubeFollow, HighlightLinksCover, HighlightCover, StoryFacebookFollow, StoryTelegramPdfs, Cover3Aadat, Cover3AadatRef, CoverHafte52Rahul, CoverFdLoanLime, Cover2026ReportLime, Cover2027Lime, Cover52HafteLime, Cover12MahineLime, CoverTareekhLime, CoverPmegpLime, CoverHustleLime, CoverFinIpoLime, CoverChaiLime, CoverCroreLime, CoverViewsLime, CoverEmiLime, CoverGoldSilverLime, CoverLockLime, CoverS1P1Lime, CoverS1P2Lime, CoverS1P3Lime, CoverSmartLime, CoverBankLime } from "./paisaplot/PageKit";
 import { StoryDay26Big, StoryDay26Trend, StoryDay26Headlines } from "./paisaplot/StoriesMC26";
 import React from "react";
 import { Composition, Folder } from "remotion";
@@ -279,6 +279,7 @@ export const Root: React.FC = () => (
       <Composition id="cover-pp-lock" component={CoverLockLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-bankattack" component={CoverBankLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-smartfacts" component={CoverSmartLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
+      <Composition id="cover-pp-bd01-parleg" component={CoverBd01Lime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-emi" component={CoverEmiLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-goldsilver" component={CoverGoldSilverLime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />
       <Composition id="cover-pp-s1p3-lime" component={CoverS1P3Lime} width={1080} height={1920} fps={1} durationInFrames={1} defaultProps={{}} />

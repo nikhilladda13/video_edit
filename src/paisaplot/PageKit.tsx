@@ -705,3 +705,34 @@ export const StoryTelegramPdfs: React.FC = () => (
     </div>
   </Page>
 );
+
+/** Business Decoded EP 1 cover (Ambani vs Parle-G). Lime grid look, real photos. */
+export const CoverBd01Lime: React.FC = () => (
+  <Page w={1080} h={1920}>
+    <div style={{ width: 920, display: "flex", flexDirection: "column", height: 1920, padding: "290px 0 290px", boxSizing: "border-box", justifyContent: "space-between" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ fontWeight: 700, fontSize: 42, letterSpacing: 2 }}>business decoded<Dot size={13} ml={4} /></div>
+        <div style={{ background: INK, color: LIME, fontWeight: 800, fontSize: 38, padding: "12px 28px", borderRadius: 999 }}>EP 1</div>
+      </div>
+      <div style={{ position: "relative", height: 640 }}>
+        <div style={{ position: "absolute", left: 0, top: 30, width: 520, height: 520, borderRadius: "50%", background: "#EDEDE6", overflow: "hidden", border: `10px solid ${INK}`, boxSizing: "border-box" }}>
+          <Img src={staticFile("reels/pp-bd01-parleg/img/ambani-ril.png")} style={{ position: "absolute", left: -40, top: 30, width: 640, filter: "grayscale(1) contrast(1.12)" }} />
+        </div>
+        <Img src={staticFile("reels/pp-bd01-parleg/img/parleg.png")} style={{ position: "absolute", right: -20, top: 120, width: 470, transform: "rotate(8deg)", filter: "drop-shadow(0 26px 30px rgba(0,0,0,0.35))" }} />
+        <div style={{ position: "absolute", left: 400, top: 440, width: 170, height: 170, borderRadius: "50%", background: INK, color: LIME, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 76, border: `8px solid ${LIME}` }}>vs</div>
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 150, lineHeight: 0.9, letterSpacing: -7 }}>
+        <div>Ambani</div>
+        <div>vs Parle-G.</div>
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+        <div style={{ fontWeight: 800, fontSize: 80, lineHeight: 0.86, letterSpacing: -5 }}>
+          paisa
+          <br />
+          plot<Dot size={20} ml={4} />
+        </div>
+        <div style={{ background: INK, color: LIME, fontWeight: 800, fontSize: 46, padding: "18px 34px", borderRadius: 999 }}>₹5 ki jung, kaun jeetega?</div>
+      </div>
+    </div>
+  </Page>
+);
