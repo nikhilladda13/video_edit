@@ -36,7 +36,7 @@ const SHADOW = "0 30px 60px rgba(0,0,0,0.16), 0 6px 16px rgba(0,0,0,0.08)";
 type Vis =
   | { k: "vs" }
   | { k: "photo"; src: string; pos?: string; chip?: string; stamp?: string; zoom?: number; color?: boolean; contain?: string }
-  | { k: "cut"; src: string; ring?: boolean; q?: boolean; color?: boolean; stamp?: string; chip?: string; fit?: [number, number, number] }
+  | { k: "cut"; src: string; ring?: boolean; q?: boolean; color?: boolean; stamp?: string; chip?: string; fit?: [number, number, number]; tint?: boolean }
   | { k: "copy" }
   | { k: "price" }
   | { k: "five" }
@@ -60,7 +60,7 @@ const BEATS: Beat[] = [
   { w: 103, a: "Ab game hai", b: "distribution.", hl: "distribution.", v: { k: "photo", src: "ind-shelf.jpg", chip: "Reliance Consumer" } },
   { w: 113, a: "Reliance ke products", b: "30 lakh stores.", hl: "30", v: { k: "map" } },
   { w: 125, a: "Zyada margin se", b: "market capture.", v: { k: "photo", src: "campa-shelf.jpg", pos: "40% 60%", chip: "dukaandaar ka margin ↑" } },
-  { w: 141, a: "Lekin ek cheez", b: "inko hara sakti hai.", v: { k: "cut", src: "cut-ambani-red.png", q: true, fit: [800, -50, 70] } },
+  { w: 141, a: "Lekin ek cheez", b: "inko hara sakti hai.", v: { k: "cut", src: "cut-ambani-red.png", q: true, fit: [660, 0, 70], tint: true } },
   { w: 152, a: "Aur wo hai", b: "logon ki aadat.", hl: "aadat.", v: { k: "circle", src: "chai-rusk.jpg", pos: "50% 50%", chip: "roz ki chai" } },
   { w: 159, a: "Aaj bhi sabse zyada", b: "Parle-G.", hl: "Parle-G.", v: { k: "no1" } },
   { w: 168, a: "Shelf pe jagah", b: "khareed sakte hain,", v: { k: "photo", src: "ind-products.jpg", chip: "shelf = paisa" } },
@@ -146,7 +146,7 @@ const Visual: React.FC<{ v: Vis; from: number; to: number }> = ({ v, from, to })
           <Img src={img(v.src)} style={{ position: "absolute", left: 90, top: 740, width: 900, height: 860, objectFit: "contain", objectPosition: "50% 100%", filter: "drop-shadow(0 30px 40px rgba(0,0,0,0.25))", transform: `translateY(${(1 - k) * 60}px) scale(${drift})`, transformOrigin: "50% 100%", opacity: Math.min(1, k * 1.6) }} />
         ) : (
           <div style={{ position: "absolute", left: 250, top: 820, width: 580, height: 580, borderRadius: "50%", overflow: "hidden", background: "#DCDAD4", boxShadow: SHADOW, transform: `scale(${0.85 + 0.15 * k})`, opacity: Math.min(1, k * 1.6) }}>
-            <Img src={img(v.src)} style={{ position: "absolute", width: (v.fit ?? [580, 0, 40])[0], left: (v.fit ?? [580, 0, 40])[1], top: (v.fit ?? [580, 0, 40])[2], filter: "grayscale(1) contrast(1.12)", transform: `scale(${drift})`, transformOrigin: "50% 30%" }} />
+            <Img src={img(v.src)} style={{ position: "absolute", width: (v.fit ?? [580, 0, 40])[0], left: (v.fit ?? [580, 0, 40])[1], top: (v.fit ?? [580, 0, 40])[2], filter: v.tint ? "grayscale(0.35) contrast(1.05) saturate(0.9)" : "grayscale(1) contrast(1.12)", transform: `scale(${drift})`, transformOrigin: "50% 30%" }} />
           </div>
         )}
         {v.q ? <div style={{ position: "absolute", left: 780, top: 690, fontFamily: SANS, fontWeight: 900, fontSize: 300, color: YEL, transform: `scale(${q}) rotate(${12 - 12 * q}deg)`, textShadow: "0 14px 30px rgba(0,0,0,0.18)" }}>?</div> : null}
